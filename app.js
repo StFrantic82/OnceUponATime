@@ -236,16 +236,17 @@ function withSeat(seat, fn) {
 // Setup
 // ---------------------------------------------------------------------------
 // Board layout per player count (groups of Normal + Legendary cards), from the Board sheet.
-const BOARDS = {
+// From the Sheet ("Groups per round" tab) via game-data.js: boards = odd rounds, boardsEven = even rounds where different.
+const BOARDS = DATA.boards || {
   2: [[0, 1], [1, 0], [1, 0]],
   3: [[0, 1], [0, 1], [1, 0], [1, 0]],
   4: [[0, 1], [0, 1], [1, 0], [1, 0], [1, 0]],
 };
 // With 3 players the second Legendary is only revealed in odd rounds (a Common takes its place in even rounds),
 // so that every player count offers one Legendary for two players on average.
-const BOARD_3_EVEN = [[0, 1], [1, 0], [1, 0], [1, 0]];
+const BOARDS_EVEN = DATA.boardsEven || { 3: [[0, 1], [1, 0], [1, 0], [1, 0]] };
 function boardFor(players, round) {
-  if (players === 3 && round % 2 === 0) return BOARD_3_EVEN;
+  if (round % 2 === 0 && BOARDS_EVEN[players]) return BOARDS_EVEN[players];
   return BOARDS[players] || BOARDS[2];
 }
 

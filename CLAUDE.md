@@ -7,7 +7,7 @@ The owner (Matthieu) writes in French: **always answer in French**.
 - Live site: https://stfrantic82.github.io/OnceUponATime/
 - Claude artifact: slug `4f6794dc-7dd7-45c5-bee3-28b919e22270` (latest version `1795984556-f5ec`; re-read it with get_artifact before publishing)
 - Google Sheets (must stay **entirely in English**):
-  - V1: `1-T5ociuEKVqO3t9nZMQV-LYTBJ7Qmrsi1pC6fGH-Mxs`
+  - V1: "Once Upon a Time - Game content", `1-T5ociuEKVqO3t9nZMQV-LYTBJ7Qmrsi1pC6fGH-Mxs` — **source of truth for V1 cards** (since 2026-11-29), imported with `tools/v1/from_sheet.py`.
   - V2: "Once Upon a Time V2 - Game content", `1I0M8sJbO7hwBeb40rQc9wplDB-KVwD55MgUSQRxak4s` (Drive folder `1B9dbphjQRivOuOpu5R_Fvwc5KFg3XXjL`)
   - Tabs: How to edit, Overview, Assumptions, Commons, Legendaries, Items, Adventures, Writers, Chapter cards, Groups per round, Iconography.
   - **The V2 Sheet is the SOURCE OF TRUTH for V2 cards** (since 2026-11-29): Matthieu and his co-author (GitHub `magobaol77`) edit it; `tools/v2/gen.py` is legacy and refuses to run.
@@ -43,13 +43,15 @@ The owner (Matthieu) writes in French: **always answer in French**.
   ```
   (use the attribution lines given by the current session if they differ)
 
-## "Mets à jour depuis le Sheet" (V2 cards)
+## "Mets à jour depuis le Sheet" (V2 cards; same for V1 below)
 
 1. Download the Sheet as xlsx: `mcp__Google_Drive__download_file_content` fileId `1I0M8sJbO7hwBeb40rQc9wplDB-KVwD55MgUSQRxak4s`, exportMimeType `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`. The result says where it was saved (`/tmp/claude-tool-results/.../*.xlsx`): `cp` it to `/tmp/sheet.xlsx`. (The workspace cannot reach Google directly.)
 2. `python3 tools/v2/from_sheet.py /tmp/sheet.xlsx --check` → report: ERROR (fix in the Sheet / ask), ENGINE (new phrasing, effect coded by name, new Writer power: code it in v2/app.js, or ask), ART (new card name without picture in v2/art.js), TRANSLATE, NEW / REMOVED / CHANGE (summarise these to the user).
 3. `python3 tools/v2/from_sheet.py /tmp/sheet.xlsx` writes v2/game-data.js (+ `--accept` once the engine handles the new phrasings: adds them to `tools/v2/sheet/known_phrases.json`).
 4. Fill FR/IT in `tools/v2/sheet/missing_translations.json` (keys are without the leading tags; keep icon words in English: Instant, Activation, Ongoing, Game End, tag names, VP, XP, coin(s)), then `python3 tools/v2/add_translations.py`. "Cost N XP." rows are derived automatically.
 5. Checks (test4/test6, fxcheck, pchk), optionally the simulations, then Print & Play FR/EN/IT, V2 box PNGs, cache bump, commit + push, publish the artifact. Optionally write the new simulated edges back to the Sheet's sim columns (never touch the edited columns).
+
+**V1** ("mets à jour la V1 depuis le Sheet"): same steps with the V1 Sheet `1-T5ociuEKVqO3t9nZMQV-LYTBJ7Qmrsi1pC6fGH-Mxs` → `/tmp/sheet_v1.xlsx`, `python3 tools/v1/from_sheet.py /tmp/sheet_v1.xlsx [--check|--accept]` (writes `game-data.js` at the root), translations in `tools/v1/sheet/missing_translations.json` + `python3 tools/v2/add_translations.py --v1`, checks `tools/v1/test4.py`/`test6.py`, V1 Print & Play and V1 box PNGs. The V1 engine matches effects with fixed numbers and names, so its phrase check is exact: **any** change inside a V1 effect text is flagged ENGINE and needs code in `app.js` (root); only costs, prices, copies, Writer costs/coins and groups are free. V1 Sheet wording mapped by the import: Cunning/Magic (icons and tokens) → Dexterity/Sorcery, "upgrade 1 Legendary character for free" → "place XP on a Character so that it levels up", Commons Tag "Joker" → icons "Wild 1", Items without tags → icons "none". V1 groups: `DATA.boards` (odd rounds) + `DATA.boardsEven` (3 players), read by app.js and print.js.
 
 Read by the import: Commons (Name, Side, Family, Copies, Effect), Legendaries (Name, Side, Tags, Base effect, Upgrade cost (XP), Upgraded effect, Alternative upgraded effect, Second upgrade cost, Second upgraded effect), Items (Name, Price, Side, Tags, Effect), Adventures (Name, Tale, Game End scoring), Writers (all), Chapter cards (phrases → engine codes, see `CH` in from_sheet.py), Groups per round (→ `DATA.boards`, read by app.js, rules.js, print.js). Sheet tag names Cunning/Magic = engine Dexterity/Sorcery. Families (with FR/IT names) are in `tools/v2/sheet/families.json`. IDs are renumbered in row order.
 
@@ -79,7 +81,7 @@ python3 tools/v1/make_pdf.py fr en it         # V1 -> pnp/
 for f in v2/pnp/*.pdf pnp/*.pdf; do qpdf --compress-streams=y --object-streams=generate --recompress-flate "$f" /tmp/q.pdf && mv /tmp/q.pdf "$f"; done
 # Box PNGs: V1 tools/checks/bx.py LANG (-> /tmp, copy to box/), V2 tools/checks/bx2.py LANG (-> v2/box/)
 
-# Cache busting: bump ?v=N in html (root currently v=217, v2 currently v=325)
+# Cache busting: bump ?v=N in html (root currently v=218, v2 currently v=325)
 sed -i 's/?v=325/?v=326/g' v2/*.html
 
 # Git

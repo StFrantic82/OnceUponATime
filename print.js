@@ -238,7 +238,13 @@ function fitFace(face) {
 
 // Board: single-sided. One row per player count (one space per group of characters), then the icon guide.
 // "alt": Legendary in odd rounds, Common in even rounds (3 players).
-const BOARDS = { 2: ["l", "c", "c"], 3: ["l", "alt", "c", "c"], 4: ["l", "l", "c", "c", "c"] };
+const BOARDS = DATA.boards
+  ? Object.fromEntries(Object.entries(DATA.boards).map(([n, odd]) => [n, odd.map(([c, l], i) => {
+      const even = (DATA.boardsEven || {})[n]?.[i];
+      if (even && (even[0] !== c || even[1] !== l)) return "alt";
+      return l > 0 ? "l" : "c";
+    })]))
+  : { 2: ["l", "c", "c"], 3: ["l", "alt", "c", "c"], 4: ["l", "l", "c", "c", "c"] };
 
 function boardSection(n) {
   const groups = BOARDS[n].map((kind, i) => {
