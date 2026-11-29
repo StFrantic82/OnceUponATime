@@ -61,7 +61,8 @@ function iconAmount(card, icon) {
 }
 
 const find = (list, name) => list.find((c) => c.name === name) || list[0];
-const BOARDS = { 2: [[0, 1], [2, 0], [1, 1]], 3: [[0, 1], [2, 0], [1, 1], [2, 0]], 4: [[0, 1], [2, 0], [1, 1], [2, 0], [0, 1]] };
+// Groups per round (Common, Legendary) by player count: from the Sheet ("Groups per round" tab) via game-data.js.
+const BOARDS = DATA.boards || { 2: [[0, 1], [2, 0], [1, 1]], 3: [[0, 1], [2, 0], [1, 1], [2, 0]], 4: [[0, 1], [2, 0], [1, 1], [2, 0], [0, 1]] };
 
 // Writer tiles: same face as in the game and the Print & Play.
 function writerCard(writer) {

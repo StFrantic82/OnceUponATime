@@ -236,7 +236,8 @@ function withSeat(seat, fn) {
 // Setup
 // ---------------------------------------------------------------------------
 // Board layout per player count (groups of Normal + Legendary cards), from the Board sheet.
-const BOARDS = {
+// Groups per round (Common, Legendary) by player count: from the Sheet ("Groups per round" tab) via game-data.js.
+const BOARDS = DATA.boards || {
   2: [[0, 1], [2, 0], [1, 1]],
   3: [[0, 1], [2, 0], [1, 1], [2, 0]],
   4: [[0, 1], [2, 0], [1, 1], [2, 0], [0, 1]],

@@ -1,3 +1,8 @@
+# LEGACY: V2 cards now come from the Google Sheet (tools/v2/from_sheet.py). Running this would overwrite
+# the Sheet's content in v2/game-data.js, so it refuses unless called with --legacy.
+import sys as _sys
+if "--legacy" not in _sys.argv:
+    raise SystemExit("gen.py is legacy: V2 cards come from the Google Sheet. Use tools/v2/from_sheet.py (see CLAUDE.md).")
 # Builds v2/game-data.js and the FR/IT rows of v2/i18n-cards.js from a small effect vocabulary.
 import json, re, sys
 ROOT = "/home/claude/OnceUponATime/v2/"

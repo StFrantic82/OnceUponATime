@@ -9,7 +9,8 @@ The owner (Matthieu) writes in French: **always answer in French**.
 - Google Sheets (must stay **entirely in English**):
   - V1: `1-T5ociuEKVqO3t9nZMQV-LYTBJ7Qmrsi1pC6fGH-Mxs`
   - V2: "Once Upon a Time V2 - Game content", `1I0M8sJbO7hwBeb40rQc9wplDB-KVwD55MgUSQRxak4s` (Drive folder `1B9dbphjQRivOuOpu5R_Fvwc5KFg3XXjL`)
-  - Tabs: Overview, Assumptions, Commons, Legendaries, Items, Adventures, Writers, Chapter cards, Groups per round, Iconography.
+  - Tabs: How to edit, Overview, Assumptions, Commons, Legendaries, Items, Adventures, Writers, Chapter cards, Groups per round, Iconography.
+  - **The V2 Sheet is the SOURCE OF TRUTH for V2 cards** (since 2026-11-29): Matthieu and his co-author (GitHub `magobaol77`) edit it; `tools/v2/gen.py` is legacy and refuses to run.
   - V2 Legendaries tab: names in A (row 2 = L1 Snow White … row 38 = L37 The Hunter, same order as `gen.py`), tags D–I, base type/text J–K, upgrade cost L, upgrade type/text M–N, sim edge AI, sim VP AJ, upgrade type AL, branch alternative AM, second upgrade cost AN, second upgrade text AO.
 
 ## Two versions
@@ -42,14 +43,24 @@ The owner (Matthieu) writes in French: **always answer in French**.
   ```
   (use the attribution lines given by the current session if they differ)
 
+## "Mets à jour depuis le Sheet" (V2 cards)
+
+1. Download the Sheet as xlsx: `mcp__Google_Drive__download_file_content` fileId `1I0M8sJbO7hwBeb40rQc9wplDB-KVwD55MgUSQRxak4s`, exportMimeType `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`. The result says where it was saved (`/tmp/claude-tool-results/.../*.xlsx`): `cp` it to `/tmp/sheet.xlsx`. (The workspace cannot reach Google directly.)
+2. `python3 tools/v2/from_sheet.py /tmp/sheet.xlsx --check` → report: ERROR (fix in the Sheet / ask), ENGINE (new phrasing, effect coded by name, new Writer power: code it in v2/app.js, or ask), ART (new card name without picture in v2/art.js), TRANSLATE, NEW / REMOVED / CHANGE (summarise these to the user).
+3. `python3 tools/v2/from_sheet.py /tmp/sheet.xlsx` writes v2/game-data.js (+ `--accept` once the engine handles the new phrasings: adds them to `tools/v2/sheet/known_phrases.json`).
+4. Fill FR/IT in `tools/v2/sheet/missing_translations.json` (keys are without the leading tags; keep icon words in English: Instant, Activation, Ongoing, Game End, tag names, VP, XP, coin(s)), then `python3 tools/v2/add_translations.py`. "Cost N XP." rows are derived automatically.
+5. Checks (test4/test6, fxcheck, pchk), optionally the simulations, then Print & Play FR/EN/IT, V2 box PNGs, cache bump, commit + push, publish the artifact. Optionally write the new simulated edges back to the Sheet's sim columns (never touch the edited columns).
+
+Read by the import: Commons (Name, Side, Family, Copies, Effect), Legendaries (Name, Side, Tags, Base effect, Upgrade cost (XP), Upgraded effect, Alternative upgraded effect, Second upgrade cost, Second upgraded effect), Items (Name, Price, Side, Tags, Effect), Adventures (Name, Tale, Game End scoring), Writers (all), Chapter cards (phrases → engine codes, see `CH` in from_sheet.py), Groups per round (→ `DATA.boards`, read by app.js, rules.js, print.js). Sheet tag names Cunning/Magic = engine Dexterity/Sorcery. Families (with FR/IT names) are in `tools/v2/sheet/families.json`. IDs are renumbered in row order.
+
 ## Workflow
 
 ```bash
 cd /home/claude/OnceUponATime
 (nohup python3 -m http.server 8765 >/dev/null 2>&1 &)        # local server for checks
 
-# V2 data: tools/v2/gen.py is the SOURCE OF TRUTH for V2 cards (writes v2/game-data.js + FR/IT rows)
-cd v2 && cp ../i18n-cards.js i18n-cards.js && python3 ../tools/v2/gen.py && cd ..
+# V2 data: from the Google Sheet, see "Mets à jour depuis le Sheet" above (gen.py is legacy)
+python3 tools/v2/from_sheet.py /tmp/sheet.xlsx --check
 
 # V2 balance: simulations then report (bal.py reads /tmp/v*_a.json)
 for n in 2 3 4; do python3 tools/v2/sim.py $n 400 /tmp/v${n}_a.json & done; wait
@@ -68,8 +79,8 @@ python3 tools/v1/make_pdf.py fr en it         # V1 -> pnp/
 for f in v2/pnp/*.pdf pnp/*.pdf; do qpdf --compress-streams=y --object-streams=generate --recompress-flate "$f" /tmp/q.pdf && mv /tmp/q.pdf "$f"; done
 # Box PNGs: V1 tools/checks/bx.py LANG (-> /tmp, copy to box/), V2 tools/checks/bx2.py LANG (-> v2/box/)
 
-# Cache busting: bump ?v=N in html (root currently v=217, v2 currently v=324)
-sed -i 's/?v=324/?v=325/g' v2/*.html
+# Cache busting: bump ?v=N in html (root currently v=217, v2 currently v=325)
+sed -i 's/?v=325/?v=326/g' v2/*.html
 
 # Git
 git add -A && git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "..." && git -c push.negotiate=true push -q origin main
@@ -82,6 +93,7 @@ Scripts in `tools/` have absolute paths `/home/claude/OnceUponATime/...` — clo
 ## V2 engine key points (v2/app.js)
 
 - `const V2 = Boolean(DATA.v2)`; generic effect vocabulary parsed from card text: `clausesOf`, `v2Count`, `v2Do`, `v2EndValue`, `v2ScoreCards`, `familyScore`, `activeCardText`.
+- Effects coded by card name (a text change in the Sheet needs code): Beast, Cheshire Cat, Little Red Riding Hood, Mad Hatter, Peter Pan, Pinocchio, Prince Charming, Princess Briar Rose, Queen of Hearts, The Wizard of Oz, Tinker Bell, Wendy, Genie, The Hunter, and all Writer powers.
 - Upgrades: `isMaxed`, `chosenUpgrade`, `upgradesText`, `stepCost`, `upgradeCost`, `completeUpgrade`, `chooseBranch` (human: choice `branch <id> a|b`; bot: compares scoring vs rough worth), `upgradeInstant` (an Instant printed on an upgrade fires when chosen).
 - Card fields: `upgrade`, optional `upgrade2` (second step, 3 rows) or `upgradeAlt` (branch); state `upgraded`, `upgraded2`, `branch`.
 - Chapter-value triggers in the "Pinocchio set" block (~line 1576): Briar Rose ≤4 → 2 XP, Pinocchio ≥10 → 1 VP, Cheshire even → 1 XP, Wizard of Oz 5–8 → 2 coins; Mad Hatter (lowest chapter → 1 VP per opponent) near line 484.

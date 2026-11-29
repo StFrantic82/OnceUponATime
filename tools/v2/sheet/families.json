@@ -1,0 +1,74 @@
+{
+ "dwarves": {
+  "singular": "Dwarf",
+  "label": "Dwarves",
+  "fr_singular": "Nain",
+  "fr_label": "Nains",
+  "it_singular": "Nano",
+  "it_label": "Nani"
+ },
+ "soldiers": {
+  "singular": "Playing Card Soldier",
+  "label": "Soldiers",
+  "fr_singular": "Soldat de cartes",
+  "fr_label": "Soldats",
+  "it_singular": "Soldato di carte",
+  "it_label": "Soldati"
+ },
+ "pirates": {
+  "singular": "Pirate",
+  "label": "Pirates",
+  "fr_singular": "Pirate",
+  "fr_label": "Pirates",
+  "it_singular": "Pirata",
+  "it_label": "Pirati"
+ },
+ "merry": {
+  "singular": "Merry Man",
+  "label": "Merry Men",
+  "fr_singular": "Joyeux Compagnon",
+  "fr_label": "Joyeux Compagnons",
+  "it_singular": "Allegro Compagno",
+  "it_label": "Allegri Compagni"
+ },
+ "mice": {
+  "singular": "Mouse",
+  "label": "Mice",
+  "fr_singular": "Souris",
+  "fr_label": "Souris",
+  "it_singular": "Topolino",
+  "it_label": "Topolini"
+ },
+ "lostboys": {
+  "singular": "Lost Boy",
+  "label": "Lost Boys",
+  "fr_singular": "Garçon perdu",
+  "fr_label": "Garçons perdus",
+  "it_singular": "Bimbo Sperduto",
+  "it_label": "Bimbi Sperduti"
+ },
+ "oz": {
+  "singular": "Friend of Oz",
+  "label": "Friends of Oz",
+  "fr_singular": "Ami d’Oz",
+  "fr_label": "Amis d’Oz",
+  "it_singular": "Amico di Oz",
+  "it_label": "Amici di Oz"
+ },
+ "fairies": {
+  "singular": "Fairy",
+  "label": "Fairies",
+  "fr_singular": "Fée",
+  "fr_label": "Fées",
+  "it_singular": "Fata",
+  "it_label": "Fate"
+ },
+ "stepsisters": {
+  "singular": "Stepsister",
+  "label": "Stepsisters",
+  "fr_singular": "Demi-sœur",
+  "fr_label": "Demi-sœurs",
+  "it_singular": "Sorellastra",
+  "it_label": "Sorellastre"
+ }
+}

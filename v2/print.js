@@ -236,7 +236,8 @@ function fitFace(face) {
 }
 
 // Board: single-sided. One row per player count (one space per group of characters), then the icon guide.
-const BOARDS = { 2: [[0, 1], [2, 0], [1, 1]], 3: [[0, 1], [2, 0], [1, 1], [2, 0]], 4: [[0, 1], [2, 0], [1, 1], [2, 0], [0, 1]] };
+// Groups per round (Common, Legendary) by player count: from the Sheet ("Groups per round" tab) via game-data.js.
+const BOARDS = DATA.boards || { 2: [[0, 1], [2, 0], [1, 1]], 3: [[0, 1], [2, 0], [1, 1], [2, 0]], 4: [[0, 1], [2, 0], [1, 1], [2, 0], [0, 1]] };
 
 function boardSection(n) {
   const groups = BOARDS[n].map(([c, l], i) => {
