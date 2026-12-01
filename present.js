@@ -61,11 +61,11 @@ const SLIDES = {
         "[[tag:Charm]] [[tag:Strength]] [[tag:Dexterity]] [[tag:Intelligence]] [[tag:Sorcery]] Only Legendary characters and Items carry tags (plus the Sirens, with their joker tag).",
         "Many Adventures and effects count your tags: identical ones, or sets of different ones.",
         "A <b>Tag token</b> counts as one tag of the type you choose. Place it on the card that gave it.",
-        "If that card leaves your tableau, its tokens are lost."], "[[legendary:Tinker Bell]][[legendary:Captain Hook]][[quest:Neverland]]"],
+        "If that card leaves your tableau, its tokens are lost."], "[[legendary:Tinker Bell]][[legendary:Captain Hook]][[quest:The Fairies’ Gift]]"],
       ["Adventures", "Goals for the end of the game", [
         "Some Chapter cards and effects let you take one of the Adventures on display.",
         "An Adventure scores at the end of the game, according to what you have gathered.",
-        "Many have steps: the more you have, the more they score."], "[[quest:The Midnight Ball]][[quest:The House of Seven]][[quest:Once Upon a Time]]"],
+        "Many have steps: the more you have, the more they score."], "[[quest:The Midnight Ball]][[quest:Grandmother's Path]][[quest:Once Upon a Time]]"],
       ["Good and Bad", "Two sides, two styles", [
         "[[icon:Good]] [[icon:Bad]] Every character is Good or Bad; so are a few Items.",
         "Only <b>Bad</b> cards have effects against the other players.",
@@ -73,7 +73,7 @@ const SLIDES = {
       ["Tales work together", "Cards of the same tale", [
         "“If you have X” means X is in your tableau or among your Items.",
         "Gathering the cards of one tale makes them stronger.",
-        "Example: Snow White gains XP and Victory Points for each Dwarf."], "[[legendary:Snow White]][[common:Dwarf]][[quest:The House of Seven]]"],
+        "Example: Snow White gains XP and Victory Points for each Dwarf."], "[[legendary:Snow White]][[common:Dwarf]][[item:The Dwarves House]]"],
       ["End of the game", "After 12 rounds", [
         "Add up your <b>VP tokens</b> [[icon:vp]] gained during the game,",
         "the <b>Game End</b> effects [[icon:endgame]] of your cards and Items,",
@@ -141,11 +141,11 @@ const SLIDES = {
         "[[tag:Charm]] [[tag:Strength]] [[tag:Dexterity]] [[tag:Intelligence]] [[tag:Sorcery]] Seuls les personnages Légendaires et les Objets portent des tags (plus les Sirènes, avec leur tag joker).",
         "Beaucoup d’Aventures et d’effets comptent vos tags : identiques, ou en séries de tags différents.",
         "Un <b>jeton Tag</b> compte comme un tag du type de votre choix. Placez-le sur la carte qui vous l’a fait gagner.",
-        "Si cette carte quitte votre tableau, ses jetons sont perdus."], "[[legendary:Tinker Bell]][[legendary:Captain Hook]][[quest:Neverland]]"],
+        "Si cette carte quitte votre tableau, ses jetons sont perdus."], "[[legendary:Tinker Bell]][[legendary:Captain Hook]][[quest:The Fairies’ Gift]]"],
       ["Les Aventures", "Des objectifs pour la fin de partie", [
         "Certaines cartes Chapitre et certains effets vous font prendre une des Aventures visibles.",
         "Une Aventure rapporte en fin de partie, selon ce que vous avez réuni.",
-        "Beaucoup ont des paliers : plus vous en avez, plus elles rapportent."], "[[quest:The Midnight Ball]][[quest:The House of Seven]][[quest:Once Upon a Time]]"],
+        "Beaucoup ont des paliers : plus vous en avez, plus elles rapportent."], "[[quest:The Midnight Ball]][[quest:Grandmother's Path]][[quest:Once Upon a Time]]"],
       ["Gentils et Méchants", "Deux camps, deux styles", [
         "[[icon:Good]] [[icon:Bad]] Chaque personnage est Gentil ou Méchant ; quelques Objets aussi.",
         "Seules les cartes <b>Méchantes</b> ont des effets contre les autres joueurs.",
@@ -153,7 +153,7 @@ const SLIDES = {
       ["Les contes fonctionnent ensemble", "Les cartes d’un même conte", [
         "« Si vous avez X » veut dire que X est dans votre tableau ou parmi vos Objets.",
         "Réunir les cartes d’un même conte les rend plus fortes.",
-        "Exemple : Blanche-Neige gagne de l’XP et des Points de Victoire pour chaque Nain."], "[[legendary:Snow White]][[common:Dwarf]][[quest:The House of Seven]]"],
+        "Exemple : Blanche-Neige gagne de l’XP et des Points de Victoire pour chaque Nain."], "[[legendary:Snow White]][[common:Dwarf]][[item:The Dwarves House]]"],
       ["La fin de la partie", "Après 12 manches", [
         "Additionnez vos <b>jetons PV</b> [[icon:vp]] gagnés pendant la partie,",
         "les effets <b>Fin de partie</b> [[icon:endgame]] de vos cartes et de vos Objets,",
@@ -221,11 +221,11 @@ const SLIDES = {
         "[[tag:Charm]] [[tag:Strength]] [[tag:Dexterity]] [[tag:Intelligence]] [[tag:Sorcery]] Solo i personaggi Leggendari e gli Oggetti hanno tag (più le Sirene, con il loro tag jolly).",
         "Molte Avventure e molti effetti contano i tuoi tag: identici, o in serie di tag diversi.",
         "Un <b>segnalino Tag</b> conta come un tag del tipo che scegli. Mettilo sulla carta che te l’ha fatto ottenere.",
-        "Se quella carta lascia il tuo tableau, i suoi segnalini sono persi."], "[[legendary:Tinker Bell]][[legendary:Captain Hook]][[quest:Neverland]]"],
+        "Se quella carta lascia il tuo tableau, i suoi segnalini sono persi."], "[[legendary:Tinker Bell]][[legendary:Captain Hook]][[quest:The Fairies’ Gift]]"],
       ["Le Avventure", "Obiettivi per la fine della partita", [
         "Alcune carte Capitolo e alcuni effetti ti fanno prendere una delle Avventure scoperte.",
         "Un’Avventura dà punti a fine partita, in base a ciò che hai riunito.",
-        "Molte hanno delle soglie: più ne hai, più punti danno."], "[[quest:The Midnight Ball]][[quest:The House of Seven]][[quest:Once Upon a Time]]"],
+        "Molte hanno delle soglie: più ne hai, più punti danno."], "[[quest:The Midnight Ball]][[quest:Grandmother's Path]][[quest:Once Upon a Time]]"],
       ["Buoni e Cattivi", "Due schieramenti, due stili", [
         "[[icon:Good]] [[icon:Bad]] Ogni personaggio è Buono o Cattivo; anche alcuni Oggetti.",
         "Solo le carte <b>Cattive</b> hanno effetti contro gli altri giocatori.",
@@ -233,7 +233,7 @@ const SLIDES = {
       ["Le fiabe funzionano insieme", "Le carte della stessa fiaba", [
         "«Se hai X» significa che X è nel tuo tableau o tra i tuoi Oggetti.",
         "Riunire le carte di una stessa fiaba le rende più forti.",
-        "Esempio: Biancaneve ottiene XP e Punti Vittoria per ogni Nano."], "[[legendary:Snow White]][[common:Dwarf]][[quest:The House of Seven]]"],
+        "Esempio: Biancaneve ottiene XP e Punti Vittoria per ogni Nano."], "[[legendary:Snow White]][[common:Dwarf]][[item:The Dwarves House]]"],
       ["La fine della partita", "Dopo 12 round", [
         "Somma i tuoi <b>segnalini PV</b> [[icon:vp]] ottenuti durante la partita,",
         "gli effetti <b>Fine partita</b> [[icon:endgame]] delle tue carte e dei tuoi Oggetti,",

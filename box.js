@@ -86,7 +86,7 @@ function back(L) {
           <div class="scene-group picked">${f("[[legendary:Captain Hook]]")}</div>
           <div class="scene-group">${f("[[common:Pirate]]")}</div>
           <div class="scene-group">${f("[[common:Dwarf]]")}</div>
-          <div class="scene-shop">${f("[[item:Magic Lamp]][[quest:Neverland]]")}</div>
+          <div class="scene-shop">${f("[[item:Magic Lamp]][[quest:The Duel with Hook]]")}</div>
         </div>
         <div class="scene-row scene-player">
           <div class="scene-writer">${f("[[writer:J. M. Barrie]]")}</div>

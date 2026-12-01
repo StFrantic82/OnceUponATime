@@ -1477,139 +1477,111 @@ window.GAME_DATA = {
     {
       "id": "Q6",
       "number": 6,
-      "name": "Neverland",
-      "theme": "Peter Pan",
-      "scoring": "2 / 3 sets of 5 different icons: 3 / 6 VP."
-    },
-    {
-      "id": "Q7",
-      "number": 7,
       "name": "The Apple's Bite",
       "theme": "Snow White",
       "scoring": "1 VP for each Bad card."
     },
     {
-      "id": "Q8",
-      "number": 8,
+      "id": "Q7",
+      "number": 7,
       "name": "The Yellow Brick Road",
       "theme": "The Wizard of Oz",
       "scoring": "1 / 2 / 4 Characters from Oz: 2 / 4 / 6 VP. Dorothy Gale, Scarecrow, The Tin Woodman, The Cowardly Lion, The Wizard of Oz, the four Witches, The Munchkins."
     },
     {
-      "id": "Q9",
-      "number": 9,
+      "id": "Q8",
+      "number": 8,
       "name": "The Queen's Command",
       "theme": "Alice",
       "scoring": "1 VP for each Legendary card and Item without tags."
     },
     {
-      "id": "Q10",
-      "number": 10,
-      "name": "The House of Seven",
-      "theme": "Snow White",
-      "scoring": "1 / 2 / 3 Dwarves: 2 / 4 / 6 VP. All 7 Dwarves: you win the game!"
-    },
-    {
-      "id": "Q11",
-      "number": 11,
-      "name": "The King's Trident",
-      "theme": "The Little Mermaid",
-      "scoring": "1 VP for each different Item cost."
-    },
-    {
-      "id": "Q12",
-      "number": 12,
+      "id": "Q9",
+      "number": 9,
       "name": "The Hatter's Tea Party",
       "theme": "Alice",
       "scoring": "1 VP for each card with an Ongoing effect."
     },
     {
-      "id": "Q13",
-      "number": 13,
+      "id": "Q10",
+      "number": 10,
       "name": "Second Star to the Right",
       "theme": "Peter Pan",
       "scoring": "6 / 8 / 10 cards with an Activation effect: 2 / 4 / 6 VP."
     },
     {
-      "id": "Q14",
-      "number": 14,
+      "id": "Q11",
+      "number": 11,
       "name": "The Pact with the Beast",
       "theme": "Beauty and the Beast",
       "scoring": "1 VP for each fully upgraded Legendary card."
     },
     {
-      "id": "Q15",
-      "number": 15,
+      "id": "Q12",
+      "number": 12,
       "name": "The Enchanted Rose",
       "theme": "Beauty and the Beast",
       "scoring": "2 VP for each card that reduces an XP cost or places XP for free."
     },
     {
-      "id": "Q16",
-      "number": 16,
+      "id": "Q13",
+      "number": 13,
       "name": "Rob the Rich",
       "theme": "Robin Hood",
       "scoring": "1 VP for every 3 VP in tokens."
     },
     {
-      "id": "Q17",
-      "number": 17,
+      "id": "Q14",
+      "number": 14,
       "name": "The Rubbed Lamp",
       "theme": "Aladdin",
       "scoring": "1 VP for every 4 XP gained during the game."
     },
     {
-      "id": "Q18",
-      "number": 18,
+      "id": "Q15",
+      "number": 15,
       "name": "Arrow on Target",
       "theme": "Robin Hood",
       "scoring": "3 / 5 / 7 cards with the VP badge: 2 / 4 / 6 VP."
     },
     {
-      "id": "Q19",
-      "number": 19,
+      "id": "Q16",
+      "number": 16,
       "name": "The Final Wish",
       "theme": "Aladdin",
       "scoring": "2 VP for each Adventure."
     },
     {
-      "id": "Q20",
-      "number": 20,
+      "id": "Q17",
+      "number": 17,
       "name": "Once Upon a Time",
       "theme": "Ensemble Finale",
       "scoring": "2 VP for each category in which you have at least 7 cards: Good cards, Bad cards, Characters, Items, Activation cards."
     },
     {
-      "id": "Q21",
-      "number": 21,
+      "id": "Q18",
+      "number": 18,
       "name": "A Real Boy",
       "theme": "Pinocchio",
       "scoring": "2 VP for each Chapter card with value 3 or lower in your discard."
     },
     {
-      "id": "Q22",
-      "number": 22,
+      "id": "Q19",
+      "number": 19,
       "name": "Grandmother's Path",
       "theme": "Little Red Riding Hood",
       "scoring": "2 / 4 / 6 Good–Bad pairs of cards: 2 / 4 / 6 VP."
     },
     {
-      "id": "Q23",
-      "number": 23,
+      "id": "Q20",
+      "number": 20,
       "name": "The Hundred-Year Sleep",
       "theme": "Sleeping Beauty",
       "scoring": "2 VP for each Chapter card with value 13 or higher in your discard."
     },
     {
-      "id": "Q24",
-      "number": 24,
-      "name": "The Marquis of Carabas",
-      "theme": "Puss in Boots",
-      "scoring": "3 / 5 / 7 coins left at the end: 2 / 4 / 6 VP."
-    },
-    {
-      "id": "Q25",
-      "number": 25,
+      "id": "Q21",
+      "number": 21,
       "name": "The Fairies’ Gift",
       "theme": "Sleeping Beauty",
       "scoring": "3 / 4 / 6 Sorcery icons: 2 / 4 / 6 VP."
