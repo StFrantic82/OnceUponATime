@@ -506,11 +506,28 @@ function nextTurn() {
   if (p.kind === "bot" && !simMode) Bot.queueTurn(seat);
 }
 
+// The Lost Boys: at the end of each round, 1 VP per copy for each Good Common character nobody took.
+function lostBoysRoundEnd() {
+  const left = (G.groups || []).filter((g) => !g.taken).reduce((n, g) => n + g.cards.filter((c) => c.deck === "common" && c.alignment === "Good").length, 0);
+  if (!left) return;
+  for (const p of G.players) {
+    withSeat(p.seat, () => {
+      const boys = state.tableau.filter((c) => c.name === "The Lost Boys").length;
+      if (!boys) return;
+      const source = vpSource;
+      vpSource = "The Lost Boys";
+      gain("vp", boys * left);
+      vpSource = source;
+    });
+  }
+}
+
 // The story lasts 8 rounds. Each player draws one Chapter card at the end of each round:
 // with 4 cards in hand and 8 in the deck, 1 card is left in the deck during the last round,
 // so "draw 1 Chapter card, then put 1 under your deck" effects still work until the end.
 function endRoundAll() {
   G.active = null;
+  lostBoysRoundEnd();
   if (simMode) G.curve.push(G.players.map((p) => liveScore(p.seat)));
   if (G.round >= G.settings.rounds) {
     endGame();
@@ -1685,6 +1702,7 @@ async function activateCardInner(card) {
   const ownChoice = ["Hot Air Balloon", "Whispering Mirror", "The Crown of England", "The Ogre", "Puss’s Boots"].includes(card.name);
   const hasActivationCost = !ownChoice && /Activation:[\s\S]*?\b(?:spend|discard|tuck)\b/i.test(text);
   if (/spend 1 coin to gain 1 XP/i.test(text) && state.coins < 1) return;
+  if (/spend 1 coin to gain 1 VP/i.test(text) && state.coins < 1) return;
   if (/spend 1 XP to gain 3 coins/i.test(text) && state.xp < 1 && !spendableXpCard()) return;
   if (/spend 1 coin to (?:level up|place XP)/i.test(text) && state.coins < 1) return;
   if (card.name === "The Whale" && (state.coins < 2 || !((G.discards || {}).common || []).length)) return;
@@ -1782,6 +1800,10 @@ async function activateCardInner(card) {
     state.coins -= 1;
     gain("xp", 1);
     gain("vp", 1);
+  } else if (/spend 1 coin to gain 1 VP/i.test(text)) {
+    // The Lost Boys
+    state.coins -= 1;
+    gain("vp", 1);
   } else if (/spend 1 XP to gain 3 coins/i.test(text)) {
     // From the unplaced XP, or else from a Legendary that is not upgraded yet (never from an upgraded card).
     const from = state.xp > 0 ? null : spendableXpCard();
@@ -1815,7 +1837,6 @@ async function activateCardInner(card) {
     } else if (/gain 1 VP\b(?! for each)/i.test(text)) gain("vp", 1);
     if (/Tag token/i.test(text)) gainTagToken(1, card.name);
     if (/Activation: gain 1 coin\./i.test(text)) gain("coins", 1);
-    if (/Activation: gain 2 coins\./i.test(text)) gain("coins", 2);
   }
   if (state.writer?.name === "Lewis Carroll" && !state.writerRound.activationRewarded) {
     gain("coins", 1);
@@ -2104,7 +2125,7 @@ function scoreCards(only = null) {
     else if (n === "Little Mermaid") total += Math.min(14, quests * 2);
     else if (n === "Robin Hood") total += up ? countByName("The Merry Men") * 2 : 0;
     else if (n === "Prince John") total += Math.floor(state.coins / 2);
-    else if (n === "Cinderella") total += state.items.length;
+    else if (n === "Cinderella") total += up ? countByName("Mice") * 2 : 0;
     else if (n === "Rumpelstiltskin") total += Math.floor(countAlignment("Bad") / 2) * (up ? 2 : 1);
     else if (n === "Belle") total += up ? icons.Intelligence * 1 + (hasCard("Beast") ? 2 : 0) : 0;
     else if (n === "Pinocchio") total += Math.floor(countAlignment("Good") / 2);

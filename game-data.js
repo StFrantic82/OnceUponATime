@@ -330,7 +330,7 @@ window.GAME_DATA = {
       "name": "The Lost Boys",
       "alignment": "Good",
       "icons": "",
-      "effect": "Activation: gain 2 coins.",
+      "effect": "Ongoing: at the end of each round, gain 1 VP for each Good Common character nobody took.",
       "copy": 1
     },
     {
@@ -339,7 +339,7 @@ window.GAME_DATA = {
       "name": "The Lost Boys",
       "alignment": "Good",
       "icons": "",
-      "effect": "Activation: gain 2 coins.",
+      "effect": "Ongoing: at the end of each round, gain 1 VP for each Good Common character nobody took.",
       "copy": 2
     },
     {
@@ -348,7 +348,7 @@ window.GAME_DATA = {
       "name": "The Lost Boys",
       "alignment": "Good",
       "icons": "",
-      "effect": "Activation: gain 2 coins.",
+      "effect": "Ongoing: at the end of each round, gain 1 VP for each Good Common character nobody took.",
       "copy": 3
     },
     {
@@ -357,7 +357,7 @@ window.GAME_DATA = {
       "name": "The Lost Boys",
       "alignment": "Good",
       "icons": "",
-      "effect": "Activation: gain 2 coins.",
+      "effect": "Ongoing: at the end of each round, gain 1 VP for each Good Common character nobody took.",
       "copy": 4
     },
     {
@@ -1238,7 +1238,7 @@ window.GAME_DATA = {
       "rank": null,
       "alignment": "Good",
       "base": "Charm 1. Instant: gain 1 XP for each pair of Good cards.",
-      "upgrade": "Cost 5 XP. Game End: 1 VP for each Item.",
+      "upgrade": "Cost 3 XP. Game End: 2 VP for each Mice.",
       "upgraded": false
     },
     {
