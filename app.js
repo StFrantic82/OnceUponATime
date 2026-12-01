@@ -605,7 +605,6 @@ function buyItem(itemId) {
   G.itemDisplay = G.itemDisplay.filter((entry) => entry.id !== itemId);
   applyInstant(item);
   triggerOnTakeItem();
-  if (item.name === "Wishing Ring") state.rewardedIconSets = Math.max(0, liveSets());
   checkBaumSets();
   log("l_buys", { p: state.name, item: C(item.name), n: price, coin: { icon: "coins" } });
 }
@@ -742,8 +741,8 @@ function placeXpOnGood(n) {
 }
 
 // Glass Coffin: take 1 Character from the Common or Legendary discard pile and resolve its Instant effect.
-function pickFromDiscard(source) {
-  const cards = [...((G.discards || {}).common || []), ...((G.discards || {}).legendary || [])];
+function pickFromDiscard(source, piles = ["common", "legendary"]) {
+  const cards = piles.flatMap((pile) => (G.discards || {})[pile] || []);
   if (!cards.length) return;
   G.limbo = { ...(G.limbo || {}), [source]: { cards, rest: "fromDiscard" } };
   const p = G.players[G.cur];
@@ -753,6 +752,102 @@ function pickFromDiscard(source) {
   }
   const worth = (card) => (window.Bot?.cardWorth ? window.Bot.cardWorth(card) : 0);
   applyOption(`pick ${[...cards].sort((a, b) => worth(b) - worth(a))[0].id}`, source);
+}
+
+// Seashell: copy the Instant effect of a Common character in any player's tableau.
+function offerSeashell() {
+  const seen = new Set();
+  const options = [];
+  for (const p of G.players) {
+    for (const c of p.tableau || []) {
+      if (c.deck !== "common" || !/Instant/i.test(c.effect || "") || seen.has(c.name + "|" + c.effect)) continue;
+      seen.add(c.name + "|" + c.effect);
+      options.push(`copy ${p.seat} ${c.id}`);
+    }
+  }
+  if (!options.length) return;
+  const p = G.players[G.cur];
+  if (p && p.kind === "human" && !simMode) {
+    state.choices = [...(state.choices || []), { source: "Seashell", options, cost: null }];
+    return;
+  }
+  const worth = (o) => instantWorth(optionCard(o));
+  applyOption([...options].sort((a, b) => worth(b) - worth(a))[0], "Seashell");
+}
+
+// Spellbook: resolve again the effect of a Chapter card of your discard (not one that activates cards).
+function offerSpell() {
+  const numbers = [...new Set(state.actionDiscard.map((c) => c.number))].filter((n) => {
+    const effect = (DATA.actions.find((a) => a.number === n) || {}).effect || "";
+    return effect && !/Activate/i.test(effect);
+  });
+  if (!numbers.length) return;
+  const options = numbers.sort((a, b) => a - b).map((n) => `spell ${n}`);
+  const p = G.players[G.cur];
+  if (p && p.kind === "human" && !simMode) {
+    state.choices = [...(state.choices || []), { source: "Spellbook", options, cost: null }];
+    return;
+  }
+  const value = (o) => {
+    const effect = (DATA.actions.find((a) => a.number === Number(o.split(" ")[1])) || {}).effect || "";
+    let v = 0;
+    let m;
+    if ((m = effect.match(/(\d+) Coins?/i))) v += Number(m[1]);
+    if ((m = effect.match(/(\d+) XP/i))) v += Number(m[1]) * 1.2;
+    if (/Quest/i.test(effect) && G.questDisplay.length) v += 4;
+    if (/free level up/i.test(effect) && state.tableau.some((c) => c.deck === "legendary" && !c.upgraded)) v += 4;
+    return v;
+  };
+  applyOption([...options].sort((a, b) => value(b) - value(a))[0], "Spellbook");
+}
+
+// Puppet Strings: activate an Activation card of an opponent as if it were yours (only cards without a cost or a choice).
+const PUPPET_SKIP = ["Puppet Strings", "Sand Hourglass", "Spellbook", "Wishing Ring", "The Whale", "Hot Air Balloon", "Whispering Mirror", "The Crown of England", "The Ogre", "The Wizard of Oz"];
+function puppetTargets() {
+  const out = [];
+  for (const p of opponents()) {
+    for (const c of [...(p.tableau || []), ...(p.items || [])]) {
+      const text = withSeat(p.seat, () => activeCardText(c));
+      if (!/Activation/i.test(text) || PUPPET_SKIP.includes(c.name)) continue;
+      const act = text.split(/(?=\b(?:Instant|Activation|Ongoing|Game End):)/).filter((part) => /^Activation:/.test(part)).join(" ");
+      if (/\b(?:spend|discard|tuck)\b/i.test(act)) continue;
+      out.push(`puppet ${p.seat} ${c.id}`);
+    }
+  }
+  return out;
+}
+function offerPuppet() {
+  const options = puppetTargets();
+  if (!options.length) return;
+  const p = G.players[G.cur];
+  if (p && p.kind === "human" && !simMode) {
+    state.choices = [...(state.choices || []), { source: "Puppet Strings", options, cost: null }];
+    return;
+  }
+  const worth = (o) => activationWorth(optionCard(o));
+  applyOption([...options].sort((a, b) => worth(b) - worth(a))[0], "Puppet Strings");
+}
+
+// The card named by a "copy SEAT ID" / "puppet SEAT ID" option.
+function optionCard(option) {
+  const [, seat, id] = option.split(" ");
+  const owner = G.players.find((p) => p.seat === Number(seat));
+  return owner ? [...(owner.tableau || []), ...(owner.items || [])].find((c) => c.id === id) : null;
+}
+// Rough worth of the numbers printed in a clause (for the computer's choices).
+function clauseNumbers(text) {
+  let v = 0;
+  for (const m of String(text).matchAll(/(\d+) (coins?|XP|VP|Tag tokens?)/gi)) v += Number(m[1]) * (/VP/i.test(m[2]) ? 1 : /XP/i.test(m[2]) ? 1.1 : 0.8);
+  if (/steal/i.test(text)) v += opponents().length * 0.5;
+  if (/take 1 Adventure/i.test(text)) v += 4;
+  if (/Tag token/i.test(text)) v += 1;
+  return v;
+}
+function instantWorth(card) {
+  return card ? clauseNumbers((String(card.effect || "").match(/Instant:[^]*?(?=(?:Activation|Ongoing|Game End):|$)/i) || [""])[0]) : 0;
+}
+function activationWorth(card) {
+  return card ? clauseNumbers((String(activeCardText(card)).match(/Activation:[^]*?(?=(?:Instant|Ongoing|Game End):|$)/i) || [""])[0]) : 0;
 }
 
 // Hot Air Balloon: a Character of your tableau is tucked face down under it (its tags and effects are lost).
@@ -1021,7 +1116,7 @@ function applyWriterAfterGroup(cards) {
 // Wishing Ring: 1 coin and 2 VP each time its owner completes one more set of 5 different icons.
 // Sets completed before the Ring was bought do not count; a set broken and completed again pays again.
 function checkBaumSets() {
-  const rings = (state.items || []).filter((item) => item.name === "Wishing Ring").length;
+  const rings = 0; // (the V1 Wishing Ring no longer pays for sets of icons)
   if (!rings) return;
   const sets = liveSets();
   const fresh = sets - (state.rewardedIconSets || 0);
@@ -1101,6 +1196,29 @@ function applyOption(option, source) {
     checkBaumSets();
     balloon.tucked = (balloon.tucked || 0) + 1;
     log("l_tucks", { p: state.name, c: C(card.name) });
+    return;
+  }
+  if ((m = option.match(/^copy (\d+) (\S+)/))) {
+    const card = optionCard(option);
+    if (!card) return;
+    log("l_copies", { p: state.name, c: C(card.name) });
+    // Its Instant effect resolves as if it were yours (a Tag token it gives is not tied to a card of yours).
+    applyInstant({ ...clone(card), id: `copy-${card.id}`, effect: (String(card.effect).match(/Instant:[^]*?(?=(?:Activation|Ongoing|Game End):|$)/i) || [""])[0] });
+    return;
+  }
+  if ((m = option.match(/^spell (\d+)/))) {
+    const action = DATA.actions.find((a) => a.number === Number(m[1]));
+    if (!action) return;
+    log("l_spell", { p: state.name, n: action.number });
+    resolveAction(action.effect);
+    return;
+  }
+  if ((m = option.match(/^puppet (\d+) (\S+)/))) {
+    const card = optionCard(option);
+    if (!card) return;
+    log("l_puppet", { p: state.name, c: C(card.name) });
+    const copy = { ...clone(card), id: `puppet-${card.id}` };
+    activateCardInner(copy);
     return;
   }
   if ((m = option.match(/^ogre (\S+) (xp|vp)/))) {
@@ -1237,6 +1355,17 @@ function takeStolenCoins(k) {
   else gain("coins", k);
 }
 
+// Enchanted Sword: its owner gains 2 VP each time an opponent's effect steals from them or makes them lose something.
+function swordStrikesBack(victim) {
+  if (!victim || victim.seat === G.cur || !(victim.items || []).some((item) => item.name === "Enchanted Sword")) return;
+  withSeat(victim.seat, () => {
+    const source = vpSource;
+    vpSource = "Enchanted Sword";
+    gain("vp", 2);
+    vpSource = source;
+  });
+}
+
 function applyMean(text, source) {
   let m;
   const me = G.players[G.cur];
@@ -1250,6 +1379,7 @@ function applyMean(text, source) {
       if (!k) continue;
       o.coins -= k;
       takeStolenCoins(k);
+      swordStrikesBack(o);
       log("l_steal", { p: state.name, n: k, o: o.name, c: C(source) });
     }
   }
@@ -1262,6 +1392,7 @@ function applyMean(text, source) {
       const k = Math.min(want, o.coins);
       if (!k) continue;
       o.coins -= k;
+      swordStrikesBack(o);
       log("l_lose", { o: o.name, n: k, c: C(source) });
     }
   }
@@ -1271,6 +1402,7 @@ function applyMean(text, source) {
     if (k) {
       target.coins -= k;
       takeStolenCoins(k);
+      swordStrikesBack(target);
       log("l_steal", { p: state.name, n: k, o: target.name, c: C(source) });
     }
   }
@@ -1280,6 +1412,7 @@ function applyMean(text, source) {
       if (!k) continue;
       o.vp -= k;
       gain("vp", k);
+      swordStrikesBack(o);
       log("l_stealVp", { p: state.name, n: k, o: o.name, c: C(source) });
     }
   }
@@ -1289,6 +1422,7 @@ function applyMean(text, source) {
     if (k) {
       target.vp -= k;
       gain("vp", k);
+      swordStrikesBack(target);
       log("l_stealVp", { p: state.name, n: k, o: target.name, c: C(source) });
     }
   }
@@ -1297,10 +1431,12 @@ function applyMean(text, source) {
     if (target && target.coins > 0) {
       target.coins -= 1;
       takeStolenCoins(1);
+      swordStrikesBack(target);
       log("l_steal", { p: state.name, n: 1, o: target.name, c: C(source) });
     } else if (target && target.xp > 0) {
       target.xp -= 1;
       gain("xp", 1);
+      swordStrikesBack(target);
     }
   }
 }
@@ -1410,6 +1546,19 @@ function instantLinks(card) {
   if (n === "Cinderella") gain("xp", Math.floor(countAlignment("Good") / 2));
   if (n === "The Prince (Mermaid)") gain("coins", Math.floor(countAlignment("Good") / 2));
   if (n === "The Glass Coffin") pickFromDiscard(n);
+  if (n === "The Magic Mirror") {
+    const mostVp = G.players.every((p) => p.seat === G.cur || p.vp <= state.vp);
+    if (mostVp) gain("vp", 2);
+    else gain("xp", 3);
+  }
+  if (n === "Seashell") offerSeashell();
+  if (n === "Trident") {
+    for (const legend of state.tableau.filter((c) => c.deck === "legendary" && !c.upgraded)) {
+      legend.xpOn = (legend.xpOn || 0) + 1;
+      noteXp(1);
+      if (legend.xpOn >= upgradeCost(legend)) completeUpgrade(legend);
+    }
+  }
   if (n === "The Crown of England") card.stash = (card.stash || 0) + 2;
   if (n === "Seven-League Boots") {
     G.firstSeat = G.cur;
@@ -1560,11 +1709,13 @@ async function activateCardInner(card) {
   const fullText = activeCardText(card);
   // Only the Activation effects: an upgraded Legendary keeps its base text, whose Instant part must not fire again.
   const text = stripLinks(fullText).split(/(?=\b(?:Instant|Activation|Ongoing|Game End):)/).filter((part) => /^Activation:/.test(part)).join(" ");
-  const ownChoice = ["Hot Air Balloon", "Whispering Mirror", "The Crown of England", "The Ogre"].includes(card.name);
+  const ownChoice = ["Hot Air Balloon", "Whispering Mirror", "The Crown of England", "The Ogre", "Puss’s Boots"].includes(card.name);
   const hasActivationCost = !ownChoice && /Activation:[\s\S]*?\b(?:spend|discard|tuck)\b/i.test(text);
   if (/spend 1 coin to gain 1 XP/i.test(text) && state.coins < 1) return;
   if (/spend 1 XP to gain 3 coins/i.test(text) && state.xp < 1 && !spendableXpCard()) return;
   if (/spend 1 coin to (?:level up|place XP)/i.test(text) && state.coins < 1) return;
+  if (card.name === "The Whale" && (state.coins < 2 || !((G.discards || {}).common || []).length)) return;
+  if (card.name === "Wishing Ring" && !state.tableau.some((c) => c.deck === "legendary" && !c.upgraded)) return;
   if (hasActivationCost) {
     const ok = await confirmCost(card);
     G.cur = seat;
@@ -1613,6 +1764,33 @@ async function activateCardInner(card) {
     offerTuck(card);
   } else if (card.name === "Whispering Mirror") {
     offerMirror();
+  } else if (card.name === "Enchanted Candelabra") {
+    const others = opponents();
+    for (const o of others) o.xp = (o.xp || 0) + 1;
+    gain("vp", others.length);
+    gain("xp", others.length);
+  } else if (card.name === "Puss’s Boots") {
+    const [top] = draw("common", 1);
+    if (top) {
+      toDiscard(top);
+      log("l_reveals", { p: state.name, c: C(top.name) });
+      if (top.alignment === "Bad") gain("vp", 2);
+      else gain("xp", 1);
+    }
+  } else if (card.name === "Wishing Ring") {
+    if (!state.tableau.some((c) => c.deck === "legendary" && !c.upgraded)) return;
+    state.items = state.items.filter((item) => item !== card);
+    toDiscard(card);
+    log("l_discards", { p: state.name, c: C(card.name) });
+    state.freeUpgrades += 1;
+  } else if (card.name === "Spellbook") {
+    offerSpell();
+  } else if (card.name === "Puppet Strings") {
+    offerPuppet();
+  } else if (card.name === "The Whale") {
+    if (state.coins < 2 || !((G.discards || {}).common || []).length) return;
+    state.coins -= 2;
+    pickFromDiscard(card.name, ["common"]);
   } else if (card.name === "Ruby Slippers") {
     const chapter = state.currentAction?.effect || "";
     const coins = Number((chapter.match(/(\d+) Coins?/i) || [])[1] || 0);
@@ -1713,7 +1891,6 @@ function activationLinks(card, text) {
     card.stash = (card.stash || 0) + 1;
   }
   if (n === "Fairy Godmother" && card.upgraded) gain("xp", 3);
-  if (n === "The Magic Mirror" && hasCard("The Evil Queen")) gain("vp", 1);
   if (n === "Mad Hatter" && state.items.some((i) => i.name === "Mad Hatter's Hat")) gain("xp", 1);
   if (n === "The Prince (Mermaid)" && card.upgraded && hasCard("Little Mermaid")) gain("vp", 1);
   
@@ -1722,8 +1899,6 @@ function activationLinks(card, text) {
     gain("xp", 1);
     if (state.items.some((i) => i.name === "Magic Lamp")) gain("vp", 1);
   }
-  if (n === "Trident" && hasCard("King Triton")) gain("xp", 1);
-  if (n === "Puss’s Boots" && hasCard("Puss in Boots")) gain("coins", 1);
   if (n === "The Wizard of Oz") {
     const k = Math.min(card.upgraded ? 2 : 1, state.coins);
     state.coins -= k;
@@ -1943,7 +2118,6 @@ function scoreCards(only = null) {
     else if (n === "Glass Slipper") total += quests + (hasCard("Cinderella") ? 3 : 0);
     else if (n === "Enchanted Rose") total += Math.floor(upgradedLeg / 2);
     else if (n === "Undersea Throne") total += Math.floor(state.items.length / 2);
-    else if (n === "Enchanted Candelabra") total += icons.Sorcery;
     else if (n === "Alice") total += up ? quests * 2 : quests;
     else if (n === "Grandmother") total += countAlignment("Bad");
     else if (n === "Stepmother") total += plainLeg * (up ? 3 : 2);
@@ -1964,7 +2138,7 @@ function scoreCards(only = null) {
     else if (n === "Belle") total += up ? icons.Intelligence * 1 + (hasCard("Beast") ? 2 : 0) : 0;
     else if (n === "Pinocchio") total += Math.floor(countAlignment("Good") / 2);
     else if (n === "Geppetto") total += Math.floor(state.items.length / 2) * 2 + (hasCard("Pinocchio") ? 4 : 0);
-    else if (n === "The Whale") total += countTagless();
+    else if (n === "Stolen Purse") total -= hasCard("Robin Hood") || countByName("The Merry Men") ? 0 : 2;
     else if (n === "Beast") total += up ? icons.Strength * 2 + (hasCard("Belle") ? 2 : 0) : icons.Strength;
   }
   return total;
@@ -2262,8 +2436,13 @@ function renderGuide() {
         const card = ((G.limbo || {})[choice.source]?.cards || []).find((c) => c.id === m[1]);
         return card ? `<span class="pick-card">${CardFace.common ? CardFace.common(card) : escapeHtml(tc(card.name))}</span>` : "?";
       }
+      if ((m = o.match(/^(?:copy|puppet) (\d+) (\S+)/))) {
+        const card = optionCard(o);
+        const owner = G.players.find((p) => p.seat === Number(m[1]));
+        return card ? `${escapeHtml(tc(card.name))}${owner && owner.seat !== G.cur ? ` <small>(${escapeHtml(owner.name)})</small>` : ""}` : "?";
+      }
+      if ((m = o.match(/^spell (\d+)/))) return escapeHtml(t("chapterN", { n: m[1] }));
       if ((m = o.match(/^ogre (\S+) (xp|vp)/))) {
-        const card = state.tableau.find((c) => c.id === m[1]);
         return `− ${escapeHtml(tc(card ? card.name : ""))} → +3 ${resourceIcon(m[2], m[2].toUpperCase())}`;
       }
       if ((m = o.match(/^discard (\S+) gain (\d+) VP/))) {

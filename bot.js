@@ -146,7 +146,17 @@
       value += next() ? Math.max(0.3, per > 0 ? per : 1.1) * activationsLeft() : 0.45 * left;
     }
     if (/Ongoing/i.test(text)) value += next() ? ongoingValue(text, card) : 0.3 * left;
-    if (next() && card.name === "Wishing Ring") value += 3 * Math.min(1.5, 0.22 * left);
+    // Items whose effect the text reading above cannot measure well.
+    if (next()) {
+      const legends = state.tableau.filter((c) => c.deck === "legendary" && !c.upgraded).length;
+      const foes = G.players.length - 1;
+      if (card.name === "Trident") value += legends * 1.1 - 1.1;
+      if (card.name === "Seashell") value += 2.2;
+      if (card.name === "Spellbook") value += 1.6 * activationsLeft();
+      if (card.name === "Enchanted Sword") value += Math.min(4, 0.25 * foes * left);
+      if (card.name === "Stolen Purse") value += 2 * tune("coinInstant") - (state.tableau.some((c) => c.name === "Robin Hood" || c.name === "The Merry Men") ? 0 : 2);
+      if (card.name === "Puppet Strings") value += 1 * activationsLeft();
+    }
     value += totalIcons(card) * (0.4 + 0.12 * left);
     if (card.deck === "legendary") value += 1 + Math.min(3, 0.6 * left);
     else if (card.deck === "common") value += 0.8;
@@ -165,7 +175,7 @@
           if (state.items.some((i) => i.name === item) && iconAmount(card, icon) > 0 && countIcon(icon) < 3) value += 0.9;
         }
         // A joker tag or a missing tag type that completes a set while the Wishing Ring is owned.
-        if (state.items.some((i) => i.name === "Wishing Ring") && totalIcons(card) > 0) {
+        if (false && totalIcons(card) > 0) { // (the V1 Wishing Ring no longer pays for sets of icons)
           const before = liveSets();
           const list = card.cost != null ? state.items : state.tableau;
           list.push(card);

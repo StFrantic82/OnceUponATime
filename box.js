@@ -1,6 +1,5 @@
-const DATA = window.GAME_DATA;
-// Card counts, from the game data (so they follow the Google Sheet).
-const COUNT = { common: DATA.common.length, legendary: DATA.legendary.length, items: DATA.items.length, quests: DATA.quests.length, writers: DATA.writers.length };
+// Card counts, from the game data (so they follow the Google Sheet). Named BOX_COUNT: this file shares its page with app.js.
+const BOX_COUNT = (({ common, legendary, items, quests, writers }) => ({ common: common.length, legendary: legendary.length, items: items.length, quests: quests.length, writers: writers.length }))(window.GAME_DATA);
 // Once Upon a Time — box art: square cover and box back (English, French, Italian).
 // Both faces are built from the game's own illustrations and card faces.
 (function () {
@@ -17,7 +16,7 @@ const TEXT = {
     ],
     sceneTitle: "A round in progress",
     c1: "Play a Chapter card", c2: "Take one character", c3: "Grow your story",
-    contents: "Contents", list: [`${COUNT.common} Common characters`, `${COUNT.legendary} Legendary characters`, `${COUNT.items} Items`, `${COUNT.quests} Adventures`, `${COUNT.writers} Writers`, "60 Chapter cards", "1 board", "Coins, XP, VP and Tag tokens"],
+    contents: "Contents", list: [`${BOX_COUNT.common} Common characters`, `${BOX_COUNT.legendary} Legendary characters`, `${BOX_COUNT.items} Items`, `${BOX_COUNT.quests} Adventures`, `${BOX_COUNT.writers} Writers`, "60 Chapter cards", "1 board", "Coins, XP, VP and Tag tokens"],
   },
   fr: {
     page: "Boîte", cover: "Couverture", back: "Dos de boîte", dl: "Télécharger l’image",
@@ -31,7 +30,7 @@ const TEXT = {
     ],
     sceneTitle: "Une manche en cours",
     c1: "Jouez une carte Chapitre", c2: "Prenez un personnage", c3: "Faites grandir votre histoire",
-    contents: "Contenu", list: [`${COUNT.common} personnages Communs`, `${COUNT.legendary} personnages Légendaires`, `${COUNT.items} Objets`, `${COUNT.quests} Aventures`, `${COUNT.writers} Écrivains`, "60 cartes Chapitre", "1 plateau", "Pièces, XP, PV et jetons Tag"],
+    contents: "Contenu", list: [`${BOX_COUNT.common} personnages Communs`, `${BOX_COUNT.legendary} personnages Légendaires`, `${BOX_COUNT.items} Objets`, `${BOX_COUNT.quests} Aventures`, `${BOX_COUNT.writers} Écrivains`, "60 cartes Chapitre", "1 plateau", "Pièces, XP, PV et jetons Tag"],
   },
   it: {
     page: "Scatola", cover: "Copertina", back: "Retro della scatola", dl: "Scarica l’immagine",
@@ -45,7 +44,7 @@ const TEXT = {
     ],
     sceneTitle: "Un round in corso",
     c1: "Gioca una carta Capitolo", c2: "Prendi un personaggio", c3: "Fai crescere la tua storia",
-    contents: "Contenuto", list: [`${COUNT.common} personaggi Comuni`, `${COUNT.legendary} personaggi Leggendari`, `${COUNT.items} Oggetti`, `${COUNT.quests} Avventure`, `${COUNT.writers} Scrittori`, "60 carte Capitolo", "1 plancia", "Monete, XP, PV e segnalini Tag"],
+    contents: "Contenuto", list: [`${BOX_COUNT.common} personaggi Comuni`, `${BOX_COUNT.legendary} personaggi Leggendari`, `${BOX_COUNT.items} Oggetti`, `${BOX_COUNT.quests} Avventure`, `${BOX_COUNT.writers} Scrittori`, "60 carte Capitolo", "1 plancia", "Monete, XP, PV e segnalini Tag"],
   },
 };
 const AUTHORS = "Simone Luciani & Matthieu Verdier";

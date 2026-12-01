@@ -566,7 +566,7 @@ window.GAME_DATA = {
       "name": "Enchanted Sword",
       "cost": 3,
       "icons": "Strength 1",
-      "effect": "Instant: gain 1 XP for each Strength icon.",
+      "effect": "Ongoing: whenever an opponent steals from you or makes you lose coins, VP or XP, gain 2 VP.",
       "copy": 1
     },
     {
@@ -575,16 +575,16 @@ window.GAME_DATA = {
       "name": "Puss’s Boots",
       "cost": 4,
       "icons": "Dexterity 1",
-      "effect": "Activation: gain 1 coin for each Dexterity icon (1 coin more if you have Puss in Boots).",
+      "effect": "Activation: discard the top card of the Common deck. If it is Good, gain 1 XP; if it is Bad, gain 2 VP.",
       "copy": 1
     },
     {
       "id": "I3",
       "deck": "item",
       "name": "Wishing Ring",
-      "cost": 3,
+      "cost": 2,
       "icons": "Sorcery 1",
-      "effect": "Ongoing: whenever you complete a set of 5 different icons, gain 1 coin and 2 VP.",
+      "effect": "Activation: discard the Wishing Ring to place XP on a Character so that it levels up.",
       "copy": 1
     },
     {
@@ -593,7 +593,7 @@ window.GAME_DATA = {
       "name": "Spellbook",
       "cost": 4,
       "icons": "Intelligence 1",
-      "effect": "Instant: gain 1 XP for each different icon.",
+      "effect": "Activation: resolve again the effect of a Chapter card from your discard pile that does not activate cards.",
       "copy": 1
     },
     {
@@ -611,7 +611,7 @@ window.GAME_DATA = {
       "name": "The Magic Mirror",
       "cost": 4,
       "icons": "Sorcery 1",
-      "effect": "Activation: gain 1 XP for each pair of Sorcery icons. If you have The Evil Queen, gain 1 VP too.",
+      "effect": "Instant: if you have the most VP (ties included), gain 2 VP; otherwise, gain 3 XP.",
       "copy": 1
     },
     {
@@ -764,7 +764,7 @@ window.GAME_DATA = {
       "name": "Seashell",
       "cost": 3,
       "icons": "Charm 1",
-      "effect": "Activation: gain 1 XP for each pair of Charm icons.",
+      "effect": "Instant: copy the Instant effect of a Common character in any player's tableau.",
       "copy": 1
     },
     {
@@ -807,9 +807,9 @@ window.GAME_DATA = {
       "id": "I28",
       "deck": "item",
       "name": "Trident",
-      "cost": 6,
+      "cost": 5,
       "icons": "Strength 1",
-      "effect": "Activation: gain 1 VP for each pair of Strength icons. If you have King Triton, gain 1 XP too.",
+      "effect": "Instant: place 1 XP on each of your Legendary characters.",
       "copy": 1
     },
     {
@@ -881,7 +881,7 @@ window.GAME_DATA = {
       "name": "The Whale",
       "cost": 4,
       "icons": "Strength 1",
-      "effect": "Game End: 1 VP for each of your Legendary cards and Items without tags.",
+      "effect": "Activation: spend 2 coins to take 1 Common character from the discard pile (resolve its Instant effect).",
       "copy": 1
     },
     {
@@ -897,9 +897,9 @@ window.GAME_DATA = {
       "id": "I38",
       "deck": "item",
       "name": "Enchanted Candelabra",
-      "cost": 5,
+      "cost": 6,
       "icons": "Sorcery 1",
-      "effect": "Game End: 1 VP for each Sorcery icon.",
+      "effect": "Activation: each opponent gains 1 XP. Gain 1 VP and 1 XP for each opponent.",
       "copy": 1
     },
     {
@@ -908,7 +908,7 @@ window.GAME_DATA = {
       "name": "Puppet Strings",
       "cost": 3,
       "icons": "Dexterity 1",
-      "effect": "Activation: gain 1 coin for each icon type of which you have 3 or more.",
+      "effect": "Activation: activate an Activation card in an opponent's tableau as if it were yours.",
       "copy": 1
     },
     {
@@ -916,8 +916,8 @@ window.GAME_DATA = {
       "deck": "item",
       "name": "Stolen Purse",
       "cost": 2,
-      "icons": "none",
-      "effect": "Instant: gain 2 coins, plus 1 coin for each Dexterity icon.",
+      "icons": "Bad 1",
+      "effect": "Instant: steal 2 coins from the opponent with the most coins. Game End: lose 2 VP unless you have Robin Hood or The Merry Men.",
       "copy": 1
     },
     {
