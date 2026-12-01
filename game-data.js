@@ -827,7 +827,7 @@ window.GAME_DATA = {
       "name": "Enchanted Rose",
       "cost": 4,
       "icons": "Sorcery 1",
-      "effect": "Game End: 1 VP for each pair of upgraded Legendary cards.",
+      "effect": "Game End: 1 VP for each pair of fully upgraded Legendary cards.",
       "copy": 1
     },
     {
@@ -959,7 +959,8 @@ window.GAME_DATA = {
       "alignment": "Good",
       "base": "Intelligence 1. Game End: 1 VP for each Adventure you completed.",
       "upgrade": "Cost 2 XP. Game End: 1 VP for each Adventure you completed.",
-      "upgraded": false
+      "upgraded": false,
+      "upgrade2": "Cost 3 XP. Instant: draw the top card of the Common deck and the top card of the Legendary deck. Keep one and discard the other."
     },
     {
       "id": "L4",
@@ -989,7 +990,8 @@ window.GAME_DATA = {
       "alignment": "Good",
       "base": "Charm 1. Ongoing: the first time each round you take a Good card, gain 1 coin.",
       "upgrade": "Cost 1 XP. Ongoing: the first time each round you take a Good card, gain 1 XP.",
-      "upgraded": false
+      "upgraded": false,
+      "upgrade2": "Cost 3 XP. Instant: discard all your Lost Boys. Gain 4 VP for each card discarded."
     },
     {
       "id": "L7",
@@ -1079,7 +1081,8 @@ window.GAME_DATA = {
       "alignment": "Bad",
       "base": "Charm 1, Strength 1, Dexterity 1, Intelligence 1, Sorcery 1. Instant: gain 1 Tag token.",
       "upgrade": "Cost 5 XP. Game End: 2 VP for each set of 5 different icons.",
-      "upgraded": false
+      "upgraded": false,
+      "upgradeAlt": "Cost 5 XP. Ongoing: whenever you complete a set of 5 different icons, gain 2 XP."
     },
     {
       "id": "L16",
@@ -1109,7 +1112,8 @@ window.GAME_DATA = {
       "alignment": "Good",
       "base": "Charm 1. Instant: gain 1 XP for each Dwarf and each Charm icon. Game End: 1 VP for each Dwarf.",
       "upgrade": "Cost 2 XP. Game End: 1 VP for each Dwarf.",
-      "upgraded": false
+      "upgraded": false,
+      "upgrade2": "Cost 3 XP. Instant: gain 2 VP for each Dwarf."
     },
     {
       "id": "L19",
@@ -1119,7 +1123,8 @@ window.GAME_DATA = {
       "alignment": "Good",
       "base": "Instant: gain 1 Tag token of your choice.",
       "upgrade": "Cost 4 XP. Game End: 4 VP for each set of 5 different icons.",
-      "upgraded": false
+      "upgraded": false,
+      "upgrade2": "Cost 3 XP. Instant: gain 1 Tag token of your choice for each Character from Oz."
     },
     {
       "id": "L20",
@@ -1139,7 +1144,8 @@ window.GAME_DATA = {
       "alignment": "Bad",
       "base": "Strength 1. Ongoing: your Chapter cards count as +1 value for turn order. You may play the same Chapter as an opponent, and you win ties.",
       "upgrade": "Cost 4 XP. Ongoing: your Chapter cards count as +1 value more for turn order. When you choose first, gain 1 VP (2 VP if you have a Playing Card Soldier).",
-      "upgraded": false
+      "upgraded": false,
+      "upgradeAlt": "Cost 4 XP. Game End: 2 VP for each Playing Card Soldier."
     },
     {
       "id": "L22",
@@ -1149,7 +1155,8 @@ window.GAME_DATA = {
       "alignment": "Neutral",
       "base": "Dexterity 1, Sorcery 1. Instant: draw 3 cards from the Common deck, play 2 and discard the other. If you have Alice, gain 2 XP.",
       "upgrade": "Cost 3 XP. Activation: draw 2 cards from the Common deck, play 1 and discard the other.",
-      "upgraded": false
+      "upgraded": false,
+      "upgradeAlt": "Cost 3 XP. Ongoing: whenever you play a Chapter card with an even value, gain 1 XP."
     },
     {
       "id": "L23",
@@ -1179,7 +1186,8 @@ window.GAME_DATA = {
       "alignment": "Good",
       "base": "Charm 1. Instant: gain 2 coins or 2 XP. If you have The Wolf, gain both.",
       "upgrade": "Cost 3 XP. Game End: 1 VP for each Good–Bad pair of cards.",
-      "upgraded": false
+      "upgraded": false,
+      "upgradeAlt": "Cost 3 XP. Activation: gain 2 coins or 2 XP. If you have The Wolf, gain both."
     },
     {
       "id": "L26",
@@ -1209,7 +1217,8 @@ window.GAME_DATA = {
       "alignment": "Good",
       "base": "Charm 1. Ongoing: whenever you take an Adventure, gain 1 XP and 1 coin.",
       "upgrade": "Cost 2 XP. Ongoing: whenever you take an Adventure, gain 2 VP.",
-      "upgraded": false
+      "upgraded": false,
+      "upgrade2": "Cost 5 XP. Instant: look at the top 3 cards of the Adventure deck. Keep 1 and put the others at the bottom."
     },
     {
       "id": "L29",
@@ -1218,8 +1227,9 @@ window.GAME_DATA = {
       "rank": null,
       "alignment": "Good",
       "base": "Dexterity 1, Intelligence 1. Instant: buy 1 Item for 3 coins less.",
-      "upgrade": "Cost 3 XP. Game End: 2 VP for each Merry Men. Activation: spend up to 4 coins to gain that many VP.",
-      "upgraded": false
+      "upgrade": "Cost 3 XP. Game End: 2 VP for each Merry Men.",
+      "upgraded": false,
+      "upgradeAlt": "Cost 3 XP. Activation: spend up to 4 coins to gain that many VP."
     },
     {
       "id": "L30",
@@ -1239,7 +1249,8 @@ window.GAME_DATA = {
       "alignment": "Good",
       "base": "Charm 1. Instant: gain 1 XP for each pair of Good cards.",
       "upgrade": "Cost 3 XP. Game End: 2 VP for each Mice.",
-      "upgraded": false
+      "upgraded": false,
+      "upgrade2": "Cost 4 XP. Instant: take the Glass Slipper or the Pumpkin Carriage from the Item deck or discard pile for free. Otherwise, gain 4 coins."
     },
     {
       "id": "L32",
@@ -1289,7 +1300,8 @@ window.GAME_DATA = {
       "alignment": "Good",
       "base": "Sorcery 1. Instant: choose one: take 1 Adventure, buy 1 Item for 4 coins less, or place XP on a Character so that it levels up. If you have Aladin, do all three.",
       "upgrade": "Cost 2 XP. Activation: gain 3 coins or 3 XP. If you have Aladin, gain both.",
-      "upgraded": false
+      "upgraded": false,
+      "upgradeAlt": "Cost 2 XP. Game End: 1 VP for each Sorcery icon."
     },
     {
       "id": "L37",
@@ -1308,8 +1320,9 @@ window.GAME_DATA = {
       "rank": null,
       "alignment": "Bad",
       "base": "Strength 1. Game End: 1 VP for each Strength icon.",
-      "upgrade": "Cost 5 XP. Game End: 1 VP for each Strength icon. If you have Belle, gain 2 VP more.",
-      "upgraded": false
+      "upgrade": "Cost 3 XP. Game End: 1 VP for each Strength icon.",
+      "upgraded": false,
+      "upgrade2": "Cost 4 XP. Instant: Beast becomes a Good card. Gain 3 VP (5 VP if you have Belle)."
     },
     {
       "id": "L39",
@@ -1328,8 +1341,9 @@ window.GAME_DATA = {
       "rank": null,
       "alignment": "Good",
       "base": "Ongoing: whenever you play a Chapter card with value 13 or higher, gain 1 Tag token.",
-      "upgrade": "Cost 5 XP. Game End: 1 VP for each pair of Good cards.",
-      "upgraded": false
+      "upgrade": "Cost 3 XP. Game End: 1 VP for each pair of Good cards.",
+      "upgraded": false,
+      "upgrade2": "Cost 4 XP. Instant: discard all your Tag tokens. Gain 3 VP for each token discarded."
     },
     {
       "id": "L41",
@@ -1521,7 +1535,7 @@ window.GAME_DATA = {
       "number": 14,
       "name": "The Pact with the Beast",
       "theme": "Beauty and the Beast",
-      "scoring": "1 VP for each upgraded Legendary card."
+      "scoring": "1 VP for each fully upgraded Legendary card."
     },
     {
       "id": "Q15",
@@ -1679,7 +1693,7 @@ window.GAME_DATA = {
       "cost2": 3,
       "level2": "Upgrade one Legendary card for free.",
       "cost3": 6,
-      "level3": "3 VP for each upgraded Legendary card.",
+      "level3": "3 VP for each fully upgraded Legendary card.",
       "coins": 2
     }
   ],

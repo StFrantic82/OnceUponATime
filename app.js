@@ -161,7 +161,7 @@ function toDiscard(card) {
   dropTokens(card);
   const pile = card.deck === "legendary" ? "legendary" : card.deck === "item" ? "items" : "common";
   checkBaumSets();
-  const { source: _s, xpOn: _x, upgraded: _u, tucked: _t, busy: _b, tokens: _k, stash: _st, loot: _l, ...clean } = card;
+  const { source: _s, xpOn: _x, upgraded: _u, upgraded2: _u2, branch: _br, tucked: _t, busy: _b, tokens: _k, stash: _st, loot: _l, ...clean } = card;
   if (pile === "legendary") clean.upgraded = false;
   G.discards = G.discards || { common: [], legendary: [], items: [] };
   G.discards[pile].push(clean);
@@ -392,7 +392,7 @@ function endGame() {
 function actionBonus(p, number) {
   const writerBonus = 0;
   const queen = p.tableau.find((card) => card.name === "Queen of Hearts");
-  const queenBonus = queen ? (queen.upgraded ? 2 : 1) : 0;
+  const queenBonus = queen ? (queen.upgraded && queen.branch !== "b" ? 2 : 1) : 0;
   return writerBonus + queenBonus;
 }
 
@@ -470,7 +470,7 @@ function beginTurns() {
     const first = G.players[order[0]];
     first.playerFirst = true;
     G.firstSeat = order[0];
-    const queen = first.tableau.find((card) => card.name === "Queen of Hearts" && card.upgraded);
+    const queen = first.tableau.find((card) => card.name === "Queen of Hearts" && card.upgraded && card.branch !== "b");
     vpSource = "Queen of Hearts";
     if (queen) withSeat(first.seat, () => gain("vp", hasCard("Playing Card Soldier") ? 2 : 1));
   }
@@ -669,6 +669,11 @@ function takeQuest(questId) {
   state.quests.push(quest);
   G.questDisplay = G.questDisplay.filter((entry) => entry.id !== questId);
   state.questChoices -= 1;
+  questTakenRewards(quest);
+}
+
+// Rewards for taking an Adventure (Little Mermaid).
+function questTakenRewards(quest) {
   vpSource = "Little Mermaid";
   const questRewardCards = state.tableau.filter((card) => /whenever you take an? (?:Quest|Adventure), gain 1 XP/i.test(`${card.base || ""} ${card.upgrade || ""}`));
   if (questRewardCards.length) gain("xp", questRewardCards.length);
@@ -688,7 +693,7 @@ function grantQuestChoice(source) {
 
 function upgradeLegendary(cardId) {
   const card = state.tableau.find((entry) => entry.id === cardId && entry.deck === "legendary");
-  if (!card || card.upgraded || G.gameOver || state.freeUpgrades <= 0) return;
+  if (!card || isMaxed(card) || G.gameOver || state.freeUpgrades <= 0) return;
   state.freeUpgrades -= 1;
   noteXp(upgradeCost(card) - (card.xpOn || 0), "FREE-UP legendary");
   completeUpgrade(card);
@@ -745,7 +750,7 @@ function takeBackChapter(test) {
 // The Fairies: XP that can only go on Good Characters; what does not fit is lost.
 function placeXpOnGood(n) {
   let left = n;
-  const targets = state.tableau.filter((c) => c.deck === "legendary" && !c.upgraded && c.alignment === "Good").sort((a, b) => upgradeCost(a) - (a.xpOn || 0) - (upgradeCost(b) - (b.xpOn || 0)));
+  const targets = state.tableau.filter((c) => c.deck === "legendary" && !isMaxed(c) && c.alignment === "Good").sort((a, b) => upgradeCost(a) - (a.xpOn || 0) - (upgradeCost(b) - (b.xpOn || 0)));
   for (const card of targets) {
     if (!left) break;
     const room = upgradeCost(card) - (card.xpOn || 0);
@@ -891,8 +896,20 @@ function checkPeterPan() {
 }
 
 function completeUpgrade(card) {
+  if (card.upgraded) {
+    if (!card.upgrade2 || card.upgraded2) return;
+    card.upgraded2 = true;
+    card.xpOn = 0;
+    const servants2 = state.tableau.filter((entry) => entry.name === "The Invisible Servants").length;
+    if (servants2) gain("coins", servants2);
+    log("l_upgrades", { p: state.name, c: C(card.name) });
+    secondUpgrade(card);
+    checkBaumSets();
+    return;
+  }
   card.upgraded = true;
   card.xpOn = 0;
+  if (card.upgradeAlt) chooseBranch(card);
   applyUpgradeGain(card);
   if (/take 1 (?:Quest|Adventure)/i.test(card.upgrade || "")) grantQuestChoice(card.name);
   if (/take 1 (?:Quest|Adventure) and gain 1 XP/i.test(card.upgrade || "")) gain("xp", 1);
@@ -900,6 +917,101 @@ function completeUpgrade(card) {
   if (servants) gain("coins", servants);
   checkBaumSets();
   log("l_upgrades", { p: state.name, c: C(card.name) });
+}
+
+// Branch: the player chooses one of the two upgraded effects when the first upgrade completes.
+function chooseBranch(card) {
+  const p = G.players[G.cur];
+  if (p && p.kind === "human" && !simMode) {
+    state.choices = [...(state.choices || []), { source: card.name, options: [`branch ${card.id} a`, `branch ${card.id} b`], cost: null }];
+    return;
+  }
+  const left = Math.max(0, (G.settings?.rounds || 12) - (G.round || 0));
+  const worth = (b) => {
+    card.branch = b;
+    const text = String((b === "b" ? card.upgradeAlt : card.upgrade) || "").replace(/^Cost\s+\d+\s+XP\.\s*/i, "");
+    if (/^Game End:/i.test(text)) return scoreCards([card]) - base;
+    let per = 0;
+    for (const m of text.matchAll(/(\d+) (coins?|XP|VP)/gi)) per += Number(m[1]) * (/VP/i.test(m[2]) ? 1 : /XP/i.test(m[2]) ? 0.8 : 0.5);
+    if (/draw 2 cards from the Common deck/i.test(text)) per += 3;
+    if (/^Activation:/i.test(text)) return per * left * 0.4;
+    if (/^Ongoing:/i.test(text)) return Math.max(per, 1) * left * 0.35;
+    return per;
+  };
+  card.branch = null;
+  const base = scoreCards([card]);
+  const a = worth("a");
+  const b = worth("b");
+  setBranch(card, b > a ? "b" : "a");
+}
+function setBranch(card, b) {
+  card.branch = b;
+  if (card.name === "Evil Sorcerer" && b === "b") state.rewardedIconSets = liveSets();
+  log("l_branch", { p: state.name, c: C(card.name) });
+}
+
+// Second upgrade: a one-time Instant effect, coded by card name.
+function secondUpgrade(card) {
+  vpSource = card.name;
+  const n = card.name;
+  if (n === "Pinocchio") {
+    const k = ICONS.reduce((sum, icon) => sum + (state.iconTokens?.[icon] || 0), 0);
+    for (const icon of ICONS) state.iconTokens[icon] = 0;
+    for (const c of [...state.tableau, ...state.items]) delete c.tokens;
+    gain("vp", 3 * k);
+    checkBaumSets();
+  } else if (n === "Beast") {
+    card.alignment = "Good";
+    gain("vp", hasCard("Belle") ? 5 : 3);
+  } else if (n === "Cinderella") {
+    const found = [];
+    for (const pile of ["deck", "discard"]) {
+      const list = pile === "deck" ? G.decks.items : (G.discards || {}).items || [];
+      for (const it of list) if ((it.name === "Glass Slipper" || it.name === "Pumpkin Carriage") && !found.some((f) => f.card === it)) found.push({ card: it, pile });
+    }
+    if (!found.length) {
+      gain("coins", 4);
+      return;
+    }
+    G.limbo = { ...(G.limbo || {}), [n]: { found } };
+    const options = found.map((f) => `slipper ${f.card.id}`);
+    const p = G.players[G.cur];
+    if (p && p.kind === "human" && !simMode && options.length > 1) {
+      state.choices = [...(state.choices || []), { source: n, options, cost: null }];
+      return;
+    }
+    const pick = found.find((f) => f.card.name === "Glass Slipper") || found[0];
+    applyOption(`slipper ${pick.card.id}`, n);
+  } else if (n === "Snow White") {
+    gain("vp", 2 * countByName("Dwarf"));
+  } else if (n === "Little Mermaid") {
+    const cards = draw("quests", 3);
+    if (!cards.length) return;
+    G.limbo = { ...(G.limbo || {}), [n]: { quests: cards } };
+    const options = cards.map((q) => `mermaid ${q.id}`);
+    const p = G.players[G.cur];
+    if (p && p.kind === "human" && !simMode) {
+      state.choices = [...(state.choices || []), { source: n, options, cost: null }];
+      return;
+    }
+    const value = (q) => ICONS.reduce((sum, icon) => sum + (new RegExp(icon).test(q.scoring || "") ? countIcon(icon) : 0), 0);
+    applyOption(`mermaid ${[...cards].sort((a, b) => value(b) - value(a))[0].id}`, n);
+  } else if (n === "Alice") {
+    const cards = [...draw("common", 1).map((c) => ({ ...c, source: "Normal" })), ...draw("legendary", 1).map((c) => ({ ...c, source: "Legendary" }))];
+    if (cards.length) offerPick(cards, n, "discard");
+  } else if (n === "Dorothy Gale") {
+    const oz = ["Dorothy Gale", "Scarecrow", "The Tin Woodman", "The Cowardly Lion", "The Wizard of Oz", "The Munchkins"];
+    const k = state.tableau.filter((c) => oz.includes(c.name) || /^Wicked Witch/.test(c.name)).length;
+    for (let i = 0; i < k; i += 1) gainTagToken(1, n);
+  } else if (n === "Wendy") {
+    const boys = state.tableau.filter((c) => c.name === "The Lost Boys");
+    for (const boy of boys) {
+      state.tableau = state.tableau.filter((c) => c !== boy);
+      toDiscard(boy);
+    }
+    if (boys.length) log("l_discards", { p: state.name, c: C("The Lost Boys") });
+    gain("vp", 4 * boys.length);
+  }
 }
 
 function chooseWriter(writerId) {
@@ -938,7 +1050,7 @@ function writerNextCost() {
 function xpTargets() {
   const out = [];
   if (state.writer && state.writerLevel < 3) out.push("writer");
-  for (const card of state.tableau) if (card.deck === "legendary" && !card.upgraded) out.push(card.id);
+  for (const card of state.tableau) if (card.deck === "legendary" && !isMaxed(card)) out.push(card.id);
   return out;
 }
 
@@ -986,7 +1098,7 @@ async function placeXp(target = "writer", count = 1) {
         G.cur = seat;
       }
     } else {
-      const card = state.tableau.find((entry) => entry.id === target && entry.deck === "legendary" && !entry.upgraded);
+      const card = state.tableau.find((entry) => entry.id === target && entry.deck === "legendary" && !isMaxed(entry));
       if (!card) return;
       state.xp -= 1;
       card.xpOn = (card.xpOn || 0) + 1;
@@ -1008,7 +1120,7 @@ async function autoPlaceXp() {
 
 // XP still "in play": the reserve plus XP placed on spaces that have not been completed yet.
 function xpRemaining() {
-  return state.xp + state.writerXp + state.tableau.reduce((sum, card) => sum + (card.upgraded ? 0 : card.xpOn || 0), 0);
+  return state.xp + state.writerXp + state.tableau.reduce((sum, card) => sum + (isMaxed(card) ? 0 : card.xpOn || 0), 0);
 }
 
 async function levelUpWriter() {
@@ -1107,7 +1219,7 @@ function applyWriterAfterGroup(cards) {
 // Wishing Ring: 1 coin and 2 VP each time its owner completes one more set of 5 different icons.
 // Sets completed before the Ring was bought do not count; a set broken and completed again pays again.
 function checkBaumSets() {
-  const rings = 0; // (the V1 Wishing Ring no longer pays for sets of icons)
+  const rings = (state.tableau || []).filter((card) => card.name === "Evil Sorcerer" && card.branch === "b").length;
   if (!rings) return;
   const sets = liveSets();
   const fresh = sets - (state.rewardedIconSets || 0);
@@ -1115,9 +1227,8 @@ function checkBaumSets() {
   state.rewardedIconSets = sets;
   if (fresh <= 0) return;
   const source = vpSource;
-  vpSource = "Wishing Ring";
-  gain("coins", fresh * rings);
-  gain("vp", 2 * fresh * rings);
+  vpSource = "Evil Sorcerer";
+  gain("xp", 2 * fresh * rings);
   vpSource = source;
 }
 function baumRoundIncome() {
@@ -1187,6 +1298,38 @@ function applyOption(option, source) {
     checkBaumSets();
     balloon.tucked = (balloon.tucked || 0) + 1;
     log("l_tucks", { p: state.name, c: C(card.name) });
+    return;
+  }
+  if ((m = option.match(/^branch (\S+) (a|b)$/))) {
+    const card = state.tableau.find((c) => c.id === m[1]);
+    if (card && card.upgraded && !card.branch) setBranch(card, m[2]);
+    return;
+  }
+  if ((m = option.match(/^slipper (\S+)/))) {
+    const pending = (G.limbo || {})[source];
+    if (!pending) return;
+    delete G.limbo[source];
+    const f = pending.found.find((x) => x.card.id === m[1]);
+    if (!f) return;
+    if (f.pile === "deck") G.decks.items = G.decks.items.filter((c) => c !== f.card);
+    else G.discards.items = G.discards.items.filter((c) => c !== f.card);
+    const item = { ...f.card };
+    state.items.push(item);
+    log("l_takes", { p: state.name, cards: { cs: [item.name] } });
+    applyInstant(item);
+    onTakeTagless([item]);
+    return;
+  }
+  if ((m = option.match(/^mermaid (\S+)/))) {
+    const pending = (G.limbo || {})[source];
+    if (!pending) return;
+    delete G.limbo[source];
+    const quest = pending.quests.find((q) => q.id === m[1]);
+    G.decks.quests.push(...pending.quests.filter((q) => q !== quest));
+    if (quest) {
+      state.quests.push(quest);
+      questTakenRewards(quest);
+    }
     return;
   }
   if ((m = option.match(/^copy (\d+) (\S+)/))) {
@@ -1296,7 +1439,7 @@ function botOption(options) {
   }
   // The Genie's wishes: a free upgrade when there is a Legendary to upgrade, else an Adventure, else a Chapter card.
   const freeUp = options.findIndex((o) => /place XP on a Character so that it levels up/i.test(o));
-  if (freeUp >= 0 && state.tableau.some((c) => c.deck === "legendary" && !c.upgraded && upgradeCost(c) - (c.xpOn || 0) >= 2)) return freeUp;
+  if (freeUp >= 0 && state.tableau.some((c) => c.deck === "legendary" && !isMaxed(c) && upgradeCost(c) - (c.xpOn || 0) >= 2)) return freeUp;
   const quest = options.findIndex((o) => /take 1 (?:Quest|Adventure)/i.test(o));
   if (quest >= 0 && G.questDisplay.length && state.quests.length < 4) return quest;
   const treasure = options.findIndex((o) => /buy 1 Item for \d+ coins less/i.test(o));
@@ -1537,7 +1680,7 @@ function instantLinks(card) {
   }
   if (n === "Seashell") offerSeashell();
   if (n === "Trident") {
-    for (const legend of state.tableau.filter((c) => c.deck === "legendary" && !c.upgraded)) {
+    for (const legend of state.tableau.filter((c) => c.deck === "legendary" && !isMaxed(c))) {
       legend.xpOn = (legend.xpOn || 0) + 1;
       noteXp(1);
       if (legend.xpOn >= upgradeCost(legend)) completeUpgrade(legend);
@@ -1641,6 +1784,12 @@ function onPlayChapter(number) {
   }
   const crickets = state.tableau.filter((card) => card.name === "The Talking Cricket").length;
   if (crickets && number <= 5) gain("vp", crickets * (pino ? 2 : 1));
+  // Cheshire Cat (branch b): 1 XP on each Chapter card with an even value.
+  const cats = state.tableau.filter((card) => card.name === "Cheshire Cat" && card.branch === "b").length;
+  if (cats && number % 2 === 0) {
+    vpSource = "Cheshire Cat";
+    gain("xp", cats);
+  }
   // Spellbook: the magic numbers 3, 6, 9, 12, 15.
   const books = (state.items || []).filter((item) => item.name === "Spellbook").length;
   if (books && number % 3 === 0) {
@@ -1706,7 +1855,7 @@ async function activateCardInner(card) {
   if (/spend 1 XP to gain 3 coins/i.test(text) && state.xp < 1 && !spendableXpCard()) return;
   if (/spend 1 coin to (?:level up|place XP)/i.test(text) && state.coins < 1) return;
   if (card.name === "The Whale" && (state.coins < 2 || !((G.discards || {}).common || []).length)) return;
-  if (card.name === "Wishing Ring" && !state.tableau.some((c) => c.deck === "legendary" && !c.upgraded)) return;
+  if (card.name === "Wishing Ring" && !state.tableau.some((c) => c.deck === "legendary" && !isMaxed(c))) return;
   if (hasActivationCost) {
     const ok = await confirmCost(card);
     G.cur = seat;
@@ -1730,7 +1879,7 @@ async function activateCardInner(card) {
     if (/gain 1 XP\b(?! for each)/i.test(text)) gain("xp", 1);
   } else if (/Activation:[^.]*\bsteal\b/i.test(text)) {
     applyMean(text.slice(text.search(/Activation:/i)), card.name);
-  } else if (card.name === "Genie" && card.upgraded) {
+  } else if (card.name === "Genie" && card.upgraded && card.branch !== "b") {
     const wishes = ["gain 3 coins", "gain 3 XP"];
     if (hasCard("Aladin")) wishes.forEach((o) => applyOption(o, card.name));
     else offerChoice(card.name, wishes);
@@ -1739,11 +1888,14 @@ async function activateCardInner(card) {
     if (options) offerChoice(card.name, options);
   } else if (card.name === "Crocodile" && card.upgraded) {
     gain("vp", Math.floor(countIcon("Strength") / 2));
-  } else if (card.name === "Robin Hood" && card.upgraded) {
+  } else if (card.name === "Little Red Riding Hood" && card.branch === "b") {
+    if (hasCard("The Wolf")) ["gain 2 coins", "gain 2 XP"].forEach((o) => applyOption(o, card.name));
+    else offerChoice(card.name, ["gain 2 coins", "gain 2 XP"]);
+  } else if (card.name === "Robin Hood" && card.branch === "b") {
     const k = Math.min(4, state.coins);
     state.coins -= k;
     gain("vp", k);
-  } else if (card.name === "Cheshire Cat" && card.upgraded) {
+  } else if (card.name === "Cheshire Cat" && card.upgraded && card.branch !== "b") {
     commonPick(2, card.name, "discard");
   } else if (card.name === "Magic Wand") {
     placeFreeXp(countIcon("Sorcery") >= 3 ? 2 : 1, false);
@@ -1769,7 +1921,7 @@ async function activateCardInner(card) {
       else gain("xp", 1);
     }
   } else if (card.name === "Wishing Ring") {
-    if (!state.tableau.some((c) => c.deck === "legendary" && !c.upgraded)) return;
+    if (!state.tableau.some((c) => c.deck === "legendary" && !isMaxed(c))) return;
     state.items = state.items.filter((item) => item !== card);
     toDiscard(card);
     log("l_discards", { p: state.name, c: C(card.name) });
@@ -1847,7 +1999,7 @@ async function activateCardInner(card) {
 // "Place N XP on a (Good) Character": the XP goes straight onto a Legendary that is not upgraded yet.
 function placeFreeXp(n, goodOnly) {
   const target = state.tableau
-    .filter((card) => card.deck === "legendary" && !card.upgraded && (!goodOnly || card.alignment === "Good"))
+    .filter((card) => card.deck === "legendary" && !isMaxed(card) && (!goodOnly || card.alignment === "Good"))
     .sort((a, b) => upgradeCost(a) - (a.xpOn || 0) - (upgradeCost(b) - (b.xpOn || 0)))[0];
   if (!target) return;
   noteXp(n);
@@ -1856,7 +2008,7 @@ function placeFreeXp(n, goodOnly) {
 }
 
 function spendableXpCard() {
-  return state.tableau.find((card) => card.deck === "legendary" && !card.upgraded && (card.xpOn || 0) > 0);
+  return state.tableau.find((card) => card.deck === "legendary" && !isMaxed(card) && (card.xpOn || 0) > 0);
 }
 
 // The Crown of England keeps coins on it: they can pay for Items and score at the end.
@@ -1926,10 +2078,27 @@ function noteXp(amount, key) {
   state.xpBy = { ...(state.xpBy || {}), [k]: ((state.xpBy || {})[k] || 0) + amount };
 }
 
-function upgradeCost(card) {
-  const match = (card.upgrade || "").match(/Cost (\d+) XP/i);
+function stepCost(text) {
+  const match = (text || "").match(/Cost (\d+) XP/i);
   const base = match ? Number(match[1]) : 4;
   return Math.max(0, base - (state.writer?.name === "Leprince de Beaumont" ? 1 : 0));
+}
+// Cost of the next step: the second upgrade once the first is done.
+function upgradeCost(card) {
+  if (card.upgraded && card.upgrade2) return stepCost(card.upgrade2);
+  return stepCost(card.upgrade);
+}
+// Double upgrades (upgrade2) and branches (upgradeAlt), as in V2.
+function isMaxed(card) {
+  return Boolean(card.upgraded) && (!card.upgrade2 || Boolean(card.upgraded2));
+}
+function chosenUpgrade(card) {
+  if (!card.upgraded) return "";
+  if (card.upgradeAlt && !card.branch) return "";
+  return card.branch === "b" ? card.upgradeAlt || "" : card.upgrade || "";
+}
+function upgradesText(card) {
+  return `${chosenUpgrade(card)} ${card.upgraded2 ? card.upgrade2 || "" : ""}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -2050,7 +2219,7 @@ function countCardsWith(pattern) {
 function scoreQuest(quest) {
   const icons = iconCounts();
   const completeSets = Math.min(...ICONS.map((icon) => icons[icon]));
-  const upgraded = state.tableau.filter((card) => card.deck === "legendary" && card.upgraded).length;
+  const upgraded = state.tableau.filter((card) => card.deck === "legendary" && isMaxed(card)).length;
   const name = quest.name;
   // Tiers: reaching the first, second or third step gives 2 / 4 / 6 VP.
   const tiers = (n, a = 6, b = 8, c = 10) => (n >= c ? 6 : n >= b ? 4 : n >= a ? 2 : 0);
@@ -2091,11 +2260,11 @@ function scoreCards(only = null) {
   const icons = iconCounts();
   const sets = Math.min(...ICONS.map((icon) => icons[icon]));
   const goodBadPairs = Math.min(countAlignment("Good"), countAlignment("Bad"));
-  const upgradedLeg = state.tableau.filter((card) => card.deck === "legendary" && card.upgraded).length;
+  const upgradedLeg = state.tableau.filter((card) => card.deck === "legendary" && isMaxed(card)).length;
   const plainLeg = state.tableau.filter((card) => card.deck === "legendary" && !card.upgraded).length;
   const quests = state.quests.length;
   for (const card of only || [...state.tableau, ...state.items]) {
-    const text = card.deck === "legendary" ? `${card.base || ""} ${card.upgraded ? card.upgrade || "" : ""}` : card.effect;
+    const text = card.deck === "legendary" ? `${card.base || ""} ${upgradesText(card)}` : card.effect;
     if (!/Game End/i.test(text || "")) continue;
     const n = card.name;
     const up = Boolean(card.upgraded);
@@ -2123,7 +2292,7 @@ function scoreCards(only = null) {
     else if (n === "The Sea Witch") total += icons.Sorcery * (up ? 2 : 1);
     else if (n === "Little Red Riding Hood") total += goodBadPairs;
     else if (n === "Little Mermaid") total += Math.min(14, quests * 2);
-    else if (n === "Robin Hood") total += up ? countByName("The Merry Men") * 2 : 0;
+    else if (n === "Robin Hood") total += up && card.branch !== "b" ? countByName("The Merry Men") * 2 : 0;
     else if (n === "Prince John") total += Math.floor(state.coins / 2);
     else if (n === "Cinderella") total += up ? countByName("Mice") * 2 : 0;
     else if (n === "Rumpelstiltskin") total += Math.floor(countAlignment("Bad") / 2) * (up ? 2 : 1);
@@ -2131,7 +2300,9 @@ function scoreCards(only = null) {
     else if (n === "Pinocchio") total += Math.floor(countAlignment("Good") / 2);
     else if (n === "Geppetto") total += Math.floor(state.items.length / 2) * 2 + (hasCard("Pinocchio") ? 4 : 0);
     else if (n === "Stolen Purse") total -= hasCard("Robin Hood") || countByName("The Merry Men") ? 0 : 2;
-    else if (n === "Beast") total += up ? icons.Strength * 2 + (hasCard("Belle") ? 2 : 0) : icons.Strength;
+    else if (n === "Beast") total += up ? icons.Strength * 2 : icons.Strength;
+    else if (n === "Queen of Hearts") total += card.branch === "b" ? countByName("Playing Card Soldier") * 2 : 0;
+    else if (n === "Genie") total += card.branch === "b" ? icons.Sorcery : 0;
   }
   return total;
 }
@@ -2192,7 +2363,7 @@ function scoreWriter() {
     return Math.floor(state.tableau.filter((card) => card.deck === "common").length / 2) * 3;
   }
   if (name === "L. Frank Baum") return ICONS.filter((icon) => iconCounts()[icon] >= 3).length * 3;
-  if (name === "Leprince de Beaumont") return state.tableau.filter((card) => card.deck === "legendary" && card.upgraded).length * 3;
+  if (name === "Leprince de Beaumont") return state.tableau.filter((card) => card.deck === "legendary" && isMaxed(card)).length * 3;
   return 0;
 }
 
@@ -2341,7 +2512,7 @@ function markXpTargets() {
     }
   }
   for (const wrap of el.tableau.querySelectorAll("[data-own-id]")) {
-    const card = state.tableau.find((entry) => entry.id === wrap.dataset.ownId && entry.deck === "legendary" && !entry.upgraded);
+    const card = state.tableau.find((entry) => entry.id === wrap.dataset.ownId && entry.deck === "legendary" && !isMaxed(entry));
     if (!card) continue;
     const box = wrap.querySelector(".xp-step .xp-box:not(.on)");
     if (box) {
@@ -2428,6 +2599,19 @@ function renderGuide() {
         const card = ((G.limbo || {})[choice.source]?.cards || []).find((c) => c.id === m[1]);
         return card ? `<span class="pick-card">${CardFace.common ? CardFace.common(card) : escapeHtml(tc(card.name))}</span>` : "?";
       }
+      if ((m = o.match(/^branch (\S+) (a|b)$/))) {
+        const card = state.tableau.find((c) => c.id === m[1]);
+        const text = card ? (m[2] === "b" ? card.upgradeAlt : card.upgrade) : "";
+        return `<span class="branch-opt">${formatGameText(tc(String(text || "").replace(/^Cost\s+\d+\s+XP\.\s*/i, "")))}</span>`;
+      }
+      if ((m = o.match(/^slipper (\S+)/))) {
+        const f = ((G.limbo || {})[choice.source]?.found || []).find((x) => x.card.id === m[1]);
+        return f ? escapeHtml(tc(f.card.name)) : "?";
+      }
+      if ((m = o.match(/^mermaid (\S+)/))) {
+        const q = ((G.limbo || {})[choice.source]?.quests || []).find((x) => x.id === m[1]);
+        return q ? `<span class="pick-card">${CardFace.quest ? CardFace.quest(q, { cls: "fc-small" }) : escapeHtml(tc(q.name))}</span>` : "?";
+      }
       if ((m = o.match(/^(?:copy|puppet) (\d+) (\S+)/))) {
         const card = optionCard(o);
         const owner = G.players.find((p) => p.seat === Number(m[1]));
@@ -2459,7 +2643,7 @@ function renderGuide() {
     bubble(el.tableau, t("g_discard"));
     mark("[data-writer-discard], [data-finish-writer-discard]");
   }
-  if (state.freeUpgrades > 0 && state.tableau.some((card) => card.deck === "legendary" && !card.upgraded)) {
+  if (state.freeUpgrades > 0 && state.tableau.some((card) => card.deck === "legendary" && !isMaxed(card))) {
     bubble(el.writerPanel, t("g_free", { n: state.freeUpgrades }));
     mark("[data-upgrade]");
   }
@@ -2783,11 +2967,11 @@ function renderTableau() {
 // An upgraded Legendary only has its upgraded effect: it replaces the base effect.
 function activeCardText(card) {
   // An upgraded Legendary keeps its base effect: the upgraded effect is added to it.
-  return `${card.effect || ""} ${card.base || ""} ${card.upgraded ? card.upgrade || "" : ""}`;
+  return `${card.effect || ""} ${card.base || ""} ${upgradesText(card)}`;
 }
 
 function canUpgradeCard(card) {
-  return card.deck === "legendary" && !card.upgraded && !G.gameOver && state.freeUpgrades > 0;
+  return card.deck === "legendary" && !isMaxed(card) && !G.gameOver && state.freeUpgrades > 0;
 }
 
 // Star spaces: filled ones show the XP already placed.
@@ -2796,7 +2980,7 @@ function xpPips(filled, total) {
 }
 
 function legendaryXpControls(card) {
-  if (card.deck !== "legendary" || card.upgraded || G.gameOver) return "";
+  if (card.deck !== "legendary" || isMaxed(card) || G.gameOver) return "";
   return `<div class="xp-place">
     <button type="button" ${state.xp > 0 ? "" : "disabled"} data-place-xp="${card.id}">${t("placeXp", { xp: resourceIcon("xp", "XP") })}</button>
     ${state.freeUpgrades > 0 ? `<button type="button" data-upgrade="${card.id}">${t("freeUpBtn")}</button>` : ""}</div>`;
@@ -2824,7 +3008,7 @@ function keptCoins(card) {
 
 function renderCompactOwnedCard(card) {
   return `<div data-own-id="${card.id}" ${ownedNote(card)} class="compact-owned ${card.deck === "legendary" ? "legendary-card" : card.deck === "common" ? "common-card" : ""}">
-    <div class="owned-head"><span class="owned-thumb">${CardArt.art(card.name)}</span><div>${kindChip(card)}<strong>${escapeHtml(tc(card.name))}${card.upgraded ? " ✦" : ""}</strong>${keptCoins(card)}${renderTags(card)}</div></div>
+    <div class="owned-head"><span class="owned-thumb">${CardArt.art(card.name)}</span><div>${kindChip(card)}<strong>${escapeHtml(tc(card.name))}${card.upgraded2 ? " ✦✦" : card.upgraded ? " ✦" : ""}</strong>${keptCoins(card)}${renderTags(card)}</div></div>
     ${card.deck === "legendary" ? `<details><summary>${t("effectsUpgrade")}</summary>${renderLegendaryEffects(card)}</details>${legendaryXpControls(card)}` : ""}
     ${state.writerDiscardRemaining > 0 && (card.zone === "Tableau" || card.zone === "Item") ? `<button type="button" data-writer-discard="${card.id}">${t("discardBtn", { coin: resourceIcon("coins", "coins"), xp: resourceIcon("xp", "XP") })}</button>` : ""}
   </div>`;
@@ -2834,7 +3018,7 @@ function renderOwnedCard(card) {
   if (card.zone === "Quest") return withNote(CardFace.quest(card, { cls: "fc-small" }), scoringNote(state.quests.find((q) => q.id === card.id) || card, "quest", true));
   return `
     <div data-own-id="${card.id}" ${ownedNote(card)} class="card owned ${card.deck === "legendary" ? "legendary-card" : card.deck === "common" ? "common-card" : "item-card"}">
-      <div class="owned-head"><span class="owned-thumb">${CardArt.art(card.name)}</span><div>${kindChip(card)}<div class="card-title">${escapeHtml(tc(card.name))}${card.upgraded ? " ✦" : ""}</div>${keptCoins(card)}${renderTags(card)}</div></div>
+      <div class="owned-head"><span class="owned-thumb">${CardArt.art(card.name)}</span><div>${kindChip(card)}<div class="card-title">${escapeHtml(tc(card.name))}${card.upgraded2 ? " ✦✦" : card.upgraded ? " ✦" : ""}</div>${keptCoins(card)}${renderTags(card)}</div></div>
       ${card.deck === "legendary" ? renderLegendaryEffects(card) : `<div class="effect">${formatGameText(tc(card.effect))}</div>`}
       ${legendaryXpControls(card)}
       ${state.writerDiscardRemaining > 0 && (card.zone === "Tableau" || card.zone === "Item") ? `<button type="button" data-writer-discard="${card.id}">${t("discardBtn", { coin: resourceIcon("coins", "coins"), xp: resourceIcon("xp", "XP") })}</button>` : ""}
@@ -2843,19 +3027,30 @@ function renderOwnedCard(card) {
 }
 
 function renderCard(card) {
-  return CardFace.character(card, card.deck === "legendary" ? { cost: upgradeCost(card) } : {});
+  return CardFace.character(card, card.deck === "legendary" ? { cost: stepCost(card.upgrade), cost2: card.upgrade2 ? stepCost(card.upgrade2) : null } : {});
 }
 
 function renderLegendaryEffects(card) {
-  const upgradeText = String(card.upgrade || "").replace(/^Cost\s+\d+\s+XP\.\s*/i, "");
-  const cost = upgradeCost(card);
+  const strip = (text) => String(text || "").replace(/^Cost\s+\d+\s+XP\.\s*/i, "");
+  const c1 = stepCost(card.upgrade);
+  const block = (text, on) => `<div class="legendary-effect-block upgrade-effect ${on ? "unlocked" : ""}">
+        <div class="legendary-upgrade-ability ${on ? "" : "locked"}"><div class="effect">${formatGameText(tc(strip(text)))}</div></div>
+      </div>`;
+  let first;
+  if (card.upgradeAlt) {
+    first = card.upgraded && card.branch
+      ? block(card.branch === "b" ? card.upgradeAlt : card.upgrade, true)
+      : `<div class="legendary-branch">${block(card.upgrade, false)}${block(card.upgradeAlt, false)}</div>`;
+  } else first = block(card.upgrade, card.upgraded);
+  const second = card.upgrade2
+    ? `${CardFace.xpStep(stepCost(card.upgrade2), card.upgraded2 ? stepCost(card.upgrade2) : card.upgraded ? card.xpOn || 0 : 0)}${block(card.upgrade2, card.upgraded2)}`
+    : "";
   return `
     <div class="legendary-effects">
       <div class="legendary-effect-block"><div class="effect">${formatGameText(tc(card.base))}</div></div>
-      ${CardFace.xpStep(cost, card.upgraded ? cost : card.xpOn || 0)}
-      <div class="legendary-effect-block upgrade-effect ${card.upgraded ? "unlocked" : ""}">
-        <div class="legendary-upgrade-ability ${card.upgraded ? "" : "locked"}"><div class="effect">${formatGameText(tc(upgradeText))}</div></div>
-      </div>
+      ${CardFace.xpStep(c1, card.upgraded ? c1 : card.xpOn || 0)}
+      ${first}
+      ${second}
     </div>
   `;
 }
@@ -3103,7 +3298,7 @@ async function simulateGame(opts) {
           common: p.tableau.filter((c) => c.deck === "common").map((c) => c.name),
           items: p.items.map((c) => c.name),
           questNames: r.questScores.map((q) => [q.quest.name, q.points]),
-          endPts: withSeat(p.seat, () => [...p.tableau, ...p.items].filter((c) => /Game End/i.test(c.deck === "legendary" ? `${c.base || ""} ${c.upgraded ? c.upgrade || "" : ""}` : c.effect || "")).map((c) => [c.name, scoreCards([c]), Boolean(c.upgraded)])),
+          endPts: withSeat(p.seat, () => [...p.tableau, ...p.items].filter((c) => /Game End/i.test(c.deck === "legendary" ? `${c.base || ""} ${upgradesText(c)}` : c.effect || "")).map((c) => [c.name, scoreCards([c]), Boolean(c.upgraded)])),
           vpBy: p.vpBy || {},
           coinsGained: p.coinsGained || 0,
           groupPicks: p.groupPicks || [],

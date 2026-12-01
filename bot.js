@@ -69,7 +69,7 @@
     if (/Merry Men/i.test(phrase)) return countByName("The Merry Men");
     if (/coin on it/i.test(phrase) && card && card.name === "Treasure Chest") {
       // coins already stolen + what the thieves held should still bring in
-      const thieves = state.tableau.filter((c) => /\bsteal \d+ coins?/i.test(`${c.effect || ""} ${c.base || ""} ${c.upgraded ? c.upgrade || "" : ""}`)).length;
+      const thieves = state.tableau.filter((c) => /\bsteal \d+ coins?/i.test(`${c.effect || ""} ${c.base || ""} ${upgradesText(c)}`)).length;
       return (card.loot || 0) + thieves * 0.4 * roundsLeft() * 0.5 + countByName("Pirate") * 0.3;
     }
     if (/Pirate/i.test(phrase)) return countByName("Pirate");
@@ -148,7 +148,7 @@
     if (/Ongoing/i.test(text)) value += next() ? ongoingValue(text, card) : 0.3 * left;
     // Items whose effect the text reading above cannot measure well.
     if (next()) {
-      const legends = state.tableau.filter((c) => c.deck === "legendary" && !c.upgraded).length;
+      const legends = state.tableau.filter((c) => c.deck === "legendary" && !isMaxed(c)).length;
       const foes = G.players.length - 1;
       if (card.name === "Trident") value += legends * 1.1 - 1.1;
       if (card.name === "Seashell") value += 2.2;
@@ -200,10 +200,27 @@
   // What upgrading a Legendary is worth.
   function upgradeValue(card) {
     const left = roundsLeft();
+    // Second upgrade: a one-time Instant effect, coded by card name.
+    if (card.upgraded && card.upgrade2) {
+      const n = card.name;
+      const count = (name) => state.tableau.filter((c) => c.name.includes(name)).length;
+      if (n === "Pinocchio") return 3 * ICONS.reduce((s, i) => s + (state.iconTokens?.[i] || 0), 0) - 1.5;
+      if (n === "Beast") return state.tableau.some((c) => c.name === "Belle") ? 5 : 3;
+      if (n === "Cinderella") return 4.5;
+      if (n === "Snow White") return 2 * count("Dwarf");
+      if (n === "Little Mermaid") return 3 + 0.3 * left;
+      if (n === "Alice") return 4;
+      if (n === "Dorothy Gale") return 1.2 * state.tableau.filter((c) => /Scarecrow|Tin Woodman|Cowardly Lion|Wizard of Oz|Munchkins|Wicked Witch|Dorothy/.test(c.name)).length;
+      if (n === "Wendy") return 4 * count("The Lost Boys") - 1.5 * count("The Lost Boys") * 0.5 * left;
+      return 2;
+    }
     const before = projected();
+    const hadBranch = card.branch;
+    if (card.upgradeAlt && !card.branch) card.branch = "a";
     card.upgraded = true;
     const after = projected();
     card.upgraded = false;
+    card.branch = hadBranch;
     const text = String(card.upgrade || "");
     let value = after - before + immediate(text, card);
     let m;
@@ -240,7 +257,7 @@
       else if ((m = part.match(/^(\d+) Coins?/i))) value += Number(m[1]) * (left ? tune("coinGain") : 0.3);
       else if ((m = part.match(/^(\d+) XP/i))) value += Number(m[1]) * (xpTargets().length ? 1.2 : 0);
       else if (/Free level up/i.test(part)) {
-        const legends = state.tableau.filter((c) => c.deck === "legendary" && !c.upgraded);
+        const legends = state.tableau.filter((c) => c.deck === "legendary" && !isMaxed(c));
         if (legends.length) value += Math.max(...legends.map((c) => upgradeValue(c) * 0.6 + (upgradeCost(c) - (c.xpOn || 0)) * 0.7));
         else if (G.groups.some((g) => !g.taken && g.cards.some((c) => c.deck === "legendary"))) value += 2;
       } else if (/Draw 1 Chapter/i.test(part)) value += left ? 1 : 0;
@@ -423,7 +440,7 @@
     G.cur = seat;
     let guard = 40;
     while (guard-- > 0) {
-      const legends = state.tableau.filter((c) => c.deck === "legendary" && !c.upgraded);
+      const legends = state.tableau.filter((c) => c.deck === "legendary" && !isMaxed(c));
       if (state.freeUpgrades > 0 && legends.length && smart()) {
         const worth = (c) => upgradeValue(c) * 0.6 + (upgradeCost(c) - (c.xpOn || 0)) * 0.7;
         upgradeLegendary([...legends].sort((a, b) => worth(b) - worth(a))[0].id);

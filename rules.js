@@ -206,6 +206,8 @@ const RULES = {
       <p><b>Draw a Chapter card.</b> Draw 1 card from your Chapter deck, then put 1 Chapter card from your hand under your deck. If your Chapter deck is empty, the effect does nothing. This way the deck always counts the rounds.</p>
       <h3>Legendary characters</h3>
       <p>A Legendary character starts on its base side. When its star spaces are full, it is upgraded: from then on, the upgraded effect is <b>added</b> to the base effect, which stays active (the full star spaces show it).</p>
+      <p><b>Two upgrades.</b> Some Legendary characters have a second row of star spaces and a third effect, an Instant effect. Once the first upgrade is done, your XP can go on the second row; when it is full, the Instant effect happens at once. A card is <b>fully upgraded</b> when all its star spaces are full. A free upgrade only fills the current row.</p>
+      <p><b>Branch.</b> Other Legendary characters show two upgraded effects of different kinds side by side. When the star spaces are full, choose <b>one</b> of the two: it is added to the base effect for the rest of the game, the other one is ignored.</p>
       <div class="fig-row">[[legendary:Little Red Riding Hood]][[legendaryUp:Little Red Riding Hood]]</div>
       <h3>Writers</h3>
       <p>Level 1 [[icon:ongoing]] is active from the start. Level 2 [[icon:instant]] is a one-time effect when you reach it. Level 3 [[icon:endgame]] scores at the end of the game. You reach each level by filling its star spaces with XP.</p>
@@ -305,6 +307,8 @@ const RULES = {
       <p><b>Piocher une carte Chapitre.</b> Piochez 1 carte de votre pioche Chapitre, puis remettez 1 carte Chapitre de votre main sous votre pioche. Si votre pioche est vide, l’effet ne fait rien. Ainsi, la pioche compte toujours les manches.</p>
       <h3>Personnages légendaires</h3>
       <p>Un personnage Légendaire commence sur sa face de base. Quand ses cases étoile sont pleines, il est amélioré : dès lors, l’effet amélioré <b>s’ajoute</b> à l’effet de base, qui reste actif (les cases étoile pleines le montrent).</p>
+      <p><b>Deux améliorations.</b> Certains personnages Légendaires ont une deuxième rangée de cases étoile et un troisième effet, un effet Instantané. Une fois la première amélioration faite, votre XP peut aller sur la deuxième rangée ; quand elle est pleine, l’effet Instantané s’applique tout de suite. Une carte est <b>entièrement améliorée</b> quand toutes ses cases étoile sont pleines. Une amélioration gratuite ne remplit que la rangée en cours.</p>
+      <p><b>Embranchement.</b> D’autres personnages Légendaires montrent deux effets améliorés de nature différente côte à côte. Quand les cases étoile sont pleines, choisissez <b>l’un</b> des deux : il s’ajoute à l’effet de base pour le reste de la partie, l’autre est ignoré.</p>
       <div class="fig-row">[[legendary:Little Red Riding Hood]][[legendaryUp:Little Red Riding Hood]]</div>
       <h3>Écrivains</h3>
       <p>Le niveau 1 [[icon:ongoing]] est actif dès le début. Le niveau 2 [[icon:instant]] donne un effet unique au moment où vous l’atteignez. Le niveau 3 [[icon:endgame]] rapporte des points en fin de partie. On atteint chaque niveau en remplissant ses cases étoile avec de l’XP.</p>
@@ -404,6 +408,8 @@ const RULES = {
       <p><b>Pescare una carta Capitolo.</b> Pesca 1 carta dal tuo mazzo Capitolo, poi rimetti 1 carta Capitolo dalla mano sotto il mazzo. Se il mazzo è vuoto, l’effetto non fa nulla. Così il mazzo conta sempre i round.</p>
       <h3>Personaggi leggendari</h3>
       <p>Un personaggio Leggendario inizia sul lato base. Quando le sue caselle stella sono piene, è potenziato: da quel momento l’effetto potenziato <b>si aggiunge</b> all’effetto base, che resta attivo (le caselle stella piene lo mostrano).</p>
+      <p><b>Due potenziamenti.</b> Alcuni personaggi Leggendari hanno una seconda fila di caselle stella e un terzo effetto, un effetto Istantaneo. Fatto il primo potenziamento, i tuoi XP possono andare sulla seconda fila; quando è piena, l’effetto Istantaneo si applica subito. Una carta è <b>completamente potenziata</b> quando tutte le sue caselle stella sono piene. Un potenziamento gratis riempie solo la fila in corso.</p>
+      <p><b>Bivio.</b> Altri personaggi Leggendari mostrano due effetti potenziati di tipo diverso affiancati. Quando le caselle stella sono piene, scegline <b>uno</b>: si aggiunge all’effetto base per il resto della partita, l’altro è ignorato.</p>
       <div class="fig-row">[[legendary:Little Red Riding Hood]][[legendaryUp:Little Red Riding Hood]]</div>
       <h3>Scrittori</h3>
       <p>Il livello 1 [[icon:ongoing]] è attivo fin dall’inizio. Il livello 2 [[icon:instant]] dà un effetto unico quando lo raggiungi. Il livello 3 [[icon:endgame]] dà punti a fine partita. Si raggiunge ogni livello riempiendo le sue caselle stella con XP.</p>
