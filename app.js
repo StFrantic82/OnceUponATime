@@ -161,7 +161,7 @@ function toDiscard(card) {
   dropTokens(card);
   const pile = card.deck === "legendary" ? "legendary" : card.deck === "item" ? "items" : "common";
   checkBaumSets();
-  const { source: _s, xpOn: _x, upgraded: _u, tucked: _t, busy: _b, tokens: _k, ...clean } = card;
+  const { source: _s, xpOn: _x, upgraded: _u, tucked: _t, busy: _b, tokens: _k, stash: _st, loot: _l, ...clean } = card;
   if (pile === "legendary") clean.upgraded = false;
   G.discards = G.discards || { common: [], legendary: [], items: [] };
   G.discards[pile].push(clean);
@@ -1230,6 +1230,13 @@ function opponents() {
   return G.players.filter((p) => p.seat !== G.cur);
 }
 
+// Stolen coins go on the Treasure Chest when you have it (they score 2 VP each at the end and cannot be spent).
+function takeStolenCoins(k) {
+  const chest = (state.items || []).find((item) => item.name === "Treasure Chest");
+  if (chest) chest.loot = (chest.loot || 0) + k;
+  else gain("coins", k);
+}
+
 function applyMean(text, source) {
   let m;
   const me = G.players[G.cur];
@@ -1242,7 +1249,7 @@ function applyMean(text, source) {
       const k = Math.min(want, o.coins);
       if (!k) continue;
       o.coins -= k;
-      gain("coins", k);
+      takeStolenCoins(k);
       log("l_steal", { p: state.name, n: k, o: o.name, c: C(source) });
     }
   }
@@ -1263,7 +1270,7 @@ function applyMean(text, source) {
     const k = target ? Math.min(Number(m[1]), target.coins) : 0;
     if (k) {
       target.coins -= k;
-      gain("coins", k);
+      takeStolenCoins(k);
       log("l_steal", { p: state.name, n: k, o: target.name, c: C(source) });
     }
   }
@@ -1289,7 +1296,7 @@ function applyMean(text, source) {
     const target = opponents().sort((a, b) => b.coins + b.xp - (a.coins + a.xp))[0];
     if (target && target.coins > 0) {
       target.coins -= 1;
-      gain("coins", 1);
+      takeStolenCoins(1);
       log("l_steal", { p: state.name, n: 1, o: target.name, c: C(source) });
     } else if (target && target.xp > 0) {
       target.xp -= 1;
@@ -1659,6 +1666,7 @@ async function activateCardInner(card) {
     } else if (/gain 1 VP\b(?! for each)/i.test(text)) gain("vp", 1);
     if (/Tag token/i.test(text)) gainTagToken(1, card.name);
     if (/Activation: gain 1 coin\./i.test(text)) gain("coins", 1);
+    if (/Activation: gain 2 coins\./i.test(text)) gain("coins", 2);
   }
   if (state.writer?.name === "Lewis Carroll" && !state.writerRound.activationRewarded) {
     gain("coins", 1);
@@ -1931,6 +1939,7 @@ function scoreCards(only = null) {
     } else if (n === "The Dwarves House") total += countByName("Dwarf");
     else if (n === "Hot Air Balloon") total += (card.tucked || 0) * 2;
     else if (n === "The Crown of England") total += card.stash || 0;
+    else if (n === "Treasure Chest") total += (card.loot || 0) * 2;
     else if (n === "Glass Slipper") total += quests + (hasCard("Cinderella") ? 3 : 0);
     else if (n === "Enchanted Rose") total += Math.floor(upgradedLeg / 2);
     else if (n === "Undersea Throne") total += Math.floor(state.items.length / 2);
@@ -1944,7 +1953,7 @@ function scoreCards(only = null) {
     else if (n === "Snow White") total += countByName("Dwarf") * (up ? 2 : 1);
     else if (n === "Dorothy Gale") total += sets * 4;
     else if (n === "Peter Pan") total += (countByName("Pirate") + countByName("Lost Boys") + countByName("Tinker Bell")) * 3;
-    else if (n === "Captain Hook") total += icons.Dexterity * (up ? 2 : 1);
+    else if (n === "Captain Hook") total += icons.Dexterity + (up ? countByName("Pirate") * 2 : 0);
     else if (n === "The Sea Witch") total += icons.Sorcery * (up ? 2 : 1);
     else if (n === "Little Red Riding Hood") total += goodBadPairs;
     else if (n === "Little Mermaid") total += Math.min(14, quests * 2);
@@ -2636,9 +2645,15 @@ function ownedNote(card) {
   return note ? `data-vp-note="${note}"` : "";
 }
 
+// Coins kept on an Item (The Crown of England, Treasure Chest).
+function keptCoins(card) {
+  const n = (card.stash || 0) + (card.loot || 0);
+  return n ? `<span class="kept-coins">${resourceIcon("coins", "coins")} ×${n}</span>` : "";
+}
+
 function renderCompactOwnedCard(card) {
   return `<div data-own-id="${card.id}" ${ownedNote(card)} class="compact-owned ${card.deck === "legendary" ? "legendary-card" : card.deck === "common" ? "common-card" : ""}">
-    <div class="owned-head"><span class="owned-thumb">${CardArt.art(card.name)}</span><div>${kindChip(card)}<strong>${escapeHtml(tc(card.name))}${card.upgraded ? " ✦" : ""}</strong>${renderTags(card)}</div></div>
+    <div class="owned-head"><span class="owned-thumb">${CardArt.art(card.name)}</span><div>${kindChip(card)}<strong>${escapeHtml(tc(card.name))}${card.upgraded ? " ✦" : ""}</strong>${keptCoins(card)}${renderTags(card)}</div></div>
     ${card.deck === "legendary" ? `<details><summary>${t("effectsUpgrade")}</summary>${renderLegendaryEffects(card)}</details>${legendaryXpControls(card)}` : ""}
     ${state.writerDiscardRemaining > 0 && (card.zone === "Tableau" || card.zone === "Item") ? `<button type="button" data-writer-discard="${card.id}">${t("discardBtn", { coin: resourceIcon("coins", "coins"), xp: resourceIcon("xp", "XP") })}</button>` : ""}
   </div>`;
@@ -2648,7 +2663,7 @@ function renderOwnedCard(card) {
   if (card.zone === "Quest") return withNote(CardFace.quest(card, { cls: "fc-small" }), scoringNote(state.quests.find((q) => q.id === card.id) || card, "quest", true));
   return `
     <div data-own-id="${card.id}" ${ownedNote(card)} class="card owned ${card.deck === "legendary" ? "legendary-card" : card.deck === "common" ? "common-card" : "item-card"}">
-      <div class="owned-head"><span class="owned-thumb">${CardArt.art(card.name)}</span><div>${kindChip(card)}<div class="card-title">${escapeHtml(tc(card.name))}${card.upgraded ? " ✦" : ""}</div>${renderTags(card)}</div></div>
+      <div class="owned-head"><span class="owned-thumb">${CardArt.art(card.name)}</span><div>${kindChip(card)}<div class="card-title">${escapeHtml(tc(card.name))}${card.upgraded ? " ✦" : ""}</div>${keptCoins(card)}${renderTags(card)}</div></div>
       ${card.deck === "legendary" ? renderLegendaryEffects(card) : `<div class="effect">${formatGameText(tc(card.effect))}</div>`}
       ${legendaryXpControls(card)}
       ${state.writerDiscardRemaining > 0 && (card.zone === "Tableau" || card.zone === "Item") ? `<button type="button" data-writer-discard="${card.id}">${t("discardBtn", { coin: resourceIcon("coins", "coins"), xp: resourceIcon("xp", "XP") })}</button>` : ""}

@@ -3322,3 +3322,4 @@ body.picking-version > section { display: none !important; }
 .al-bad { border-color: #6e1f1f; }
 .al-ico { width: 1.45em; height: 1.45em; vertical-align: -0.38em; }
 .al-ico .game-icon { width: 1.22em !important; height: 1.22em !important; }
+.kept-coins{display:inline-flex;align-items:center;gap:2px;margin-left:6px;font-size:12px;font-weight:700;white-space:nowrap}

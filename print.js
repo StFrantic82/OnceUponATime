@@ -1,6 +1,8 @@
 // Once Upon a Time — Print & Play sheets (A4), at the real size of every component.
 // Open print.html?lang=fr (or en, it) and print at 100 % scale, or use the ready-made PDFs.
 const DATA = window.GAME_DATA;
+// Card counts, from the game data (so they follow the Google Sheet).
+const COUNT = { common: DATA.common.length, legendary: DATA.legendary.length, items: DATA.items.length, quests: DATA.quests.length, writers: DATA.writers.length };
 const MM = 96 / 25.4; // CSS pixels per millimetre
 
 // ---- helpers the card faces need (the same as in the game) ----
@@ -71,7 +73,7 @@ const P = {
     intro: "Print on A4 paper at 100 % scale (“actual size”, no “fit to page”). Cut along the dotted lines. Card sizes are those of standard sleeves.",
     backsHow: "Backs: print each “Backs” page on the reverse of the pages of the same kind (long-edge duplex), or glue it on.",
     contents: "Contents",
-    sizes: { common: "Common characters · 62 cards · 54 × 80 mm", legendary: "Legendary characters · 43 cards · 61 × 112 mm (French tarot)", items: "Item tiles · 40 tiles · 63 × 63 mm", quests: "Adventure cards · 25 cards · 80 × 54 mm", writers: "Writer tiles · 8 cards · 100 × 100 mm", actions: "Chapter cards · 4 sets of 15 · 41 × 63 mm", tokens: "Tokens · Tags (square, 20 mm), coins, XP, VP, first player" },
+    sizes: { common: `Common characters · ${COUNT.common} cards · 54 × 80 mm`, legendary: `Legendary characters · ${COUNT.legendary} cards · 61 × 112 mm (French tarot)`, items: `Item tiles · ${COUNT.items} tiles · 63 × 63 mm`, quests: `Adventure cards · ${COUNT.quests} cards · 80 × 54 mm`, writers: `Writer tiles · ${COUNT.writers} cards · 100 × 100 mm`, actions: "Chapter cards · 4 sets of 15 · 41 × 63 mm", tokens: "Tokens · Tags (square, 20 mm), coins, XP, VP, first player" },
     backs: "Backs",
     tagsTitle: "Tag tokens", resTitle: "Coins and VP", xpTitle: "XP tokens (1 XP each, one per star space)", firstPlayer: "First player",
     page: "Page",
@@ -95,7 +97,7 @@ const P = {
     intro: "Imprimez sur du papier A4 à l’échelle 100 % (« taille réelle », sans « ajuster à la page »). Découpez le long des pointillés. Les formats correspondent aux protège-cartes du commerce.",
     backsHow: "Dos : imprimez chaque page « Dos » au verso des pages du même type (recto verso, bord long), ou collez-la.",
     contents: "Contenu",
-    sizes: { common: "Personnages communs · 62 cartes · 54 × 80 mm", legendary: "Personnages légendaires · 43 cartes · 61 × 112 mm (tarot français)", items: "Tuiles Objet · 40 tuiles · 63 × 63 mm", quests: "Cartes Aventure · 25 cartes · 80 × 54 mm", writers: "Tuiles Écrivain · 8 tuiles · 100 × 100 mm", actions: "Cartes Chapitre · 4 jeux de 15 · 41 × 63 mm", tokens: "Jetons · Tags (carrés, 20 mm), pièces, XP, PV, premier joueur" },
+    sizes: { common: `Personnages communs · ${COUNT.common} cartes · 54 × 80 mm`, legendary: `Personnages légendaires · ${COUNT.legendary} cartes · 61 × 112 mm (tarot français)`, items: `Tuiles Objet · ${COUNT.items} tuiles · 63 × 63 mm`, quests: `Cartes Aventure · ${COUNT.quests} cartes · 80 × 54 mm`, writers: `Tuiles Écrivain · ${COUNT.writers} tuiles · 100 × 100 mm`, actions: "Cartes Chapitre · 4 jeux de 15 · 41 × 63 mm", tokens: "Jetons · Tags (carrés, 20 mm), pièces, XP, PV, premier joueur" },
     backs: "Dos",
     tagsTitle: "Jetons Tag", resTitle: "Pièces et PV", xpTitle: "Jetons XP (1 XP chacun, un par case étoile)", firstPlayer: "Premier joueur",
     page: "Page",
@@ -119,7 +121,7 @@ const P = {
     intro: "Stampa su carta A4 in scala 100 % («dimensioni reali», senza «adatta alla pagina»). Ritaglia lungo le linee tratteggiate. I formati corrispondono alle bustine protettive in commercio.",
     backsHow: "Retri: stampa ogni pagina «Retri» sul retro delle pagine dello stesso tipo (fronte-retro, lato lungo), oppure incollala.",
     contents: "Contenuto",
-    sizes: { common: "Personaggi comuni · 62 carte · 54 × 80 mm", legendary: "Personaggi leggendari · 43 carte · 61 × 112 mm (tarocco francese)", items: "Tessere Oggetto · 40 tessere · 63 × 63 mm", quests: "Carte Avventura · 25 carte · 80 × 54 mm", writers: "Tessere Scrittore · 8 tessere · 100 × 100 mm", actions: "Carte Capitolo · 4 mazzi da 15 · 41 × 63 mm", tokens: "Segnalini · Tag (quadrati, 20 mm), monete, XP, PV, primo giocatore" },
+    sizes: { common: `Personaggi comuni · ${COUNT.common} carte · 54 × 80 mm`, legendary: `Personaggi leggendari · ${COUNT.legendary} carte · 61 × 112 mm (tarocco francese)`, items: `Tessere Oggetto · ${COUNT.items} tessere · 63 × 63 mm`, quests: `Carte Avventura · ${COUNT.quests} carte · 80 × 54 mm`, writers: `Tessere Scrittore · ${COUNT.writers} tessere · 100 × 100 mm`, actions: "Carte Capitolo · 4 mazzi da 15 · 41 × 63 mm", tokens: "Segnalini · Tag (quadrati, 20 mm), monete, XP, PV, primo giocatore" },
     backs: "Retri",
     tagsTitle: "Segnalini Tag", resTitle: "Monete e PV", xpTitle: "Segnalini XP (1 XP ciascuno, uno per casella stella)", firstPlayer: "Primo giocatore",
     page: "Pagina",

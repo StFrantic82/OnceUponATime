@@ -67,6 +67,11 @@
     if (/Dwarf/i.test(phrase)) return countByName("Dwarf");
     if (/Mice/i.test(phrase)) return countByName("Mice");
     if (/Merry Men/i.test(phrase)) return countByName("The Merry Men");
+    if (/coin on it/i.test(phrase) && card && card.name === "Treasure Chest") {
+      // coins already stolen + what the thieves held should still bring in
+      const thieves = state.tableau.filter((c) => /\bsteal \d+ coins?/i.test(`${c.effect || ""} ${c.base || ""} ${c.upgraded ? c.upgrade || "" : ""}`)).length;
+      return (card.loot || 0) + thieves * 0.4 * roundsLeft() * 0.5 + countByName("Pirate") * 0.3;
+    }
     if (/Pirate/i.test(phrase)) return countByName("Pirate");
     if (/opponent/i.test(phrase)) return G.players.length - 1;
     return 1;

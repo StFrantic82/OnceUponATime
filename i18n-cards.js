@@ -458,6 +458,10 @@ window.CARD_I18N = [
   ["3 VP for each pair of Common Characters.", "3 VP par paire de Personnages communs.", "3 VP per ogni coppia di Personaggi comuni."],
   ["3 VP for each upgraded Legendary card.", "3 VP par carte Légendaire améliorée.", "3 VP per ogni carta Leggendaria potenziata."],
   ["When you play a Chapter card valued 1–8, gain 1 XP and 1 coin.", "Quand vous jouez une carte Chapitre de valeur 1 à 8, gagnez 1 XP et 1 coin.", "Quando giochi una carta Capitolo di valore 1–8, ottieni 1 XP e 1 coin."],
+  ["Activation: gain 2 coins.", "Activation : gagnez 2 coins.", "Activation: ottieni 2 coins."],
+  ["Game End: 2 VP for each Pirate.", "Game End : 2 VP par Pirate.", "Game End: 2 VP per ogni Pirata."],
+  ["Treasure Chest", "Coffre au trésor", "Forziere del tesoro"],
+  ["Ongoing: whenever you steal coins, place them on this Item. Game End: 2 VP for each coin on it.", "Ongoing : chaque fois que vous volez des coins, placez-les sur cet Objet. Game End : 2 VP par coin posé dessus.", "Ongoing: ogni volta che rubi delle coins, mettile su questo Oggetto. Game End: 2 VP per ogni coin che c’è sopra."],
   // ---- Adventure scoring ----
   ["1 / 2 / 4 Characters from Oz: 2 / 4 / 6 VP. Dorothy Gale, Scarecrow, The Tin Woodman, The Cowardly Lion, The Wizard of Oz, the four Witches, The Munchkins.", "1 / 2 / 4 Personnages d’Oz : 2 / 4 / 6 VP. Dorothy Gale, l’Épouvantail, le Bûcheron de fer-blanc, le Lion peureux, le Magicien d’Oz, les quatre Sorcières, les Munchkins.", "1 / 2 / 4 Personaggi di Oz: 2 / 4 / 6 VP. Dorothy Gale, lo Spaventapasseri, il Boscaiolo di latta, il Leone codardo, il Mago di Oz, le quattro Streghe, i Mastichini."],
   ["2 VP for each Item that cost 5 coins or more.", "2 VP par Objet coûtant 5 coins ou plus.", "2 VP per ogni Oggetto che costa 5 coins o più."],

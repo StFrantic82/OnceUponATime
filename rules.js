@@ -2,6 +2,8 @@
 // Illustrations are the real card faces of the game: [[common:Dwarf]], [[action:7]], [[icon:instant]]…
 (function () {
 const DATA = window.GAME_DATA;
+// Card counts, from the game data (so they follow the Google Sheet).
+const COUNT = { common: DATA.common.length, legendary: DATA.legendary.length, items: DATA.items.length, quests: DATA.quests.length, writers: DATA.writers.length };
 const ICON_FILES = {
   Charm: "assets/icons/tag-charm.png",
   Strength: "assets/icons/tag-strength.png",
@@ -141,11 +143,11 @@ const RULES = {
       ["goal", "The story", `<p>You are storytellers. Round after round you gather the heroes, villains and treasures of the classic tales into your own story, and you complete Adventures. After <b>12 rounds</b>, the storyteller with the most <b>Victory Points</b> [[icon:vp]] wins.</p>
       <p>The heart of the game is your hand of <b>Chapter cards</b>, numbered 1 to 15 like the chapters of a book. A high chapter lets you choose first; a low chapter gives a stronger effect. Every chapter you play is gone, so choose wisely when to spend it.</p>`],
       ["material", "Components", `<ul class="material-list">
-        <li><b>62</b> Common character cards</li>
-        <li><b>43</b> Legendary character cards</li>
-        <li><b>40</b> Item tiles</li>
-        <li><b>25</b> Adventure cards</li>
-        <li><b>8</b> Writer cards</li>
+        <li><b>${COUNT.common}</b> Common character cards</li>
+        <li><b>${COUNT.legendary}</b> Legendary character cards</li>
+        <li><b>${COUNT.items}</b> Item tiles</li>
+        <li><b>${COUNT.quests}</b> Adventure cards</li>
+        <li><b>${COUNT.writers}</b> Writer cards</li>
         <li><b>60</b> Chapter cards (15 per player, in 4 colours)</li>
         <li><b>1</b> board (offer for 2, 3 and 4 players, and the icons)</li>
         <li><b>1</b> first player token</li>
@@ -240,11 +242,11 @@ const RULES = {
       ["goal", "L’histoire", `<p>Vous êtes des conteurs. Manche après manche, vous réunissez dans votre histoire les héros, les méchants et les trésors des contes classiques, et vous accomplissez des Aventures. Après <b>12 manches</b>, le conteur qui a le plus de <b>Points de Victoire</b> [[icon:vp]] l’emporte.</p>
       <p>Le cœur du jeu, c’est votre main de <b>cartes Chapitre</b>, numérotées de 1 à 15 comme les chapitres d’un livre. Un grand chapitre vous fait choisir en premier ; un petit chapitre donne un effet plus fort. Chaque chapitre joué est perdu : choisissez bien quand le dépenser.</p>`],
       ["material", "Matériel", `<ul class="material-list">
-        <li><b>62</b> cartes Personnage commun</li>
-        <li><b>43</b> cartes Personnage légendaire</li>
-        <li><b>40</b> tuiles Objet</li>
-        <li><b>25</b> cartes Aventure</li>
-        <li><b>8</b> cartes Écrivain</li>
+        <li><b>${COUNT.common}</b> cartes Personnage commun</li>
+        <li><b>${COUNT.legendary}</b> cartes Personnage légendaire</li>
+        <li><b>${COUNT.items}</b> tuiles Objet</li>
+        <li><b>${COUNT.quests}</b> cartes Aventure</li>
+        <li><b>${COUNT.writers}</b> cartes Écrivain</li>
         <li><b>60</b> cartes Chapitre (15 par joueur, en 4 couleurs)</li>
         <li><b>1</b> plateau (offre pour 2, 3 et 4 joueurs, et iconographie)</li>
         <li><b>1</b> jeton Premier joueur</li>
@@ -339,11 +341,11 @@ const RULES = {
       ["goal", "La storia", `<p>Siete narratori. Round dopo round riunite nella vostra storia gli eroi, i cattivi e i tesori delle fiabe classiche, e completate Avventure. Dopo <b>12 round</b>, vince il narratore con più <b>Punti Vittoria</b> [[icon:vp]].</p>
       <p>Il cuore del gioco è la tua mano di <b>carte Capitolo</b>, numerate da 1 a 15 come i capitoli di un libro. Un capitolo alto ti fa scegliere per primo; un capitolo basso dà un effetto più forte. Ogni capitolo giocato è perso: scegli bene quando usarlo.</p>`],
       ["material", "Componenti", `<ul class="material-list">
-        <li><b>62</b> carte Personaggio comune</li>
-        <li><b>43</b> carte Personaggio leggendario</li>
-        <li><b>40</b> tessere Oggetto</li>
-        <li><b>25</b> carte Avventura</li>
-        <li><b>8</b> carte Scrittore</li>
+        <li><b>${COUNT.common}</b> carte Personaggio comune</li>
+        <li><b>${COUNT.legendary}</b> carte Personaggio leggendario</li>
+        <li><b>${COUNT.items}</b> tessere Oggetto</li>
+        <li><b>${COUNT.quests}</b> carte Avventura</li>
+        <li><b>${COUNT.writers}</b> carte Scrittore</li>
         <li><b>60</b> carte Capitolo (15 per giocatore, in 4 colori)</li>
         <li><b>1</b> plancia (offerta per 2, 3 e 4 giocatori, e iconografia)</li>
         <li><b>1</b> segnalino Primo giocatore</li>

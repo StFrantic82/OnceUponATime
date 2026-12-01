@@ -305,6 +305,7 @@
     "Ruby Slippers": { bg: "oz", m: [["slipper", 80, 84, 1, 0, { c: "#c8312b", bow: "#7d1a18" }], ["slipper", 124, 96, 1, 0, { c: "#c8312b", bow: "#7d1a18" }], ["sparkles", 100, 66, 1, 0]] },
     "Magic Contract": { bg: "lair", m: [["scroll", 100, 76, 1.3, 0], ["quill", 150, 82, 0.6, 0]] },
     "Pirate Ship": { bg: "sea", m: [["ship", 100, 86, 1.4, 0]] },
+    "Treasure Chest": { bg: "sea", m: [["coins", 100, 104, 1.25, 0], ["key", 152, 70, 0.6, -20], ["pearl", 52, 122, 0.55, 0]] },
     "Undersea Throne": { bg: "under", m: [["throne", 100, 84, 1.25, 0]] },
     "Crocodile's Clock": { bg: "sea", m: [["croc", 100, 106, 1, 0], ["watch", 100, 52, 0.8, 0]] },
 

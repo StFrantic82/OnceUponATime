@@ -330,7 +330,7 @@ window.GAME_DATA = {
       "name": "The Lost Boys",
       "alignment": "Good",
       "icons": "",
-      "effect": "Activation: spend 1 XP to gain 3 coins.",
+      "effect": "Activation: gain 2 coins.",
       "copy": 1
     },
     {
@@ -339,7 +339,7 @@ window.GAME_DATA = {
       "name": "The Lost Boys",
       "alignment": "Good",
       "icons": "",
-      "effect": "Activation: spend 1 XP to gain 3 coins.",
+      "effect": "Activation: gain 2 coins.",
       "copy": 2
     },
     {
@@ -348,7 +348,7 @@ window.GAME_DATA = {
       "name": "The Lost Boys",
       "alignment": "Good",
       "icons": "",
-      "effect": "Activation: spend 1 XP to gain 3 coins.",
+      "effect": "Activation: gain 2 coins.",
       "copy": 3
     },
     {
@@ -357,7 +357,7 @@ window.GAME_DATA = {
       "name": "The Lost Boys",
       "alignment": "Good",
       "icons": "",
-      "effect": "Activation: spend 1 XP to gain 3 coins.",
+      "effect": "Activation: gain 2 coins.",
       "copy": 4
     },
     {
@@ -919,6 +919,15 @@ window.GAME_DATA = {
       "icons": "none",
       "effect": "Instant: gain 2 coins, plus 1 coin for each Dexterity icon.",
       "copy": 1
+    },
+    {
+      "id": "I41",
+      "deck": "item",
+      "name": "Treasure Chest",
+      "cost": 3,
+      "icons": "Dexterity 1",
+      "effect": "Ongoing: whenever you steal coins, place them on this Item. Game End: 2 VP for each coin on it.",
+      "copy": 1
     }
   ],
   "legendary": [
@@ -1159,7 +1168,7 @@ window.GAME_DATA = {
       "rank": null,
       "alignment": "Bad",
       "base": "Dexterity 1. Game End: 1 VP for each Dexterity icon.",
-      "upgrade": "Cost 2 XP. Game End: 1 VP for each Dexterity icon.",
+      "upgrade": "Cost 2 XP. Game End: 2 VP for each Pirate.",
       "upgraded": false
     },
     {
