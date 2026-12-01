@@ -152,7 +152,7 @@
       const foes = G.players.length - 1;
       if (card.name === "Trident") value += legends * 1.1 - 1.1;
       if (card.name === "Seashell") value += 2.2;
-      if (card.name === "Spellbook") value += 1.6 * activationsLeft();
+      if (card.name === "Spellbook") value += 0.7 * left; // 2 XP on about one Chapter in three
       if (card.name === "Enchanted Sword") value += Math.min(4, 0.25 * foes * left);
       if (card.name === "Stolen Purse") value += 2 * tune("coinInstant") - (state.tableau.some((c) => c.name === "Robin Hood" || c.name === "The Merry Men") ? 0 : 2);
       if (card.name === "Puppet Strings") value += 1 * activationsLeft();

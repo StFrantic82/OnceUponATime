@@ -173,6 +173,7 @@
 "Ongoing: whenever an opponent steals from you or makes you lose coins, VP or XP, gain 2 VP.",
 "Ongoing: whenever you complete a set of 5 different icons, gain 1 coin and 2 VP.",
 "Ongoing: whenever you gain coins from a card effect, gain 1 coin more.",
+"Ongoing: whenever you play a Chapter card whose value is a multiple of 3, gain 2 XP.",
 "Ongoing: whenever you play a Chapter card with value 13 or higher, gain 1 Tag token.",
 "Ongoing: whenever you play a Chapter card with value 5 or lower, gain 1 VP (2 VP if you have Pinocchio).",
 "Ongoing: whenever you play a Chapter card with value 7 or lower, gain 1 XP and 1 VP.",

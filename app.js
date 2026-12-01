@@ -775,32 +775,6 @@ function offerSeashell() {
   applyOption([...options].sort((a, b) => worth(b) - worth(a))[0], "Seashell");
 }
 
-// Spellbook: resolve again the effect of a Chapter card of your discard (not one that activates cards).
-function offerSpell() {
-  const numbers = [...new Set(state.actionDiscard.map((c) => c.number))].filter((n) => {
-    const effect = (DATA.actions.find((a) => a.number === n) || {}).effect || "";
-    return effect && !/Activate/i.test(effect);
-  });
-  if (!numbers.length) return;
-  const options = numbers.sort((a, b) => a - b).map((n) => `spell ${n}`);
-  const p = G.players[G.cur];
-  if (p && p.kind === "human" && !simMode) {
-    state.choices = [...(state.choices || []), { source: "Spellbook", options, cost: null }];
-    return;
-  }
-  const value = (o) => {
-    const effect = (DATA.actions.find((a) => a.number === Number(o.split(" ")[1])) || {}).effect || "";
-    let v = 0;
-    let m;
-    if ((m = effect.match(/(\d+) Coins?/i))) v += Number(m[1]);
-    if ((m = effect.match(/(\d+) XP/i))) v += Number(m[1]) * 1.2;
-    if (/Quest/i.test(effect) && G.questDisplay.length) v += 4;
-    if (/free level up/i.test(effect) && state.tableau.some((c) => c.deck === "legendary" && !c.upgraded)) v += 4;
-    return v;
-  };
-  applyOption([...options].sort((a, b) => value(b) - value(a))[0], "Spellbook");
-}
-
 // Puppet Strings: activate an Activation card of an opponent as if it were yours (only cards without a cost or a choice).
 const PUPPET_SKIP = ["Puppet Strings", "Sand Hourglass", "Spellbook", "Wishing Ring", "The Whale", "Hot Air Balloon", "Whispering Mirror", "The Crown of England", "The Ogre", "The Wizard of Oz"];
 function puppetTargets() {
@@ -1204,13 +1178,6 @@ function applyOption(option, source) {
     log("l_copies", { p: state.name, c: C(card.name) });
     // Its Instant effect resolves as if it were yours (a Tag token it gives is not tied to a card of yours).
     applyInstant({ ...clone(card), id: `copy-${card.id}`, effect: (String(card.effect).match(/Instant:[^]*?(?=(?:Activation|Ongoing|Game End):|$)/i) || [""])[0] });
-    return;
-  }
-  if ((m = option.match(/^spell (\d+)/))) {
-    const action = DATA.actions.find((a) => a.number === Number(m[1]));
-    if (!action) return;
-    log("l_spell", { p: state.name, n: action.number });
-    resolveAction(action.effect);
     return;
   }
   if ((m = option.match(/^puppet (\d+) (\S+)/))) {
@@ -1657,6 +1624,12 @@ function onPlayChapter(number) {
   }
   const crickets = state.tableau.filter((card) => card.name === "The Talking Cricket").length;
   if (crickets && number <= 5) gain("vp", crickets * (pino ? 2 : 1));
+  // Spellbook: the magic numbers 3, 6, 9, 12, 15.
+  const books = (state.items || []).filter((item) => item.name === "Spellbook").length;
+  if (books && number % 3 === 0) {
+    vpSource = "Spellbook";
+    gain("xp", 2 * books);
+  }
 }
 
 function triggerOnTakeItem() {
@@ -1783,8 +1756,6 @@ async function activateCardInner(card) {
     toDiscard(card);
     log("l_discards", { p: state.name, c: C(card.name) });
     state.freeUpgrades += 1;
-  } else if (card.name === "Spellbook") {
-    offerSpell();
   } else if (card.name === "Puppet Strings") {
     offerPuppet();
   } else if (card.name === "The Whale") {
@@ -2441,8 +2412,8 @@ function renderGuide() {
         const owner = G.players.find((p) => p.seat === Number(m[1]));
         return card ? `${escapeHtml(tc(card.name))}${owner && owner.seat !== G.cur ? ` <small>(${escapeHtml(owner.name)})</small>` : ""}` : "?";
       }
-      if ((m = o.match(/^spell (\d+)/))) return escapeHtml(t("chapterN", { n: m[1] }));
       if ((m = o.match(/^ogre (\S+) (xp|vp)/))) {
+        const card = state.tableau.find((c) => c.id === m[1]);
         return `− ${escapeHtml(tc(card ? card.name : ""))} → +3 ${resourceIcon(m[2], m[2].toUpperCase())}`;
       }
       if ((m = o.match(/^discard (\S+) gain (\d+) VP/))) {

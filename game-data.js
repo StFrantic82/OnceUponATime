@@ -593,7 +593,7 @@ window.GAME_DATA = {
       "name": "Spellbook",
       "cost": 4,
       "icons": "Intelligence 1",
-      "effect": "Activation: resolve again the effect of a Chapter card from your discard pile that does not activate cards.",
+      "effect": "Ongoing: whenever you play a Chapter card whose value is a multiple of 3, gain 2 XP.",
       "copy": 1
     },
     {
