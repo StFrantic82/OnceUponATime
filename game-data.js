@@ -564,7 +564,7 @@ window.GAME_DATA = {
       "id": "I1",
       "deck": "item",
       "name": "Enchanted Sword",
-      "cost": 3,
+      "cost": 4,
       "icons": "Strength 1",
       "effect": "Ongoing: whenever an opponent steals from you or makes you lose coins, VP or XP, gain 2 VP.",
       "copy": 1
@@ -582,7 +582,7 @@ window.GAME_DATA = {
       "id": "I3",
       "deck": "item",
       "name": "Wishing Ring",
-      "cost": 2,
+      "cost": 3,
       "icons": "Sorcery 1",
       "effect": "Activation: discard the Wishing Ring to place XP on a Character so that it levels up.",
       "copy": 1
@@ -600,7 +600,7 @@ window.GAME_DATA = {
       "id": "I5",
       "deck": "item",
       "name": "The Dwarves House",
-      "cost": 3,
+      "cost": 4,
       "icons": "none",
       "effect": "Instant: gain 2 XP. Game End: 1 VP for each Dwarf.",
       "copy": 1
@@ -618,7 +618,7 @@ window.GAME_DATA = {
       "id": "I7",
       "deck": "item",
       "name": "Poisoned Apple",
-      "cost": 2,
+      "cost": 3,
       "icons": "Bad 1",
       "effect": "Instant: gain 1 VP (5 VP if you have The Evil Queen). You may discard 1 Good Character to gain 3 VP more.",
       "copy": 1
@@ -654,7 +654,7 @@ window.GAME_DATA = {
       "id": "I11",
       "deck": "item",
       "name": "Rabbit's Clock",
-      "cost": 3,
+      "cost": 4,
       "icons": "Dexterity 1",
       "effect": "Ongoing: whenever you play the lowest Chapter of the round, gain 2 coins and 1 XP.",
       "copy": 1
@@ -663,9 +663,9 @@ window.GAME_DATA = {
       "id": "I12",
       "deck": "item",
       "name": "Bottle \"Drink Me\"",
-      "cost": 2,
+      "cost": 5,
       "icons": "none",
-      "effect": "Instant: gain 1 Tag token of your choice and place 1 XP on your Writer.",
+      "effect": "Instant: discard 1 of your Common characters to take the top card of the Legendary deck (resolve its Instant effect).",
       "copy": 1
     },
     {
@@ -681,9 +681,9 @@ window.GAME_DATA = {
       "id": "I14",
       "deck": "item",
       "name": "Horn of Sherwood",
-      "cost": 2,
+      "cost": 3,
       "icons": "none",
-      "effect": "Activation: gain 1 coin, plus 1 coin for each Merry Men (1 coin more if you have Robin Hood).",
+      "effect": "Activation: spend 2 coins to gain 1 VP for each Merry Men (1 VP more if you have Robin Hood).",
       "copy": 1
     },
     {
@@ -699,7 +699,7 @@ window.GAME_DATA = {
       "id": "I16",
       "deck": "item",
       "name": "Magic Wand",
-      "cost": 3,
+      "cost": 4,
       "icons": "Sorcery 1",
       "effect": "Activation: place 1 XP on a Character (2 XP with 3 Sorcery icons or more).",
       "copy": 1
@@ -708,7 +708,7 @@ window.GAME_DATA = {
       "id": "I17",
       "deck": "item",
       "name": "Sand Hourglass",
-      "cost": 3,
+      "cost": 4,
       "icons": "Intelligence 1",
       "effect": "Activation: activate another of your Activation cards (2 cards with 3 Intelligence icons or more).",
       "copy": 1
@@ -717,7 +717,7 @@ window.GAME_DATA = {
       "id": "I18",
       "deck": "item",
       "name": "Magic Carpet",
-      "cost": 2,
+      "cost": 3,
       "icons": "Sorcery 1",
       "effect": "Ongoing: when you choose a Common Character, you may discard it instead of taking it to gain 3 coins.",
       "copy": 1
@@ -735,7 +735,7 @@ window.GAME_DATA = {
       "id": "I20",
       "deck": "item",
       "name": "Spinning Wheel",
-      "cost": 3,
+      "cost": 4,
       "icons": "Bad 1",
       "effect": "Ongoing: whenever you take a Legendary card or an Item without tags, gain 1 VP.",
       "copy": 1
@@ -744,16 +744,16 @@ window.GAME_DATA = {
       "id": "I21",
       "deck": "item",
       "name": "Basket of Treats",
-      "cost": 2,
+      "cost": 5,
       "icons": "none",
-      "effect": "Instant: gain 2 coins and 1 XP (and 1 VP if you have Little Red Riding Hood).",
+      "effect": "Instant: gain 1 VP for each different Good Common character in your tableau.",
       "copy": 1
     },
     {
       "id": "I22",
       "deck": "item",
       "name": "Fairy Dust",
-      "cost": 3,
+      "cost": 4,
       "icons": "Sorcery 1",
       "effect": "Instant: place 2 XP on a Good Character.",
       "copy": 1
@@ -762,7 +762,7 @@ window.GAME_DATA = {
       "id": "I23",
       "deck": "item",
       "name": "Seashell",
-      "cost": 3,
+      "cost": 4,
       "icons": "Charm 1",
       "effect": "Instant: copy the Instant effect of a Common character in any player's tableau.",
       "copy": 1
@@ -798,7 +798,7 @@ window.GAME_DATA = {
       "id": "I27",
       "deck": "item",
       "name": "Seven-League Boots",
-      "cost": 1,
+      "cost": 2,
       "icons": "Dexterity 1",
       "effect": "Instant: take the first player token and gain 1 VP.",
       "copy": 1
@@ -834,7 +834,7 @@ window.GAME_DATA = {
       "id": "I31",
       "deck": "item",
       "name": "Ruby Slippers",
-      "cost": 2,
+      "cost": 3,
       "icons": "Dexterity 1",
       "effect": "Activation: the Chapter card you resolve this turn gives twice as many coins or XP.",
       "copy": 1
@@ -843,7 +843,7 @@ window.GAME_DATA = {
       "id": "I32",
       "deck": "item",
       "name": "Magic Contract",
-      "cost": 3,
+      "cost": 4,
       "icons": "Bad 1, Intelligence 1",
       "effect": "Instant: discard 1 Character to gain 3 coins or 2 XP.",
       "copy": 1
@@ -870,7 +870,7 @@ window.GAME_DATA = {
       "id": "I35",
       "deck": "item",
       "name": "Crocodile's Clock",
-      "cost": 2,
+      "cost": 3,
       "icons": "none",
       "effect": "Activation: take back 1 Chapter card with value 9 or higher from your discard.",
       "copy": 1
@@ -906,7 +906,7 @@ window.GAME_DATA = {
       "id": "I39",
       "deck": "item",
       "name": "Puppet Strings",
-      "cost": 3,
+      "cost": 4,
       "icons": "Dexterity 1",
       "effect": "Activation: activate an Activation card in an opponent's tableau as if it were yours.",
       "copy": 1
@@ -915,7 +915,7 @@ window.GAME_DATA = {
       "id": "I40",
       "deck": "item",
       "name": "Stolen Purse",
-      "cost": 2,
+      "cost": 3,
       "icons": "Bad 1",
       "effect": "Instant: steal 2 coins from the opponent with the most coins. Game End: lose 2 VP unless you have Robin Hood or The Merry Men.",
       "copy": 1
@@ -924,7 +924,7 @@ window.GAME_DATA = {
       "id": "I41",
       "deck": "item",
       "name": "Treasure Chest",
-      "cost": 3,
+      "cost": 4,
       "icons": "Dexterity 1",
       "effect": "Ongoing: whenever you steal coins, place them on this Item. Game End: 2 VP for each coin on it.",
       "copy": 1

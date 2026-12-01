@@ -156,6 +156,9 @@
       if (card.name === "Enchanted Sword") value += Math.min(4, 0.25 * foes * left);
       if (card.name === "Stolen Purse") value += 2 * tune("coinInstant") - (state.tableau.some((c) => c.name === "Robin Hood" || c.name === "The Merry Men") ? 0 : 2);
       if (card.name === "Puppet Strings") value += 1 * activationsLeft();
+      if (card.name === "Basket of Treats") value += new Set(state.tableau.filter((c) => c.deck === "common" && c.alignment === "Good").map((c) => c.name)).size - 1;
+      if (card.name === "Horn of Sherwood") value += Math.max(0, countByName("The Merry Men") + (state.tableau.some((c) => c.name === "Robin Hood") ? 1 : 0) - 2 * tune("coinInstant")) * activationsLeft();
+      if (card.name === 'Bottle "Drink Me"') value += state.tableau.some((c) => c.deck === "common") ? 3 : -4;
     }
     value += totalIcons(card) * (0.4 + 0.12 * left);
     if (card.deck === "legendary") value += 1 + Math.min(3, 0.6 * left);

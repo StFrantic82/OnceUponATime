@@ -776,6 +776,20 @@ function pickFromDiscard(source, piles = ["common", "legendary"]) {
   applyOption(`pick ${[...cards].sort((a, b) => worth(b) - worth(a))[0].id}`, source);
 }
 
+// Bottle "Drink Me": discard 1 of your Common characters to take the top card of the Legendary deck.
+function offerDrinkMe() {
+  const seen = new Set();
+  const options = state.tableau.filter((c) => c.deck === "common" && !seen.has(c.name) && seen.add(c.name)).map((c) => `drinkme ${c.id}`);
+  if (!options.length || !G.decks.legendary.length) return;
+  const p = G.players[G.cur];
+  if (p && p.kind === "human" && !simMode) {
+    state.choices = [...(state.choices || []), { source: 'Bottle "Drink Me"', options, cost: "optional" }];
+    return;
+  }
+  const worth = (o) => (window.Bot?.cardWorth ? window.Bot.cardWorth(state.tableau.find((c) => c.id === o.split(" ")[1])) : 0);
+  applyOption([...options].sort((a, b) => worth(a) - worth(b))[0], 'Bottle "Drink Me"');
+}
+
 // Seashell: copy the Instant effect of a Common character in any player's tableau.
 function offerSeashell() {
   const seen = new Set();
@@ -1300,6 +1314,24 @@ function applyOption(option, source) {
     log("l_tucks", { p: state.name, c: C(card.name) });
     return;
   }
+  if ((m = option.match(/^drinkme (\S+)/))) {
+    const card = state.tableau.find((c) => c.id === m[1]);
+    if (!card) return;
+    state.tableau = state.tableau.filter((c) => c !== card);
+    toDiscard(card);
+    log("l_discards", { p: state.name, c: C(card.name) });
+    const [legend] = draw("legendary", 1);
+    if (legend) {
+      const taken = { ...legend, source: "Legendary" };
+      state.tableau.push(taken);
+      log("l_takes", { p: state.name, cards: { cs: [taken.name] } });
+      applyInstant(taken);
+      checkPeterPan();
+      onTakeTagless([taken]);
+    }
+    checkBaumSets();
+    return;
+  }
   if ((m = option.match(/^branch (\S+) (a|b)$/))) {
     const card = state.tableau.find((c) => c.id === m[1]);
     if (card && card.upgraded && !card.branch) setBranch(card, m[2]);
@@ -1653,7 +1685,8 @@ function instantLinks(card) {
     const good = state.tableau.filter((c) => c.alignment === "Good").sort((a, b) => (a.deck === "common" ? 0 : 1) - (b.deck === "common" ? 0 : 1))[0];
     if (good) offerChoice("Poisoned Apple", [`discard ${good.id} gain 3 VP`], "optional");
   }
-  if (n === "Basket of Treats" && hasCard("Little Red Riding Hood")) gain("vp", 1);
+  if (n === "Basket of Treats") gain("vp", new Set(state.tableau.filter((c) => c.deck === "common" && c.alignment === "Good").map((c) => c.name)).size);
+  if (n === 'Bottle "Drink Me"') offerDrinkMe();
   if (n === "Crocodile" && opponentHas("Captain Hook")) gain("vp", 2);
   if (n === "Cheshire Cat" && hasCard("Alice")) gain("xp", 2);
   if (n === "Princess Briar Rose" && hasCard("The Fairies")) gain("xp", 1);
@@ -1855,6 +1888,7 @@ async function activateCardInner(card) {
   if (/spend 1 XP to gain 3 coins/i.test(text) && state.xp < 1 && !spendableXpCard()) return;
   if (/spend 1 coin to (?:level up|place XP)/i.test(text) && state.coins < 1) return;
   if (card.name === "The Whale" && (state.coins < 2 || !((G.discards || {}).common || []).length)) return;
+  if (card.name === "Horn of Sherwood" && (state.coins < 2 || !(countByName("The Merry Men") + (hasCard("Robin Hood") ? 1 : 0)))) return;
   if (card.name === "Wishing Ring" && !state.tableau.some((c) => c.deck === "legendary" && !isMaxed(c))) return;
   if (hasActivationCost) {
     const ok = await confirmCost(card);
@@ -1907,6 +1941,9 @@ async function activateCardInner(card) {
     offerTuck(card);
   } else if (card.name === "Whispering Mirror") {
     offerMirror();
+  } else if (card.name === "Horn of Sherwood") {
+    state.coins -= 2;
+    gain("vp", countByName("The Merry Men") + (hasCard("Robin Hood") ? 1 : 0));
   } else if (card.name === "Enchanted Candelabra") {
     const others = opponents();
     for (const o of others) o.xp = (o.xp || 0) + 1;
@@ -2598,6 +2635,10 @@ function renderGuide() {
       if ((m = o.match(/^pick (\S+)/))) {
         const card = ((G.limbo || {})[choice.source]?.cards || []).find((c) => c.id === m[1]);
         return card ? `<span class="pick-card">${CardFace.common ? CardFace.common(card) : escapeHtml(tc(card.name))}</span>` : "?";
+      }
+      if ((m = o.match(/^drinkme (\S+)/))) {
+        const card = state.tableau.find((c) => c.id === m[1]);
+        return card ? `− ${escapeHtml(tc(card.name))}` : "?";
       }
       if ((m = o.match(/^branch (\S+) (a|b)$/))) {
         const card = state.tableau.find((c) => c.id === m[1]);
