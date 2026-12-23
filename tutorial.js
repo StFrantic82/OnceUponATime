@@ -7,7 +7,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "chapter": [
    "Votre Chapitre",
-   "Cliquez sur un Chapitre pour le jouer. Le plus grand numéro choisit son lot en premier. Les icônes sur les bords montrent les tuiles qu’il peut accueillir. Pour cette première manche, essayez le Chapitre 3 : il a de la place pour tout."
+   "Cliquez sur un Chapitre pour le jouer. Le plus grand numéro choisit son lot en premier. Les flèches montrent ses places. Sous le numéro, son objectif : il rapporte une fois le Chapitre complet. Pour cette première manche, essayez le Chapitre 4 : il veut une tuile de chaque type."
   ],
   "lot": [
    "Choisissez un lot",
@@ -15,7 +15,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "place": [
    "Placez vos tuiles",
-   "Les emplacements possibles s’allument, dans n’importe lequel de vos Chapitres. Cliquez sur une autre tuile de votre lot pour changer l’ordre. Une erreur ? Cliquez sur « Recommencer mon tour »."
+   "Toutes les places libres s’allument, dans n’importe lequel de vos Chapitres. Pensez à l’objectif du Chapitre. Cliquez sur une autre tuile de votre lot pour changer l’ordre. Une erreur ? Cliquez sur « Recommencer mon tour »."
   ],
   "wait": [
    "La place d’attente",
@@ -23,15 +23,15 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "leg": [
    "Un Légendaire",
-   "Il rapporte toujours ses PV, où qu’il soit. Moins il a d’icônes, plus il vaut cher. Ses icônes aident les Objets et les Aventures du même Chapitre."
+   "Il rapporte toujours ses PV, où qu’il soit. Moins il a d’icônes et d’Objets liés, plus il vaut cher. Ses icônes aident votre Chapitre, vos Objets et vos Aventures."
   ],
   "item": [
    "Un Objet",
-   "Il rapporte des PV pour chaque tuile qui convient dans son Chapitre. « Ici » veut toujours dire : dans ce Chapitre."
+   "Il rapporte ses PV si au moins un des personnages montrés est dans votre livre, n’importe où. C’est aussi un joker pour l’objectif : dans le Chapitre 4, il remplace le type qui manque."
   ],
   "quest": [
    "Une Aventure",
-   "C’est un défi pour son Chapitre : beaucoup de PV si vous le réussissez, rien sinon. Placez-la avec les tuiles qu’elle demande."
+   "C’est un défi pour tout votre livre : beaucoup de PV si vous le réussissez, rien sinon. Vous pouvez donc la placer dans n’importe quel Chapitre."
   ],
   "back": [
    "Une tuile attend",
@@ -47,7 +47,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "final": [
    "Le décompte",
-   "On additionne les points de chaque Chapitre, puis ceux de l’Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
+   "On additionne cinq lignes : Personnages, Chapitres, Objets, Aventures et Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
   ],
   "ok": "Compris",
   "quit": "Arrêter les explications"
@@ -59,7 +59,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "chapter": [
    "Your Chapter",
-   "Click a Chapter to play it. The highest number chooses its group first. The icons on the edges show which tiles it can hold. For this first round, try Chapter 3: it has room for everything."
+   "Click a Chapter to play it. The highest number chooses its group first. The arrows show its spaces. Below the number is its objective, which scores once the Chapter is complete. For this first round, try Chapter 4: it wants one tile of each kind."
   ],
   "lot": [
    "Choose a group",
@@ -67,7 +67,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "place": [
    "Place your tiles",
-   "The possible spaces light up, in any of your Chapters. Click another tile of your group to change the order. A mistake? Click “Start my turn again”."
+   "All the free spaces light up, in any of your Chapters. Think of the Chapter’s objective. Click another tile of your group to change the order. A mistake? Click “Start my turn again”."
   ],
   "wait": [
    "The waiting space",
@@ -75,15 +75,15 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "leg": [
    "A Legendary",
-   "It always scores its VP, wherever it is. The fewer icons it has, the more it is worth. Its icons help the Items and Adventures of the same Chapter."
+   "It always scores its VP, wherever it is. The fewer icons and linked Items it has, the more it is worth. Its icons help your Chapter, Items and Adventures."
   ],
   "item": [
    "An Item",
-   "It scores VP for each matching tile in its Chapter. “Here” always means: in this Chapter."
+   "It scores its VP if at least one of the characters shown is in your book, anywhere. It is also wild for the objective: in Chapter 4, it replaces a missing kind."
   ],
   "quest": [
    "An Adventure",
-   "It is a challenge for its Chapter: many VP if you meet it, nothing otherwise. Place it with the tiles it asks for."
+   "It is a challenge for your whole book: many VP if you meet it, nothing otherwise. So you can place it in any Chapter."
   ],
   "back": [
    "A tile is waiting",
@@ -99,7 +99,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "final": [
    "The score",
-   "We add the points of each Chapter, then those of the Writer. You know how to play! Start a real game whenever you like."
+   "We add up five lines: Characters, Chapters, Items, Adventures and Writer. You know how to play! Start a real game whenever you like."
   ],
   "ok": "Got it",
   "quit": "Stop the explanations"
@@ -111,7 +111,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "chapter": [
    "Il tuo Capitolo",
-   "Clicca un Capitolo per giocarlo. Il numero più alto sceglie per primo il gruppo. Le icone sui bordi mostrano le tessere che può accogliere. Per questo primo round prova il Capitolo 3: ha spazio per tutto."
+   "Clicca un Capitolo per giocarlo. Il numero più alto sceglie per primo il gruppo. Le frecce mostrano i suoi spazi. Sotto il numero c’è il suo obiettivo, che dà punti quando il Capitolo è completo. Per questo primo round prova il Capitolo 4: vuole una tessera di ogni tipo."
   ],
   "lot": [
    "Scegli un gruppo",
@@ -119,7 +119,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "place": [
    "Piazza le tessere",
-   "Gli spazi possibili si illuminano, in qualsiasi tuo Capitolo. Clicca un’altra tessera del gruppo per cambiare l’ordine. Un errore? Clicca «Ricomincia il mio turno»."
+   "Tutti gli spazi liberi si illuminano, in qualsiasi tuo Capitolo. Pensa all’obiettivo del Capitolo. Clicca un’altra tessera del gruppo per cambiare l’ordine. Un errore? Clicca «Ricomincia il mio turno»."
   ],
   "wait": [
    "Lo spazio d’attesa",
@@ -127,15 +127,15 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "leg": [
    "Un Leggendario",
-   "Dà sempre i suoi PV, ovunque sia. Meno icone ha, più vale. Le sue icone aiutano gli Oggetti e le Avventure dello stesso Capitolo."
+   "Dà sempre i suoi PV, ovunque sia. Meno icone e Oggetti collegati ha, più vale. Le sue icone aiutano il Capitolo, gli Oggetti e le Avventure."
   ],
   "item": [
    "Un Oggetto",
-   "Dà PV per ogni tessera adatta nel suo Capitolo. «Qui» vuol dire sempre: in questo Capitolo."
+   "Dà i suoi PV se almeno uno dei personaggi mostrati è nel tuo libro, ovunque. È anche un jolly per l’obiettivo: nel Capitolo 4 sostituisce il tipo che manca."
   ],
   "quest": [
    "Un’Avventura",
-   "È una sfida per il suo Capitolo: molti PV se la superi, niente altrimenti. Piazzala con le tessere che chiede."
+   "È una sfida per tutto il libro: molti PV se la superi, niente altrimenti. Puoi quindi piazzarla in qualsiasi Capitolo."
   ],
   "back": [
    "Una tessera aspetta",
@@ -151,7 +151,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "final": [
    "Il punteggio",
-   "Si sommano i punti di ogni Capitolo, poi quelli dello Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
+   "Si sommano cinque righe: Personaggi, Capitoli, Oggetti, Avventure e Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
   ],
   "ok": "Capito",
   "quit": "Ferma le spiegazioni"
