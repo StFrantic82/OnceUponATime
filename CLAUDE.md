@@ -6,7 +6,7 @@ The owner (Matthieu) writes in French: **always answer in French**.
 
 - Repo: `StFrantic82/OnceUponATime`, cloned at `/home/claude/OnceUponATime`
 - Live site: https://stfrantic82.github.io/OnceUponATime/
-- Claude artifact: slug `4f6794dc-7dd7-45c5-bee3-28b919e22270` (latest version `1796163032-8b4e`; re-read it with get_artifact before publishing)
+- Claude artifact: slug `4f6794dc-7dd7-45c5-bee3-28b919e22270` (latest version `1798022362-bc61`; re-read it with get_artifact before publishing)
 - Google Sheets (must stay **entirely in English**):
   - V1: "Once Upon a Time - Game content", `1-T5ociuEKVqO3t9nZMQV-LYTBJ7Qmrsi1pC6fGH-Mxs` — **source of truth for V1 cards** (since 2026-11-29), imported with `tools/v1/from_sheet.py`.
   - V2: "Once Upon a Time V2 - Game content", `1I0M8sJbO7hwBeb40rQc9wplDB-KVwD55MgUSQRxak4s` (Drive folder `1B9dbphjQRivOuOpu5R_Fvwc5KFg3XXjL`)
@@ -83,7 +83,7 @@ python3 tools/v1/make_pdf.py fr en it         # V1 -> pnp/
 for f in v2/pnp/*.pdf pnp/*.pdf; do qpdf --compress-streams=y --object-streams=generate --recompress-flate "$f" /tmp/q.pdf && mv /tmp/q.pdf "$f"; done
 # Box PNGs: V1 tools/checks/bx.py LANG (-> /tmp, copy to box/), V2 tools/checks/bx2.py LANG (-> v2/box/)
 
-# Cache busting: bump ?v=N in html (root currently v=225, v2 currently v=325)
+# Cache busting: bump ?v=N in html (root currently v=225, version-pick.js v=226, v3 v=1, v2 currently v=325)
 sed -i 's/?v=325/?v=326/g' v2/*.html
 
 # Git
