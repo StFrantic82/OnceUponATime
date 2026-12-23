@@ -89,4 +89,4 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Baum niveau 3 : 3 PV par Aventure (avant : 2 PV par tag présent 4 fois, trop compliqué à compter avec la Magie). Éviter les décomptes de tags sur tout le livre.
 - Écrivains, version du 2026-12-23 au soir (remplace les valeurs ci-dessus). Pièces / XP niveau 2 / XP de plus niveau 3 : Perrault 4/1/4, Grimm 2/1/4, Andersen 0/3/4, Collodi 0/2/3, Carroll 3/2/3, Barrie 3/2/3, Baum 0/2/4, Beaumont 1/3/3. Le coût en XP varie selon l'Écrivain (moteur : XPC).
 - Aucun niveau 2 ne donne d'XP. Grimm : révéler des Communs jusqu'à 1 Gentil et 1 Méchant, les placer. Andersen : piocher 3 Légendaires, en placer 1 (les autres sous la pile). Baum : prendre 1 Aventure et la placer sur n'importe quel emplacement (moteur : tile.any). Aventures : 11 sources au plus pour 12.
-- Chapitres 2 et 3 : « ici » ajouté au texte (2 PV par tag différent ici ; tags identiques ici).
+- Chapitres 2, 3 et 7 : « ici » ajouté au texte (2 PV par tag différent ici ; tags identiques ici).

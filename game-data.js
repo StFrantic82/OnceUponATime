@@ -106,7 +106,7 @@
   chapter(4, T("The Hero Awakens", "Le réveil du héros", "Il risveglio dell’eroe"), { top: "L", left: "C", right: "*" }, "full", T("Unlock 1 Legendary here and gain 4 VP", "Débloquez 1 Légendaire ici et gagnez 4 VP", "Sblocca 1 Leggendario qui e ottieni 4 VP"));
   chapter(5, T("The Call to Adventure", "L’appel de l’aventure", "La chiamata all’avventura"), { top: "A", left: "P", right: "P", bottom: "*" }, "play", T("1 Adventure", "1 Aventure", "1 Avventura"));
   chapter(6, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { top: "*", left: "G", right: "B" }, "full", T("2 XP and 3 VP", "2 XP et 3 VP", "2 XP e 3 VP"));
-  chapter(7, T("Market Day", "Jour de marché", "Giorno di mercato"), { top: "C", left: "O", right: "O" }, "end", T("2 VP per Item", "2 VP par Objet", "2 VP per Oggetto"));
+  chapter(7, T("Market Day", "Jour de marché", "Giorno di mercato"), { top: "C", left: "O", right: "O" }, "end", T("2 VP per Item here", "2 VP par Objet ici", "2 VP per Oggetto qui"));
   chapter(8, T("On the Road", "En chemin", "In cammino"), { top: "A", bottom: "*" }, "play", T("1 Adventure", "1 Aventure", "1 Avventura"));
   chapter(9, T("The Moral of the Story", "La morale de l’histoire", "La morale della favola"), { top: "C" }, "play", T("2 XP", "2 XP", "2 XP"));
   chapter(10, T("Once Upon a Time", "Il était une fois", "C’era una volta"), { top: "*", bottom: "*" }, "", "");
