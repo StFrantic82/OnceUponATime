@@ -13,6 +13,7 @@
   const kindIcon = (word, color, inner) => `<svg class="quest-ico" viewBox="0 0 34 34" role="img" aria-label="${word}"><title>${word}</title><rect x="1" y="1" width="32" height="32" rx="8" fill="${color}" stroke="#5a3a1c" stroke-width="1.6"/><rect x="2.8" y="2.8" width="28.4" height="28.4" rx="6.4" fill="none" stroke="#fff3d0" stroke-width="1.8"/><g transform="translate(4 4) scale(.8125)" fill="#fff8e6">${inner}</g></svg>`;
   const COMMON_ICON = (w) => kindIcon(w, "#66727a", '<circle cx="16" cy="11" r="5.2"/><path d="M6.5 26q0-8.5 9.5-8.5t9.5 8.5z"/>');
   const LEGEND_ICON = (w) => kindIcon(w, "#c98a12", '<circle cx="16" cy="14" r="5.2"/><path d="M6.5 29q0-8.5 9.5-8.5t9.5 8.5z"/><path d="M9.5 10.5L8 3.2l4.4 3 3.6-4.7 3.6 4.7 4.4-3-1.5 7.3z"/>');
+  const ITEM_ICON = (w) => kindIcon(w, "#b4552d", '<path d="M5 13q0-6 6-6h10q6 0 6 6v2H5z"/><path d="M5 17h22v8H5z"/><rect x="14" y="13.5" width="4" height="6" rx="1" fill="#5a3010"/>');
   window.QUEST_ICON = QUEST_ICON;
   window.TAG_ICON = TAG_ICON;
   // Free upgrade: the dashed XP space with its star, ticked.
@@ -41,8 +42,8 @@
 
   function tagTokens(text) {
     return dropCardWord(text)
-      // Common / Legendary: the picture of the slot replaces the word, "a Legendary" becomes "1 [icon]".
-      .replace(/(?:\b(an?|un|una|uno) )?( ?)\b(Commons?|Communs?|Comun[ei]|Legendar(?:y|ies)|Légendaires?|Leggendari[o]?)\b([.,;:!?)]?)/g, (_, a, sp, w, p) => `${a ? "1" : ""}<span class="nb">${a || sp ? "\u00a0" : ""}${/^C/.test(w) ? COMMON_ICON(w) : LEGEND_ICON(w)}${p}</span>`)
+      // Common / Legendary / Item: the picture of the slot replaces the word, "a Legendary" becomes "1 [icon]".
+      .replace(/(?:\b(an?|un|una|uno) )?( ?)\b(Commons?|Communs?|Comun[ei]|Legendar(?:y|ies)|Légendaires?|Leggendari[o]?|Items?|Objets?|Oggett[oi])\b([.,;:!?)]?)/g, (_, a, sp, w, p) => `${a ? "1" : ""}<span class="nb">${a || sp ? "\u00a0" : ""}${(/^C/.test(w) ? COMMON_ICON : /^L/.test(w) ? LEGEND_ICON : ITEM_ICON)(w)}${p}</span>`)
       // Caps ("max 14 VP") go on their own line, in brackets (drawn at the end of formatGameText).
       .replace(/[,.;]?\s*\b(max(?:imum)?|massimo)\s+(\d+)(\s*(?:VP|PV|XP|coins?))?\s*\.?/gi, (_, word, n, unit) => `.\u0002(${word.toLowerCase()} ${n}${unit || ""})\u0003 `)
       // Good / Bad / Neutral in the text: the round icon of the card corner replaces the word.
