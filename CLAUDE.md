@@ -3,7 +3,7 @@
 Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes in French: **always answer in French**. French history of the project: `RECAP.md`.
 
 - Repo: `StFrantic82/OnceUponATime`, cloned at `/home/claude/OnceUponATime`. Live site: https://stfrantic82.github.io/OnceUponATime/
-- Claude artifact: slug `4f6794dc-7dd7-45c5-bee3-28b919e22270` (latest version `1798022972-ff0e`; re-read it with get_artifact before publishing). Served paths mirror the repo.
+- Claude artifact: slug `4f6794dc-7dd7-45c5-bee3-28b919e22270` (latest version `1798028240-9c66`; re-read it with get_artifact before publishing). Served paths mirror the repo.
 - **V1 and V2 were removed from the app on 2026-12-23** (Matthieu's request). Everything (engines, bots, online play, rules, Print & Play, Sheet imports, their CLAUDE.md) is kept on the branch **`archive-v1-v2`**: `git show archive-v1-v2:v2/app.js`, or `git worktree add /tmp/old archive-v1-v2`. Their Google Sheets still exist (ids in RECAP.md).
 
 ## Standing instructions
