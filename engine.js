@@ -1,7 +1,7 @@
 // Once Upon a Time — rules and bots (December 2026, after Simone's feedback): no coins, no XP, no immediate effect.
 // A Chapter is a number, 2 to 4 free spaces, and an objective of its own: a number of icons or tiles around it ("4 Good"). Each type of tile has its own logic, with as little information as possible:
 //   Common               two elements: a tag and a side for most; the single ones swap one for a second tag, a second side or 1 VP (COMVP less 1 per icon). No two names are alike
-//   Legendary            0 to 3 tags and 0 to 2 sides (Good, Bad, or one of each); 7 VP, less 1 per icon (legVP)
+//   Legendary            0 to 3 tags and 0 to 2 sides (Good, Bad, or one of each); 5 VP, less 1 per icon (legVP): nothing for those with 5 icons, so nothing to count
 //   Item                 the objective of its Chapter needs one less; and one small thing: a tag, a side or 1 VP (Matthieu: a family game, no text to read)
 //   Adventure            no tag: a challenge for the whole book, many VP or nothing: a bet
 // So: only the objective of a Chapter looks at the tiles around it; Adventures and the Writer look at the whole book.
@@ -20,7 +20,7 @@ const COMVP=2;
 const icons=c=>c.g.length+c.s.length;// 0 to 3 tags, 0 to 2 sides; "GB" = both, an ambivalent character
 // ---- Items: [copies, name, tag, side, VP]: each has a single one of these three. 16 different Items, two by two alike (Matthieu)
 const ITEMS=[[1,"Pantoufle","C","",0],[1,"Rose","C","",0],[1,"Epee","F","",0],[1,"Bottes","F","",0],[1,"Tapis","R","",0],[1,"Navire","R","",0],[1,"Livre","I","",0],[1,"Horloge","I","",0],[1,"Lampe","M","",0],[1,"Miroir","M","",0],[1,"Souliers","","G",0],[1,"Carrosse","","G",0],[1,"Pomme","","B",0],[1,"Contrat","","B",0],[1,"Couronne","","",1],[1,"Rouet","","",1]];
-const LEG=7,legVP=c=>LEG-icons(c),itemVP=c=>c.g||c.s?0:1;
+const LEG=5,legVP=c=>LEG-icons(c),itemVP=c=>c.g||c.s?0:1;
 // ---- Adventures: a goal for the whole book (the tiles still waiting do not count): [name, condition, VP]
 // g: that many of a tag, two steps (the rarer the tag, the more VP: Cunning 28 in the bag, Charm 21, Strength 18, Intelligence 14, Magic 13); t, s: that many of a kind, of a side;
 // each: that many of each kind; more: more Bad than Good; even: as many Good as Bad (at least 1); goals: that many successful Chapters

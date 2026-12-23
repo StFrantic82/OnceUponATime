@@ -61,7 +61,7 @@ window.PZ = (function () {
     return `<span class="pzt pzt-${c.t} ${c.s ? "" : "nos"} ${two ? "two-s" : ""} ${c.s === "GB" ? "mix" : ""}">${many ? html.replace('<div class="fc-art">', `<div class="fc-art"><span class="pz-tags">${tagRow(c.g)}</span>`) : html}</span>`;
   }
   // small tile in a book: the tags, the side, and the points or the name
-  const mini = (c) => `<span class="mini mi-${c.t}">${CardArt.art(OUATNAMES[c.n])}<span class="mi-tags">${tagRow(c.g)}</span>${c.s ? `<span class="mi-side">${[...c.s].map((s) => ico(s === "G" ? "Good" : "Bad")).join("")}</span>` : ""}${c.t === "C" ? `<span class="mi-name">${esc(name(c.n))}</span>` : ""}${rule(c) ? `<span class="ru">${rule(c)}</span>` : ""}</span>`;
+  const mini = (c) => `<span class="mini mi-${c.t}${c.g.length > 2 ? " mi-3" : ""}">${CardArt.art(OUATNAMES[c.n])}<span class="mi-tags">${tagRow(c.g)}</span>${c.s ? `<span class="mi-side">${[...c.s].map((s) => ico(s === "G" ? "Good" : "Bad")).join("")}</span>` : ""}${c.t === "C" ? `<span class="mi-name">${esc(name(c.n))}</span>` : ""}${rule(c) ? `<span class="ru">${rule(c)}</span>` : ""}</span>`;
   // how many of each tag are in the bag, the most frequent first
   const tagCount = () => { const n = {}; list().forEach((c) => [...c.g].forEach((t) => { n[t] = (n[t] || 0) + c.k; })); return Object.entries(n).sort((a, b) => b[1] - a[1]); };
   const tagKey = () => `<div class="pz-freq">${tagCount().map(([t, n]) => `<span>${skillIcon(WORD[t])}<b>${esc(L().tags[t])}</b> ×${n}</span>`).join("")}</div>`;
