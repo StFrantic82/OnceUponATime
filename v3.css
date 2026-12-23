@@ -77,7 +77,6 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-body .fc-quest .fc-theme, .v3-body .fc-quest .fc-qnum { display: none; }
 .v3-body .fc-quest .fc-text { order: 3; flex: 0 0 auto; font-size: 13px; padding: 6px 8px; }
 .v3-body .writer-card { width: 285px; max-width: 100%; color: var(--ink); }
-.v3-pslots { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px; background: #ead7ae; border-top: 1px solid #c9b07c; font: 700 15px/1 "Alegreya", serif; }
 /* Sleeping effects stay easy to read */
 .v3-body .fc-legendary .fc-up:not(.on) { opacity: 1; filter: none; }
 .v3-body .fc-legendary .fc-up:not(.on) > * { opacity: .88; }

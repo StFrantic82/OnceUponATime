@@ -76,7 +76,7 @@ const V3 = (function () {
       ${bonus(c)}${c.when && c.number !== 2 ? `<span class="v3-when">${whenIcon[c.when]()}${c.when === "full" ? `<em>${esc(l("full"))}</em>` : ""}</span>` : ""}${effect(c)}</div>
     </div></article>`;
   }
-  const preface = (w, o) => CardFace.writer(w, { ...(typeof o === "object" ? o : {}), cls: "v3-preface", extra: `<div class="v3-pslots"><span>${esc(l("preface"))}</span>${slotIcon(w.slots.left)}${slotIcon(w.slots.right)}</div>` });
+  const preface = (w, o) => CardFace.writer(w, { ...(typeof o === "object" ? o : {}), cls: "v3-preface" });
   const legendary = (c, up, xp = 0) => badge(CardFace.legendary({ ...c, upgraded: Boolean(up), xpOn: xp }, { cost: c.cost, cls: c.base ? "" : "v3-asleep" }), "L", c);
   const common = (c) => badge(CardFace.common(c), "C", c), item = (c, o) => badge(CardFace.item(c, o), "O", c), quest = (c) => badge(CardFace.quest(c), "A", c);
   const uniq = (list) => list.filter((c, i) => list.findIndex((x) => x.name === c.name) === i);

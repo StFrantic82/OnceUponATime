@@ -3,7 +3,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",
-   "Vous écrivez un livre de contes. Pendant 6 manches, vous jouez des Chapitres et vous placez des tuiles autour. À la fin, chaque Chapitre rapporte des PV selon ce qui l’entoure. Commençons : cliquez sur la Préface de votre choix. Elle donne vos pièces de départ, 2 emplacements et un pouvoir qui grandit avec l’XP."
+   "Vous écrivez un livre de contes. Pendant 6 manches, vous jouez des Chapitres et vous placez des tuiles autour. À la fin, chaque Chapitre rapporte des PV selon ce qui l’entoure. Commençons : cliquez sur la Préface de votre choix. Elle donne vos pièces de départ et un pouvoir qui grandit avec l’XP."
   ],
   "chapter": [
    "Votre Chapitre",
@@ -15,7 +15,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "place": [
    "Placez vos tuiles",
-   "Les emplacements possibles s’allument. Vous pouvez placer dans n’importe quel Chapitre, ou sur votre Préface. Regardez les tags en haut des tuiles : beaucoup d’effets les comptent. Magie est un joker. Une erreur ? Cliquez sur « Annuler »."
+   "Les emplacements possibles s’allument. Vous pouvez placer dans n’importe quel Chapitre. Regardez les tags en haut des tuiles : beaucoup d’effets les comptent. Magie est un joker. Une erreur ? Cliquez sur « Annuler »."
   ],
   "quest": [
    "Une Aventure",
@@ -55,7 +55,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
  "en": {
   "welcome": [
    "Welcome!",
-   "You are writing a book of tales. For 6 rounds, you play Chapters and place tiles around them. At the end, each Chapter scores VP for what surrounds it. Let’s start: click the Preface you like. It gives your starting coins, 2 slots and a power that grows with XP."
+   "You are writing a book of tales. For 6 rounds, you play Chapters and place tiles around them. At the end, each Chapter scores VP for what surrounds it. Let’s start: click the Preface you like. It gives your starting coins and a power that grows with XP."
   ],
   "chapter": [
    "Your Chapter",
@@ -67,7 +67,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "place": [
    "Place your tiles",
-   "The possible slots light up. You may place in any Chapter, or on your Preface. Look at the tags at the top of the tiles: many effects count them. Magic is wild. A mistake? Click “Undo”."
+   "The possible slots light up. You may place in any Chapter. Look at the tags at the top of the tiles: many effects count them. Magic is wild. A mistake? Click “Undo”."
   ],
   "quest": [
    "An Adventure",
@@ -107,7 +107,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
  "it": {
   "welcome": [
    "Benvenuto!",
-   "Stai scrivendo un libro di fiabe. Per 6 round giochi Capitoli e piazzi tessere attorno a loro. Alla fine ogni Capitolo dà PV in base a ciò che lo circonda. Cominciamo: clicca la Prefazione che preferisci. Dà le monete iniziali, 2 spazi e un potere che cresce con gli XP."
+   "Stai scrivendo un libro di fiabe. Per 6 round giochi Capitoli e piazzi tessere attorno a loro. Alla fine ogni Capitolo dà PV in base a ciò che lo circonda. Cominciamo: clicca la Prefazione che preferisci. Dà le monete iniziali e un potere che cresce con gli XP."
   ],
   "chapter": [
    "Il tuo Capitolo",
@@ -119,7 +119,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "place": [
    "Piazza le tessere",
-   "Gli spazi possibili si illuminano. Puoi piazzare in qualsiasi Capitolo o sulla Prefazione. Guarda i tag in alto sulle tessere: molti effetti li contano. Magia è un jolly. Un errore? Clicca «Annulla»."
+   "Gli spazi possibili si illuminano. Puoi piazzare in qualsiasi Capitolo. Guarda i tag in alto sulle tessere: molti effetti li contano. Magia è un jolly. Un errore? Clicca «Annulla»."
   ],
   "quest": [
    "Un’Avventura",

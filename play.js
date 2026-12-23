@@ -35,12 +35,12 @@
   const data = (c) => deckOf[c.t].find((d) => d.name === NAME[c.n]);
   const label = (c) => tc(NAME[c.n]);
   const writer = (n) => D.writers.find((w) => w.name === NAME[n]);
-  const slotsOf = (v, p) => Object.entries(v ? D.actions[v - 1].slots : writer(p.pre).slots);
+  const slotsOf = (v) => (v ? Object.entries(D.actions[v - 1].slots) : []);
   const BOTS = ["", "Léa", "Hugo", "Nina"], COLORS = ["#a8323a", "#2f6aa8", "#3f7a32", "#8a5aa0"];
   const who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]);
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms * SPEED));
   const SPEED = window.OUATFAST || new URLSearchParams(location.search).has("fast") ? 0 : 1;
-  const SAVE = "ouat-v3-game";
+  const SAVE = "ouat-v3-game-2";
   class Undo extends Error {}
 
   let E = null, g = null, ask = null, view = 0, log = [], busy = "", over = null, run = 0;
@@ -132,7 +132,7 @@
   const H = {
     async move(t) { if (!(await doMove(t.opt || {})) && !moves(t.opt || {}).length && !(t.opt || {}).only) await note(T("nothing", { w: T("move") })); },
     async free(t) {
-      const list = tiles((c) => c.t === "L" && !c.up && c !== t.not);
+      const list = tiles((c) => c.t === "L" && !c.up && (!t.only || t.only.includes(c)));
       if (!list.length) return note(T("nothing", { w: T("free") }));
       const o = await pick({ prompt: T("free"), opts: optsOf(list) }); E.awaken(me(), o.c, x);
     },
@@ -399,7 +399,7 @@
       const l = E.lvl(p), w = writer(p.pre), done = l === 1 ? p.pxp : p.pxp - E.C2, need = l === 1 ? E.C2 : E.C3 - E.C2, k = p.id !== ME ? "" : "pre";
       mid = `<button type="button" class="b-ch b-pre ${cls(k)}"${live(k)} style="--c:${COLORS[p.id]}" ${preview(V3.preface(w, { level: l, xpPlaced: l === 3 ? 0 : done }))} aria-label="${esc(tc(w.name))}">${CardFace.writerPortrait(w.name)}<em>${esc(tc(w.name).split(" ").pop())}</em><small>${T("level", { n: l })}</small>${l < 3 ? `<span class="mi-xp">${Array.from({ length: need }, (_, q) => `<i class="${q < done ? "on" : ""}"></i>`).join("")}</span>` : ""}</button>`;
     }
-    return `<div class="block">${cells}<div class="b-mid">${mid}${h.done ? `<span class="b-done" title="${esc(V3.label("full"))}">✓</span>` : ""}${sc ? `<span class="b-vp">${sc}${ICO("vp")}</span>` : ""}</div></div>`;
+    return `<div class="block ${h.v ? "" : "solo"}">${cells}<div class="b-mid">${mid}${h.done ? `<span class="b-done" title="${esc(V3.label("full"))}">✓</span>` : ""}${sc ? `<span class="b-vp">${sc}${ICO("vp")}</span>` : ""}</div></div>`;
   }
   // What a book holds: tags, sides and kinds of tiles
   const COUNTS = [["Charm", "C"], ["Strength", "F"], ["Dexterity", "R"], ["Intelligence", "I"], ["Sorcery", "M"]];

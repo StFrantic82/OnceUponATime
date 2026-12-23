@@ -97,3 +97,4 @@
 @media (max-width: 600px) { .chip { width: 100%; } }
 .holds { max-width: 272px; margin-top: 1px; } .chip .holds, .chip .holds > span { font-size: 14px; } .chips .chip { align-content: center; } @media (max-width: 600px) { .holds { max-width: none; } }
 .chip .holds { gap: 4px 13px; } .chip .holds > span { gap: 7px; } @media (min-width: 601px) { .chip { width: 302px; } .holds { max-width: none; } }
+.block.solo { display: block; align-self: center; }
