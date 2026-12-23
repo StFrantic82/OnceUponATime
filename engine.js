@@ -66,7 +66,7 @@ const PV={Belle:.35,ReineCoeur:.45,Cheshire:.3,Sirene:.45,Chapelier:.45*(N-1)};
 function E(p,rl){let s=p.vp+coinV(p.coins,rl)+p.xp*(rl>0?.95:.5);for(const c of p.ch)s+=chEst(c,rl);
   const b=book(p),l=lvl(p);if(l==3)s+=b+rl*.7;else if(rl>=0){const bb=(b+rl*.7);s+=bb*(.15+.75*p.pxp/C3)*(rl>0?1:0)+(l>1?0:.7*p.pxp)}
   let up=0;for(const c of all(p)){if(c.t=='L'){if(c.up)up++;const w=c.up?1:(.25+.55*c.xp/c.cost)*(rl>0?1:0);if(PV[c.n])s+=PV[c.n]*rl*w*(c.up?1:.8);
-      else if(!c.up){const iv={Alice:3.5,Chaperon:2.8,LapinBlanc:3,SorciereMers:B.mers*Math.max(0,all(p).filter(k=>k.t=='L'&&!k.up).length-1)+.3*rl,BelleBois:1,PeterPan:2.6,Genie:2.4,Loup:3.6,Chasseur:4.2,Crochet:1.5,Cendrillon:4,Robin:Math.min(3,p.coins+1)*1.4}[c.n];if(iv)s+=iv*w}}
+      else if(!c.up){const iv={Alice:3.5,Chaperon:2.8,LapinBlanc:3,SorciereMers:B.mers*Math.max(0,all(p).filter(k=>k.t=='L'&&!k.up).length-1)+.3*rl,BelleBois:1,PeterPan:1.2+.2*rl,Genie:2.4,Loup:3.6,Chasseur:4.2,Crochet:1.5,Cendrillon:4,Robin:Math.min(3,p.coins+1)*1.4}[c.n];if(iv)s+=iv*w}}
     else if(c.n=='Nain'&&!B.dwarf)s+=.55*.35*rl;else if(c.n=='Fee')s+=.45*rl;else if(c.n=='Rose')s+=.55*rl;else if(c.n=='Horloge')s+=.6*rl}
   if(has(p,'ChatBotte'))s+=p.coins*(rl?.5:1);if(has(p,'BonneFee'))s+=2*up+.4*rl;if(has(p,'SorciereMers'))s+=B.mers*all(p).filter(c=>c.t=='L'&&!c.up).length+.4*rl;if(has(p,'Contrat'))s-=B.pacte;if(has(p,'Tracassin'))s+=.75*rl;if(has(p,'Souliers'))s+=p.ch.filter((c,i)=>i&&c.sl.every(s=>s.c)).length+.6*rl;if(has(p,'Navire'))s+=B.navire*all(p).filter(c=>c.t=='O').length+.4*rl;return s}
 const cpCard=c=>c.t=='L'?{...c}:c;
@@ -90,7 +90,7 @@ function put(p,c,a,x){const s=p.ch[a[0]].sl[a[1]];if(s.c)discard(p,s,x);s.c=c;no
   if(c.t=='L'){const f=cnt(p,'Fee');if(f)gain(p,'xp',f,x);if(p.pre=='Andersen'&&!p.fl){p.fl=1;gain(p,'xp',1,x)}}
   const o=x.sim?[]:opp(p,x);
   switch(c.n){case'Souris':gain(p,'xp',1,x);break;case'GarconPerdu':gain(p,'coins',B.boys,x);break;case'SorciereG':case'SorciereB':case'SorciereS':case'SorciereE':addP(p,B.witch,x);break;
-   case'Soldat':if(x.sim)p.vp+=.5;else move(p,x);break;
+   case'Soldat':if(x.sim)p.vp+=.3;else if(p.deck.length&&!later(x,{k:'soldier',n:1})){p.hand.push(p.deck.pop());p.deck.unshift(p.hand.splice(R()*p.hand.length|0,1)[0])}break;
    case'Pirate':if(x.sim)p.coins+=x.steal;else for(const q of o)if(q.coins){q.coins--;gain(p,'coins',1,x)}break;
    case'Couronne':if(!later(x,{k:'Couronne',c})){const n=Math.min(B.crown,p.coins);p.coins-=n;p.vp+=B.crownV*n;if(x.real){st('couronne');st('couronne_pieces',n)}}break;case'Contrat':gain(p,'xp',B.pactXP,x);break;
    case'Tapis':takeCommon(p,3,x);break;
@@ -104,7 +104,7 @@ function lv2(p,x){if(x.real)st('pref2');switch(p.pre){case'Perrault':buy(p,x,2);
   case'Carroll':if(x.sim)p.vp+=.6;else if(!later(x,{k:'soldier',n:2})){let n=0;while(n<2&&p.deck.length){p.hand.push(p.deck.pop());n++}while(n--)p.deck.unshift(p.hand.splice(R()*p.hand.length|0,1)[0])}break;case'Barrie':takeCommon(p,3,x);break;case'Baum':gain(p,'xp',kinds(all(p)),x);break;case'Beaumont':freeUp(p,x)}}
 function freeUp(p,x,not){if(later(x,{k:'free',not}))return;let b=null,bs=-1;for(const c of all(p))if(c.t=='L'&&!c.up&&c!==not){const v=c.cost-c.xp;if(v>bs){bs=v;b=c}}if(b)awaken(p,b,x)}
 function awaken(p,c,x){c.up=1;c.xp=c.cost;if(x.real){st('eveil');st('eveil_'+c.n)}if(has(p,'Rose'))p.vp+=2;if(p.pre=='Beaumont')gain(p,'coins',1,x);note(x,'wake',c);if(['Genie','Loup','Chasseur','Crochet','Robin','Chaperon','LapinBlanc'].includes(c.n)&&later(x,{k:c.n,c}))return;
-  switch(c.n){case'Alice':gain(p,'xp',1,x);quest(p,x);break;case'PeterPan':takeCommon(p,3,x);break;
+  switch(c.n){case'Alice':gain(p,'xp',1,x);quest(p,x);break;case'PeterPan':move(p,x);move(p,x);break;
    case'Chaperon':{const h=p.ch.find(h=>h.sl.some(s=>s.c===c)),b=h.sl.some(s=>s.c&&s.c.s=='B');gain(p,'xp',2,x);if(b)gain(p,'coins',2,x);break}
    case'LapinBlanc':{const V=h=>({3:3,8:3,6:6,1:B.all,4:2+(h.sl.some(s=>s.c&&s.c.t=='L'&&!s.c.up)?3:0),9:3})[h.v];const l=agains(p).sort((a,b)=>V(b)-V(a));if(l.length)again(p,l[0],x);break}
    case'BelleBois':for(const k of all(p))if(k.t=='L'&&!k.up&&all(p).includes(k)){awaken(p,k,x);p.vp+=B.belle}break;case'Genie':{p.vp+=1;gain(p,'xp',2,x);break}

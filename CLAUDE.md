@@ -67,7 +67,7 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Chapitres 3 et 6 (2026-12-23) : plus de pièces, il en restait trop en fin de partie (3,6 à 4,7 par joueur, 2,9 à 3,8 maintenant). Ch. 3 = éclair Aventure + 2 PV par Aventure (`t3`), Ch. 6 = 3 PV par Objet (`six`). Aucun Chapitre ne donne de pièces.
 - **Les 10 Chapitres (refonte Matthieu, 2026-12-23)**, à garder très contrastés (types d'emplacements, jokers, nombre, score, bonus) : 1 `****` complété 6 PV ; 2 `LCCO` 2 PV par tag différent ; 3 `A***` éclair Aventure ; 4 `L**` complété débloque 1 Légendaire + 4 PV ; 5 `PPPO` tags identiques 1/3/6/10 ; 6 `*GB` complété 3 XP + 3 PV ; 7 `COO` 3 PV par Objet ; 8 `A**` éclair Aventure ; 9 `C` éclair 3 XP ; 10 `**` rien. Toute description plus ancienne des Chapitres ci-dessus est périmée.
 - Aventures : seulement 2 Chapitres en donnent (`ADV`), sans autre bonus. 2 x 4 joueurs + Alice, Carrosse et Lapin blanc = 11 pour 12 Aventures. Ne pas ajouter de source.
-- Tous les Chapitres doivent être utiles au tour 1. « Déplacer / échanger » n'est plus sur un Chapitre : Soldats de cartes (1 fois), Bottes (2 fois), Cheshire, Préfaces Collodi et Carroll.
+- Tous les Chapitres doivent être utiles au tour 1. « Déplacer / échanger » n'est plus sur un Chapitre : Peter Pan (2 fois, une fois débloqué), Bottes (2 fois), Cheshire, Préfaces Collodi et Carroll.
 - Reine de cœur débloquée : la main et le numéro joué affichent +1, en doré (`played[].q`).
 - Tutoriel : graine 819, Chapitre 3 conseillé.
 - « Préface » s'appelle « Écrivain » partout (Writer / Scrittore) depuis le 2026-12-23 ; les noms internes du code (`preface`, `pre`, `PRE`) restent. Clé de sauvegarde `ouat-v3-game-3`.
@@ -77,3 +77,5 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Emplacements : toujours un en haut (Matthieu). 1 = haut ; 2 = haut et bas ; 3 = haut, gauche, droite ; 4 = tous.
 - Accueil : tient sur un écran d'ordinateur sans défiler (environ 600 px), 2 joueurs par défaut, bouton à droite du nombre de joueurs.
 - Table de jeu sur ordinateur (Matthieu, 2026-12-23) : colonne en haut à gauche (`#side` : consigne, Chapitres en étiquettes `strip()`, récap des joueurs), plus de bandeau en bas ; `fit()` règle la taille des lots et des Objets/Aventures pour tenir sur une ligne. Sous 1000 px de large : bandeau en bas.
+- Soldats de cartes : piochent 1 Chapitre et en défaussent 1 sous la pioche (Matthieu y tient). Déplacer / échanger = Peter Pan et Bottes.
+- Offres d'Objets et d'Aventures = nombre de joueurs + 1 chacune, complétées en fin de manche.

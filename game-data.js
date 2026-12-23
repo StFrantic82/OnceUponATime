@@ -14,7 +14,7 @@
   common(4, "The Lost Boys", "Good", "Dexterity 1", T("Instant: gain 2 coins.", "Instant: gagnez 2 coins.", "Instant: ottieni 2 coins."));
   common(6, "Dwarf", "Good", "Strength 1", T("Ongoing: whenever you complete a Chapter, gain 1 coin.", "Ongoing: quand vous complétez un Chapitre, gagnez 1 coin.", "Ongoing: quando completi un Capitolo, ottieni 1 coin."));
   common(3, "The Fairies", "Good", "Sorcery 1", T("Ongoing: whenever you take a Legendary, gain 1 XP.", "Ongoing: quand vous prenez un Légendaire, gagnez 1 XP.", "Ongoing: quando prendi un Leggendario, ottieni 1 XP."));
-  common(4, "Playing Card Soldier", "Bad", "Intelligence 1", T("Instant: move or swap 1 time.", "Instant: déplacez ou échangez 1 fois.", "Instant: sposta o scambia 1 volta."));
+  common(4, "Playing Card Soldier", "Bad", "Intelligence 1", T("Instant: draw 1 Chapter, discard 1 under your deck.", "Instant: piochez 1 Chapitre, défaussez-en 1 sous votre pioche.", "Instant: pesca 1 Capitolo, scartane 1 sotto il mazzo."));
   common(4, "Pirate", "Bad", "Dexterity 1", T("Instant: steal 1 coin per opponent.", "Instant: volez 1 coin par adversaire.", "Instant: ruba 1 coin a ogni avversario."));
   const witch = T("Instant: place 1 XP on your Writer.", "Instant: placez 1 XP sur votre Écrivain.", "Instant: metti 1 XP sul tuo Scrittore.");
   common(1, "Good Witch of the North", "Good", "Sorcery 1", witch);
@@ -34,7 +34,7 @@
   legend("Belle", "Good", "Intelligence 1", 1, T("Ongoing: your Items cost 1 coin less.", "Ongoing: vos Objets coûtent 1 coin de moins.", "Ongoing: i tuoi Oggetti costano 1 coin in meno."));
   legend("Queen of Hearts", "Bad", "Strength 1", 1, T("Ongoing: your Chapters count as +1 for turn order and you win ties.", "Ongoing: vos Chapitres comptent +1 pour l’ordre du tour et vous gagnez les égalités.", "Ongoing: i tuoi Capitoli valgono +1 per l’ordine di turno e vinci i pareggi."));
   legend("Cheshire Cat", "Bad", "Dexterity 1, Intelligence 1", 1, T("Ongoing: at the start of your turn, you may move this tile to another Chapter.", "Ongoing: au début de votre tour, vous pouvez déplacer cette tuile vers un autre Chapitre.", "Ongoing: all’inizio del tuo turno puoi spostare questa tessera in un altro Capitolo."));
-  legend("Peter Pan", "Good", "Dexterity 1", 1, T("Instant: draw 3 Commons, place 1.", "Instant: piochez 3 Communs, placez‑en 1.", "Instant: pesca 3 Comuni, piazzane 1."));
+  legend("Peter Pan", "Good", "Dexterity 1", 1, T("Instant: move or swap 2 times.", "Instant: déplacez ou échangez 2 fois.", "Instant: sposta o scambia 2 volte."));
   legend("Little Mermaid", "Good", "Charm 1", 1, T("Ongoing: whenever you take an Adventure, gain 1 coin and 1 XP.", "Ongoing: quand vous prenez une Aventure, gagnez 1 coin et 1 XP.", "Ongoing: quando prendi un’Avventura, ottieni 1 coin e 1 XP."));
   legend("Mad Hatter", "Good", "Intelligence 1", 1, T("Ongoing: whenever you play the lowest Chapter of the round, gain 1 VP per opponent.", "Ongoing: quand vous jouez le plus petit Chapitre de la manche, gagnez 1 VP par adversaire.", "Ongoing: quando giochi il Capitolo più basso del round, ottieni 1 VP per avversario."));
   legend("Alice", "Good", "Intelligence 1", 1, T("Instant: gain 1 XP and take 1 Adventure.", "Instant: gagnez 1 XP et prenez 1 Aventure.", "Instant: ottieni 1 XP e prendi 1 Avventura."));
