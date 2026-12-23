@@ -1,4 +1,4 @@
-/* Once Upon a Time V3 — game table. Tiles come from v3.css (200 px faces, scaled with zoom). */
+/* Once Upon a Time V3 — game table. Tiles come from v3.css (209 px faces, scaled with zoom). */
 .play-body { padding-bottom: 230px; }
 .play-body h2 { margin: 0 0 8px; padding: 0; border: 0; background: none; font: 800 19px/1.1 "Alegreya", serif; color: #ffe7a8; } .play-body h2::after { display: none; }
 .play-body button { font: inherit; }

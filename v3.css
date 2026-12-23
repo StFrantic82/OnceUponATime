@@ -64,8 +64,8 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-tiers.gain { background: #8a2b1e; color: #fff; } .v3-tiers.gain .game-icon { position: absolute; right: -21px; top: 0; margin: 0; }
 
 .v3-asleep .fc-base { display: none; }
-/* Tiles: 44 mm squares (200 px here) for everything that goes around a Chapter */
-.v3-body .fcard { width: 200px; height: 200px; min-height: 0; border-radius: 10px; border-width: 5px; flex-direction: column; }
+/* Tiles: 46 mm squares (209 px here: 0.22 mm per px) for everything that goes around a Chapter */
+.v3-body .fcard { width: 209px; height: 209px; min-height: 0; border-radius: 10px; border-width: 5px; flex-direction: column; }
 .v3-body .fcard .fc-art { flex: 1 1 0; width: auto; height: auto; min-height: 0; aspect-ratio: auto; border-right: 0; }
 .v3-body .fc-text:empty { display: none; }
 .v3-body .fc-legendary .fc-side { font-size: 12px; line-height: 1.18; padding: 4px 6px; margin: 0 4px 3px; }
@@ -73,7 +73,7 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 /* 8 mm once printed (Legendaries: 0.22 mm per px, Prefaces: 0.2456) */
 .v3-body .fc-legendary .card-art-svg > g:last-child { transform: translate(14px, 0px) scale(.86); }
 .v3-body .fc-legendary .xp-boxes { transform: translateY(-11px); } .v3-body .fc-legendary .xp-box { width: 36.4px; height: 36.4px; border-radius: 7px; } .v3-body .fc-legendary .xp-box .game-icon { width: 24px; height: 24px; } .v3-body .v3-preface .xp-box { width: 32.6px; height: 32.6px; } .v3-body .v3-preface .xp-box .game-icon { width: 21px; height: 21px; }
-.v3-body .fc-common .fc-text { flex: 0 0 auto; font-size: 13px; padding: 5px 7px; } .v3-body .fc-common .fc-name { font-size: 14px !important; }
+.v3-body .fc-common .fc-text { flex: 0 0 auto; font-size: 13px; padding: 7px 7px; } .v3-body .fc-common .fc-name { font-size: 14px !important; }
 .v3-body .fc-item .fc-text { flex: 0 0 auto; }
 .v3-body .fc-quest .fc-art { order: 2; } .v3-body .fc-quest .fc-qbody { display: contents; }
 .v3-body .fc-quest .fc-name { order: 1; font-size: 14px !important; text-align: center; padding: 6px 8px; }
@@ -107,7 +107,7 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-body .fc-legendary { border-color: transparent; background: linear-gradient(#fbf3df, #efe0c0) padding-box, linear-gradient(135deg, #f2c14a, #c98a12 35%, #f6d67c 55%, #b57708) border-box; }
 .v3-body .fc-item .fc-head, .v3-body .fc-item .fc-head .fc-name { background: var(--k-O); }
 .v3-type { position: absolute; left: 3px; bottom: 3px; z-index: 2; line-height: 0; } .v3-type .v3-slot { width: 25px; height: 25px; border-width: 1.5px; border-radius: 7px; } .v3-type .v3-slot svg { width: 19px; height: 19px; }
-.v3-back { --c: #7a3a24; position: relative; width: 200px; height: 200px; padding: 9px 9px 9px 23px; border-radius: 5px 12px 12px 5px; background:
+.v3-back { --c: #7a3a24; position: relative; width: 209px; height: 209px; padding: 9px 9px 9px 23px; border-radius: 5px 12px 12px 5px; background:
   linear-gradient(90deg, rgba(0, 0, 0, .16), transparent 5px 12px, rgba(0, 0, 0, .26) 14.5px, rgba(255, 255, 255, .1) 17px, transparent 19px),
   linear-gradient(rgba(255, 255, 255, .08), transparent 4px calc(100% - 5px), rgba(0, 0, 0, .14)),
   linear-gradient(270deg, rgba(0, 0, 0, .14), transparent 5px),
@@ -124,5 +124,8 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-body .fc-quest .fc-name { white-space: nowrap; padding: 5px 4px; }
 .v3-tier-what .game-icon { width: 21px; height: 21px; vertical-align: -5px; }
 /* Effects on one line whenever the words allow it */
-.v3-body .fc-quest .fc-text, .v3-body .fc-item .fc-text { padding: 5px 5px; } .v3-body .fc-quest .fc-text p { white-space: nowrap; font-size: 12px; letter-spacing: -.1px; }
-.v3-body .fc-legendary .fc-side { padding-left: 3px; padding-right: 1px; letter-spacing: -.1px; }
+.v3-body .fc-quest .fc-text, .v3-body .fc-item .fc-text { padding: 7px 6px; } .v3-body .fc-quest .fc-text p { white-space: nowrap; font-size: 12px; letter-spacing: -.1px; }
+.v3-body .fc-legendary .fc-side { padding-left: 4px; padding-right: 3px; padding-bottom: 6px; letter-spacing: -.1px; }
+/* Tag table of the Adventures: "tag + here" side by side, and more room for the figures */
+.v3-body .fc-quest .q-tiers { justify-content: center; gap: 7px; } .v3-body .fc-quest .q-grid { grid-template-columns: 62px repeat(var(--n), 38px); }
+.v3-body .fc-quest .q-what { display: flex !important; flex-direction: row; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; font-size: 13px; line-height: 1; }

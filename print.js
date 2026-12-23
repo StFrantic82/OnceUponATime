@@ -1,5 +1,5 @@
 // Once Upon a Time V3 — Print & Play of the test prototype (A4, real size, French only for now).
-// All the cards that go around a Chapter are 44 mm tiles, and Chapters 63 mm squares, so that a full block stays small on the table.
+// All the pieces that go around a Chapter are 46 mm tiles, and Chapters 63 mm squares, so that a full block stays small on the table.
 (function () {
   I18N.setLang("fr", false);
   document.documentElement.lang = "fr";
@@ -7,7 +7,7 @@
   const SETS = ["#7a3a24", "#2f5d8a", "#3f7a32", "#6b4a8a"];
   const S = V3.slotIcon;
   const K = {
-    sq: { w: 44, h: 44, nw: 200, cols: 4, rows: 6 },
+    sq: { w: 46, h: 46, nw: 209, cols: 4, rows: 6 },
     ch: { w: 63, h: 63, nw: 236, cols: 3, rows: 4 },
     pr: { w: 70, h: 105, nw: 285, cols: 2, rows: 2 },
   };
@@ -44,35 +44,35 @@
       <li><b>Jouez les tours</b>, du plus grand Chapitre au plus petit. En cas d’égalité, le plus proche du premier joueur passe devant.</li>
       <li><b>Fin de manche</b> : défaussez les personnages restants, complétez les Objets et les Aventures, et piochez 1 Chapitre. Qui a joué le plus grand Chapitre devient premier joueur.</li></ol>
     <h2>Fin de partie</h2>
-    <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis chaque Chapitre avec les cartes qui l’entourent (${ico("endgame", "Fin")}), et le niveau 3 de votre Préface. En cas d’égalité, la victoire est partagée.</p>
+    <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis chaque Chapitre avec les tuiles qui l’entourent (${ico("endgame", "Fin")}), et le niveau 3 de votre Préface. En cas d’égalité, la victoire est partagée.</p>
     </div><div>
     <h2>Votre tour</h2><ol>
       <li><b>Posez votre Chapitre</b> devant vous. Son effet ${ico("instant", "Instant")} s’applique une fois, au moment de votre choix pendant ce tour.</li>
-      <li><b>Prenez un lot</b> et placez ses cartes dans des emplacements compatibles, autour de n’importe quel Chapitre. Si aucun n’est libre, défaussez la nouvelle carte, ou une ancienne pour prendre sa place. Une carte défaussée sans être placée ne donne rien.</li>
+      <li><b>Prenez un lot</b> et placez ses tuiles dans des emplacements compatibles, autour de n’importe quel Chapitre. Si aucun n’est libre, défaussez la nouvelle tuile, ou une ancienne pour prendre sa place. Une tuile défaussée sans être placée ne donne rien.</li>
       <li><b>Achetez 1 Objet</b> si vous voulez. Il lui faut un emplacement libre.</li>
       <li><b>Prenez 1 Aventure</b> si l’effet immédiat de votre Chapitre, ou un autre effet, vous en donne une. Placez-la dans n’importe quel emplacement compatible libre.</li>
-      <li><b>Placez tout votre XP</b> (${ico("xp", "XP")}) sur votre Préface ou sur vos Légendaires bloqués. L’XP placé ne bouge plus. S’il ne reste aucune case, gardez-le : il ira sur votre prochaine carte qui en demande.</li></ol>
+      <li><b>Placez tout votre XP</b> (${ico("xp", "XP")}) sur votre Préface ou sur vos Légendaires bloqués. L’XP placé ne bouge plus. S’il ne reste aucune case, gardez-le : il ira sur la prochaine case XP libre.</li></ol>
     <h2>À savoir</h2><ul>
       <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand complété »"}. Une seule fois par Chapitre.</li>
       <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix, sans être un 5<sup>e</sup> tag différent.</li>
       <li><b>Légendaire</b> : ses tags comptent tout de suite. Son effet se débloque quand ses cases XP sont pleines. S’il est défaussé, son XP est perdu.</li>
       <li><b>Piocher 3 Communs</b> : placez-en 1, défaussez les autres.</li>
-      <li><b>« Ici »</b> : dans le Chapitre où se trouve la carte. Sinon, l’effet compte tout votre livre.</li>
+      <li><b>« Ici »</b> : dans le Chapitre où se trouve la tuile. Sinon, l’effet compte tout votre livre.</li>
       <li><b>Sorcières</b> : ce sont des Communs identiques.</li>
-      <li><b>Échanger ou déplacer</b> : la carte doit convenir à son nouvel emplacement.</li></ul>
+      <li><b>Échanger ou déplacer</b> : la tuile doit convenir à son nouvel emplacement.</li></ul>
     </div></div>
-    <h2>Les emplacements</h2><div class="keys">${[["C", "Commun"], ["L", "Légendaire"], ["P", "Commun ou Légendaire"], ["G", "Personnage Gentil"], ["B", "Personnage Méchant"], ["O", "Objet"], ["A", "Aventure"], ["*", "N’importe quelle carte"]].map(([s, n]) => `<span>${S(s)}${n}</span>`).join("")}</div>
+    <h2>Les emplacements</h2><div class="keys">${[["C", "Commun"], ["L", "Légendaire"], ["P", "Commun ou Légendaire"], ["G", "Personnage Gentil"], ["B", "Personnage Méchant"], ["O", "Objet"], ["A", "Aventure"], ["*", "N’importe quelle tuile"]].map(([s, n]) => `<span>${S(s)}${n}</span>`).join("")}</div>
   </div>`, "rules-sheet");
 
   const guide = sheet("Impression et observations", `<div class="rules">
     <h1>Avant de découper</h1>
     <p>Imprimez en couleur sur du papier A4 épais, à <b>100 %</b> (« taille réelle »). Cette barre doit mesurer 10 cm :</p><div class="ruler"></div>
     <ul><li>Pages <b>@F@</b> : le matériel à découper, en recto seul. Collez les tuiles sur du carton fin pour les manipuler plus facilement. De petits cubes remplacent bien les jetons XP.</li><li>Pages <b>@B@</b> : les dos, facultatifs. Imprimez chaque page au verso de la page du même type (recto verso, bord long). Sans les dos, utilisez des protège-cartes opaques.</li></ul>
-    <h2>Le matériel</h2><p>${D.common.length} Communs, ${D.legendary.length} Légendaires, ${D.items.length} Objets et 12 Aventures (tuiles de 44 × 44 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Préfaces (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 28 marque-pages, 1 jeton Premier joueur.</p>
+    <h2>Le matériel</h2><p>${D.common.length} Communs, ${D.legendary.length} Légendaires, ${D.items.length} Objets et 12 Aventures (tuiles de 46 × 46 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Préfaces (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 28 marque-pages, 1 jeton Premier joueur.</p>
     <h2>Un bloc sur la table</h2>
-    <div class="block-demo">${[["L", "top"], ["C", "left"], ["C", "right"], ["A", "bottom"]].map(([s, p]) => `<div class="bd bd-${p}">${S(s)}</div>`).join("")}<div class="bd bd-mid">Chapitre 1</div><p>Un bloc à 4 cartes mesure <b>15,1 × 15,1 cm</b>. Les blocs sans carte en haut ou en bas sont plus petits.</p></div>
+    <div class="block-demo">${[["L", "top"], ["C", "left"], ["C", "right"], ["A", "bottom"]].map(([s, p]) => `<div class="bd bd-${p}">${S(s)}</div>`).join("")}<div class="bd bd-mid">Chapitre 1</div><p>Un bloc à 4 tuiles mesure <b>15,5 × 15,5 cm</b>. Les blocs sans tuile en haut ou en bas sont plus petits.</p></div>
     <h2>À observer pendant la partie</h2>
-    <table class="notes">${["Durée de la partie, et nombre de joueurs", "Place prise par un joueur (largeur × profondeur)", "Les 6 blocs restent-ils lisibles de l’autre côté de la table ?", "Combien de fois a-t-on défaussé une carte faute de place ?", "Chapitres jamais joués, ou toujours joués", "Légendaires restés bloqués", "Le décompte final : durée, erreurs", "Moment le plus amusant, moment le plus long"].map((q) => `<tr><th>${q}</th><td></td></tr>`).join("")}</table>
+    <table class="notes">${["Durée de la partie, et nombre de joueurs", "Place prise par un joueur (largeur × profondeur)", "Les 6 blocs restent-ils lisibles de l’autre côté de la table ?", "Combien de fois a-t-on défaussé une tuile faute de place ?", "Chapitres jamais joués, ou toujours joués", "Légendaires restés bloqués", "Le décompte final : durée, erreurs", "Moment le plus amusant, moment le plus long"].map((q) => `<tr><th>${q}</th><td></td></tr>`).join("")}</table>
   </div>`, "rules-sheet");
 
   const tok = (cls, html, n) => `<div class="tok ${cls}">${html}</div>`.repeat(n);
