@@ -46,7 +46,7 @@
     <h2>Fin de partie</h2>
     <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis les effets de fin de partie (${ico("endgame", "Fin")}) de vos Chapitres et de vos tuiles, et le niveau 3 de votre Écrivain. Égalité : victoire partagée.</p>
     <h2>Les marque-pages</h2>
-    <p>Quand vous en gagnez un, prenez-le parmi ceux qui restent et posez-le sur le Chapitre de la tuile (Collodi : au choix). Il ajoute son tag au Chapitre, ou donne aussitôt 1 ${ico("vp", "PV")}, ${ico("coins", "pièce")} ou ${ico("xp", "XP")} par tag différent de ce Chapitre, ou 1 déplacement ou échange.</p>
+    <p>Quand vous en gagnez un, prenez-le parmi ceux qui restent et posez-le sur le Chapitre de la tuile (Collodi : au choix). Il ajoute son tag au Chapitre, ou donne aussitôt 2 ${ico("vp", "PV")}, 2 ${ico("coins", "pièces")}, 2 ${ico("xp", "XP")}, ou 1 déplacement ou échange.</p>
     </div><div>
     <h2>Votre tour</h2><ol>
       <li><b>Posez votre Chapitre</b> devant vous. Son effet ${ico("instant", "Instant")} s’applique une fois, au moment de votre choix pendant ce tour.</li>

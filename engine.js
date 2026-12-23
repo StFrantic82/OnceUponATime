@@ -18,15 +18,15 @@ const ITE=[['Livre',B0.livre,'MM'],['Miroir',1,''],['Tapis',2,'R'],['Rose',4,'C'
 const QUE=['Q_C','Q_F','Q_R','Q_I','Q_M','PaysImaginaire','Morsure','MaisonSept','Briques','TridentRoi','Pacte','DernierVoeu'];
 const CH=Object.assign({1:'****',2:'LCCO',3:'PPP',4:'LC*',5:'APP*',6:'*GB',7:'COO',8:'A*',9:'C',10:'**'},OPT.CH||{});// FX: the effect of each Chapter, by number. 1 completed 5 VP, 2 different tags, 3 and 8 Adventure, 4 unlock, 5 identical tags, 6 completed 2 XP + 3 VP, 7 Items, 9 XP, 0 none
 const FX=Object.assign({0:0,1:1,2:2,3:5,4:4,5:3,6:6,7:7,8:8,9:9,10:0},OPT.fx||{});const ADV=Object.keys(FX).map(Number).filter(v=>FX[v]==3||FX[v]==8);// the 2 Chapters that give an Adventure, and nothing else
-const PRE={Perrault:4,Grimm:2,Andersen:2,Collodi:0,Carroll:4,Barrie:3,Baum:2,Beaumont:2};// starting coins; a Preface holds no tile (Matthieu)
+const PRE={Perrault:4,Grimm:2,Andersen:2,Collodi:1,Carroll:4,Barrie:3,Baum:2,Beaumont:2};// starting coins; a Preface holds no tile (Matthieu)
 for(const k in OPT.pc||{})PRE[k]=OPT.pc[k];
 // one Legendary per player in each round, and one group more than players
 const LOTS=OPT.lots||{2:[[0,1],[2,0],[1,1]],3:[[0,1],[2,0],[1,1],[1,1]],4:[[0,1],[1,1],[0,2],[2,0],[2,0]]}[N];
 const fits=(s,c)=>s=='*'||(s==c.t)||((c.t=='C'||c.t=='L')&&(s=='P'||s==c.s));
 // XP to reach level 2, then more XP to reach level 3
-const XPC={Perrault:[1,4],Grimm:[1,4],Andersen:[3,4],Collodi:[3,5],Carroll:[2,3],Barrie:[2,3],Baum:[1,3],Beaumont:[2,3]};Object.assign(XPC,OPT.xc||{});
+const XPC={Perrault:[1,4],Grimm:[1,4],Andersen:[3,4],Collodi:[2,5],Carroll:[2,3],Barrie:[2,3],Baum:[1,3],Beaumont:[2,3]};Object.assign(XPC,OPT.xc||{});
 const c2=p=>XPC[p.pre][0],c3=p=>XPC[p.pre][0]+XPC[p.pre][1];
-const B=Object.assign({Grimm:3,Collodi:2,Carroll:3,ander:1,and2:3,mark:2.2,mkc:0,sixV:3,col2:2,unb:2,Barrie:2,Baum:3,Perrault:3,witch:1,four:4,mers:2,crown:3,crownV:2,pacte:3,pactXP:3,belle:1,briques:6,pair:4,wish:7,hunter:5,bite:8,trid:5,slip:4,cind:5,bel:2,garcon:5,Beaumont:4,navire:2,items:3,same:[0,1,3,6,10],sir:4,hat:4,road:5,road2:8,wheel:2,all:5,nine:2,gx:2,boys:2,dwarf:2},OPT.B||{});
+const B=Object.assign({Grimm:3,Collodi:2,Carroll:3,ander:1,and2:3,mark:2.2,mkc:2,sixV:3,col2:2,unb:2,Barrie:2,Baum:3,Perrault:3,witch:1,four:4,mers:2,crown:3,crownV:2,pacte:3,pactXP:3,belle:1,briques:6,pair:4,wish:7,hunter:5,bite:8,trid:5,slip:4,cind:5,bel:2,garcon:5,Beaumont:4,navire:2,items:3,same:[0,1,3,6,10],sir:4,hat:4,road:5,road2:8,wheel:2,all:5,nine:2,gx:2,boys:2,dwarf:2},OPT.B||{});
 // ---- scoring of one chapter
 const cand=[['C','G','C'],['C','G','F'],['C','G','R'],['C','G','I'],['C','G','M'],['C','B','R'],['C','B','I']].map(a=>mk(a[0],'_','x',a[2],{s:a[1]}));
 const cl=[['G','C'],['G','F'],['G','I'],['G','M'],['B','F']].map(a=>mk('L','_',a[0],a[1],{cost:3,xp:0,up:0}));
@@ -85,11 +85,10 @@ function drawC(g){if(!g.cd.length){g.cd=shuf(g.cdis);g.cdis=[]}return g.cd.pop()
 function unlockHere(p,h,x){const l=h.sl.filter(s=>s.c&&s.c.t=='L'&&!s.c.up).map(s=>s.c);if(!l.length||(l.length>1&&later(x,{k:'free',only:l})))return;awaken(p,l.sort((a,b)=>(b.cost-b.xp)-(a.cost-a.xp))[0],x)}
 function complete(p,x){for(const c of p.ch)if(!c.done&&c.v&&c.sl.every(s=>s.c)){c.done=true;if(x.real)st('complete');note(x,'full',c.v);
   if(FX[c.v]==1)p.vp+=B.all;if(FX[c.v]==6){p.vp+=B.sixV;gain(p,'xp',B.gx,x)}if(FX[c.v]==4){p.vp+=B.four;unlockHere(p,c,x)}}}
-// Bookmarks: C F R I = that tag for the Chapter, v / c / x = 1 VP / coin / XP per different tag of the Chapter, m = move or swap once. There are 8 in all, one of each, visible from the start; 7 can be
+// Bookmarks: C F R I = that tag for the Chapter, v / c / x = 2 VP / 2 coins / 2 XP, m = move or swap once. There are 8 in all, one of each, visible from the start; 7 can be
 // gained at most (3 Fairies, 2 with Collodi, Book of Tales, White Rabbit). h = the Chapter of the tile, or nothing when the player chooses it.
 const MARKS=['C','F','R','I','v','c','x','m'];
-const tagsIn=h=>kinds([...h.sl.filter(s=>s.c).map(s=>s.c),{tags:h.bk}]);
-function setMark(p,h,m,x){h.mk+=m;const n=B.mkc||tagsIn(h);if(x.real&&'vcx'.includes(m))st('marque_n',n);if(m=='v')p.vp+=n;else if(m=='c')gain(p,'coins',n,x);else if(m=='x')gain(p,'xp',n,x);else if(m=='m')move(p,x);else h.bk+=m;if(x.real){st('marque');st('marque_'+m)}note(x,'mark',m)}
+function setMark(p,h,m,x){h.mk+=m;const n=B.mkc;if(m=='v')p.vp+=n;else if(m=='c')gain(p,'coins',n,x);else if(m=='x')gain(p,'xp',n,x);else if(m=='m')move(p,x);else h.bk+=m;if(x.real){st('marque');st('marque_'+m)}note(x,'mark',m)}
 function bookmark(p,h,x){if(later(x,{k:'mark',h:h?p.ch.indexOf(h):-1}))return;if(x.sim){p.vp+=B.mark;return}
   let b=null,bs=-1e9;x.g.marks.forEach((m,i)=>{if(m)p.ch.forEach((c,j)=>{if(!c.v||(h&&c!==h))return;const q=clone(p);setMark(q,q.ch[j],m,simx(p,x));const e=E(q,x.rl);if(e>bs){bs=e;b=[i,j,m]}})});
   if(b){x.g.marks[b[0]]=null;setMark(p,p.ch[b[1]],b[2],x)}else if(x.real)st('marque_vide')}
@@ -190,7 +189,7 @@ function profile(p){const d=score(p),A=all(p),n=f=>A.filter(f).length,tag=t=>A.r
 function autoGame(){const g=newGame();for(let r=0;r<RN;r++){startRound(g);for(const p of order(g))play(g,p,botChapter(g,p));sortPlayed(g);g.played.forEach((_,k)=>botTurn(g,k));endRound(g)}
   for(const p of g.P){const d=score(p);p.score=d.total;st('src_jetons',d.tokens);st('src_preface',d.preface);st('src_legende',d.other);if(p.pxp>=c3(p))st('pref3');for(const c of p.ch)blockScore(c,(k,v)=>st('src_'+k,v));st('coins_fin',p.coins);st('xp_fin',p.xp);st('cartes',all(p).length);st('places',p.ch.reduce((a,c)=>a+c.sl.length,0))}
   return g}
-return{N,RN,ADV,c2,c3,CH,PRE,ST,newGame,setPreface,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,profile,blockScore,book,lvl,has,all,slots,fits,price,put,discard,complete,awaken,addP,drawC,drawPair,setMark,tagsIn,gain,clone,seed:()=>seed,setSeed:v=>{seed=v}};
+return{N,RN,ADV,c2,c3,CH,PRE,ST,newGame,setPreface,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,profile,blockScore,book,lvl,has,all,slots,fits,price,put,discard,complete,awaken,addP,drawC,drawPair,setMark,gain,clone,seed:()=>seed,setSeed:v=>{seed=v}};
 }
 root.OUAT = { makeEngine };
 if (typeof module !== "undefined") module.exports = root.OUAT;
