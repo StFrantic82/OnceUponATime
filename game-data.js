@@ -58,13 +58,17 @@
   item("Magic Carpet", 3, "Dexterity 1", T("Ongoing: whenever you discard a card from your book, gain 2 coins.", "Ongoing: quand vous défaussez une carte de votre livre, gagnez 2 coins.", "Ongoing: quando scarti una carta dal tuo libro, ottieni 2 coins."));
   item("Enchanted Rose", 4, "Charm 1", T("Ongoing: whenever you awaken a Legendary, gain 2 VP.", "Ongoing: quand vous éveillez un Légendaire, gagnez 2 VP.", "Ongoing: quando risvegli un Leggendario, ottieni 2 VP."));
   item("Rabbit's Clock", 3, "Intelligence 1", T("Ongoing: whenever you play a Chapter of 3 or lower, gain 2 VP.", "Ongoing: quand vous jouez un Chapitre de 3 ou moins, gagnez 2 VP.", "Ongoing: quando giochi un Capitolo di 3 o meno, ottieni 2 VP."));
-  item("Seven-League Boots", 3, "Dexterity 1", T("Instant: move or swap cards up to 2 times.", "Instant: déplacez ou échangez des cartes jusqu’à 2 fois.", "Instant: sposta o scambia carte fino a 2 volte."));
+  item("Seven-League Boots", 4, "Dexterity 1", T("Instant: move or swap cards up to 2 times.", "Instant: déplacez ou échangez des cartes jusqu’à 2 fois.", "Instant: sposta o scambia carte fino a 2 volte."));
   item("Magic Lamp", 5, "Sorcery 1", T("Instant: awaken 1 Legendary.", "Instant: éveillez 1 Légendaire.", "Instant: risveglia 1 Leggendario."));
   item("Pumpkin Carriage", 5, "Charm 1", "Instant: take 1 Adventure.");
   item("Poisoned Apple", 3, "Strength 1, Bad 1", T("Instant: steal 1 VP from each opponent.", "Instant: volez 1 VP à chaque adversaire.", "Instant: ruba 1 VP a ogni avversario."));
   item("Glass Slipper", 4, "Charm 1", T("Game End: 4 VP if the Legendary in this Chapter is awake.", "Game End: 4 VP si le Légendaire de ce Chapitre est éveillé.", "Game End: 4 VP se il Leggendario di questo Capitolo è risvegliato."));
   item("Enchanted Sword", 4, "Strength 1", T("Game End: 2 VP for each Strength in this Chapter.", "Game End: 2 VP par Strength dans ce Chapitre.", "Game End: 2 VP per Strength in questo Capitolo."));
   item("Undersea Throne", 5, "Intelligence 1", T("Game End: 4 VP if this Chapter is complete with 4 cards.", "Game End: 4 VP si ce Chapitre est complet avec 4 cartes.", "Game End: 4 VP se questo Capitolo è completo con 4 carte."));
+  item("Ruby Slippers", 4, "Charm 1", T("Game End: 1 VP for each complete Chapter in your book.", "Game End: 1 VP par Chapitre complet de votre livre.", "Game End: 1 VP per ogni Capitolo completo del tuo libro."));
+  item("Long Bow", 3, "Strength 1", T("Game End: 2 VP for each Bad character in this Chapter.", "Game End: 2 VP par personnage Méchant de ce Chapitre.", "Game End: 2 VP per personaggio Cattivo in questo Capitolo."));
+  item("Spinning Wheel", 3, "Intelligence 1", "Instant: gain 2 XP.");
+  item("Pirate Ship", 5, "Dexterity 1", T("Game End: 2 VP for each other Item in your book.", "Game End: 2 VP par autre Objet de votre livre.", "Game End: 2 VP per ogni altro Oggetto del tuo libro."));
 
   // ---- Adventures: a goal for the Chapter where they are placed ----
   const quest = (name, theme, scoring) => D.quests.push({ id: `Q${D.quests.length + 1}`, deck: "quest", number: D.quests.length + 1, name, theme, scoring });

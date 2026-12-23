@@ -299,11 +299,8 @@
     if (bot) busy = T("thinks", { n: who(id) });
     if (g.phase === "chapter") {
       if (bot) { draw(); await wait(450); alive(); E.play(g, p, E.botChapter(g, p)); return; }
-      const o = E.chapterOptions(g, p), l = g.played.map((z) => z.v).sort((a, b) => b - a).join(", "); let v = null;
-      for (;;) { // a first click selects, a second one (or the button) plays
-        const q = await pick({ prompt: T("chapter"), hint: T("chapterHint", { l: l || T("none") }), opts: Object.fromEntries(o.map((h) => [`hand:${h}`, h])), hand: true, chosen: v, btns: v ? [["go", T("play", { n: v }), 1]] : [] });
-        if (q === "go" || q === v) break; v = q;
-      }
+      const o = E.chapterOptions(g, p), l = g.played.map((z) => z.v).sort((a, b) => b - a).join(", ");
+      const v = await pick({ prompt: T("chapter"), hint: T("chapterHint", { l: l || T("none") }), opts: Object.fromEntries(o.map((h) => [`hand:${h}`, h])), hand: true });
       E.play(g, p, v); return;
     }
     if (bot) { draw(); await wait(500); alive(); const lines = []; E.botTurn(g, g.k, lines); say(id, g.played[g.k].v, lines); draw(); await wait(1300); alive(); } else await myTurn(g.k);
@@ -422,7 +419,7 @@
     if (!ask) { const e = log[0]; 
       const id = NET && NET.host && !over ? actor() : -1, away = id >= 0 && id !== ME && !isBot(id);
       el.innerHTML = `<div class="b-txt"><p>${esc(busy || "…")}</p>${e ? logHtml(e) : ""}</div>${away ? `<div class="b-btns"><button type="button" data-act="away">${T("away", { n: esc(who(id)) })}</button></div>` : ""}`; return; }
-    const hand = ask.hand ? `<div class="b-hand">${me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${ask.chosen === v ? "chosen" : ""} ${`hand:${v}` in ask.opts ? "can" : "off"}"${live(`hand:${v}`)} ${preview(V3.chapter(D.actions[v - 1]))}><span class="zoom">${V3.chapter(D.actions[v - 1])}</span></button>`).join("")}</div>` : "";
+    const hand = ask.hand ? `<div class="b-hand">${me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${`hand:${v}` in ask.opts ? "can" : "off"}"${live(`hand:${v}`)} ${preview(V3.chapter(D.actions[v - 1]))}><span class="zoom">${V3.chapter(D.actions[v - 1])}</span></button>`).join("")}</div>` : "";
     const tray = ask.tray.length ? `<div class="b-tray">${ask.tray.map((c, i) => `<div class="${ask.lead && !i ? "lead" : ""}">${tile(c, `tray:${i}`)}${ask.names ? `<small>${esc(ask.names[i])}</small>` : ""}</div>`).join("")}</div>` : "";
     const chips = !ask.hand && !ask.offer ? `<span class="b-chips">${T("hand")} ${me().hand.slice().sort((a, b) => a - b).map((v) => `<span class="lg-ch" ${preview(V3.chapter(D.actions[v - 1]))}>${v}</span>`).join("")}</span>` : "";
     el.innerHTML = `${tray}<div class="b-txt"><p>${esc(ask.prompt)}</p>${ask.hint ? `<small>${esc(ask.hint)}</small>` : ""}${chips}</div>${hand}

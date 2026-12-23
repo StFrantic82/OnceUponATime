@@ -23,25 +23,30 @@
   const T = (k, v = {}) => (TXT[I18N.lang] || TXT.en)[k].replace(/\{(\w+)\}/g, (_, n) => v[n]);
   const num = (x, d = 1) => x.toLocaleString(I18N.lang, { minimumFractionDigits: d, maximumFractionDigits: d }), pct = (x) => `${num(100 * x, 0)} %`, sign = (x, d = 1) => `${x > 0.049 ? "+" : x < -0.049 ? "−" : ""}${num(Math.abs(x), d)}`;
   const avg = (l, f) => (l.length ? l.reduce((a, x) => a + f(x), 0) / l.length : 0);
+  // A card is shown by its picture; the mouse, the keyboard or a tap enlarges it. k = the kind (V Chapter, P Preface, or a tile), n = the short name of the engine.
+  const D = GAME_DATA, POOL = { C: "common", L: "legendary", O: "items", A: "quests", P: "writers" }, faces = {};
+  const cardOf = (k, n) => (k === "V" ? D.actions[n - 1] : D[POOL[k]].find((c) => c.name === OUATNAMES[n])), nameOf = (k, n) => (k === "V" ? `${n} · ${tc(cardOf(k, n).name)}` : tc(OUATNAMES[n]));
+  const faceOf = (k, n) => { const c = cardOf(k, n); return k === "V" ? V3.chapter(c) : k === "P" ? V3.preface(c) : V3[{ C: "common", L: "legendary", O: "item", A: "quest" }[k]](c); };
+  const pic = (k, n) => { const id = `${k}:${n}`; faces[id] = faces[id] || faceOf(k, n); return `<span class="st-pic p-${k}" data-pic="${esc(id)}" tabindex="0" role="img" aria-label="${esc(nameOf(k, n))}"><span aria-hidden="true">${faces[id]}</span></span>`; };
   let tab = location.hash === "#sims" ? "sims" : "mine", ask = false, copied = false, simN = 3, simG = 500, sim = null, running = false;
   const tile = (label, value) => `<div class="st-tile"><b>${value}</b><span>${esc(label)}</span></div>`;
   const placeOf = (g) => 1 + g.players.filter((p) => p.total > g.players[g.me].total).length, share = (g) => (placeOf(g) === 1 ? 1 / g.players.filter((p) => p.total === g.players[g.me].total).length : 0);
-  function table(groups) { return `<div class="st-scroll"><table><tr><th></th><th>${T("played")}</th><th>${T("won")}</th><th>${T("score")}</th></tr>${groups.map(([k, l]) => `<tr><th>${esc(k)}</th><td>${l.length}</td><td>${pct(avg(l, (g) => (placeOf(g) === 1 ? 1 : 0)))}</td><td>${num(avg(l, (g) => g.players[g.me].total))}</td></tr>`).join("")}</table></div>`; }
+  function table(groups) { return `<div class="st-scroll"><table><tr><th></th><th>${T("played")}</th><th>${T("won")}</th><th>${T("score")}</th></tr>${groups.map(([k, l]) => `<tr><th>${k}</th><td>${l.length}</td><td>${pct(avg(l, (g) => (placeOf(g) === 1 ? 1 : 0)))}</td><td>${num(avg(l, (g) => g.players[g.me].total))}</td></tr>`).join("")}</table></div>`; }
   const group = (l, f) => { const m = new Map(); l.forEach((g) => [].concat(f(g)).forEach((k) => m.set(k, [...(m.get(k) || []), g]))); return m; };
   function mine() {
     const l = read().filter((g) => g.me >= 0);
     if (!l.length) return `<p class="st-empty">${T("empty")}</p><p><a class="st-go" href="play.html">${T("play")}</a></p>`;
     const by = (f, name, sort) => table([...group(l, f)].sort(sort).map(([k, x]) => [name(k), x]));
     return `<div class="st-tiles">${tile(T("games"), l.length)}${tile(T("wins"), pct(avg(l, (g) => (placeOf(g) === 1 ? 1 : 0))))}${tile(T("avg"), num(avg(l, (g) => g.players[g.me].total)))}${tile(T("best"), Math.max(...l.map((g) => g.players[g.me].total)))}</div>
-      <div class="st-cols"><section><h2>${T("byN")}</h2>${by((g) => g.n, (k) => `${k} ${T("players").toLowerCase()}`, (a, b) => a[0] - b[0])}</section><section><h2>${T("byPre")}</h2>${by((g) => g.players[g.me].pre, (k) => tc(OUATNAMES[k]), (a, b) => b[1].length - a[1].length)}</section><section><h2>${T("byCh")}</h2>${by((g) => g.players[g.me].ch, (k) => T("chapter", { n: k }), (a, b) => a[0] - b[0])}</section></div>
-      <section><h2>${T("hist")}</h2>${l.slice().reverse().slice(0, 60).map((g) => { const m = g.players[g.me]; return `<details><summary><b>${placeOf(g)}/${g.n}</b> <span>${m.total} ${T("tokens").includes("PV") ? "PV" : "VP"}</span> <span>${esc(tc(OUATNAMES[m.pre]))}</span> <small>${new Date(g.at).toLocaleString(I18N.lang, { dateStyle: "medium", timeStyle: "short" })} · ${T(g.online ? "online" : "solo")}</small></summary><div class="st-scroll"><table><tr><th></th><th>${T("preface")}</th><th>${T("V")}</th><th>${T("tokens")}</th><th>${T("blocks")}</th><th>${T("lvl3")}</th><th>${T("other")}</th><th>Total</th></tr>${g.players.map((p, i) => [p, i]).sort((a, b) => b[0].total - a[0].total).map(([p, i]) => `<tr><th>${esc(i === g.me ? T("you") : p.name)}</th><td>${esc(tc(OUATNAMES[p.pre]))}</td><td>${p.ch.join(" · ")}</td><td>${p.tokens}</td><td>${p.blocks}</td><td>${p.preface}</td><td>${p.other}</td><td><b>${p.total}</b></td></tr>`).join("")}</table></div></details>`; }).join("")}</section>
+      <div class="st-cols"><section><h2>${T("byN")}</h2>${by((g) => g.n, (k) => `${k} ${T("players").toLowerCase()}`, (a, b) => a[0] - b[0])}</section><section><h2>${T("byPre")}</h2>${by((g) => g.players[g.me].pre, (k) => pic("P", k), (a, b) => b[1].length - a[1].length)}</section><section><h2>${T("byCh")}</h2>${by((g) => g.players[g.me].ch, (k) => pic("V", k), (a, b) => a[0] - b[0])}</section></div>
+      <section><h2>${T("hist")}</h2>${l.slice().reverse().slice(0, 60).map((g) => { const m = g.players[g.me]; return `<details><summary><b>${placeOf(g)}/${g.n}</b> <span>${m.total} ${T("tokens").includes("PV") ? "PV" : "VP"}</span> ${pic("P", m.pre)} <small>${new Date(g.at).toLocaleString(I18N.lang, { dateStyle: "medium", timeStyle: "short" })} · ${T(g.online ? "online" : "solo")}</small></summary><div class="st-scroll"><table><tr><th></th><th>${T("preface")}</th><th>${T("V")}</th><th>${T("tokens")}</th><th>${T("blocks")}</th><th>${T("lvl3")}</th><th>${T("other")}</th><th>Total</th></tr>${g.players.map((p, i) => [p, i]).sort((a, b) => b[0].total - a[0].total).map(([p, i]) => `<tr><th>${esc(i === g.me ? T("you") : p.name)}</th><td>${pic("P", p.pre)}</td><td class="st-chs">${p.ch.map((v) => pic("V", v)).join("")}</td><td>${p.tokens}</td><td>${p.blocks}</td><td>${p.preface}</td><td>${p.other}</td><td><b>${p.total}</b></td></tr>`).join("")}</table></div></details>`; }).join("")}</section>
       <p class="st-foot">${T("note")} <button type="button" data-a="copy">${T(copied ? "copied" : "copy")}</button> ${ask ? `<b>${T("sure")}</b> <button type="button" data-a="yes">${T("yes")}</button> <button type="button" data-a="no">${T("no")}</button>` : `<button type="button" data-a="erase">${T("erase")}</button>`}</p>`;
   }
   function results() {
     const t = sim.t, np = t.games * sim.n, per = (x) => num(x / np), src = Object.entries(t.src), tot = src.reduce((a, [, v]) => a + v, 0);
     const kind = (k) => {
       const l = Object.values(sim.rows).filter((r) => r.kind === k).sort((a, b) => b.d / b.n - a.d / a.n), top = 3;
-      return `<section><h2>${T(k)}</h2><div class="st-scroll"><table class="st-sim"><tr><th>${T("card")}</th><th>${T("freq")}</th><th class="st-w">${T("diff")}</th><th>${T("win")}</th></tr>${l.map((r) => { const d = r.d / r.n, w = Math.min(50, (Math.abs(d) / top) * 50), name = k === "V" ? `${r.name} · ${tc(GAME_DATA.actions[r.name - 1].name)}` : tc(OUATNAMES[r.name]); return `<tr><th>${esc(name)}</th><td>${pct(r.n / np)}</td><td class="st-w"><div><span class="st-bar"><i class="${d < 0 ? "neg" : "pos"}" style="width:${w.toFixed(1)}%"></i></span><b>${sign(d)}</b></div></td><td>${pct(r.w / r.n + 1 / sim.n)}</td></tr>`; }).join("")}</table></div></section>`;
+      return `<section><h2>${T(k)}</h2><div class="st-scroll"><table class="st-sim"><tr><th>${T("card")}</th><th>${T("freq")}</th><th class="st-w">${T("diff")}</th><th>${T("win")}</th></tr>${l.map((r) => { const d = r.d / r.n, w = Math.min(50, (Math.abs(d) / top) * 50); return `<tr><th>${pic(k, r.name)}</th><td>${pct(r.n / np)}</td><td class="st-w"><div><span class="st-bar"><i class="${d < 0 ? "neg" : "pos"}" style="width:${w.toFixed(1)}%"></i></span><b>${sign(d)}</b></div></td><td>${pct(r.w / r.n + 1 / sim.n)}</td></tr>`; }).join("")}</table></div></section>`;
     };
     return `<h2>${T("res", { g: t.games, n: sim.n })}</h2><div class="st-tiles">${tile(T("simScore"), per(t.score))}${tile(T("range"), `${t.min} / ${t.max}`)}${tile(T("gap"), num(t.gap / t.games))}${tile(T("done"), `${per(t.done)} <small>${T("of")}</small>`)}${tile(T("awake"), per(t.awake))}${tile(T("items"), per(t.items))}${tile(T("quests"), per(t.quests))}${tile(T("coins"), per(t.coins))}${tile(T("lvl3"), pct(t.level3 / np))}</div>
       <h3>${T("from")}</h3><ul class="st-src">${src.map(([k, v]) => `<li><span>${T(k)}</span><i style="width:${((100 * v) / tot).toFixed(1)}%"></i><b>${per(v)}</b></li>`).join("")}</ul><p class="st-read">${T("read")}</p><div class="st-cols two">${["V", "P", "L", "O", "A", "C"].map(kind).join("")}</div>`;
@@ -61,8 +66,20 @@
     };
     setTimeout(slice, 30);
   }
+  const big = document.body.appendChild(Object.assign(document.createElement("div"), { id: "stBig", hidden: true })); big.setAttribute("aria-hidden", "true");
+  let shown = null;
+  function show(el) {
+    if (el === shown) return; shown = el; big.hidden = !el; if (!el) return;
+    big.innerHTML = faces[el.dataset.pic]; const r = el.getBoundingClientRect(), w = big.offsetWidth, h = big.offsetHeight, right = r.right + 14;
+    big.style.left = `${Math.max(8, right + w < innerWidth - 8 ? right : r.left - 14 - w > 8 ? r.left - 14 - w : (innerWidth - w) / 2)}px`; big.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, r.top + r.height / 2 - h / 2))}px`;
+  }
+  const at = (e) => (e.target.closest ? e.target.closest("[data-pic]") : null);
+  document.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") show(at(e)); });
+  document.addEventListener("focusin", (e) => { if (at(e) && at(e).matches(":focus-visible")) show(at(e)); }); document.addEventListener("focusout", () => show(null));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(null); }); window.addEventListener("scroll", () => show(null), { passive: true });
+  document.addEventListener("click", (e) => { const el = at(e); if (el) e.preventDefault(); if (e.pointerType !== "mouse") show(el === shown ? null : el); });
   function draw() {
-    I18N.apply(); document.title = `Once Upon a Time · ${T("title")}`; document.getElementById("stHome").textContent = `⌂ ${T("home")}`; document.getElementById("stTitle").textContent = T("title");
+    show(null); Object.keys(faces).forEach((k) => delete faces[k]); I18N.apply(); document.title = `Once Upon a Time · ${T("title")}`; document.getElementById("stHome").textContent = `⌂ ${T("home")}`; document.getElementById("stTitle").textContent = T("title");
     root.innerHTML = `<div class="st-tabs" role="tablist">${["mine", "sims"].map((k) => `<button type="button" role="tab" aria-selected="${tab === k}" data-tab="${k}">${T(k)}</button>`).join("")}</div><div role="tabpanel">${tab === "mine" ? mine() : sims()}</div>`;
   }
   document.addEventListener("click", (e) => {

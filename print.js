@@ -35,12 +35,12 @@
       <li>Mélangez séparément les Communs, les Légendaires, les Objets et les Aventures.</li>
       <li>Révélez des Objets et des Aventures : <b>nombre de joueurs + 1</b> de chaque.</li>
       <li>Chacun pioche 2 Préfaces, en garde 1 et prend les pièces indiquées.</li>
-      <li>Chacun mélange ses 10 Chapitres et en pioche 3.</li>
+      <li>Chacun mélange ses 10 Chapitres et en pioche 4.</li>
       <li>Désignez le premier joueur au hasard.</li></ul>
     <h2>Une manche</h2><ol>
       <li><b>Révélez les lots</b> selon le nombre de joueurs :
         <table class="lots"><tr><th>2 joueurs</th><td>${lot(0, 1)}${lot(2, 0)}${lot(1, 1)}</td></tr><tr><th>3 joueurs</th><td>${lot(0, 1)}${lot(2, 0)}${lot(1, 1)}${lot(2, 0)}</td></tr><tr><th>4 joueurs</th><td>${lot(0, 1)}${lot(2, 0)}${lot(1, 1)}${lot(2, 0)}${lot(0, 1)}</td></tr></table></li>
-      <li><b>Jouez un Chapitre</b>, à partir du premier joueur, dans le sens horaire. Vous ne pouvez pas jouer un numéro déjà joué cette manche, sauf si vous n’avez pas d’autre choix.</li>
+      <li><b>Jouez un Chapitre</b>, à partir du premier joueur, dans le sens horaire. Vous ne pouvez pas jouer un numéro déjà joué cette manche.</li>
       <li><b>Jouez les tours</b>, du plus grand Chapitre au plus petit. En cas d’égalité, le plus proche du premier joueur passe devant.</li>
       <li><b>Fin de manche</b> : défaussez les personnages restants, complétez les Objets et les Aventures, et piochez 1 Chapitre. Qui a joué le plus grand Chapitre devient premier joueur.</li></ol>
     </div><div>
@@ -66,7 +66,7 @@
     <h1>Avant de découper</h1>
     <p>Imprimez en couleur sur du papier A4 épais, à <b>100 %</b> (« taille réelle »). Cette barre doit mesurer 10 cm :</p><div class="ruler"></div>
     <ul><li>Pages <b>@F@</b> : le matériel à découper, en recto seul. Collez les tuiles sur du carton fin pour les manipuler plus facilement. De petits cubes remplacent bien les jetons XP.</li><li>Pages <b>@B@</b> : les dos, facultatifs. Imprimez chaque page au verso de la page du même type (recto verso, bord long). Sans les dos, utilisez des protège-cartes opaques.</li></ul>
-    <h2>Le matériel</h2><p>${D.common.length} Communs, 24 Légendaires, 12 Objets et 12 Aventures (tuiles de 44 × 44 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Préfaces (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 28 marque-pages, 1 jeton Premier joueur.</p>
+    <h2>Le matériel</h2><p>${D.common.length} Communs, 24 Légendaires, ${D.items.length} Objets et 12 Aventures (tuiles de 44 × 44 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Préfaces (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 28 marque-pages, 1 jeton Premier joueur.</p>
     <h2>Un bloc sur la table</h2>
     <div class="block-demo">${[["L", "top"], ["C", "left"], ["C", "right"], ["A", "bottom"]].map(([s, p]) => `<div class="bd bd-${p}">${S(s)}</div>`).join("")}<div class="bd bd-mid">Chapitre 1</div><p>Un bloc à 4 cartes mesure <b>15,1 × 15,1 cm</b>. Les blocs sans carte en haut ou en bas sont plus petits.</p></div>
     <h2>À observer pendant la partie</h2>
@@ -80,11 +80,12 @@
     sheet("XP, marque-pages et Premier joueur", `<div class="toks">${tok("t12", ico("xp", "XP"), 40)}</div><div class="toks">${tok("mark", mark, 28)}</div><div class="toks"><div class="tok first"><b>1</b>Premier joueur</div></div>
       <table class="score"><tr><th>Partie de test</th>${"<td></td>".repeat(4)}</tr>${["Préface choisie", "Jetons PV", "Chapitre joué, manche 1", "Manche 2", "Manche 3", "Manche 4", "Manche 5", "Manche 6", "Préface : ses cartes et son niveau 3", "Total"].map((r) => `<tr><th>${r}</th>${"<td></td>".repeat(4)}</tr>`).join("")}</table><p class="tip">Pour chaque manche, notez le numéro du Chapitre et tous les PV de son bloc.</p>`),
   ];
-  const itemsAdv = [...D.items.map((c) => V3.item(c)), ...D.quests.map((c) => V3.quest(c))];
+  // Commons, Items and Adventures follow each other, so that their 62 tiles fill 3 sheets; the backs follow the same order
+  const tiles3 = [["C", D.common, V3.common], ["O", D.items, V3.item], ["A", D.quests, V3.quest]].flatMap(([k, list, face]) => list.map((c) => [k, face(c)]));
   const chapters = SETS.map((c) => D.actions.map((a) => V3.chapter(a).replace('class="v3-chapter"', `class="v3-chapter" style="background:${c}"`)));
-  const fronts = [...pages("sq", D.common.map((c) => V3.common(c)), "Communs"), ...pages("sq", D.legendary.map((c) => V3.legendary(c)), "Légendaires"), ...pages("sq", itemsAdv, "Objets et Aventures"), ...chapters.flatMap((set, i) => pages("ch", set, `Chapitres du joueur ${i + 1}`)), ...pages("pr", D.writers.map(V3.preface), "Préfaces"), ...tokens];
+  const fronts = [...pages("sq", tiles3.map((x) => x[1]), "Communs, Objets et Aventures"), ...pages("sq", D.legendary.map((c) => V3.legendary(c)), "Légendaires"), ...chapters.flatMap((set, i) => pages("ch", set, `Chapitres du joueur ${i + 1}`)), ...pages("pr", D.writers.map(V3.preface), "Préfaces"), ...tokens];
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-  const backs = [...pages("sq", rep(24, () => back("C")), "Dos des Communs (à imprimer 2 fois)", true), ...pages("sq", rep(24, () => back("L")), "Dos des Légendaires", true), ...pages("sq", rep(24, (i) => (i < 12 ? back("O") : back("A"))), "Dos des Objets et des Aventures", true), ...SETS.flatMap((c, i) => pages("ch", rep(10, () => back("H", c)), `Dos des Chapitres du joueur ${i + 1}`, true)), ...pages("pr", rep(4, () => back("F")), "Dos des Préfaces (à imprimer 2 fois)", true)];
+  const backs = [...pages("sq", tiles3.map((x) => back(x[0])), "Dos des Communs, des Objets et des Aventures", true), ...pages("sq", rep(24, () => back("L")), "Dos des Légendaires", true), ...SETS.flatMap((c, i) => pages("ch", rep(10, () => back("H", c)), `Dos des Chapitres du joueur ${i + 1}`, true)), ...pages("pr", rep(4, () => back("F")), "Dos des Préfaces (à imprimer 2 fois)", true)];
   const f0 = 3, f1 = 2 + fronts.length;
   document.getElementById("sheets").innerHTML = [rules, guide.replace("@F@", `${f0} à ${f1}`).replace("@B@", `${f1 + 1} à ${f1 + backs.length}`), ...fronts, ...backs].join("");
 
