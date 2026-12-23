@@ -102,8 +102,8 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 ## Version Puzzle (prototype parallèle, 2026-12-23) : `puzzle.html`
 Née du retour de Simone (chapitres + puzzle, enchère au cœur, tuiles très simples). **La version normale reste intacte** ; ne pas mélanger les deux.
 - Ni pièces, ni XP, ni effets immédiats. **Chapitres = seulement un numéro et des emplacements.** Tout le score est sur les tuiles (choix de Matthieu).
-- Commun : 1 tag + camp, 0 PV. Légendaire : 2 tags + camp + 3 PV (toujours meilleur qu'un Commun). Objet : 1 tag + « N PV par X ici ». Aventure : sans tag, un défi (tout ou rien). Peu d'infos par tuile, 44 × 44 mm.
-- Face : un médaillon (dessin = type, couleur = tag) en haut à gauche, nom en haut à droite, camp en bas à gauche, score en symboles en bas à droite (principe des tuiles de « Sur les traces de Darwin »).
-- Lots : un seul sac, un seul dos ; autant de lots que de joueurs ; un lot se ferme dès qu'un Légendaire sort, ou à 4 tuiles. Pose obligatoire si possible. Le dernier prend le lot restant.
-- Écrivain = carte de départ : 1 emplacement libre + 1 objectif.
+- Commun : 1 tag + camp, 0 PV. Légendaire : 0 à 4 tags + camp + 6 PV moins 1 par tag (demande de Matthieu). Objet : 1 tag + « N PV par X ici ». Aventure : sans tag, un défi (tout ou rien). Peu d'infos par tuile, 44 × 44 mm.
+- Face : la **même présentation que les tuiles de la version normale** (Matthieu : Darwin n'était qu'une inspiration, ne pas copier). Au-delà de 2 tags, les tags passent sur le dessin.
+- Lots : un seul sac, un seul dos ; autant de lots que de joueurs ; un lot se ferme dès qu'un Légendaire sort, ou à 4 tuiles. Le dernier prend le lot restant.
+- Écrivain : 1 objectif pour tout le livre + **2 places d'attente** (idée de Matthieu) : une tuile peut y attendre et se placer à un tour suivant ; en attente, elle ne compte pour rien (ni PV, ni tag, ni objectif).
 - Fichiers : `puzzle-engine.js` (règles, bots), `puzzle-faces.js` (dessins, textes FR/EN/IT), `puzzle.js/css/html` (jeu solo), `puzzle-print.*` + `tools/v3/make_puzzle_pdf.py` (PDF), `tools/v3/puzzle-sim.js` (équilibrage). Pas encore : en ligne, tutoriel, statistiques, Google Sheet.
