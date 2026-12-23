@@ -140,6 +140,7 @@ window.CARD_I18N = [
   ["Ensemble Finale", "Grand final", "Finale corale"],
   // ---- Writers ----
   ["Brothers Grimm", "Les Frères Grimm", "I Fratelli Grimm"],
+  ["Countess of Ségur", "Comtesse de Ségur", "Contessa di Ségur"],
 
   // ---- Common effects ----
   ["Activation: gain 1 coin.", "Activation : gagnez 1 coin.", "Activation: ottieni 1 coin."],

@@ -284,6 +284,12 @@
     "L. Frank Baum": { bg: "#3f7a32", skin: "#efc6a0", hair: "#b0b0b0", mustache: "#9a9a9a", coat: "#2a3a2a", collar: "#fff" },
     "Leprince de Beaumont": { bg: "#9a3f5a", skin: "#f4d2b6", hair: "#6a4428", woman: true, coat: "#c07a9a", collar: "#fbe9f0" },
     "Antoine Galland": { bg: "#1f7a78", skin: "#efc49c", hair: "#cfc6b4", wig: true, coat: "#8a2f3a", collar: "#fff" },
+    "E. T. A. Hoffmann": { bg: "#3a2a38", skin: "#efcfae", hair: "#2a1d18", side: true, coat: "#1f1a24", collar: "#fff", bow: "#5a2330" },
+    "Andrew Lang": { bg: "#2f6f8a", skin: "#f1cfb0", hair: "#b9b2a6", side: true, coat: "#4a5a3a", collar: "#fff" },
+    "Giambattista Basile": { bg: "#a8622a", skin: "#e8b98c", hair: "#3a2618", wig: true, coat: "#5a2a2a", collar: "#fff" },
+    "Countess of Ségur": { bg: "#3f7a8a", skin: "#f6dcc4", hair: "#d8cfc4", woman: true, coat: "#4a4a78", collar: "#fbf3e4" },
+    "Jean de La Fontaine": { bg: "#8a5a1e", skin: "#f3d2b3", hair: "#6b4a2e", wig: true, coat: "#3f5a34", collar: "#fff" },
+    "Madame d’Aulnoy": { bg: "#5b4a86", skin: "#f4d2b6", hair: "#3e2a22", woman: true, coat: "#3f7a6a", collar: "#fbe9f0" },
     "Howard Pyle": { bg: "#56702a", skin: "#f0caa6", hair: "#8d8578", side: true, coat: "#4a3524", collar: "#fff", bow: "#8a2b1e" },
   };
 

@@ -2,7 +2,7 @@
 // (Matthieu), which shows a part of the game. key: the thing to click (data-key of play.js, or btn:end / btn:drop); without a key, the step is only read.
 // {c3}, {c7}, {adv}, {alice}: VP taken from the engine. After each change of the tiles or Chapters: python3 tools/checks/tutorial.py
 window.OUATTUTO = {
-  players: 2, rounds: 3, writers: ["Pyle", "Collodi"],
+  players: 2, rounds: 3, writers: ["Andersen", "Collodi"],
   hands: [[3, 7, 10, 4], [1, 9, 6, 2]], bot: [1, 9, 6], botLot: [1, 0, 1], // the Chapters of Léa, and the group that she takes
   lots: [[["Nain", "Lampe", "Alice"], ["Pirate", "Loup"]], [["Soldat", "Crochet"], ["Souris", "MaisonSept", "BlancheNeige"]], [["Pantoufle", "Aladin", "Cendrillon"], ["GarconPerdu", "Tracassin"]]],
   steps: [["hello"], ["writer"], ["play3", "hand:3"], ["lot", "lot:0"], ["common", "s:1:0"], ["item", "s:1:1"], ["leg", "s:1:2"], ["end1", "btn:end"],
@@ -12,8 +12,8 @@ window.OUATTUTO = {
     fr: {
       ok: "Compris", quit: "Quitter le tutoriel",
       hello: ["Bienvenue !", "Vous écrivez un livre de contes. Voici une petite partie de 3 manches contre Léa. Laissez-vous guider : à chaque étape, cliquez sur ce qui s’allume."],
-      writer: ["Votre Écrivain", "Howard Pyle rapporte 1 PV par Gentil, dans tout votre livre. L’icône bleue veut dire Gentil. Dans une vraie partie, vous choisirez votre Écrivain parmi 2."],
-      play3: ["Jouez un Chapitre", "Les flèches du Chapitre 3 montrent ses 4 places. Il rapporte {c3} PV si vous avez 4 Gentils autour. Cliquez dessus."],
+      writer: ["Votre Écrivain", "Andersen rapporte 2 PV par Charme, dans tout votre livre. Charme est un des 5 tags : son icône est une rose. Dans une vraie partie, vous choisirez votre Écrivain parmi 2."],
+      play3: ["Jouez un Chapitre", "Les flèches du Chapitre 3 montrent ses 4 places. Il rapporte {c3} PV si vous avez 4 Gentils autour (l’icône bleue). Cliquez dessus."],
       lot: ["Prenez un lot", "Vous avez joué 3, et Léa 1 : le plus grand numéro choisit son lot en premier. Celui-ci a deux Gentils, parfaits pour votre Chapitre. Prenez-le."],
       common: ["Un Commun", "En haut à gauche du Nain, son tag : la Force. En haut à droite : il est Gentil. Placez-le autour du Chapitre."],
       item: ["Un Objet", "« −1 » : il en faut un de moins pour réussir ce Chapitre. Avec la Lampe, 3 Gentils suffiront. Placez-la."],
@@ -38,8 +38,8 @@ window.OUATTUTO = {
     en: {
       ok: "Got it", quit: "Leave the tutorial",
       hello: ["Welcome!", "You are writing a book of tales. Here is a short game of 3 rounds against Léa. Let us guide you: at each step, click what lights up."],
-      writer: ["Your Writer", "Howard Pyle gives 1 VP per Good, in your whole book. The blue icon means Good. In a real game, you will choose your Writer among 2."],
-      play3: ["Play a Chapter", "The arrows of Chapter 3 show its 4 spaces. It scores {c3} VP if you have 4 Good around it. Click it."],
+      writer: ["Your Writer", "Andersen gives 2 VP per Charm, in your whole book. Charm is one of the 5 tags: its icon is a rose. In a real game, you will choose your Writer among 2."],
+      play3: ["Play a Chapter", "The arrows of Chapter 3 show its 4 spaces. It scores {c3} VP if you have 4 Good around it (the blue icon). Click it."],
       lot: ["Take a group", "You played 3, and Léa 1: the highest number chooses its group first. This one has two Good characters, perfect for your Chapter. Take it."],
       common: ["A Common", "At the top left of the Dwarf, its tag: Strength. At the top right: it is Good. Place it around the Chapter."],
       item: ["An Item", "“−1”: you need one less to succeed in this Chapter. With the Lamp, 3 Good will be enough. Place it."],
@@ -64,8 +64,8 @@ window.OUATTUTO = {
     it: {
       ok: "Capito", quit: "Esci dal tutorial",
       hello: ["Benvenuto!", "Stai scrivendo un libro di fiabe. Ecco una breve partita di 3 round contro Léa. Lasciati guidare: a ogni passo, clicca ciò che si illumina."],
-      writer: ["Il tuo Scrittore", "Howard Pyle dà 1 PV per Buono, in tutto il libro. L’icona blu vuol dire Buono. In una vera partita sceglierai il tuo Scrittore tra 2."],
-      play3: ["Gioca un Capitolo", "Le frecce del Capitolo 3 mostrano i suoi 4 spazi. Dà {c3} PV se hai 4 Buoni attorno. Cliccalo."],
+      writer: ["Il tuo Scrittore", "Andersen dà 2 PV per Fascino, in tutto il libro. Fascino è uno dei 5 tag: la sua icona è una rosa. In una vera partita sceglierai il tuo Scrittore tra 2."],
+      play3: ["Gioca un Capitolo", "Le frecce del Capitolo 3 mostrano i suoi 4 spazi. Dà {c3} PV se hai 4 Buoni attorno (l’icona blu). Cliccalo."],
       lot: ["Prendi un gruppo", "Hai giocato 3, e Léa 1: il numero più alto sceglie per primo il gruppo. Questo ha due Buoni, perfetti per il tuo Capitolo. Prendilo."],
       common: ["Un Comune", "In alto a sinistra del Nano, il suo tag: la Forza. In alto a destra: è Buono. Piazzalo attorno al Capitolo."],
       item: ["Un Oggetto", "«−1»: ne serve uno in meno per riuscire questo Capitolo. Con la Lampada basteranno 3 Buoni. Piazzala."],

@@ -69,3 +69,4 @@
 .v3-body .pzt-O .fc-text p.own { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0; font-size: 25px !important; line-height: 1.15; } .pzt-O .less { font-size: 23px; } .pzt-O .less + b { margin-left: 8px; } .pzt-O .own .vp { display: inline-flex; } .pzt-O .own .vp .game-icon { width: 22px !important; height: 22px !important; margin: 0 !important; }
 .mini.mi-3 .mi-side { top: 31px !important; }
 .v3-body .pzt .fc-text.long p { font-size: 14px !important; letter-spacing: -.2px; }
+.ru .bx .num { color: #7a3a24; }

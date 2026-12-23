@@ -14,6 +14,6 @@
   const tileBack = back("H", "#5a4632").replace(/<svg viewBox="0 0 32 32"[\s\S]*?<\/svg>/, CASTLE);
   document.getElementById("sheets").innerHTML = [...pages("Tuiles (44 × 44 mm)", "t", tiles, 4, 6, 44), ...SETS.flatMap((c, i) => pages(`Chapitres du joueur ${i + 1}`, "c", ten.map((v) => PZ.chapter(v, c)), 3, 4, 63)), ...pages("Écrivains", "c", Object.keys(OUATENGINE.WR).map(PZ.writer), 3, 4, 63),
     sheet("Carnet de score (à découper)", `<div class="pads">${pad.repeat(4)}</div>`),
-    ...pages("Dos des tuiles, facultatif (à imprimer 4 fois)", "t bkt", Array(24).fill(tileBack), 4, 6, 44), ...SETS.flatMap((c, i) => pages(`Dos des Chapitres du joueur ${i + 1}, facultatif`, "c", Array(12).fill(back("H", c)), 3, 4, 63)), ...pages("Dos des Écrivains, facultatif", "c", Array(12).fill(back("F", "#2f4d3a")), 3, 4, 63)].join("");
+    ...pages("Dos des tuiles, facultatif (à imprimer 4 fois)", "t bkt", Array(24).fill(tileBack), 4, 6, 44), ...SETS.flatMap((c, i) => pages(`Dos des Chapitres du joueur ${i + 1}, facultatif`, "c", Array(12).fill(back("H", c)), 3, 4, 63)), ...pages("Dos des Écrivains, facultatif", "c", Array(16).fill(back("F", "#2f4d3a")), 3, 4, 63)].join("");
   document.fonts.ready.then(() => { document.body.dataset.overflow = JSON.stringify([...document.querySelectorAll(".sheet")].filter((s) => s.scrollHeight > s.clientHeight + 1).map((s) => `${s.innerText.slice(0, 30)} ${s.scrollHeight}>${s.clientHeight}`)); document.body.dataset.ready = "1"; });
 })();

@@ -36,7 +36,7 @@ const GOAL={full:[cs=>cs.length,2,.8],C:[cs=>cs.filter(c=>c.t=="C").length,1,.55
 const miss=(q,cs)=>q[3]-cs.filter(c=>c.t=="O").length-GOAL[q[1]][0](cs);
 // ---- Writers: a goal for the whole book: [kind, VP]. Tiles may also wait on the Writer (WAIT spaces), to be placed on a later turn;
 // a waiting tile counts for nothing: no points, no tags, no goal
-const WR={Perrault:["O",2],Grimm:["gb",3],Andersen:["C",2],Collodi:["full",2],Carroll:["tags3",3],Barrie:["com2",3],Baum:["A",2],Beaumont:["L",2],Galland:["M",2],Pyle:["G",1]};
+const WR={Perrault:["O",2],Grimm:["gb",3],Andersen:["C",2],Collodi:["full",2],Carroll:["tags3",3],Barrie:["com2",3],Baum:["A",2],Beaumont:["L",2],Galland:["M",2],Pyle:["F",2],LaFontaine:["R",2],Aulnoy:["I",2],Hoffmann:["B",2],Lang:["ty3",3],Basile:["low",2],Segur:["high",2]};
 function makeEngine(N,OPT={},seed=1){
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -59,8 +59,8 @@ const chV=(v,cs)=>{const q=ch[v];return q&&q[1]&&cs.length&&miss(q,cs)<=0?q[2]:0
 const hope=(h,cs,rl)=>{const q=ch[h.v],e=q[0]-cs.length;if(!e||!q[1]||rl<=0)return 0;const m=miss(q,cs),G=GOAL[q[1]];if(m<=0||m>e*G[1])return 0;const k=Math.min(m,e),p=1-Math.pow(1-G[2],Math.min(rl,4)*.7);return q[2]*Math.pow(p,k+Math.max(0,m-e)*1.3)*(e>m?1:.9)};
 function raw(cs,nsl,src,v){const n=count(cs,nsl);let s=v?chV(v,cs):0;if(src&&s)src("chap",s);for(const c of cs){const x=tileV(c,n);s+=x;if(src&&x)src(c.t=="O"?"items":c.t=="A"?"adv":c.t=="C"?"com":"leg",x,c)}return s}
 const cont=h=>h.sl.filter(s=>s.c).map(s=>s.c),all=p=>p.ch.flatMap(h=>h.v?cont(h):[]);
-const goal=p=>{const[k,x]=wr[p.pre],A=all(p),n=f=>A.filter(f).length,chs=f=>p.ch.filter(h=>h.v&&f(cont(h),h)).length;switch(k){case"O":case"A":case"L":return x*n(c=>c.t==k);case"G":return x*sum(A,"s",k);case"M":case"C":return x*sum(A,"g",k);
-  case"gb":return x*chs(cs=>cs.some(c=>c.s.includes("G"))&&cs.some(c=>c.s.includes("B")));case"full":return x*chs((cs,h)=>cs.length==h.sl.length);case"tags3":return x*chs((cs,h)=>count(cs,h.sl.length).kt>2);case"com2":return x*chs(cs=>cs.filter(c=>c.t=="C").length>1)}};
+const goal=p=>{const[k,x]=wr[p.pre],A=all(p),n=f=>A.filter(f).length,chs=f=>p.ch.filter(h=>h.v&&f(cont(h),h)).length;switch(k){case"O":case"A":case"L":return x*n(c=>c.t==k);case"B":return x*sum(A,"s",k);case"C":case"F":case"R":case"I":case"M":return x*sum(A,"g",k);
+  case"gb":return x*chs(cs=>cs.some(c=>c.s.includes("G"))&&cs.some(c=>c.s.includes("B")));case"full":return x*chs((cs,h)=>cs.length==h.sl.length);case"tags3":return x*chs((cs,h)=>count(cs,h.sl.length).kt>2);case"ty3":return x*chs((cs,h)=>count(cs,h.sl.length).ty>2);case"low":return x*chs((cs,h)=>h.v<6);case"high":return x*chs((cs,h)=>h.v>5);case"com2":return x*chs(cs=>cs.filter(c=>c.t=="C").length>1)}};
 function score(p){const bk=book(p),b=p.ch.map(h=>h.v?raw(cont(h),h.sl.length,null,h.v)+cont(h).reduce((a,c)=>a+(c.t=="A"?advV(c,bk):0),0):0),w=goal(p);return{blocks:b,writer:w,total:w+b.reduce((a,x)=>a+x,0)}}
 // the counts of one player at the end, for the statistics
 function profile(p){const side=t=>A.reduce((a,c)=>a+[...c.s].filter(q=>q==t).length,0),A=all(p),d=score(p),v={leg:0,items:0,adv:0,com:0,chap:0},n=f=>A.filter(f).length,tag=t=>A.reduce((a,c)=>a+[...c.g].filter(q=>q==t).length,0);for(const h of p.ch)if(h.v)raw(cont(h),h.sl.length,(k,x)=>{v[k]+=x},h.v);const bk=book(p);for(const c of A)if(c.t=="A")v.adv+=advV(c,bk);
