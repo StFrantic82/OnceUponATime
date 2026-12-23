@@ -177,7 +177,7 @@ function startTurn(g,k,x){const z=g.played[k],p=g.P[z.id];g.pk[p.id]+=k;if(k==0&
 function botTurn(g,k,log){const z=g.played[k],p=g.P[z.id],x={g,rl:g.rl,real:1,log};startTurn(g,k,x);
   const sx={...simx(p,x),depth:2};let bs=-1e9,b=null;g.lots.forEach((l,i)=>{if(!l)return;const[e,a]=bestLot(p,l,sx);if(e>bs){bs=e;b=[i,a]}});
   const lot=g.lots[b[0]];g.lots[b[0]]=null;lot.forEach((c,i)=>{st('pris_'+c.t);let a=b[1][i];const fr=slots(p,c);if(a&&p.ch[a[0]].sl[a[1]].c&&fr.length)a=fr[0];if(a)put(p,c,a,x);else{st('perdue');note(x,'lost',c);if(c.t=='C')g.cdis.push(c)}});
-  if(p.pre=='Carroll'&&p.coins)move(p,x,{mode:'swap',same:1,cost:1});if(ADV.includes(z.v))quest(p,x);buy(p,x);placeXP(p,x)}
+  if(p.pre=='Carroll'&&p.coins)move(p,x,{cost:1});if(ADV.includes(z.v))quest(p,x);buy(p,x);placeXP(p,x)}
 function endRound(g){for(const l of g.lots)if(l)for(const c of l)if(c.t=='C')g.cdis.push(c);g.lots=[];g.first=g.played[0].id;refill(g);for(const p of g.P)if(p.deck.length)p.hand.push(p.deck.pop())}
 const blockScore=(c,src)=>raw(c.v,c.sl.filter(s=>s.c).map(s=>s.c),c.sl.length,false,src,c.bk);
 function score(p){const d={tokens:p.vp,blocks:p.ch.map(c=>blockScore(c)),preface:p.pxp>=c3(p)?book(p):0,other:(has(p,'ChatBotte')?p.coins:0)-(has(p,'Contrat')?B.pacte:0)+(has(p,'BonneFee')?2*all(p).filter(c=>c.t=='L'&&c.up).length:0)+(has(p,'SorciereMers')?B.mers*all(p).filter(c=>c.t=='L'&&!c.up).length:0)+(has(p,'Navire')?B.navire*all(p).filter(c=>c.t=='O').length:0)};d.total=d.tokens+d.preface+d.other+d.blocks.reduce((a,b)=>a+b,0);return d}
