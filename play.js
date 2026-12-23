@@ -1,29 +1,29 @@
 // Once Upon a Time — the game, against bots or online (net.js), and the page of the cards (cards.html). The rules and the bots are in engine.js, the pictures in faces.js.
 (function () {
   const TXT = {
-    en: { ...OUATNET.TXT.en, rpdf: "Illustrated rules (PDF)", tags5: "The 5 tags", tags5T: "The rarer a tag, the more points it gives.", ended: "All your tiles are dealt with.", drop: "Discard this tile", solo: "Play against bots", resume: "Resume my game", cards: "Chapters and tiles", more: "You can also place your waiting tiles.", moreH: "You can also click a tile waiting on your Writer.", full: "{c} fits nowhere: first place a tile waiting on your Writer.", end: "End my turn", back: "Home", rules: "Rules", fresh: "New game", title: "Cards and rules", players: "Players", start: "Play", round: "Round {n} / {t}", you: "You",
+    en: { ...OUATNET.TXT.en, rpdf: "Illustrated rules (PDF)", tags5: "The 5 tags", tags5T: "Each tag is 19 times in the bag.", ended: "All your tiles are dealt with.", drop: "Discard this tile", solo: "Play against bots", resume: "Resume my game", cards: "Chapters and tiles", more: "You can also place your waiting tiles.", moreH: "You can also click a tile waiting on your Writer.", full: "{c} fits nowhere: first place a tile waiting on your Writer.", end: "End my turn", back: "Home", rules: "Rules", fresh: "New game", title: "Cards and rules", players: "Players", start: "Play", round: "Round {n} / {t}", you: "You",
       h: "How to play", r: ["6 rounds. Everybody has the same 10 Chapters, with 4 in hand. A Chapter has 2 to 4 spaces, for any tiles. Below its number: its objective. As soon as you have what it asks for around it, the Chapter is successful and scores its VP.", "Each round, make as many groups as players. All the tiles come from the same bag: draw tiles for a group until a Legendary comes out, or 3 tiles, then go on to the next group.", "Everybody plays a Chapter. The highest number takes the first group. The last player takes the group that is left.", "Place your tiles on any free spaces, around any of your Chapters. A tile may also wait on your Writer (1 space): place it on any later turn. You may also discard a tile, if you cannot or do not want to place it.", "At the end, add up four lines: Characters and Items, Chapters, Adventures, Writer. Only the objective of a Chapter looks at the tiles around it. Adventures and your Writer look at your whole book."],
       tC: "Usually 1 tag, and Good or Bad: it helps the other tiles. A few are worth 1 VP. Weak, but there are many.", tL: "0 to 3 tags, and points of its own: the fewer icons, the more points. It may be Good, Bad, both, or neither. It closes the group.", tO: "For the objective of its Chapter, you need one less. It also brings one small thing: a tag, Good, Bad, or 1 VP.", tA: "No tag: a challenge for your whole book. Many points, or nothing. A bet.", types: "Four types of tiles, four roles", list: "All the tiles ({n})", chs: "The 10 Chapters", wrs: "The Writers", wrsT: "Your Writer gives you a goal for the whole book. One tile can also wait there, until you place it. A tile still waiting at the end counts for nothing.", pdf: "Print & Play (PDF, in French)",
       w: "Choose your Writer.", ch: "Choose the Chapter you play this round.", chH: "The highest number takes its group first. Already played: {l}", none: "none", lot: "Choose a group.", last: "Only one group is left: it is yours.", place: "Place {c}.", lost: "{c} fits nowhere: it is discarded.", ok: "OK", undo: "Start my turn again", think: "{n} is playing…", groups: "The groups", book: "Your book", bookOf: "Book of {n}", left: "{n} tiles in the bag", took: "takes {l}", log: "What happened", zoom: "Move the mouse over a tile to enlarge it.", final: "Final score", blocks: "Tiles", sc: ["Characters and Items", "Chapters", "Adventures"], writer: "Writer", total: "Total", win: "{n} wins!", me: "You win!", tie: "Shared victory!", again: "New game", see: "See the books", sure: "Leave this game and start a new one?", yes: "New game", no: "Keep playing" },
-    fr: { ...OUATNET.TXT.fr, rpdf: "Règles illustrées (PDF)", tags5: "Les 5 tags", tags5T: "Plus un tag est rare, plus il rapporte de points.", ended: "Toutes vos tuiles sont placées ou défaussées.", drop: "Défausser cette tuile", solo: "Jouer contre des bots", resume: "Reprendre ma partie", cards: "Chapitres et tuiles", more: "Vous pouvez aussi placer vos tuiles en attente.", moreH: "Vous pouvez aussi cliquer sur une tuile en attente sur votre Écrivain.", full: "{c} n’a aucune place : placez d’abord une tuile en attente sur votre Écrivain.", end: "Finir mon tour", back: "Accueil", rules: "Règles", fresh: "Nouvelle partie", title: "Cartes et règles", players: "Joueurs", start: "Jouer", round: "Manche {n} / {t}", you: "Vous",
+    fr: { ...OUATNET.TXT.fr, rpdf: "Règles illustrées (PDF)", tags5: "Les 5 tags", tags5T: "Chaque tag est 19 fois dans le sac.", ended: "Toutes vos tuiles sont placées ou défaussées.", drop: "Défausser cette tuile", solo: "Jouer contre des bots", resume: "Reprendre ma partie", cards: "Chapitres et tuiles", more: "Vous pouvez aussi placer vos tuiles en attente.", moreH: "Vous pouvez aussi cliquer sur une tuile en attente sur votre Écrivain.", full: "{c} n’a aucune place : placez d’abord une tuile en attente sur votre Écrivain.", end: "Finir mon tour", back: "Accueil", rules: "Règles", fresh: "Nouvelle partie", title: "Cartes et règles", players: "Joueurs", start: "Jouer", round: "Manche {n} / {t}", you: "Vous",
       h: "Comment jouer", r: ["6 manches. Chacun a les 10 mêmes Chapitres, dont 4 en main. Un Chapitre a 2 à 4 places, pour toutes les tuiles. Sous son numéro : son objectif. Dès que vous avez autour de lui ce qu’il demande, le Chapitre est réussi et rapporte ses PV.", "À chaque manche, formez autant de lots que de joueurs. Toutes les tuiles viennent du même sac : tirez des tuiles pour un lot jusqu’à ce qu’un Légendaire sorte, ou jusqu’à 3 tuiles, puis passez au lot suivant.", "Chacun joue un Chapitre. Le plus grand numéro prend le premier lot. Le dernier joueur prend le lot qui reste.", "Placez vos tuiles sur les places libres de votre choix, autour de n’importe lequel de vos Chapitres. Une tuile peut aussi attendre sur votre Écrivain (1 place) : placez-la à un de vos tours suivants. Vous pouvez aussi défausser une tuile, si vous ne pouvez pas ou ne voulez pas la placer.", "À la fin, additionnez quatre lignes : Personnages et Objets, Chapitres, Aventures, Écrivain. Seul l’objectif d’un Chapitre regarde les tuiles autour de lui. Les Aventures et votre Écrivain regardent tout votre livre."],
       tC: "En général 1 tag, et Gentil ou Méchant : il aide les autres tuiles. Quelques-uns valent 1 PV. Faible, mais il y en a beaucoup.", tL: "0 à 3 tags, et des points à lui : moins il a d’icônes, plus il rapporte. Il peut être Gentil, Méchant, les deux, ou aucun. Il ferme le lot.", tO: "Pour l’objectif de son Chapitre, il en faut un de moins. Il apporte aussi un petit plus : un tag, Gentil, Méchant, ou 1 PV.", tA: "Pas de tag : un défi pour tout votre livre. Beaucoup de points, ou rien. Un pari.", types: "Quatre types de tuiles, quatre rôles", list: "Toutes les tuiles ({n})", chs: "Les 10 Chapitres", wrs: "Les Écrivains", wrsT: "Votre Écrivain vous donne un objectif pour tout le livre. Une tuile peut aussi y attendre, jusqu’à ce que vous la placiez. Une tuile encore en attente à la fin ne compte pour rien.", pdf: "Print & Play (PDF)",
       w: "Choisissez votre Écrivain.", ch: "Choisissez le Chapitre que vous jouez cette manche.", chH: "Le plus grand numéro prend son lot en premier. Déjà joués : {l}", none: "aucun", lot: "Choisissez un lot.", last: "Il ne reste qu’un lot : il est pour vous.", place: "Placez {c}.", lost: "{c} n’a aucune place possible : la tuile est défaussée.", ok: "OK", undo: "Recommencer mon tour", think: "{n} joue…", groups: "Les lots", book: "Votre livre", bookOf: "Le livre de {n}", left: "{n} tuiles dans le sac", took: "prend {l}", log: "Ce qui s’est passé", zoom: "Passez la souris sur une tuile pour l’agrandir.", final: "Décompte final", blocks: "Tuiles", sc: ["Personnages et Objets", "Chapitres", "Aventures"], writer: "Écrivain", total: "Total", win: "{n} gagne !", me: "Vous gagnez !", tie: "Victoire partagée !", again: "Nouvelle partie", see: "Voir les livres", sure: "Quitter cette partie et en commencer une nouvelle ?", yes: "Nouvelle partie", no: "Continuer" },
-    it: { ...OUATNET.TXT.it, rpdf: "Regole illustrate (PDF)", tags5: "I 5 tag", tags5T: "Più un tag è raro, più punti dà.", ended: "Tutte le tue tessere sono piazzate o scartate.", drop: "Scarta questa tessera", solo: "Gioca contro i bot", resume: "Riprendi la partita", cards: "Capitoli e tessere", more: "Puoi anche piazzare le tessere in attesa.", moreH: "Puoi anche cliccare una tessera in attesa sullo Scrittore.", full: "{c} non ha spazio: piazza prima una tessera in attesa sullo Scrittore.", end: "Fine del turno", back: "Home", rules: "Regole", fresh: "Nuova partita", title: "Carte e regole", players: "Giocatori", start: "Gioca", round: "Round {n} / {t}", you: "Tu",
+    it: { ...OUATNET.TXT.it, rpdf: "Regole illustrate (PDF)", tags5: "I 5 tag", tags5T: "Ogni tag è 19 volte nel sacchetto.", ended: "Tutte le tue tessere sono piazzate o scartate.", drop: "Scarta questa tessera", solo: "Gioca contro i bot", resume: "Riprendi la partita", cards: "Capitoli e tessere", more: "Puoi anche piazzare le tessere in attesa.", moreH: "Puoi anche cliccare una tessera in attesa sullo Scrittore.", full: "{c} non ha spazio: piazza prima una tessera in attesa sullo Scrittore.", end: "Fine del turno", back: "Home", rules: "Regole", fresh: "Nuova partita", title: "Carte e regole", players: "Giocatori", start: "Gioca", round: "Round {n} / {t}", you: "Tu",
       h: "Come si gioca", r: ["6 round. Tutti hanno gli stessi 10 Capitoli, con 4 in mano. Un Capitolo ha da 2 a 4 spazi, per qualsiasi tessera. Sotto il numero: il suo obiettivo. Appena hai attorno a lui ciò che chiede, il Capitolo è riuscito e dà i suoi PV.", "A ogni round, formate tanti gruppi quanti sono i giocatori. Tutte le tessere vengono dallo stesso sacchetto: pescate tessere per un gruppo finché esce un Leggendario, o fino a 3 tessere, poi passate al gruppo successivo.", "Ognuno gioca un Capitolo. Il numero più alto prende il primo gruppo. L’ultimo giocatore prende il gruppo rimasto.", "Piazza le tue tessere negli spazi liberi che preferisci, attorno a uno qualsiasi dei tuoi Capitoli. Una tessera può anche aspettare sullo Scrittore (1 spazio): piazzala in un tuo turno successivo. Puoi anche scartare una tessera, se non puoi o non vuoi piazzarla.", "Alla fine, sommate quattro righe: Personaggi e Oggetti, Capitoli, Avventure, Scrittore. Solo l’obiettivo di un Capitolo guarda le tessere attorno a lui. Le Avventure e il tuo Scrittore guardano tutto il libro."],
       tC: "Di solito 1 tag, e Buono o Cattivo: aiuta le altre tessere. Alcuni valgono 1 PV. Debole, ma ce ne sono molti.", tL: "Da 0 a 3 tag, e punti propri: meno icone ha, più punti dà. Può essere Buono, Cattivo, entrambi o nessuno. Chiude il gruppo.", tO: "Per l’obiettivo del suo Capitolo, ne serve uno in meno. Porta anche una piccola cosa: un tag, Buono, Cattivo, o 1 PV.", tA: "Nessun tag: una sfida per tutto il libro. Molti punti, o niente. Una scommessa.", types: "Quattro tipi di tessere, quattro ruoli", list: "Tutte le tessere ({n})", chs: "I 10 Capitoli", wrs: "Gli Scrittori", wrsT: "Il tuo Scrittore ti dà un obiettivo per tutto il libro. Una tessera può anche aspettare lì, finché non la piazzi. Una tessera ancora in attesa alla fine non conta.", pdf: "Print & Play (PDF, in francese)",
       w: "Scegli il tuo Scrittore.", ch: "Scegli il Capitolo che giochi in questo round.", chH: "Il numero più alto prende per primo. Già giocati: {l}", none: "nessuno", lot: "Scegli un gruppo.", last: "Resta un solo gruppo: è tuo.", place: "Piazza {c}.", lost: "{c} non ha spazio: la tessera è scartata.", ok: "OK", undo: "Ricomincia il mio turno", think: "{n} gioca…", groups: "I gruppi", book: "Il tuo libro", bookOf: "Il libro di {n}", left: "{n} tessere nel sacchetto", took: "prende {l}", log: "Che cosa è successo", zoom: "Passa il mouse su una tessera per ingrandirla.", final: "Punteggio finale", blocks: "Tessere", sc: ["Personaggi e Oggetti", "Capitoli", "Avventure"], writer: "Scrittore", total: "Totale", win: "Vince {n}!", me: "Hai vinto!", tie: "Vittoria condivisa!", again: "Nuova partita", see: "Vedi i libri", sure: "Lasciare questa partita e iniziarne una nuova?", yes: "Nuova partita", no: "Continua" },
   };
   const T = (k, v = {}) => { const s = (TXT[I18N.lang] || TXT.en)[k]; return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (_, q) => v[q]) : s; };
-  const $ = (id) => document.getElementById(id), BOTS = ["", "Léa", "Hugo", "Nina"], COLORS = ["#a8323a", "#2f5d8a", "#3f7a32", "#6b4a8a"], CARDS = document.body.dataset.page === "cards", SAVE = "ouat-simple-game-12", FAST = window.OUATFAST || /[?&]fast\b/.test(location.search), PDF = "https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-print-and-play-fr.pdf";
+  const $ = (id) => document.getElementById(id), BOTS = ["", "Léa", "Hugo", "Nina"], COLORS = ["#a8323a", "#2f5d8a", "#3f7a32", "#6b4a8a"], CARDS = document.body.dataset.page === "cards", SAVE = "ouat-simple-game-13", FAST = window.OUATFAST || /[?&]fast\b/.test(location.search), PDF = "https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-print-and-play-fr.pdf";
   let E, g = null, ask = null, view = 0, busy = "", log = [], over = null, run = 0, players = 2, prev = {}, pn = 0;
   let ME = 0, SEATS = null, NET = null, stepN = 0, base = "", incoming = null, wake = null, shownLive = false, turn = false, tuto = null;
   const me = () => g.P[ME], who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]), wait = (ms) => new Promise((ok) => setTimeout(ok, FAST ? 0 : ms));
   class Again extends Error {} // the turn starts again
   class Stop extends Error {} // this step is no longer mine, or another game has started
   // a: {prompt, hint, opts: {key: value}, btns: [[value, label]], tray, hand, undo}
-  const pick = (a) => { view = ME; busy = ""; return new Promise((ok, ko) => { ask = { opts: {}, btns: [], tray: [], ...a, ok, ko }; draw(); }); };
-  const answer = (v) => { const a = ask; if (!a) return; ask = null; hide(); a.ok(v); };
+  const pick = (a) => { view = ME; busy = ""; return new Promise((ok, ko) => { ask = { opts: {}, btns: [], tray: [], ...a, ok, ko }; if (tuto) guide(); draw(); }); };
+  const answer = (v) => { const a = ask; if (!a) return; ask = null; hide(); if (tuto) tuto.i += 1; a.ok(v); };
 
   // ---------- the game ----------
   // A list of steps: each player chooses a Writer, then in each round a Chapter, then plays a turn. After each step the table is
@@ -35,7 +35,7 @@
     g.k += 1; if (g.k < E.N) { g.now = g.phase === "turn" ? g.k : -1; return; }
     g.k = 0; if (g.phase === "chapter") { E.sortPlayed(g); g.phase = "turn"; g.now = 0; return; }
     if (g.phase === "turn") E.endRound(g);
-    g.now = -1; if (g.round >= E.RN) g.phase = "over"; else { E.startRound(g); g.phase = "chapter"; }
+    g.now = -1; if (g.round >= rounds()) g.phase = "over"; else { E.startRound(g); if (tuto) tutoLots(); g.phase = "chapter"; }
   }
   const saved = () => { try { return JSON.parse(localStorage.getItem(SAVE)); } catch (e) { return null; } }, forget = () => { try { localStorage.removeItem(SAVE); } catch (e) { /* nothing kept */ } };
   const pack = () => JSON.stringify({ n: stepN, seed: E.seed(), g, log: log.slice(0, 16) });
@@ -47,12 +47,12 @@
     if (g.phase === "writer") { E.setWriter(p, bot ? p.offer[g.first % 2] : await pick({ prompt: T("w"), offer: true, opts: Object.fromEntries(p.offer.slice(0, 2).map((o) => [`w:${o}`, o])) })); return; }
     if (bot) busy = T("think", { n: who(id) });
     if (g.phase === "chapter") {
-      if (bot) { draw(); await wait(500); alive(); E.play(g, p, E.botChapter(g, p)); return; }
+      if (bot) { draw(); await wait(500); alive(); E.play(g, p, tuto ? OUATTUTO.bot[g.round - 1] : E.botChapter(g, p)); return; }
       const o = E.chapterOptions(g, p);
       E.play(g, p, await pick({ prompt: T("ch"), hint: T("chH", { l: g.played.map((z) => z.v).join(", ") || T("none") }), hand: true, opts: Object.fromEntries(o.map((q) => [`hand:${q}`, q])) })); return;
     }
     const lines = [];
-    if (bot) { draw(); await wait(900); alive(); E.botTurn(g, g.k, lines); } else { turn = true; await myTurn(g.k, lines); turn = false; }
+    if (bot) { draw(); await wait(900); alive(); const all = g.lots; if (tuto) g.lots = [all[OUATTUTO.botLot[g.round - 1]]]; E.botTurn(g, g.k, lines); if (tuto) g.lots = all.map((l, i) => (i === OUATTUTO.botLot[g.round - 1] ? null : l)); } else { turn = true; await myTurn(g.k, lines); turn = false; }
     log.unshift({ id, v: g.played[g.k].v, l: lines.map(([a, c]) => (a === "put" ? c.n : `!${c.n}`)) }); if (bot) { draw(); await wait(500); alive(); }
   }
   async function loop() {
@@ -108,8 +108,8 @@
   }
   function deal(n, seed) { E = OUATENGINE.makeEngine(n, {}, seed || (Math.random() * 2 ** 31) | 0); g = E.newGame(); g.phase = "writer"; g.k = 0; g.now = -1; g.gid = Math.random().toString(36).slice(2, 10); log = []; }
   function start(n, old) { // n: number of players, or "tuto"
-    NET = null; SEATS = null; ME = 0; incoming = null; stepN = 0; tuto = n === "tuto" ? new Set() : null;
-    if (old) take(JSON.stringify(old)); else if (tuto) deal(OUATTUTO.players, OUATTUTO.seed); else deal(n);
+    NET = null; SEATS = null; ME = 0; incoming = null; stepN = 0; tuto = n === "tuto" ? { i: 0 } : null;
+    if (old) take(JSON.stringify(old)); else if (tuto) tutoDeal(); else deal(n);
     base = pack(); loop();
   }
 
@@ -134,14 +134,26 @@
     if (Date.now() - liveAt > 600) send(); else liveT = setTimeout(send, 600);
   }
 
-  // ---------- tutorial: the first text not read yet whose moment has come ----------
-  const TT = () => OUATTUTO.text[I18N.lang] || OUATTUTO.text.en;
+  // ---------- tutorial: a game fixed in advance (tutorial.js), with a single thing to click at each step ----------
+  const TT = () => OUATTUTO.text[I18N.lang] || OUATTUTO.text.en, rounds = () => (tuto ? OUATTUTO.rounds : E.RN);
+  function tutoDeal() {
+    deal(OUATTUTO.players); g.first = 0;
+    g.P.forEach((p, i) => { const h = OUATTUTO.hands[i], all = [...p.hand, ...p.deck]; E.setWriter(p, OUATTUTO.writers[i]); p.hand = h.slice(); p.deck = all.filter((v) => !h.includes(v)); });
+    E.startRound(g); tutoLots(); g.phase = "chapter";
+  }
+  function tutoLots() { // the groups of this round, with their tiles taken from the bag
+    g.lots.forEach((l) => g.bag.push(...l)); g.lots = OUATTUTO.lots[g.round - 1].map((l) => l.map((n) => g.bag.splice(g.bag.findIndex((c) => c.n === n), 1)[0]));
+  }
+  const tutoStep = () => (tuto && OUATTUTO.steps[tuto.i]) || [];
+  function guide() { // only the thing of this step can be clicked
+    if (!ask.full) { ask.full = ask.opts; ask.all = ask.btns; }
+    const k = tutoStep()[1] || ""; ask.opts = k in ask.full ? { [k]: ask.full[k] } : {}; ask.btns = ask.all.filter((b) => `btn:${b[0]}` === k); ask.undo = false; ask.hint = ask.prompt = "";
+    if (k && !Object.keys(ask.opts).length && !ask.btns.length) console.error("tutorial", tuto.i, k);
+  }
   function coach() {
-    if (!tuto || !ask) return "";
-    const o = Object.keys(ask.opts), has = (x) => o.some((k) => k.startsWith(x)), c = typeof ask.sel === "number" ? ask.tray[ask.sel] : null, put = has("s:");
-    const when = { welcome: ask.offer, chapter: ask.hand, lot: has("lot:"), place: put, wait: put && has("s:0:"), leg: put && c && c.t === "L", item: put && c && c.t === "O", quest: put && c && c.t === "A", back: has("w:") && !ask.offer, round2: ask.hand && g.round > 1, last: ask.hand && g.round === E.RN };
-    const k = Object.keys(when).find((x) => when[x] && !tuto.has(x)); if (!k) return "";
-    return `<div class="coach" role="status"><div><b>${esc(TT()[k][0])}</b><p>${esc(TT()[k][1])}</p></div><div class="b-btns"><button type="button" class="main" data-coach="${k}">${TT().ok}</button><button type="button" class="quiet" data-coach="quit">${TT().quit}</button></div></div>`;
+    const [n, key] = tutoStep(); if (!n || !ask) return "";
+    const v = { c3: E.CH[3][2], c7: E.CH[7][2], adv: E.adv.MaisonSept.v, alice: OUATENGINE.legVP(ex("Alice")) }, [h, p] = TT()[n];
+    return `<div class="coach" role="status"><div><b>${esc(h)}</b><p>${esc(p.replace(/\{(\w+)\}/g, (_, q) => v[q]))}</p></div><div class="b-btns">${key ? "" : `<button type="button" class="main" data-coach="next">${TT().ok}</button>`}<button type="button" class="quiet" data-coach="quit">${TT().quit}</button></div></div>`;
   }
 
   // ---------- drawing ----------
@@ -164,18 +176,24 @@
   const logHtml = (e) => `<p><b style="color:${COLORS[e.id]}">${esc(who(e.id))}</b> <span class="lg-ch">${e.v}</span> ${T("took", { l: e.l.map((n) => (n[0] === "!" ? `<s>${esc(PZ.name(n.slice(1)))}</s>` : esc(PZ.name(n)))).join(", ") })}</p>`;
   function draw() {
     I18N.apply(); prev = {}; document.title = CARDS ? `Once Upon a Time · ${T("title")}` : "Once Upon a Time";
-    $("plBack").textContent = `⌂ ${T("back")}`; $("plRules").textContent = T("rules"); $("plNew").textContent = T(NET ? "leave" : "fresh"); $("plNew").hidden = $("plRules").hidden = !g; $("plRound").textContent = g && g.round ? T("round", { n: g.round, t: E.RN }) : "";
+    $("plBack").textContent = `⌂ ${T("back")}`; $("plRules").textContent = T("rules"); $("plNew").textContent = T(NET ? "leave" : "fresh"); $("plNew").hidden = $("plRules").hidden = !g; $("plRound").textContent = g && g.round ? T("round", { n: g.round, t: rounds() }) : "";
     $("chips").innerHTML = ""; document.body.classList.remove("tabled"); $("bar").hidden = true;
     if (CARDS) { $("play").innerHTML = cards(); return; }
     if (!g) { $("play").innerHTML = home(); return; }
-    if (ask && ask.offer) { $("play").innerHTML = `<div class="pz-home">${coach()}<h1>${T("w")}</h1><p>${T("wrsT")}</p><div class="pz-list">${me().offer.map((o) => `<button type="button" class="hc can" data-key="w:${o}">${PZ.writer(o)}</button>`).join("")}</div></div>`; return; }
+    if (ask && ask.offer) { $("play").innerHTML = `<div class="pz-home"><h1>${T("w")}</h1><p>${T("wrsT")}</p><div class="pz-list">${me().offer.map((o) => `<button type="button" class="hc can" data-key="w:${o}">${PZ.writer(o)}</button>`).join("")}</div></div>`; return; }
     document.body.classList.add("tabled"); $("chips").innerHTML = g.P.map(chip).join(""); const p = g.P[view];
     $("play").innerHTML = `${over ? "" : `<section><h2>${T("groups")} <small>· ${T("left", { n: g.bag.length })}</small></h2><div class="lots">${g.lots.map((l, i) => (l ? `<div class="lot ${can(`lot:${i}`)}"${live(`lot:${i}`)}>${l.map((c) => tl(c)).join("")}</div>` : "")).join("")}</div></section>`}
       <section class="book"><h2>${view !== ME ? T("bookOf", { n: who(view) }) : T("book")}</h2><div class="blocks">${p.ch.map((h, i) => block(p, h, i)).join("")}</div></section>
       <section class="journal"><h2>${T("log")}</h2>${log.slice(0, 10).map(logHtml).join("")}<p class="tip">${T("zoom")}</p></section>`;
     bar(); sendLive();
   }
-  function bar() { barBody(); const c = coach(); if (c) $("bar").insertAdjacentHTML("afterbegin", c); }
+  function bar() {
+    barBody(); const c = coach(); document.body.classList.toggle("tuto", Boolean(tuto && !over)); if (!c) return; $("bar").insertAdjacentHTML("afterbegin", c);
+    requestAnimationFrame(() => { // the thing to click must be on the screen
+      const el = document.querySelector("#play [data-key]"); if (!el) return;
+      const r = el.getBoundingClientRect(), low = innerWidth < 800 ? $("bar").getBoundingClientRect().top : innerHeight; if (r.top < 70 || r.bottom > low - 10) window.scrollBy({ top: r.top - Math.max(70, (low - r.height) / 2), behavior: "instant" });
+    });
+  }
   function barBody() {
     const el = $("bar"); el.hidden = false;
     if (over) { el.innerHTML = `<div class="b-txt"><p>${winText()}</p></div><div class="b-btns"><button type="button" data-act="score">${T("final")}</button><button type="button" class="main" data-act="new">${T("again")}</button></div>`; return; }
@@ -235,7 +253,7 @@
     if (!b) return; const d = b.dataset;
     if (d.n) { players = +d.n; draw(); } if (d.view) { view = +d.view; draw(); } if (d.btn && ask) answer(ask.btns[d.btn][0]);
     if (d.act === "start") start(players); if (d.act === "tuto") start("tuto"); if (d.act === "resume") { const s = saved(); if (s) start(s.g.N, s); else draw(); }
-    if (d.coach) { if (d.coach === "quit") Object.keys(TT()).forEach((q) => tuto.add(q)); else tuto.add(d.coach); draw(); }
+    if (d.coach) { if (d.coach === "quit") { location.href = "index.html"; return; } tuto.i += 1; if (ask) guide(); draw(); }
     if (d.back) { SEATS = SEATS.map((q, i) => (i === +d.back ? { ...q, kind: "human" } : q)); NET.setSeats(SEATS); poke(); if (!ask) draw(); }
     if (d.act === "away") { const id = actor(); SEATS = SEATS.map((q, i) => (i === id ? { ...q, kind: "bot" } : q)); NET.setSeats(SEATS); poke(); }
     if (d.act === "launch") NET.launch(); if (d.act === "leave") { NET.leave(); location.href = "index.html"; }

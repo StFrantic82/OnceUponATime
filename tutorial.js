@@ -1,159 +1,91 @@
-// Once Upon a Time — texts of the tutorial (a real 2-player game with a fixed deal, explained step by step by play.js).
-window.OUATTUTO = { seed: 4064, players: 2, text: {
- "fr": {
-  "welcome": [
-   "Bienvenue !",
-   "Vous écrivez un livre de contes. Pendant 6 manches, vous jouez des Chapitres et vous placez des tuiles autour. À la fin, les tuiles rapportent des PV. Commençons : cliquez sur l’Écrivain de votre choix. Son objectif compte pour tout votre livre."
-  ],
-  "chapter": [
-   "Votre Chapitre",
-   "Cliquez sur un Chapitre pour le jouer. Le plus grand numéro choisit son lot en premier. Les flèches montrent ses places. Sous le numéro, son objectif : il rapporte dès que vous avez autour ce qu’il demande. Pour cette première manche, essayez le Chapitre 4 : il veut les 4 types de tuiles."
-  ],
-  "lot": [
-   "Choisissez un lot",
-   "Cliquez sur un lot pour prendre toutes ses tuiles. Regardez surtout ce qui va bien ensemble : les tags en haut à gauche, les Gentils et les Méchants, et les points en bas."
-  ],
-  "place": [
-   "Placez vos tuiles",
-   "Toutes les places libres s’allument, dans n’importe lequel de vos Chapitres. Pensez à l’objectif du Chapitre. Cliquez sur une autre tuile de votre lot pour changer l’ordre. Une erreur ? Cliquez sur « Recommencer mon tour »."
-  ],
-  "wait": [
-   "La place d’attente",
-   "Une tuile peut aussi attendre à côté de votre Écrivain, sur la place à l’horloge. Vous la placerez à un prochain tour. Tant qu’elle attend, elle ne rapporte rien. Vous pouvez aussi la défausser."
-  ],
-  "leg": [
-   "Un Légendaire",
-   "Il rapporte toujours ses PV, où qu’il soit. Moins il a d’icônes, plus il vaut cher. Ses icônes aident votre Chapitre et vos Aventures."
-  ],
-  "item": [
-   "Un Objet",
-   "« −1 » : pour l’objectif de son Chapitre, il en faut un de moins. Avec un Objet, le Chapitre 3 ne demande plus que 3 Gentils. Son icône compte aussi."
-  ],
-  "quest": [
-   "Une Aventure",
-   "C’est un défi pour tout votre livre : beaucoup de PV si vous le réussissez, rien sinon. Vous pouvez donc la placer dans n’importe quel Chapitre."
-  ],
-  "back": [
-   "Une tuile attend",
-   "Cliquez sur une tuile en attente pour la placer maintenant, ou gardez-la pour plus tard et finissez votre tour."
-  ],
-  "round2": [
-   "Nouvelle manche",
-   "Vous avez pioché un Chapitre. Votre livre reste en place : les prochaines tuiles peuvent aussi aller dans vos anciens Chapitres. Le badge vert montre les PV de chaque tuile pour l’instant."
-  ],
-  "last": [
-   "Dernière manche",
-   "Après cette manche, on compte les points. Une tuile encore en attente ne comptera pas : trouvez-lui une place !"
-  ],
-  "final": [
-   "Le décompte",
-   "On additionne quatre lignes : Personnages et Objets, Chapitres, Aventures, Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
-  ],
-  "ok": "Compris",
-  "quit": "Arrêter les explications"
- },
- "en": {
-  "welcome": [
-   "Welcome!",
-   "You are writing a book of tales. For 6 rounds, you play Chapters and place tiles around them. At the end, the tiles score VP. Let’s start: click the Writer you like. Its goal counts for your whole book."
-  ],
-  "chapter": [
-   "Your Chapter",
-   "Click a Chapter to play it. The highest number chooses its group first. The arrows show its spaces. Below the number is its objective, which scores as soon as you have what it asks for around it. For this first round, try Chapter 4: it wants the 4 kinds of tiles."
-  ],
-  "lot": [
-   "Choose a group",
-   "Click a group to take all its tiles. Look for what goes well together: the tags at the top left, the Good and the Bad, and the points at the bottom."
-  ],
-  "place": [
-   "Place your tiles",
-   "All the free spaces light up, in any of your Chapters. Think of the Chapter’s objective. Click another tile of your group to change the order. A mistake? Click “Start my turn again”."
-  ],
-  "wait": [
-   "The waiting space",
-   "A tile can also wait beside your Writer, on the space with a clock. You will place it on a later turn. While it waits, it scores nothing. You may also discard it."
-  ],
-  "leg": [
-   "A Legendary",
-   "It always scores its VP, wherever it is. The fewer icons it has, the more it is worth. Its icons help your Chapter and your Adventures."
-  ],
-  "item": [
-   "An Item",
-   "“−1”: for the objective of its Chapter, you need one less. With an Item, Chapter 3 only asks for 3 Good. Its icon counts too."
-  ],
-  "quest": [
-   "An Adventure",
-   "It is a challenge for your whole book: many VP if you meet it, nothing otherwise. So you can place it in any Chapter."
-  ],
-  "back": [
-   "A tile is waiting",
-   "Click a waiting tile to place it now, or keep it for later and end your turn."
-  ],
-  "round2": [
-   "A new round",
-   "You drew a Chapter. Your book stays in place: the next tiles can also go into your older Chapters. The green badge shows the VP of each tile for now."
-  ],
-  "last": [
-   "Last round",
-   "After this round, we count the points. A tile still waiting will not count: find it a space!"
-  ],
-  "final": [
-   "The score",
-   "We add up four lines: Characters and Items, Chapters, Adventures, Writer. You know how to play! Start a real game whenever you like."
-  ],
-  "ok": "Got it",
-  "quit": "Stop the explanations"
- },
- "it": {
-  "welcome": [
-   "Benvenuto!",
-   "Stai scrivendo un libro di fiabe. Per 6 round giochi Capitoli e piazzi tessere attorno a loro. Alla fine le tessere danno PV. Cominciamo: clicca lo Scrittore che preferisci. Il suo obiettivo conta per tutto il libro."
-  ],
-  "chapter": [
-   "Il tuo Capitolo",
-   "Clicca un Capitolo per giocarlo. Il numero più alto sceglie per primo il gruppo. Le frecce mostrano i suoi spazi. Sotto il numero c’è il suo obiettivo, che dà punti appena hai attorno ciò che chiede. Per questo primo round prova il Capitolo 4: vuole i 4 tipi di tessere."
-  ],
-  "lot": [
-   "Scegli un gruppo",
-   "Clicca un gruppo per prendere tutte le sue tessere. Cerca ciò che sta bene insieme: i tag in alto a sinistra, i Buoni e i Cattivi, e i punti in basso."
-  ],
-  "place": [
-   "Piazza le tessere",
-   "Tutti gli spazi liberi si illuminano, in qualsiasi tuo Capitolo. Pensa all’obiettivo del Capitolo. Clicca un’altra tessera del gruppo per cambiare l’ordine. Un errore? Clicca «Ricomincia il mio turno»."
-  ],
-  "wait": [
-   "Lo spazio d’attesa",
-   "Una tessera può anche aspettare accanto allo Scrittore, sullo spazio con l’orologio. La piazzerai in un prossimo turno. Finché aspetta, non dà niente. Puoi anche scartarla."
-  ],
-  "leg": [
-   "Un Leggendario",
-   "Dà sempre i suoi PV, ovunque sia. Meno icone ha, più vale. Le sue icone aiutano il Capitolo e le Avventure."
-  ],
-  "item": [
-   "Un Oggetto",
-   "«−1»: per l’obiettivo del suo Capitolo, ne serve uno in meno. Con un Oggetto, il Capitolo 3 chiede solo 3 Buoni. Conta anche la sua icona."
-  ],
-  "quest": [
-   "Un’Avventura",
-   "È una sfida per tutto il libro: molti PV se la superi, niente altrimenti. Puoi quindi piazzarla in qualsiasi Capitolo."
-  ],
-  "back": [
-   "Una tessera aspetta",
-   "Clicca una tessera in attesa per piazzarla ora, oppure tienila per dopo e finisci il turno."
-  ],
-  "round2": [
-   "Un nuovo round",
-   "Hai pescato un Capitolo. Il tuo libro resta al suo posto: le prossime tessere possono andare anche nei vecchi Capitoli. Il cerchio verde mostra i PV di ogni tessera per ora."
-  ],
-  "last": [
-   "Ultimo round",
-   "Dopo questo round si contano i punti. Una tessera ancora in attesa non conterà: trovale uno spazio!"
-  ],
-  "final": [
-   "Il punteggio",
-   "Si sommano quattro righe: Personaggi e Oggetti, Capitoli, Avventure, Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
-  ],
-  "ok": "Capito",
-  "quit": "Ferma le spiegazioni"
- }
-} };
+// Once Upon a Time — the tutorial: a short 2-player game of 3 rounds, fixed in advance. The player never chooses: each step lights up a single thing to click
+// (Matthieu), which shows a part of the game. key: the thing to click (data-key of play.js, or btn:end / btn:drop); without a key, the step is only read.
+// {c3}, {c7}, {adv}, {alice}: VP taken from the engine. After each change of the tiles or Chapters: python3 tools/checks/tutorial.py
+window.OUATTUTO = {
+  players: 2, rounds: 3, writers: ["Pyle", "Collodi"],
+  hands: [[3, 7, 10, 4], [1, 9, 6, 2]], bot: [1, 9, 6], botLot: [1, 0, 1], // the Chapters of Léa, and the group that she takes
+  lots: [[["Nain", "Lampe", "Alice"], ["Pirate", "Loup"]], [["Soldat", "Crochet"], ["Souris", "MaisonSept", "BlancheNeige"]], [["Pantoufle", "Aladin", "Cendrillon"], ["GarconPerdu", "Tracassin"]]],
+  steps: [["hello"], ["writer"], ["play3", "hand:3"], ["lot", "lot:0"], ["common", "s:1:0"], ["item", "s:1:1"], ["leg", "s:1:2"], ["end1", "btn:end"],
+    ["play7", "hand:7"], ["old", "s:1:3"], ["done"], ["wait", "s:0:0"], ["double", "s:2:0"], ["end2", "btn:end"],
+    ["play10", "hand:10"], ["lot2", "lot:0"], ["item2", "s:2:1"], ["drop", "btn:drop"], ["good", "s:3:0"], ["held", "w:0"], ["adv", "s:2:2"], ["end3", "btn:end"]],
+  text: {
+    fr: {
+      ok: "Compris", quit: "Quitter le tutoriel",
+      hello: ["Bienvenue !", "Vous écrivez un livre de contes. Voici une petite partie de 3 manches contre Léa. Laissez-vous guider : à chaque étape, cliquez sur ce qui s’allume."],
+      writer: ["Votre Écrivain", "Howard Pyle rapporte 1 PV par Gentil, dans tout votre livre. L’icône bleue veut dire Gentil. Dans une vraie partie, vous choisirez votre Écrivain parmi 2."],
+      play3: ["Jouez un Chapitre", "Les flèches du Chapitre 3 montrent ses 4 places. Il rapporte {c3} PV si vous avez 4 Gentils autour. Cliquez dessus."],
+      lot: ["Prenez un lot", "Vous avez joué 3, et Léa 1 : le plus grand numéro choisit son lot en premier. Celui-ci a deux Gentils, parfaits pour votre Chapitre. Prenez-le."],
+      common: ["Un Commun", "En haut à gauche du Nain, son tag : la Force. En haut à droite : il est Gentil. Placez-le autour du Chapitre."],
+      item: ["Un Objet", "« −1 » : il en faut un de moins pour réussir ce Chapitre. Avec la Lampe, 3 Gentils suffiront. Placez-la."],
+      leg: ["Un Légendaire", "Alice est Gentille, et elle vaut {alice} PV à elle seule. Un Légendaire est toujours la dernière tuile de son lot. Placez-la."],
+      end1: ["Fin du tour", "Il manque encore 1 Gentil. Ce n’est pas grave : vous pourrez compléter ce Chapitre plus tard. Finissez votre tour."],
+      play7: ["Nouvelle manche", "Chacun joue un nouveau Chapitre. Le 7 rapporte {c7} PV si vous avez 3 fois le même tag. Jouez-le."],
+      old: ["Un ancien Chapitre", "Léa a joué 9 : elle a choisi en premier, et vous avez le lot qui reste. Les Souris sont Gentilles : placez-les autour du Chapitre 3."],
+      done: ["Chapitre réussi !", "3 Gentils et un Objet : votre Chapitre 3 devient vert et rapporte ses {c3} PV."],
+      wait: ["Une Aventure", "C’est un défi pour tout votre livre : ici, {adv} PV si vous avez 7 Gentils. Vous n’en avez que 3. Faites-la attendre à côté de votre Écrivain : tant qu’elle attend, elle ne compte pas."],
+      double: ["Des icônes en double", "Blanche-Neige a 2 tags Charme, et compte pour 2 Gentils. Placez-la autour du Chapitre 7."],
+      end2: ["Encore un tag", "Il manque un seul Charme au Chapitre 7. Votre Aventure attend sagement. Finissez votre tour."],
+      play10: ["Choisir en premier", "Le 10 rapporte peu, mais personne ne joue plus grand. Jouez-le pour choisir votre lot avant Léa."],
+      lot2: ["Le bon lot", "Un Objet avec un tag Charme, et Cendrillon : exactement ce qu’il vous faut. Prenez-le."],
+      item2: ["Un tag et −1", "Placez la Pantoufle autour du Chapitre 7. Son −1 et son tag Charme suffisent : il est réussi !"],
+      drop: ["Défausser", "Aladin ne vous sert plus à rien ici. Vous pouvez toujours défausser une tuile."],
+      good: ["Deux Gentils de plus", "Cendrillon compte aussi pour 2 Gentils. Placez-la autour du Chapitre 10 : votre livre a maintenant 7 Gentils."],
+      held: ["La tuile en attente", "Votre défi est réussi, mais une tuile en attente ne compte pas. Cliquez sur l’Aventure pour la prendre."],
+      adv: ["Défi réussi !", "Une Aventure regarde tout votre livre, donc sa place n’a pas d’importance. Placez-la ici : elle rapporte {adv} PV."],
+      end3: ["Dernier clic", "Finissez votre tour. On va compter les points."],
+      final: ["Vous savez jouer !", "On additionne les tuiles, les Chapitres réussis, les Aventures et l’Écrivain. Une vraie partie dure 6 manches, et c’est vous qui choisissez tout."],
+    },
+    en: {
+      ok: "Got it", quit: "Leave the tutorial",
+      hello: ["Welcome!", "You are writing a book of tales. Here is a short game of 3 rounds against Léa. Let us guide you: at each step, click what lights up."],
+      writer: ["Your Writer", "Howard Pyle gives 1 VP per Good, in your whole book. The blue icon means Good. In a real game, you will choose your Writer among 2."],
+      play3: ["Play a Chapter", "The arrows of Chapter 3 show its 4 spaces. It scores {c3} VP if you have 4 Good around it. Click it."],
+      lot: ["Take a group", "You played 3, and Léa 1: the highest number chooses its group first. This one has two Good characters, perfect for your Chapter. Take it."],
+      common: ["A Common", "At the top left of the Dwarf, its tag: Strength. At the top right: it is Good. Place it around the Chapter."],
+      item: ["An Item", "“−1”: you need one less to succeed in this Chapter. With the Lamp, 3 Good will be enough. Place it."],
+      leg: ["A Legendary", "Alice is Good, and is worth {alice} VP by herself. A Legendary is always the last tile of its group. Place her."],
+      end1: ["End of the turn", "1 Good is still missing. No problem: you can add to this Chapter later. End your turn."],
+      play7: ["A new round", "Everyone plays a new Chapter. The 7 scores {c7} VP if you have 3 times the same tag. Play it."],
+      old: ["An older Chapter", "Léa played 9: she chose first, and you get the group that is left. The Mice are Good: place them around Chapter 3."],
+      done: ["Successful Chapter!", "3 Good and an Item: your Chapter 3 turns green and scores its {c3} VP."],
+      wait: ["An Adventure", "It is a challenge for your whole book: here, {adv} VP if you have 7 Good. You only have 3. Let it wait beside your Writer: while it waits, it does not count."],
+      double: ["Double icons", "Snow White has 2 Charm tags, and counts as 2 Good. Place her around Chapter 7."],
+      end2: ["One more tag", "Chapter 7 only needs one more Charm. Your Adventure is waiting. End your turn."],
+      play10: ["Choosing first", "The 10 scores little, but nobody plays higher. Play it to choose your group before Léa."],
+      lot2: ["The right group", "An Item with a Charm tag, and Cinderella: just what you need. Take it."],
+      item2: ["A tag and −1", "Place the Slipper around Chapter 7. Its −1 and its Charm tag are enough: the Chapter is successful!"],
+      drop: ["Discarding", "Aladdin is of no use to you here. You can always discard a tile."],
+      good: ["Two more Good", "Cinderella also counts as 2 Good. Place her around Chapter 10: your book now has 7 Good."],
+      held: ["The waiting tile", "You meet your challenge, but a waiting tile does not count. Click the Adventure to take it."],
+      adv: ["Challenge met!", "An Adventure looks at your whole book, so its place does not matter. Place it here: it scores {adv} VP."],
+      end3: ["Last click", "End your turn. We will count the points."],
+      final: ["You know how to play!", "We add up the tiles, the successful Chapters, the Adventures and the Writer. A real game lasts 6 rounds, and you make all the choices."],
+    },
+    it: {
+      ok: "Capito", quit: "Esci dal tutorial",
+      hello: ["Benvenuto!", "Stai scrivendo un libro di fiabe. Ecco una breve partita di 3 round contro Léa. Lasciati guidare: a ogni passo, clicca ciò che si illumina."],
+      writer: ["Il tuo Scrittore", "Howard Pyle dà 1 PV per Buono, in tutto il libro. L’icona blu vuol dire Buono. In una vera partita sceglierai il tuo Scrittore tra 2."],
+      play3: ["Gioca un Capitolo", "Le frecce del Capitolo 3 mostrano i suoi 4 spazi. Dà {c3} PV se hai 4 Buoni attorno. Cliccalo."],
+      lot: ["Prendi un gruppo", "Hai giocato 3, e Léa 1: il numero più alto sceglie per primo il gruppo. Questo ha due Buoni, perfetti per il tuo Capitolo. Prendilo."],
+      common: ["Un Comune", "In alto a sinistra del Nano, il suo tag: la Forza. In alto a destra: è Buono. Piazzalo attorno al Capitolo."],
+      item: ["Un Oggetto", "«−1»: ne serve uno in meno per riuscire questo Capitolo. Con la Lampada basteranno 3 Buoni. Piazzala."],
+      leg: ["Un Leggendario", "Alice è Buona, e vale {alice} PV da sola. Un Leggendario è sempre l’ultima tessera del suo gruppo. Piazzala."],
+      end1: ["Fine del turno", "Manca ancora 1 Buono. Nessun problema: potrai completare questo Capitolo più tardi. Finisci il turno."],
+      play7: ["Un nuovo round", "Ognuno gioca un nuovo Capitolo. Il 7 dà {c7} PV se hai 3 volte lo stesso tag. Giocalo."],
+      old: ["Un vecchio Capitolo", "Léa ha giocato 9: ha scelto per prima, e tu hai il gruppo rimasto. I Topi sono Buoni: piazzali attorno al Capitolo 3."],
+      done: ["Capitolo riuscito!", "3 Buoni e un Oggetto: il tuo Capitolo 3 diventa verde e dà i suoi {c3} PV."],
+      wait: ["Un’Avventura", "È una sfida per tutto il libro: qui, {adv} PV se hai 7 Buoni. Ne hai solo 3. Falla aspettare accanto allo Scrittore: finché aspetta, non conta."],
+      double: ["Icone doppie", "Biancaneve ha 2 tag Fascino, e conta come 2 Buoni. Piazzala attorno al Capitolo 7."],
+      end2: ["Ancora un tag", "Al Capitolo 7 manca un solo Fascino. La tua Avventura aspetta. Finisci il turno."],
+      play10: ["Scegliere per primi", "Il 10 dà poco, ma nessuno gioca più alto. Giocalo per scegliere il gruppo prima di Léa."],
+      lot2: ["Il gruppo giusto", "Un Oggetto con un tag Fascino, e Cenerentola: proprio ciò che ti serve. Prendilo."],
+      item2: ["Un tag e −1", "Piazza la Scarpetta attorno al Capitolo 7. Il suo −1 e il suo tag Fascino bastano: è riuscito!"],
+      drop: ["Scartare", "Aladino qui non ti serve. Puoi sempre scartare una tessera."],
+      good: ["Altri due Buoni", "Anche Cenerentola conta come 2 Buoni. Piazzala attorno al Capitolo 10: il tuo libro ha ora 7 Buoni."],
+      held: ["La tessera in attesa", "La tua sfida è riuscita, ma una tessera in attesa non conta. Clicca l’Avventura per prenderla."],
+      adv: ["Sfida riuscita!", "Un’Avventura guarda tutto il libro, quindi il suo posto non importa. Piazzala qui: dà {adv} PV."],
+      end3: ["Ultimo clic", "Finisci il turno. Contiamo i punti."],
+      final: ["Ora sai giocare!", "Si sommano le tessere, i Capitoli riusciti, le Avventure e lo Scrittore. Una vera partita dura 6 round, e scegli tutto tu."],
+    },
+  },
+};

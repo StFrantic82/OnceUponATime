@@ -119,3 +119,6 @@
 .b-marks { position: absolute; left: 3px; bottom: -11px; z-index: 2; display: flex; gap: 1px; } .b-marks .v3-mark { --mw: 23px; }
 .b-btns.marks { flex-direction: row !important; flex-wrap: wrap; justify-content: center; } .b-btns.marks button[data-btn] { width: auto !important; padding: 7px 9px 5px; line-height: 0; } .b-btns.marks .v3-mark { --mw: 44px; } .b-btns.marks button[data-act] { width: 100%; }
 .b-ch.can { outline: 4px solid #ffd76a; outline-offset: 2px; cursor: pointer; }
+
+/* tutorial on a phone: the text is part of the bar, above the hand */
+@media (max-width: 799px) { .tuto #bar .coach { position: static; width: auto; max-width: none; margin: 0; box-shadow: none; padding: 9px 12px; gap: 4px 12px; } .tuto #play { padding-bottom: 60vh; } }
