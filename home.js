@@ -1,26 +1,30 @@
 // Once Upon a Time V3 — home page. The choice made here is handed to play.html through sessionStorage ("ouat-go").
 (function () {
   const TXT = {
-    en: { tag: "Gather the heroes and villains of the classic tales around your Chapters, and write the best story.", online: "Play online with friends", name: "Your name", create: "Create a room", code: "Room code", join: "Join", stats: "Statistics", statsD: "My games and AI simulations", play: "Play against bots", n: "Number of players", start: "New game", tuto: "Tutorial", tutoD: "New here? Learn by playing a guided game.", cards: "Cards and tiles", cardsD: "All the Chapters, Writers and tiles", rules: "Rules", rulesD: "A turn, the slots, how a Chapter works", pdf: "Print & Play", pdfD: "PDF to print, in French" },
-    fr: { tag: "Réunissez les héros et les méchants des contes autour de vos Chapitres, et écrivez la plus belle histoire.", online: "Jouer en ligne avec des amis", name: "Votre nom", create: "Créer une salle", code: "Code de la salle", join: "Rejoindre", stats: "Statistiques", statsD: "Mes parties et simulations IA", play: "Jouer contre des bots", n: "Nombre de joueurs", start: "Nouvelle partie", tuto: "Tutoriel", tutoD: "Première partie ? Apprenez en jouant, pas à pas.", cards: "Cartes et tuiles", cardsD: "Tous les Chapitres, Écrivains et tuiles", rules: "Règles", rulesD: "Le tour, les emplacements, le fonctionnement d’un Chapitre", pdf: "Print & Play", pdfD: "Le PDF à imprimer" },
-    it: { tag: "Riunisci gli eroi e i cattivi delle fiabe attorno ai tuoi Capitoli e scrivi la storia più bella.", online: "Gioca online con gli amici", name: "Il tuo nome", create: "Crea una stanza", code: "Codice della stanza", join: "Entra", stats: "Statistiche", statsD: "Le mie partite e simulazioni IA", play: "Gioca contro i bot", n: "Numero di giocatori", start: "Nuova partita", tuto: "Tutorial", tutoD: "Prima partita? Impara giocando, passo passo.", cards: "Carte e tessere", cardsD: "Tutti i Capitoli, gli Scrittori e le tessere", rules: "Regole", rulesD: "Il turno, gli spazi, come funziona un Capitolo", pdf: "Print & Play", pdfD: "PDF da stampare, in francese" },
+    en: { tag: "Gather the heroes and villains of the classic tales around your Chapters, and write the best story.", online: "Play online with friends", name: "Your name", create: "Create a room", code: "Room code", join: "Join", stats: "Statistics", statsD: "My games and AI simulations", play: "Play against bots", n: "Number of players", pl: "players", start: "New game", tuto: "Tutorial", tutoD: "New here? Learn by playing a guided game.", cards: "Cards and tiles", cardsD: "All the Chapters, Writers and tiles", rules: "Rules", rulesD: "A turn, the slots, how a Chapter works", pdf: "Print & Play", pdfD: "PDF to print, in French" },
+    fr: { tag: "Réunissez les héros et les méchants des contes autour de vos Chapitres, et écrivez la plus belle histoire.", online: "Jouer en ligne avec des amis", name: "Votre nom", create: "Créer une salle", code: "Code de la salle", join: "Rejoindre", stats: "Statistiques", statsD: "Mes parties et simulations IA", play: "Jouer contre des bots", n: "Nombre de joueurs", pl: "joueurs", start: "Nouvelle partie", tuto: "Tutoriel", tutoD: "Première partie ? Apprenez en jouant, pas à pas.", cards: "Cartes et tuiles", cardsD: "Tous les Chapitres, Écrivains et tuiles", rules: "Règles", rulesD: "Le tour, les emplacements, le fonctionnement d’un Chapitre", pdf: "Print & Play", pdfD: "Le PDF à imprimer" },
+    it: { tag: "Riunisci gli eroi e i cattivi delle fiabe attorno ai tuoi Capitoli e scrivi la storia più bella.", online: "Gioca online con gli amici", name: "Il tuo nome", create: "Crea una stanza", code: "Codice della stanza", join: "Entra", stats: "Statistiche", statsD: "Le mie partite e simulazioni IA", play: "Gioca contro i bot", n: "Numero di giocatori", pl: "giocatori", start: "Nuova partita", tuto: "Tutorial", tutoD: "Prima partita? Impara giocando, passo passo.", cards: "Carte e tessere", cardsD: "Tutti i Capitoli, gli Scrittori e le tessere", rules: "Regole", rulesD: "Il turno, gli spazi, come funziona un Capitolo", pdf: "Print & Play", pdfD: "PDF da stampare, in francese" },
   };
-  let players = 3, name = "", code = "";
+  let players = 2, name = "", code = "";
   try { name = localStorage.getItem("ouat-name") || ""; } catch (e) { /* asked again */ }
   const find = (list, name) => list.find((c) => c.name === name);
   function draw() {
     I18N.apply();
     const T = TXT[I18N.lang] || TXT.en, D = GAME_DATA;
     const link = (href, k, more = "") => `<a href="${href}"${more}><b>${T[k]}</b><span>${T[`${k}D`]}</span></a>`;
+    const seg = `<span class="hm-seg" role="group" aria-label="${T.n}">${[2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === players}">${n}</button>`).join("")}<i>${T.pl}</i></span>`;
     document.getElementById("home").innerHTML = `
       <div class="hm-fan" aria-hidden="true"><div>${V3.legendary(find(D.legendary, "Cheshire Cat"))}</div><div>${V3.common(find(D.common, "Pirate"))}</div><div>${V3.legendary(find(D.legendary, "Alice"))}</div><div>${V3.quest(find(D.quests, "The Final Wish"))}</div><div>${V3.legendary(find(D.legendary, "The Wolf"))}</div></div>
       <h1 class="biglogo">Once Upon a Time</h1>
       <p class="authors">Simone Luciani &amp; Matthieu Verdier</p>
       <p class="hm-tag">${T.tag}</p>
-      <a class="hm-tuto" href="play.html" data-go="tuto"><b>${T.tuto}</b><span>${T.tutoD}</span></a>
-      <section class="hm-play"><h2>${T.play}</h2><p id="nLabel">${T.n}</p><div class="hm-seg" role="group" aria-labelledby="nLabel">${[2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === players}">${n}</button>`).join("")}</div>
-        <div class="hm-go"><a class="main" href="play.html" data-go="start">${T.start}</a></div>
-        <div class="hm-net"><h2>${T.online}</h2><label>${T.name}<input id="hmName" maxlength="16" value="${esc(name)}"></label><div class="hm-go"><button type="button" class="main" data-net="create">${T.create}</button></div><div class="hm-join"><label>${T.code}<input id="hmCode" maxlength="5" autocapitalize="characters" autocomplete="off" value="${esc(code)}"></label><button type="button" data-net="join">${T.join}</button></div></div></section>
+      <div class="hm-two">
+        <section class="hm-play"><h2>${T.play}</h2><div class="hm-row">${seg}<a class="hm-main" href="play.html" data-go="start">${T.start}</a></div>
+          <a class="hm-tuto" href="play.html" data-go="tuto"><b>${T.tuto}</b><span>${T.tutoD}</span></a></section>
+        <section class="hm-play"><h2>${T.online}</h2><input id="hmName" maxlength="16" aria-label="${T.name}" placeholder="${T.name}" value="${esc(name)}">
+          <div class="hm-row">${seg}<button type="button" class="hm-main" data-net="create">${T.create}</button></div>
+          <div class="hm-row"><input id="hmCode" maxlength="5" autocapitalize="characters" autocomplete="off" aria-label="${T.code}" placeholder="${T.code}" value="${esc(code)}"><button type="button" data-net="join">${T.join}</button></div></section>
+      </div>
       <nav class="hm-links">${link("cards.html", "cards")}${link("cards.html#rules", "rules")}${link("stats.html", "stats")}${link("https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-v3-print-and-play-fr.pdf", "pdf", ' target="_blank" rel="noopener"')}</nav>`;
   }
   document.addEventListener("click", (e) => {

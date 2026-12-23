@@ -460,7 +460,7 @@
     show(`<h2>${T("rules")}</h2><ol>${V3.label("turn").map((t) => `<li>${esc(t)}</li>`).join("")}</ol><p>${esc(V3.label("note"))}</p><ul class="v3-key">${["C", "L", "P", "G", "B", "O", "A", "*"].map((s) => `<li>${V3.slotIcon(s)}${esc(V3.label(s))}</li>`).join("")}</ul><div class="b-btns"><button type="button" class="main" data-act="close">${T("ok")}</button></div>`);
   }
   function show(html) { $("dlg").innerHTML = html; if (!$("dlg").open) $("dlg").showModal(); }
-  let players = 3;
+  let players = 2;
   const myName = () => { try { return localStorage.getItem("ouat-name") || ""; } catch (e) { return ""; } };
   const setName = (n) => { try { localStorage.setItem("ouat-name", n); } catch (e) { /* not remembered */ } };
   const urlRoom = () => (location.search.match(/[?&]room=([A-Za-z0-9]+)/) || [])[1] || "";
