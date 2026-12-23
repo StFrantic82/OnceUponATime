@@ -96,7 +96,8 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-body .quest-ico { width: 1.55em; height: 1.55em; vertical-align: -.42em; }
 
 /* "+1" beside the Adventure slot: playing this Chapter gives an Adventure */
-.v3-plus { position: absolute; right: calc(100% + 4px); top: 50%; transform: translateY(-50%); font: 800 21px/1 "Alegreya", serif; font-variant-numeric: lining-nums; color: #6b4a8a; }
+.v3-bonus { display: inline-flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 3px; } .v3-bonus .game-icon { width: 25px; height: 25px; } .v3-bonus .v3-slot, .v3-eff .v3-slot { width: 27px; height: 27px; border-width: 1.5px; border-radius: 7px; } .v3-bonus .v3-slot svg, .v3-eff .v3-slot svg { width: 20px; height: 20px; }
+.v3-eff .v3-slot { margin-left: 6px; vertical-align: -5px; }
 
 /* Magic is wild: its tag carries the same "?" as the free slot */
 .v3-body .skill-tag.sk-sorcery { position: relative; overflow: visible; }
@@ -114,3 +115,8 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-back svg { width: 96px; height: 96px; fill: currentColor; } .v3-back b { font: 700 23px/1 "Caveat", cursive; } .v3-back small { font: 700 13px/1 "Alegreya Sans", sans-serif; opacity: .85; }
 .bk-C { --c: var(--k-C); } .bk-L { --c: var(--k-L); } .bk-O { --c: var(--k-O); } .bk-A { --c: var(--k-A); } .bk-F { --c: #3f5a3a; width: 200px; height: 300px; } .bk-H { width: 236px; height: 236px; }
 .g-ba { align-items: center !important; }
+/* One-line titles, thinner name band: more room for the picture */
+.v3-body .fc-head { min-height: 32px; padding: 3px 4px; gap: 3px; } .v3-body .fc-head .fc-name { white-space: nowrap; overflow-wrap: normal; padding: 0 !important; line-height: 1.15; } .v3-body .fc-head .fc-copies { font-size: .72em; }
+.v3-body .fc-head .fc-skills { gap: 2px; margin: 0; } .v3-body .fc-head .skill-tag { width: 22px; height: 22px; flex: none; } .v3-body .fc-head .skill-tag > .game-icon { width: 100%; height: 100%; } .v3-body .fc-head .fc-align-ico { flex: none; width: 22px; height: 22px; line-height: 0; } .v3-body .fc-head .fc-align-ico .game-icon { width: 22px; height: 22px; margin: 0; }
+.v3-body .fc-quest .fc-name { white-space: nowrap; padding: 5px 4px; }
+.v3-tier-what .game-icon { width: 21px; height: 21px; vertical-align: -5px; }

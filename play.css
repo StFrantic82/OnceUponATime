@@ -90,3 +90,10 @@
 /* Computer: inside the bar, above the choices. Phone: over the bar, until it is read. */
 #dlg .coach { position: static; width: auto; max-width: none; margin-top: 14px; box-shadow: none; }
 @media (min-width: 800px) { #bar .coach { position: static; width: auto; max-width: none; margin: 0 0 4px; box-shadow: none; } }
+.b-ch .v3-bonus { margin: 0; gap: 2px; } .b-ch .v3-bonus .game-icon { width: 14px; height: 14px; } .b-ch .v3-slot { width: 17px; height: 17px; border-width: 1px; border-radius: 4px; } .b-ch .v3-slot svg { width: 13px; height: 13px; } .b-ch .v3-eff .v3-slot { margin-left: 3px; vertical-align: -3px; }
+.chip .live { font-weight: 800; }
+.chip { flex-wrap: wrap; } .holds { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 14px; padding-top: 5px; border-top: 1px solid rgba(122, 58, 22, .25); font: 700 14px/1 "Alegreya Sans", sans-serif; font-variant-numeric: lining-nums tabular-nums; } .holds > span { display: flex; gap: 7px; } .holds > span > span { display: inline-flex; align-items: center; gap: 2px; } .holds .zero { opacity: .38; }
+.holds .game-icon, .holds .v3-slot { width: 18px; height: 18px; margin: 0; } .holds .v3-slot { border-width: 1px; border-radius: 4px; } .holds .v3-slot svg { width: 14px; height: 14px; }
+@media (max-width: 600px) { .chip { width: 100%; } }
+.holds { max-width: 272px; margin-top: 1px; } .chip .holds, .chip .holds > span { font-size: 14px; } .chips .chip { align-content: center; } @media (max-width: 600px) { .holds { max-width: none; } }
+.chip .holds { gap: 4px 13px; } .chip .holds > span { gap: 7px; } @media (min-width: 601px) { .chip { width: 302px; } .holds { max-width: none; } }

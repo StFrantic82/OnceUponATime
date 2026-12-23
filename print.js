@@ -48,8 +48,8 @@
       <li><b>Posez votre Chapitre</b> devant vous. Son effet ${ico("instant", "Instant")} s’applique une fois, au moment de votre choix pendant ce tour.</li>
       <li><b>Prenez un lot</b> et placez ses cartes dans des emplacements compatibles, autour de n’importe quel Chapitre ou de votre Préface. Si aucun n’est libre, défaussez la nouvelle carte, ou une ancienne pour prendre sa place. Une carte défaussée sans être placée ne donne rien.</li>
       <li><b>Achetez 1 Objet</b> si vous voulez. Il lui faut un emplacement libre.</li>
-      <li><b>Prenez 1 Aventure</b> si votre Chapitre montre « +1 » à côté de son emplacement Aventure, ou si un effet le permet. Placez-la dans n’importe quel emplacement compatible libre.</li>
-      <li><b>Placez votre XP</b> (${ico("xp", "XP")}) sur votre Préface ou sur vos Légendaires bloqués. L’XP placée ne bouge plus. Le reste attend dans votre réserve.</li></ol>
+      <li><b>Prenez 1 Aventure</b> si l’effet immédiat de votre Chapitre en donne une (Chapitres 1 à 3), ou si un autre effet le permet. Placez-la dans n’importe quel emplacement compatible libre.</li>
+      <li><b>Placez tout votre XP</b> (${ico("xp", "XP")}) sur votre Préface ou sur vos Légendaires bloqués. L’XP placé ne bouge plus. S’il ne reste aucune case, gardez-le : il ira sur votre prochaine carte qui en demande.</li></ol>
     <h2>À savoir</h2><ul>
       <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand il est complet »"}. Une seule fois par Chapitre.</li>
       <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix.</li>

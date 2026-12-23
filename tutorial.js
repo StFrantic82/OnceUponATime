@@ -7,7 +7,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "chapter": [
    "Votre Chapitre",
-   "Cliquez sur un Chapitre pour le jouer. Un grand numéro choisit son lot en premier. Un petit numéro a de meilleurs effets. Les icônes sur les bords montrent les tuiles qu’il peut accueillir. Pour cette première manche, essayez le Chapitre 1 : son « +1 » vous donnera une Aventure."
+   "Cliquez sur un Chapitre pour le jouer. Un grand numéro choisit son lot en premier. Un petit numéro a de meilleurs effets. Les icônes sur les bords montrent les tuiles qu’il peut accueillir. Pour cette première manche, essayez le Chapitre 1 : son éclair vous donnera une Aventure."
   ],
   "lot": [
    "Choisissez un lot",
@@ -19,11 +19,11 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "quest": [
    "Une Aventure",
-   "Votre Chapitre montre « +1 » : prenez une Aventure. C’est un objectif qui ne compte que pour le Chapitre où vous la placez. Cliquez sur celle qui va le mieux avec vos tuiles."
+   "L’éclair de votre Chapitre vous donne une Aventure. C’est un objectif qui ne compte que pour le Chapitre où vous la placez. Cliquez sur celle qui va le mieux avec vos tuiles."
   ],
   "xp": [
    "Votre XP",
-   "Vous avez de l’XP. Cliquez sur votre Préface pour la faire progresser, ou sur un Légendaire bloqué (en gris) pour le débloquer : son effet ne marche qu’une fois ses cases remplies."
+   "Vous avez de l’XP. Cliquez sur votre Préface pour la faire progresser, ou sur un Légendaire bloqué (en gris) pour le débloquer : son effet ne marche qu’une fois ses cases remplies. L’XP doit toujours être placé quand c’est possible."
   ],
   "item": [
    "Les Objets",
@@ -59,7 +59,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "chapter": [
    "Your Chapter",
-   "Click a Chapter to play it. A high number chooses its group first. A low number has better effects. The icons on the edges show which tiles it can hold. For this first round, try Chapter 1: its “+1” will give you an Adventure."
+   "Click a Chapter to play it. A high number chooses its group first. A low number has better effects. The icons on the edges show which tiles it can hold. For this first round, try Chapter 1: its lightning bolt will give you an Adventure."
   ],
   "lot": [
    "Choose a group",
@@ -71,11 +71,11 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "quest": [
    "An Adventure",
-   "Your Chapter shows “+1”: take an Adventure. It is a goal that only counts for the Chapter where you place it. Click the one that best suits your tiles."
+   "The lightning bolt of your Chapter gives you an Adventure. It is a goal that only counts for the Chapter where you place it. Click the one that best suits your tiles."
   ],
   "xp": [
    "Your XP",
-   "You have XP. Click your Preface to improve it, or a locked Legendary (greyed) to unlock it: its effect only works once its spaces are full."
+   "You have XP. Click your Preface to improve it, or a locked Legendary (greyed) to unlock it: its effect only works once its spaces are full. XP must always be placed when possible."
   ],
   "item": [
    "Items",
@@ -111,7 +111,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "chapter": [
    "Il tuo Capitolo",
-   "Clicca un Capitolo per giocarlo. Un numero alto sceglie per primo il gruppo. Un numero basso ha effetti migliori. Le icone sui bordi mostrano le tessere che può accogliere. Per questo primo round prova il Capitolo 1: il suo «+1» ti darà un’Avventura."
+   "Clicca un Capitolo per giocarlo. Un numero alto sceglie per primo il gruppo. Un numero basso ha effetti migliori. Le icone sui bordi mostrano le tessere che può accogliere. Per questo primo round prova il Capitolo 1: il suo fulmine ti darà un’Avventura."
   ],
   "lot": [
    "Scegli un gruppo",
@@ -123,11 +123,11 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "quest": [
    "Un’Avventura",
-   "Il tuo Capitolo mostra «+1»: prendi un’Avventura. È un obiettivo che conta solo per il Capitolo in cui la piazzi. Clicca quella più adatta alle tue tessere."
+   "Il fulmine del tuo Capitolo ti dà un’Avventura. È un obiettivo che conta solo per il Capitolo in cui la piazzi. Clicca quella più adatta alle tue tessere."
   ],
   "xp": [
    "I tuoi XP",
-   "Hai degli XP. Clicca la Prefazione per farla avanzare, o un Leggendario bloccato (in grigio) per sbloccarlo: il suo effetto funziona solo quando i suoi spazi sono pieni."
+   "Hai degli XP. Clicca la Prefazione per farla avanzare, o un Leggendario bloccato (in grigio) per sbloccarlo: il suo effetto funziona solo quando i suoi spazi sono pieni. Gli XP vanno sempre piazzati quando è possibile."
   ],
   "item": [
    "Gli Oggetti",
