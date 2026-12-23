@@ -54,7 +54,7 @@
   legend("Fairy Godmother", "Good", "Sorcery 1", 3, T("Game End: 2 VP for each unlocked Legendary.", "Game End: 2 VP par Légendaire débloqué.", "Game End: 2 VP per ogni Leggendario sbloccato."));
   legend("Sheriff of Nottingham", "Bad", "Dexterity 1", 2, T("Game End: 2 VP for each Bad here.", "Game End: 2 VP par Méchant ici.", "Game End: 2 VP per Cattivo qui."));
   legend("The Wizard of Oz", "Good", "Intelligence 1", 1, T("Game End: 2 VP for each Common here.", "Game End: 2 VP par Commun ici.", "Game End: 2 VP per Comune qui."));
-  legend("The Sea Witch", "Bad", "Sorcery 1", 2, T("Instant: gain 6 VP. Each opponent gains 1 VP.", "Instant: gagnez 6 VP. Chaque adversaire gagne 1 VP.", "Instant: ottieni 6 VP. Ogni avversario ottiene 1 VP."));
+  legend("The Sea Witch", "Bad", "Sorcery 1", 2, T("Game End: 3 VP for each locked Legendary.", "Game End: 3 VP par Légendaire bloqué.", "Game End: 3 VP per Leggendario bloccato."));
   legend("Little Red Riding Hood", "Good", "Charm 1", 1, T("Instant: gain 2 coins or 2 XP. Both with a Bad here.", "Instant: gagnez 2 coins ou 2 XP. Les deux avec un Méchant ici.", "Instant: ottieni 2 coins o 2 XP. Entrambi con un Cattivo qui."));
   legend("The White Rabbit", "Good", "Intelligence 1", 2, T("Instant: gain once more the effect of one of your Chapters.", "Instant: gagnez une nouvelle fois l’effet d’un de vos Chapitres.", "Instant: ottieni di nuovo l’effetto di un tuo Capitolo."));
   legend("Sleeping Beauty", "Good", "Sorcery 1", 3, T("Instant: unlock all your other Legendaries. Gain 2 VP for each.", "Instant: débloquez tous vos autres Légendaires. Gagnez 2 VP pour chacun.", "Instant: sblocca tutti i tuoi altri Leggendari. Ottieni 2 VP per ognuno."));
@@ -73,7 +73,7 @@
   item("Poisoned Apple", 3, "Strength 1, Bad 1", T("Instant: steal 1 VP from each opponent.", "Instant: volez 1 VP à chaque adversaire.", "Instant: ruba 1 VP a ogni avversario."));
   item("Glass Slipper", 4, "Charm 1", T("Game End: 3 VP for each unlocked Legendary here.", "Game End: 3 VP par Légendaire débloqué ici.", "Game End: 3 VP per Leggendario sbloccato qui."));
   item("Enchanted Sword", 4, "Strength 1", T("Game End: 2 VP for each Strength here.", "Game End: 2 VP par Strength ici.", "Game End: 2 VP per Strength qui."));
-  item("The Crown of England", 5, "", T("Instant: gain 5 VP.", "Instant: gagnez 5 VP.", "Instant: ottieni 5 VP."));
+  item("The Crown of England", 2, "", T("Instant: spend up to 3 coins. Gain 2 VP for each.", "Instant: dépensez jusqu’à 3 coins. Gagnez 2 VP pour chacune.", "Instant: spendi fino a 3 coins. Ottieni 2 VP per ognuna."));
   item("Ruby Slippers", 4, "Charm 1", T("Game End: 1 VP for each complete Chapter.", "Game End: 1 VP par Chapitre complet.", "Game End: 1 VP per ogni Capitolo completo."));
   item("Magic Contract", 3, "Sorcery 1", T("Instant: gain 4 XP. Game End: lose 3 VP.", "Instant: gagnez 4 XP. Game End: perdez 3 VP.", "Instant: ottieni 4 XP. Game End: perdi 3 VP."));
   item("Spinning Wheel", 3, "Intelligence 1", "Instant: gain 2 XP.");
@@ -81,16 +81,16 @@
 
   // ---- Adventures: a goal for the Chapter where they are placed ----
   const quest = (name, theme, scoring) => D.quests.push({ id: `Q${D.quests.length + 1}`, deck: "quest", number: D.quests.length + 1, name, theme, scoring });
-  const tagQuest = (tag) => T(`2 / 3 ${tag} icons: 4 / 8 VP.`, `2 / 3 icônes ${tag} : 4 / 8 VP.`, `2 / 3 icone ${tag}: 4 / 8 VP.`);
+  const tagQuest = (tag) => T(`2 / 3 ${tag} here: 4 / 8 VP.`, `2 / 3 ${tag} ici : 4 / 8 VP.`, `2 / 3 ${tag} qui: 4 / 8 VP.`);
   quest("The Midnight Ball", "Cinderella", tagQuest("Charm"));
   quest("The Duel with Hook", "Peter Pan", tagQuest("Strength"));
   quest("The Marquis of Carabas", "Puss in Boots", tagQuest("Dexterity"));
   quest("The Hatter's Tea Party", "Alice", tagQuest("Intelligence"));
-  quest("The Fairies’ Gift", "Sleeping Beauty", T("1 / 2 Sorcery icons: 3 / 7 VP.", "1 / 2 icônes Sorcery : 3 / 7 VP.", "1 / 2 icone Sorcery: 3 / 7 VP."));
+  quest("The Fairies’ Gift", "Sleeping Beauty", T("1 / 2 Sorcery here: 3 / 7 VP.", "1 / 2 Sorcery ici : 3 / 7 VP.", "1 / 2 Sorcery qui: 3 / 7 VP."));
   quest("The Yellow Brick Road", "The Wizard of Oz", T("5 VP if there are 3 different tags here.", "5 VP s’il y a 3 tags différents ici.", "5 VP se qui ci sono 3 tag diversi."));
   quest("The Apple's Bite", "Snow White", T("7 VP if there are at least 2 Bad here and no Good.", "7 VP s’il y a au moins 2 Méchants ici et aucun Gentil.", "7 VP se qui ci sono almeno 2 Cattivi e nessun Buono."));
   quest("A Real Boy", "Pinocchio", T("5 VP if there are at least 2 Good here and no Bad.", "5 VP s’il y a au moins 2 Gentils ici et aucun Méchant.", "5 VP se qui ci sono almeno 2 Buoni e nessun Cattivo."));
-  quest("The House of Seven", "Snow White", T("7 VP if there are 2 identical Commons here (Witches are identical).", "7 VP s’il y a 2 Communs identiques ici (les Sorcières sont identiques).", "7 VP se qui ci sono 2 Comuni identici (le Streghe sono identiche)."));
+  quest("The House of Seven", "Snow White", T("7 VP if there are 2 identical Commons here.", "7 VP s’il y a 2 Communs identiques ici.", "7 VP se qui ci sono 2 Comuni identici."));
   quest("The King's Trident", "The Little Mermaid", T("4 VP if there is an Item here.", "4 VP s’il y a un Objet ici.", "4 VP se qui c’è un Oggetto."));
   quest("The Hundred-Year Sleep", "Sleeping Beauty", T("5 VP if there is an unlocked Legendary here.", "5 VP s’il y a un Légendaire débloqué ici.", "5 VP se qui c’è un Leggendario sbloccato."));
   quest("The Final Wish", "Aladdin", T("4 VP if this Chapter is complete.", "4 VP si ce Chapitre est complet.", "4 VP se questo Capitolo è completo."));

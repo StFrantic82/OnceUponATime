@@ -52,6 +52,8 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Pas de titre visible sur les Chapitres (retirés le 2026-12-23) ; ils restent dans game-data.js et dans le tableau.
 - Icône Magie sans « ? » (2026-12-23) ; la règle du joker reste dans les règles.
 - **Préfaces sans emplacement** (Matthieu, 2026-12-23, pour tendre le jeu) : on ne pose des tuiles qu'autour des Chapitres. Collodi niveau 3 = 2 PV par Chapitre complet.
-- **Légendaires : jamais d'effet à la prise** (Matthieu, 2026-12-23) ; l'effet ne marche qu'une fois débloqué, `base` reste vide. Les effets immédiats amusants vont sur les Objets : Contrat magique (+4 XP, −3 PV). La Couronne d'Angleterre = 5 PV bruts, sans tag. Ils remplacent l'Arc long et le Trône sous-marin.
+- **Légendaires : jamais d'effet à la prise** (Matthieu, 2026-12-23) ; l'effet ne marche qu'une fois débloqué, `base` reste vide. Les effets immédiats amusants vont sur les Objets : Contrat magique (+4 XP, −3 PV). La Couronne d'Angleterre = 2 pièces, sans tag, puis jusqu'à 3 pièces dépensées à 2 PV chacune. Ils remplacent l'Arc long et le Trône sous-marin.
 - Plusieurs Légendaires peuvent entourer un Chapitre : ne pas écrire « le Légendaire de ce Chapitre » (Miroir : un au choix ; Pantoufle : 3 PV par Légendaire débloqué ; Chapitre 4 : 1 au choix, `unlockHere`).
 - Formulation (Matthieu, 2026-12-23) : effet limité au Chapitre = « ici » ; sinon rien (tout le livre). Jamais « de votre livre » ni « dans ce Chapitre ». Le Navire pirate se compte lui-même (2 PV par Objet, 7 pièces).
+- Sorcière des mers (2026-12-23) : 3 PV par Légendaire bloqué (tout le livre), miroir de la Marraine fée. Les 4 Sorcières restent des Communs identiques, dit seulement dans les règles, plus sur la Maison des Sept. Dos = reliure de cuir (`common/leather.png`), plus de rayures.
+- Valeur d'un tag (sim, 3-4 j.) : Magie +0,8 à +1 PV, Force +0,1/+0,2, Ruse 0, Charme et Intelligence −0,2.
