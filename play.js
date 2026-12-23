@@ -40,7 +40,7 @@
   const who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]);
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms * SPEED));
   const SPEED = window.OUATFAST || new URLSearchParams(location.search).has("fast") ? 0 : 1;
-  const SAVE = "ouat-v3-game-12";
+  const SAVE = "ouat-v3-game-13";
   class Undo extends Error {}
 
   let E = null, g = null, ask = null, view = 0, log = [], busy = "", over = null, run = 0;
@@ -266,7 +266,7 @@
       if (r.xp) { p.xp -= 1; r.xp.xp += 1; if (r.xp.xp >= r.xp.cost) E.awaken(p, r.xp, x); }
       await resolve();
     }
-    E.refillMarks(g); say(ME, v, lines);
+    say(ME, v, lines);
   }
 
   // ---------- tutorial: one explanation at a time, the first time it is useful ----------
@@ -276,7 +276,7 @@
     if (!tuto || (!ask && !over)) return "";
     const o = ask ? Object.keys(ask.opts) : [], has = (k) => o.some((q) => q.startsWith(k)), menu = ask && ask.btns.some((b) => b[0] === "end"), list = [];
     if (over) return "";
-    if (ask.offer) list.push("welcome"); else if (ask.mark) list.push("done");
+    if (ask.offer) list.push("welcome"); 
     else if (ask.hand && g.phase === "chapter") list.push(g.round === 1 ? "chapter" : g.round === E.RN ? "last" : "round2");
     else if (has("lot")) { if (me().ch.some((c) => c.done)) list.push("done"); list.push("lot"); }
     else if (ask.lead) list.push("place");

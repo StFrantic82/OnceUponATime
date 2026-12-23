@@ -38,3 +38,5 @@ body.print-body { margin: 0; background: #8a7a68; -webkit-print-color-adjust: ex
 .score { width: 170mm; margin: 0 auto; } .score th { width: 66mm; } .hint { text-align: center; font: 500 10pt "Alegreya Sans", sans-serif; }
 .tip { text-align: center; font: 500 9.5pt "Alegreya Sans", sans-serif; }
 .print-body .cell > .writer-card { max-width: none !important; }
+
+.okk { color: #2f7a3c; font: 800 7mm/1 sans-serif; }

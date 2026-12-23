@@ -28,10 +28,9 @@
   common(1, "The Talking Cricket", "Good", "Intelligence 1, Dexterity 1", "");
   common(1, "Aladdin", "Good", "Strength 1, Dexterity 1", "");
 
-  // Bookmarks: one is chosen among the visible ones when a Chapter is completed (engine: MARKS). C F R I = a tag, v c x = 1 VP / coin / XP
+  // Bookmarks: 8 tokens, all visible from the start, gained with some tiles and with Collodi (engine: MARKS). C F R I = a tag, v c x = 1 VP / coin / XP
   // per different tag of the Chapter, m = move or swap once.
   D.marks = ["C", "F", "R", "I", "v", "c", "x", "m"];
-  D.markCopies = 4;
 
   // ---- Legendaries: tags at once; the effect sleeps until its XP spaces are full ----
   const legend = (name, alignment, icons, cost, upgrade, base = "") =>
@@ -67,7 +66,7 @@
 
   // ---- Items ----
   const item = (name, cost, icons, effect) => D.items.push({ id: `O${D.items.length + 1}`, deck: "item", name, cost, icons, effect });
-  item("The Book of Tales", 6, "Sorcery 2", "");
+  item("The Book of Tales", 6, "Sorcery 2", T("Instant: gain 1 bookmark.", "Instant: gagnez 1 marque-page.", "Instant: ottieni 1 segnalibro."));
   item("The Magic Mirror", 3, "", T("Ongoing: has the tags of 1 Legendary here.", "Ongoing: a les tags d’1 Légendaire ici.", "Ongoing: ha i tag di 1 Leggendario qui."));
   item("Magic Carpet", 3, "Dexterity 1", T("Instant: draw 3 Commons, place 1.", "Instant: piochez 3 Communs, placez‑en 1.", "Instant: pesca 3 Comuni, piazzane 1."));
   item("Enchanted Rose", 4, "Charm 1", T("Ongoing: whenever you unlock a Legendary, gain 2 VP.", "Ongoing: quand vous débloquez un Légendaire, gagnez 2 VP.", "Ongoing: quando sblocchi un Leggendario, ottieni 2 VP."));
@@ -105,12 +104,12 @@
   // Only two Chapters give an Adventure (engine: ADV), and nothing else: 2 x 4 players + Alice and the Carriage = 10, for 12 Adventures.
   // Slots always fill in the same order: top; top and bottom; top, left and right; all four.
   // Every Chapter is useful in the first round. The difference comes from the slots first: 4 free slots on Chapter 1, then one or none. Own strength goes down from 1 to 10.
-  chapter(1, T("The Blank Page", "La page blanche", "La pagina bianca"), { top: "*", left: "*", right: "*", bottom: "*" }, "full", T("3 VP", "3 VP", "3 VP"));
+  chapter(1, T("The Blank Page", "La page blanche", "La pagina bianca"), { top: "*", left: "*", right: "*", bottom: "*" }, "full", T("5 VP", "5 VP", "5 VP"));
   chapter(2, T("A Motley Crew", "Une drôle de troupe", "Una strana compagnia"), { top: "L", left: "C", right: "C", bottom: "O" }, "end", T("2 VP per different tag here", "2 VP par tag différent ici", "2 VP per tag diverso qui"));
   chapter(3, T("Birds of a Feather", "Qui se ressemble…", "Chi si somiglia…"), { top: "P", left: "P", right: "P" }, "end", T("1 / 2 / 3 identical tags here: 1 / 3 / 6 VP", "1 / 2 / 3 tags identiques ici : 1 / 3 / 6 VP", "1 / 2 / 3 tag identici qui: 1 / 3 / 6 VP"));
   chapter(4, T("The Hero Awakens", "Le réveil du héros", "Il risveglio dell’eroe"), { top: "L", left: "C", right: "*" }, "full", T("Unlock 1 Legendary here and gain 4 VP", "Débloquez 1 Légendaire ici et gagnez 4 VP", "Sblocca 1 Leggendario qui e ottieni 4 VP"));
   chapter(5, T("The Call to Adventure", "L’appel de l’aventure", "La chiamata all’avventura"), { top: "A", left: "P", right: "P", bottom: "*" }, "play", T("1 Adventure", "1 Aventure", "1 Avventura"));
-  chapter(6, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { top: "*", left: "G", right: "B" }, "full", T("2 XP and 2 VP", "2 XP et 2 VP", "2 XP e 2 VP"));
+  chapter(6, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { top: "*", left: "G", right: "B" }, "full", T("2 XP and 3 VP", "2 XP et 3 VP", "2 XP e 3 VP"));
   chapter(7, T("Market Day", "Jour de marché", "Giorno di mercato"), { top: "C", left: "O", right: "O" }, "end", T("2 VP per Item here", "2 VP par Objet ici", "2 VP per Oggetto qui"));
   chapter(8, T("On the Road", "En chemin", "In cammino"), { top: "A", bottom: "*" }, "play", T("1 Adventure", "1 Aventure", "1 Avventura"));
   chapter(9, T("The Moral of the Story", "La morale de l’histoire", "La morale della favola"), { top: "C" }, "play", T("2 XP", "2 XP", "2 XP"));
@@ -120,13 +119,13 @@
   // coins at the start, XP to reach level 2, more XP to reach level 3 (same numbers in engine.js: PRE and XPC)
   const preface = (name, coins, cost2, cost3, level1, level2, level3) => D.writers.push({ name, coins, level1, level2, level3, cost2, cost3 });
   preface("Charles Perrault", 4, 1, 4, "The first Item you buy each round costs 1 fewer coin.", "Immediately buy an Item for 2 fewer coins.", T("3 VP for each Item.", "3 VP par Objet.", "3 VP per ogni Oggetto."));
-  preface("Brothers Grimm", 1, 1, 4, T("Whenever you place a Bad, gain 1 coin.", "Quand vous placez un Méchant, gagnez 1 coin.", "Quando piazzi un Cattivo, ottieni 1 coin."), T("Reveal Commons until you have 1 Good and 1 Bad. Place them.", "Révélez des Communs jusqu’à avoir 1 Gentil et 1 Méchant. Placez-les.", "Rivela Comuni finché hai 1 Buono e 1 Cattivo. Piazzali."), T("3 VP for each Chapter with a Good and a Bad.", "3 VP par Chapitre avec un Gentil et un Méchant.", "3 VP per ogni Capitolo con un Buono e un Cattivo."));
+  preface("Brothers Grimm", 3, 1, 4, T("Whenever you place a Bad, gain 1 coin.", "Quand vous placez un Méchant, gagnez 1 coin.", "Quando piazzi un Cattivo, ottieni 1 coin."), T("Reveal Commons until you have 1 Good and 1 Bad. Place them.", "Révélez des Communs jusqu’à avoir 1 Gentil et 1 Méchant. Placez-les.", "Rivela Comuni finché hai 1 Buono e 1 Cattivo. Piazzali."), T("3 VP for each Chapter with a Good and a Bad.", "3 VP par Chapitre avec un Gentil et un Méchant.", "3 VP per ogni Capitolo con un Buono e un Cattivo."));
   preface("Hans Christian Andersen", 0, 3, 4, T("The first time each round you take a Legendary, gain 1 XP.", "Votre premier Légendaire de chaque manche vous donne 1 XP.", "Il tuo primo Leggendario di ogni round ti dà 1 XP."), T("Draw 3 Legendaries, place 1.", "Piochez 3 Légendaires, placez-en 1.", "Pesca 3 Leggendari, piazzane 1."), T("1 VP per Legendary.", "1 VP par Légendaire.", "1 VP per Leggendario."));
-  preface("Carlo Collodi", 0, 2, 4, T("When you are the first to choose a group, gain 1 coin per player.", "Quand vous choisissez un lot en premier, gagnez 1 coin par joueur.", "Quando scegli un gruppo per primo, ottieni 1 coin per giocatore."), T("Gain 2 bookmarks.", "Gagnez 2 marque-pages.", "Ottieni 2 segnalibri."), T("2 VP for each complete Chapter.", "2 VP par Chapitre complet.", "2 VP per ogni Capitolo completo."));
-  preface("Lewis Carroll", 3, 2, 3, T("Once per round, you may spend 1 coin to swap 2 tiles of the same type.", "Une fois par manche, vous pouvez dépenser 1 coin pour échanger 2 tuiles de même type.", "Una volta per round, puoi spendere 1 coin per scambiare 2 tessere dello stesso tipo."), T("Un-birthday: gain 2 coins per incomplete Chapter.", "Non-anniversaire : gagnez 2 coins par Chapitre incomplet.", "Non-compleanno: ottieni 2 coins per Capitolo incompleto."), T("3 VP for each Chapter with 3 different tags or more.", "3 VP par Chapitre ayant au moins 3 tags différents.", "3 VP per ogni Capitolo con almeno 3 tag diversi."));
-  preface("J. M. Barrie", 4, 2, 3, T("Whenever you play a Chapter of 3 or lower, gain 1 XP.", "Quand vous jouez un Chapitre de 3 ou moins, gagnez 1 XP.", "Quando giochi un Capitolo di 3 o meno, ottieni 1 XP."), T("Look at the top 3 Commons, place 1 and discard the others.", "Regardez les 3 premiers Communs, placez-en 1 et défaussez les autres.", "Guarda i primi 3 Comuni, piazzane 1 e scarta gli altri."), T("2 VP for each Chapter with 2 Commons or more.", "2 VP par Chapitre ayant au moins 2 Communs.", "2 VP per ogni Capitolo con almeno 2 Comuni."));
+  preface("Carlo Collodi", 0, 3, 4, T("When you are the first to choose a group, gain 1 coin per player.", "Quand vous choisissez un lot en premier, gagnez 1 coin par joueur.", "Quando scegli un gruppo per primo, ottieni 1 coin per giocatore."), T("Gain 2 bookmarks.", "Gagnez 2 marque-pages.", "Ottieni 2 segnalibri."), T("2 VP for each complete Chapter.", "2 VP par Chapitre complet.", "2 VP per ogni Capitolo completo."));
+  preface("Lewis Carroll", 4, 2, 3, T("Once per round, you may spend 1 coin to swap 2 tiles of the same type.", "Une fois par manche, vous pouvez dépenser 1 coin pour échanger 2 tuiles de même type.", "Una volta per round, puoi spendere 1 coin per scambiare 2 tessere dello stesso tipo."), T("Un-birthday: gain 2 coins per incomplete Chapter.", "Non-anniversaire : gagnez 2 coins par Chapitre incomplet.", "Non-compleanno: ottieni 2 coins per Capitolo incompleto."), T("3 VP for each Chapter with 3 different tags or more.", "3 VP par Chapitre ayant au moins 3 tags différents.", "3 VP per ogni Capitolo con almeno 3 tag diversi."));
+  preface("J. M. Barrie", 3, 2, 3, T("Whenever you play a Chapter of 3 or lower, gain 1 XP.", "Quand vous jouez un Chapitre de 3 ou moins, gagnez 1 XP.", "Quando giochi un Capitolo di 3 o meno, ottieni 1 XP."), T("Look at the top 3 Commons, place 1 and discard the others.", "Regardez les 3 premiers Communs, placez-en 1 et défaussez les autres.", "Guarda i primi 3 Comuni, piazzane 1 e scarta gli altri."), T("2 VP for each Chapter with 2 Commons or more.", "2 VP par Chapitre ayant au moins 2 Communs.", "2 VP per ogni Capitolo con almeno 2 Comuni."));
   preface("L. Frank Baum", 2, 1, 3, T("Each round, gain 1 coin.", "À chaque manche, gagnez 1 coin.", "A ogni round, ottieni 1 coin."), T("Take 1 Adventure.", "Prenez 1 Aventure.", "Prendi 1 Avventura."), T("3 VP for each Adventure.", "3 VP par Aventure.", "3 VP per ogni Avventura."));
-  preface("Leprince de Beaumont", 2, 3, 3, T("Whenever you unlock a Legendary, gain 1 coin.", "Quand vous débloquez un Légendaire, gagnez 1 coin.", "Quando sblocchi un Leggendario, ottieni 1 coin."), T("Unlock 1 Legendary for free.", "Débloquez gratuitement 1 Légendaire.", "Sblocca gratis 1 Leggendario."), T("4 VP for each unlocked Legendary.", "4 VP par Légendaire débloqué.", "4 VP per ogni Leggendario sbloccato."));
+  preface("Leprince de Beaumont", 2, 2, 3, T("Whenever you unlock a Legendary, gain 1 coin.", "Quand vous débloquez un Légendaire, gagnez 1 coin.", "Quando sblocchi un Leggendario, ottieni 1 coin."), T("Unlock 1 Legendary for free.", "Débloquez gratuitement 1 Légendaire.", "Sblocca gratis 1 Leggendario."), T("4 VP for each unlocked Legendary.", "4 VP par Légendaire débloqué.", "4 VP per ogni Leggendario sbloccato."));
 
   window.GAME_DATA = D;
 })();
