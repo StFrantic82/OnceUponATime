@@ -283,6 +283,8 @@
     "J. M. Barrie": { bg: "#2f6a6a", skin: "#efc8a2", hair: "#3b2d22", mustache: "#3b2d22", coat: "#3a3328", collar: "#fff" },
     "L. Frank Baum": { bg: "#3f7a32", skin: "#efc6a0", hair: "#b0b0b0", mustache: "#9a9a9a", coat: "#2a3a2a", collar: "#fff" },
     "Leprince de Beaumont": { bg: "#9a3f5a", skin: "#f4d2b6", hair: "#6a4428", woman: true, coat: "#c07a9a", collar: "#fbe9f0" },
+    "Antoine Galland": { bg: "#1f7a78", skin: "#efc49c", hair: "#cfc6b4", wig: true, coat: "#8a2f3a", collar: "#fff" },
+    "Howard Pyle": { bg: "#56702a", skin: "#f0caa6", hair: "#8d8578", side: true, coat: "#4a3524", collar: "#fff", bow: "#8a2b1e" },
   };
 
   function bust(p, x, scale = 1) {
@@ -328,6 +330,8 @@
     "J. M. Barrie": "#1f8a8a",
     "L. Frank Baum": "#8a8a1e",
     "Leprince de Beaumont": "#b0477a",
+    "Antoine Galland": "#c2561a",
+    "Howard Pyle": "#5a6b3a",
   };
   const writerColor = (name) => WRITER_COLORS[name] || "#5a3b6e";
 

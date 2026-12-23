@@ -18,15 +18,15 @@ const ITE=[['Livre',B0.livre,'MM'],['Miroir',1,''],['Tapis',2,'R'],['Rose',4,'C'
 const QUE=['Q_C','Q_F','Q_R','Q_I','Q_M','PaysImaginaire','Morsure','MaisonSept','Briques','TridentRoi','Pacte','DernierVoeu'];
 const CH=Object.assign({1:'****',2:'LCCO',3:'PPP',4:'LC*',5:'APP*',6:'*GB',7:'COO',8:'A*',9:'C',10:'**'},OPT.CH||{});// FX: the effect of each Chapter, by number. 1 completed 5 VP, 2 different tags, 3 and 8 Adventure, 4 unlock, 5 identical tags, 6 completed 2 XP + 3 VP, 7 Items, 9 XP, 0 none
 const FX=Object.assign({0:0,1:1,2:2,3:5,4:4,5:3,6:6,7:7,8:8,9:9,10:0},OPT.fx||{});const ADV=Object.keys(FX).map(Number).filter(v=>FX[v]==3||FX[v]==8);// the 2 Chapters that give an Adventure, and nothing else
-const PRE={Perrault:4,Grimm:2,Andersen:2,Collodi:1,Carroll:4,Barrie:3,Baum:2,Beaumont:2};// starting coins; a Preface holds no tile (Matthieu)
+const PRE={Perrault:4,Grimm:2,Andersen:0,Collodi:1,Carroll:4,Barrie:3,Baum:2,Beaumont:3,Galland:1,Pyle:1};// starting coins; a Preface holds no tile (Matthieu)
 for(const k in OPT.pc||{})PRE[k]=OPT.pc[k];
 // one Legendary per player in each round, and one group more than players
 const LOTS=OPT.lots||{2:[[0,1],[2,0],[1,1]],3:[[0,1],[2,0],[1,1],[1,1]],4:[[0,1],[1,1],[0,2],[2,0],[2,0]]}[N];
 const fits=(s,c)=>s=='*'||(s==c.t)||((c.t=='C'||c.t=='L')&&(s=='P'||s==c.s));
 // XP to reach level 2, then more XP to reach level 3
-const XPC={Perrault:[1,4],Grimm:[1,4],Andersen:[3,4],Collodi:[2,5],Carroll:[2,3],Barrie:[2,3],Baum:[1,3],Beaumont:[2,3]};Object.assign(XPC,OPT.xc||{});
+const XPC={Perrault:[1,4],Grimm:[1,4],Andersen:[3,5],Collodi:[2,5],Carroll:[2,3],Barrie:[2,3],Baum:[1,3],Beaumont:[2,3],Galland:[2,3],Pyle:[3,4]};Object.assign(XPC,OPT.xc||{});
 const c2=p=>XPC[p.pre][0],c3=p=>XPC[p.pre][0]+XPC[p.pre][1];
-const B=Object.assign({Grimm:3,Collodi:2,Carroll:3,ander:1,and2:3,mark:2.2,mkc:2,sixV:3,col2:2,unb:2,Barrie:2,Baum:3,Perrault:3,witch:1,four:4,mers:2,crown:3,crownV:2,pacte:3,pactXP:3,belle:1,briques:6,pair:4,wish:7,hunter:5,bite:8,trid:5,slip:4,cind:5,bel:2,garcon:5,Beaumont:4,navire:2,items:3,same:[0,1,3,6,10],sir:4,hat:4,road:5,road2:8,wheel:2,all:5,nine:2,gx:2,boys:2,dwarf:2},OPT.B||{});
+const B=Object.assign({Grimm:3,Collodi:2,Carroll:3,ander:1,andD:2,Galland:3,Pyle:1,pyS:3,mark:2.2,mkc:2,sixV:3,col2:2,unb:2,Barrie:2,Baum:3,Perrault:3,witch:1,four:4,mers:2,crown:3,crownV:2,pacte:3,pactXP:3,belle:1,briques:6,pair:4,wish:7,hunter:5,bite:8,trid:5,slip:4,cind:5,bel:2,garcon:5,Beaumont:4,navire:2,items:3,same:[0,1,3,6,10],sir:4,hat:4,road:5,road2:8,wheel:2,all:5,nine:2,gx:2,boys:2,dwarf:2},OPT.B||{});
 // ---- scoring of one chapter
 const cand=[['C','G','C'],['C','G','F'],['C','G','R'],['C','G','I'],['C','G','M'],['C','B','R'],['C','B','I']].map(a=>mk(a[0],'_','x',a[2],{s:a[1]}));
 const cl=[['G','C'],['G','F'],['G','I'],['G','M'],['B','F']].map(a=>mk('L','_',a[0],a[1],{cost:3,xp:0,up:0}));
@@ -62,13 +62,14 @@ const all=p=>{const o=[];for(const c of p.ch)for(const s of c.sl)if(s.c)o.push(s
 const has=(p,n)=>{for(const c of p.ch)for(const s of c.sl)if(s.c&&s.c.n==n&&(s.c.t!='L'||s.c.up))return true;return false};
 const lvl=p=>p.pxp>=c3(p)?3:p.pxp>=c2(p)?2:1;
 function book(p){const real=p.ch.slice(1),A=all(p);const f=(c,g)=>{const cs=c.sl.filter(s=>s.c).map(s=>s.c);return g(cs,c)?1:0},cn=g=>p.ch.reduce((a,c)=>a+f(c,g),0);
-  switch(p.pre){case'Perrault':return B.Perrault*A.filter(c=>c.t=='O').length;case'Grimm':return B.Grimm*cn(cs=>cs.some(c=>c.s=='G')&&cs.some(c=>c.s=='B'));case'Andersen':return B.ander*A.filter(c=>c.t=='L').length;
+  switch(p.pre){case'Perrault':return B.Perrault*A.filter(c=>c.t=='O').length;case'Grimm':return B.Grimm*cn(cs=>cs.some(c=>c.s=='G')&&cs.some(c=>c.s=='B'));case'Andersen':return B.ander*p.ch.reduce((a,c)=>a+c.sl.filter(s=>!s.c).length,0);
+  case'Galland':return B.Galland*A.reduce((a,c)=>a+[...c.tags].filter(t=>t=='M').length,0);case'Pyle':return B.Pyle*A.filter(c=>c.s=='G').length;
   case'Collodi':return B.Collodi*cn((cs,c)=>c.v&&cs.length==c.sl.length);case'Carroll':return B.Carroll*cn((cs,c)=>kinds([...cs,{tags:c.bk}])>2);case'Barrie':return B.Barrie*cn(cs=>cs.filter(c=>c.t=='C').length>1);
   case'Baum':return B.Baum*A.filter(c=>c.t=='A').length;case'Beaumont':return B.Beaumont*A.filter(c=>c.t=='L'&&c.up).length}}
 const coinV=(x,rl)=>rl<=0?0.02*x:.55*Math.min(x,7)+.2*Math.max(0,x-7);
 const PV={Belle:.35,ReineCoeur:.45,Cheshire:.3};
 function E(p,rl){let s=p.vp+coinV(p.coins,rl)+p.xp*(rl>0?.95:.5);for(const c of p.ch)s+=chEst(c,rl);
-  const b=book(p),l=lvl(p);if(l==3)s+=b+rl*.7;else if(rl>=0){const bb=(b+rl*.7);s+=bb*(.15+.75*p.pxp/c3(p))*(rl>0?1:0)+(l>1?0:.7*p.pxp)}
+  const b=p.pre=='Andersen'&&rl>0?Math.min(book(p),4*B.ander):book(p),l=lvl(p);if(l==3)s+=b+rl*.7;else if(rl>=0){const bb=(b+rl*.7);s+=bb*(.15+.75*p.pxp/c3(p))*(rl>0?1:0)+(l>1?0:.7*p.pxp)}
   let up=0;for(const c of all(p)){if(c.t=='L'){if(c.up)up++;const w=c.up?1:(.25+.55*c.xp/c.cost)*(rl>0?1:0);if(PV[c.n])s+=PV[c.n]*rl*w*(c.up?1:.8);
       else if(!c.up){const iv={Alice:3.5,Chaperon:2.8,LapinBlanc:c.n=='LapinBlanc'?.4+1.5*nearby(p,c).length:0,SorciereMers:B.mers*Math.max(0,all(p).filter(k=>k.t=='L'&&!k.up).length-1)+.3*rl,BelleBois:1,PeterPan:1.2+.2*rl,Genie:2.4,Loup:3.6,Chasseur:4.2,Crochet:1.5,Cendrillon:4,Robin:Math.min(3,p.coins+1)*1.4}[c.n];if(iv)s+=iv*w}}
     else if(c.n=='Rose')s+=.55*rl;else if(c.n=='Horloge')s+=.6*rl}
@@ -109,18 +110,19 @@ function put(p,c,a,x){const s=p.ch[a[0]].sl[a[1]];if(s.c)discard(p,s,x);s.c=c;no
    case'Livre':bookmark(p,p.ch[a[0]],x);break;
    case'Tapis':takeCommon(p,3,x);break;
    case'Bottes':move(p,x);move(p,x);break;case'Lampe':freeUp(p,x);break;case'Carrosse':quest(p,x);break;case'Pomme':if(x.sim)p.vp+=N-1;else for(const q of o){if(q.vp>0)q.vp--;p.vp++}}
-  if(p.pre=='Grimm'&&c.s=='B')gain(p,'coins',1,x);
+  if(p.pre=='Grimm'&&c.s=='B')gain(p,'coins',1,x);if(p.pre=='Galland'&&c.tags.includes('M'))gain(p,'coins',1,x);
   complete(p,x)}
 function takeCommon(p,k,x){if(later(x,{k:'common',n:k}))return;if(x.sim){p.vp+=1.5;return}let b=null,bs=-1e9,cs=[];for(let i=0;i<k;i++){const c=drawC(x.g);if(c)cs.push(c)}for(const c of cs)for(const a of slots(p,c)){const q=clone(p);put(q,c,a,simx(p,x));const e=E(q,x.rl);if(e>bs){bs=e;b=[c,a]}}for(const c of cs)if(!b||c!==b[0])x.g.cdis.push(c);if(b)put(p,b[0],b[1],x)}
 // best place for one of these tiles; returns it, or nothing when none fits
 function placeBest(p,cs,x){let b=null,bs=-1e9;for(const c of cs)for(const a of slots(p,c)){const q=clone(p);put(q,cpCard(c),a,simx(p,x));const e=E(q,x.rl);if(e>bs){bs=e;b=[c,a]}}if(b)put(p,b[0],b[1],x);return b&&b[0]}
-// Grimm: Commons until there is a Good and a Bad. Andersen: draw Legendaries, keep one
+// Grimm: Commons until there is a Good and a Bad
 function drawPair(g){const o={};for(let i=0;i<60&&!(o.G&&o.B);i++){const c=drawC(g);if(!c)break;if(o[c.s])g.cdis.push(c);else o[c.s]=c}return[o.G,o.B].filter(Boolean)}
 function pair(p,x){if(later(x,{k:'pair'}))return;if(x.sim){p.vp+=3.5;return}for(const c of drawPair(x.g))if(!placeBest(p,[c],x))x.g.cdis.push(c)}
-function legends(p,n,x){if(later(x,{k:'legends',n}))return;if(x.sim){p.vp+=3;return}const cs=x.g.ld.splice(-n),k=placeBest(p,cs,x);x.g.ld.unshift(...cs.filter(c=>c!==k))}
+// Andersen: discard up to 2 of your tiles, 2 VP each
+function sacrifice(p,x){if(later(x,{k:'andersen',n:2}))return;if(x.sim){p.vp+=3;return}for(let i=0;i<2;i++){let b=null,bs=E(p,x.rl);for(const h of p.ch)for(const s of h.sl)if(s.c){const k=s.c;s.c=null;const e=E(p,x.rl)+B.andD;s.c=k;if(e>bs){bs=e;b=s}}if(!b)return;discard(p,b,x);p.vp+=B.andD}}
 const simx=(p,x)=>x.sim?x:{sim:1,g:x.g,rl:x.rl,steal:opp(p,x).filter(q=>q.coins).length,depth:1};
 function addP(p,n,x){for(let i=0;i<n&&p.pxp<c3(p);i++){p.pxp++;if(p.pxp==c2(p))lv2(p,x)}}
-function lv2(p,x){if(x.real)st('pref2');switch(p.pre){case'Perrault':buy(p,x,2);break;case'Grimm':pair(p,x);break;case'Andersen':legends(p,B.and2,x);break;case'Collodi':for(let i=0;i<B.col2;i++)bookmark(p,null,x);break;
+function lv2(p,x){if(x.real)st('pref2');switch(p.pre){case'Perrault':buy(p,x,2);break;case'Grimm':pair(p,x);break;case'Andersen':sacrifice(p,x);break;case'Galland':buy(p,x,99,4);break;case'Pyle':if(!later(x,{k:'Robin',w:'Pyle',m:B.pyS})){const n=Math.min(B.pyS,p.coins);p.coins-=n;p.vp+=2*n}break;case'Collodi':for(let i=0;i<B.col2;i++)bookmark(p,null,x);break;
   case'Carroll':{const n=p.ch.filter(c=>c.v&&!c.done).length;gain(p,'coins',B.unb*n,x);break}case'Barrie':takeCommon(p,3,x);break;case'Baum':quest(p,x);break;case'Beaumont':freeUp(p,x)}}
 function freeUp(p,x,not){if(later(x,{k:'free',not}))return;let b=null,bs=-1;for(const c of all(p))if(c.t=='L'&&!c.up&&c!==not){const v=c.cost-c.xp;if(v>bs){bs=v;b=c}}if(b)awaken(p,b,x)}
 function awaken(p,c,x){c.up=1;c.xp=c.cost;if(x.real){st('eveil');st('eveil_'+c.n)}if(has(p,'Rose'))p.vp+=2;if(p.pre=='Beaumont')gain(p,'coins',1,x);note(x,'wake',c);if(['Genie','Loup','Chasseur','Crochet','Robin','Chaperon'].includes(c.n)&&later(x,{k:c.n,c}))return;
@@ -172,6 +174,7 @@ function botChapter(g,p){const rl=g.rl,sx={sim:1,g,rl,steal:1,depth:2};let bs=-1
 function play(g,p,v){p.hand.splice(p.hand.indexOf(v),1);g.played.push({id:p.id,v,q:has(p,'ReineCoeur')?1:0,ord:g.played.length})}
 function sortPlayed(g){const eff=z=>z.v+1.5*z.q;g.played.sort((a,b)=>eff(b)-eff(a)||a.ord-b.ord)}
 function startTurn(g,k,x){const z=g.played[k],p=g.P[z.id];g.pk[p.id]+=k;if(k==0&&p.pre=='Collodi')gain(p,'coins',N,x);if(p.pre=='Baum')gain(p,'coins',1,x);
+  if(p.pre=='Pyle'){const q=opp(p,x).sort((a,b)=>b.coins-a.coins)[0];if(q.coins){q.coins--;gain(p,'coins',1,x)}}
   if(has(p,'Cheshire'))move(p,x,{only:'Cheshire'});pose(p,z.v,x)}
 function botTurn(g,k,log){const z=g.played[k],p=g.P[z.id],x={g,rl:g.rl,real:1,log};startTurn(g,k,x);
   const sx={...simx(p,x),depth:2};let bs=-1e9,b=null;g.lots.forEach((l,i)=>{if(!l)return;const[e,a]=bestLot(p,l,sx);if(e>bs){bs=e;b=[i,a]}});

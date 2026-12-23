@@ -70,7 +70,7 @@
     <h1>Avant de découper</h1>
     <p>Imprimez en couleur sur du papier A4 épais, à <b>100 %</b> (« taille réelle »). Cette barre doit mesurer 10 cm :</p><div class="ruler"></div>
     <ul><li>Pages <b>@F@</b> : le matériel à découper, en recto seul. Collez les tuiles sur du carton fin pour les manipuler plus facilement. De petits cubes remplacent bien les jetons XP.</li><li>Pages <b>@B@</b> : les dos, facultatifs. Imprimez chaque page au verso de la page du même type (recto verso, bord long). Sans les dos, utilisez des protège-cartes opaques.</li></ul>
-    <h2>Le matériel</h2><p>${D.common.length} Communs, ${D.legendary.length} Légendaires, ${D.items.length} Objets et 12 Aventures (tuiles de 46 × 46 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Écrivains (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 8 marque-pages, 28 repères ✓, 1 jeton Premier joueur.</p>
+    <h2>Le matériel</h2><p>${D.common.length} Communs, ${D.legendary.length} Légendaires, ${D.items.length} Objets et 12 Aventures (tuiles de 46 × 46 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 10 Écrivains (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 8 marque-pages, 28 repères ✓, 1 jeton Premier joueur.</p>
     <h2>Un bloc sur la table</h2>
     <div class="block-demo">${[["L", "top"], ["C", "left"], ["C", "right"], ["O", "bottom"]].map(([s, p]) => `<div class="bd bd-${p}">${S(s)}</div>`).join("")}<div class="bd bd-mid">Chapitre 2</div><p>Un bloc à 4 tuiles mesure <b>15,5 × 15,5 cm</b>. Les blocs sans tuile en haut ou en bas sont plus petits.</p></div>
     <h2>À observer pendant la partie</h2>
@@ -88,7 +88,7 @@
   const chapters = SETS.map((c) => D.actions.map((a) => V3.chapter(a).replace('class="v3-chapter"', `class="v3-chapter" style="background:${c}"`)));
   const fronts = [...pages("sq", tiles3.map((x) => x[1]), "Communs, Légendaires, Objets et Aventures"), ...chapters.flatMap((set, i) => pages("ch", set, `Chapitres du joueur ${i + 1}`)), ...pages("pr", D.writers.map(V3.preface), "Écrivains"), ...tokens];
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-  const backs = [...pages("sq", tiles3.map((x) => back(x[0])), "Dos des Communs, Légendaires, Objets et Aventures", true), ...SETS.flatMap((c, i) => pages("ch", rep(10, () => back("H", c)), `Dos des Chapitres du joueur ${i + 1}`, true)), ...pages("pr", rep(4, () => back("F")), "Dos des Écrivains (à imprimer 2 fois)", true)];
+  const backs = [...pages("sq", tiles3.map((x) => back(x[0])), "Dos des Communs, Légendaires, Objets et Aventures", true), ...SETS.flatMap((c, i) => pages("ch", rep(10, () => back("H", c)), `Dos des Chapitres du joueur ${i + 1}`, true)), ...pages("pr", rep(4, () => back("F")), "Dos des Écrivains (à imprimer 3 fois)", true)];
   const f0 = 3, f1 = 2 + fronts.length;
   document.getElementById("sheets").innerHTML = [rules, guide.replace("@F@", `${f0} à ${f1}`).replace("@B@", `${f1 + 1} à ${f1 + backs.length}`), ...fronts, ...backs].join("");
 
