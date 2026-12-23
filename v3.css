@@ -87,3 +87,6 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 /* "Home" button, on every page but the home page */
 .to-home { padding: 7px 14px; border: 1px solid #c9953f; border-radius: 999px; background: #ffe7a8; color: #3a2412 !important; font: 700 16px/1.2 "Alegreya Sans", sans-serif; text-decoration: none; } .v3-top .to-home { position: absolute; left: 20px; top: 16px; }
 @media (max-width: 620px) { .v3-top { padding-top: 72px; } .v3-top .to-home { left: 12px; } .v3-top .lang-switch { right: 10px; } }
+
+/* Adventure icon in the texts: square, like the slot */
+.v3-body .quest-ico { width: 1.55em; height: 1.55em; vertical-align: -.42em; }
