@@ -110,3 +110,4 @@ Phrase de démarrage pour la nouvelle discussion :
 - Principe de la V3 : les Chapitres joués restent devant soi et les cartes prises se placent dans leurs emplacements. 6 manches, 10 Chapitres par joueur, plus d'effets Activation, Préfaces à la place des Écrivains.
 - État : les cartes sont visibles dans l'app en FR, EN et IT. Le jeu n'est pas encore jouable dans l'app.
 - Détails et derniers chiffres : `CLAUDE.md`.
+- Formats : tuiles carrées de 44 mm autour de Chapitres carrés de 63 mm. Print & Play de test en français dans `pnp/`.

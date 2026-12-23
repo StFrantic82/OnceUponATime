@@ -53,7 +53,7 @@ const V3 = (function () {
     const text = tiers ? `<span class="v3-tier-what">${esc(tiers[2].trim())}</span><span class="v3-tiers">${cells(tiers[1])}</span><span class="v3-tiers gain">${cells(tiers[3])}${resourceIcon("vp", "VP")}</span>` : glue(formatGameText(tc(c.effect)));
     return `<article class="v3-chapter"><div class="v3-page">
       ${Object.entries(c.slots).map(([pos, s]) => `<span class="v3-at at-${pos}">${slotIcon(s)}</span>`).join("")}
-      <div class="v3-mid"><span class="ac-label">${esc(l("chapter"))}</span><span class="v3-num">${c.number}</span>
+      <span class="v3-num" aria-label="${esc(l("chapter"))} ${c.number}">${c.number}</span><div class="v3-mid">
       ${c.when ? `<span class="v3-when">${whenIcon[c.when]()}<em>${esc(l(c.when))}</em></span><div class="v3-eff ${/^\d+ \w+$/.test(c.effect) ? "big" : ""}">${text}</div>` : `<div class="v3-eff none">${esc(l("none"))}</div>`}</div>
     </div></article>`;
   }
@@ -84,8 +84,10 @@ const V3 = (function () {
       ${section("items", l("h_items"), n(D.items.length), D.items.map((c) => CardFace.item(c)).join(""), "g-it")}
       ${section("quests", l("h_quests"), `${n(D.quests.length)}. ${l("s_quests")}`, D.quests.map((c) => CardFace.quest(c)).join(""), "g-qu")}`;
   }
-  return { chapter, preface, legendary, render };
+  return { chapter, preface, legendary, slotIcon, render };
 })();
-window.addEventListener("langchange", V3.render);
-I18N.apply();
-V3.render();
+if (document.getElementById("v3Main")) {
+  window.addEventListener("langchange", V3.render);
+  I18N.apply();
+  V3.render();
+}
