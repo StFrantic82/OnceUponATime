@@ -30,3 +30,6 @@
 @media (max-width: 640px) { .pz .lots .tl { --k: .5; } .pz .blocks { --t: 74px; --m: 74px; } .pz .hc .pc { --s: 84px; } .pz .b-tray .tl { --k: .44; } }
 .v3-body .pzt .fc-art { position: relative; } .v3-body .pzt .fc-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .v3-body .pzt-L .fc-text > *, .v3-body .pzt-O .fc-text > * { width: 100%; justify-content: center; text-align: center; }
+@media (min-width: 800px) { .pz-home .coach { position: static; width: auto; max-width: none; margin: 0 0 14px; } }
+/* Statistics page */
+.stats-body[data-version="simple"] { --k: 1; } .stats-body .st-pic .pc, .stats-body #stBig .pc { --s: 170px; } .stats-body .st-pic .pw, .stats-body #stBig .pw { --s: 200px; } .stats-body .st-pic.p-V > span > *, .stats-body .st-pic.p-P > span > * { flex: none; }

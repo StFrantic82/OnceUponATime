@@ -18,8 +18,9 @@
         g.P.forEach((p, i) => {
           const s = S[i], d = s.total - avg, w = (s.total === best ? 1 / tie : 0) - 1 / N, cs = E.all(p);
           t.score += s.total; t.min = Math.min(t.min, s.total); t.max = Math.max(t.max, s.total);
+          if (E.simple) { const m = E.profile(p); t.done += m.done; t.awake += m.nL; t.items += m.nO; t.quests += m.nA; } else {
           t.done += p.ch.filter((c) => c.done).length; t.slots += p.ch.reduce((a, c) => a + c.sl.length, 0); t.tiles += cs.length; t.coins += p.coins; t.level3 += p.pxp >= E.c3(p) ? 1 : 0;
-          t.awake += cs.filter((c) => c.t === "L" && c.up).length; t.items += cs.filter((c) => c.t === "O").length; t.quests += cs.filter((c) => c.t === "A").length;
+          t.awake += cs.filter((c) => c.t === "L" && c.up).length; t.items += cs.filter((c) => c.t === "O").length; t.quests += cs.filter((c) => c.t === "A").length; }
           row("P", p.pre, d, w); p.ch.slice(1).forEach((c) => row("V", c.v, d, w)); new Set(cs.map((c) => `${c.t}:${c.n}`)).forEach((k) => row(k[0], k.slice(2), d, w));
         });
       },

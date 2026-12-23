@@ -47,6 +47,9 @@ const goal=p=>{const[k,x]=wr[p.pre],A=all(p),n=f=>A.filter(f).length,chs=f=>p.ch
   case"gb":return x*chs(cs=>cs.some(c=>c.s=="G")&&cs.some(c=>c.s=="B"));case"empty":return x*p.ch.reduce((a,h)=>a+(h.v?h.sl.filter(s=>!s.c).length:0),0);case"full":return x*chs((cs,h)=>cs.length==h.sl.length);case"tags3":return x*chs((cs,h)=>count(cs,h.sl.length).kt>2);case"com2":return x*chs(cs=>cs.filter(c=>c.t=="C").length>1)}};
 const ship=p=>{const A=all(p);return A.some(c=>c.n=="Navire")?item.Navire.v*A.filter(c=>c.t=="O").length:0};
 function score(p){const b=p.ch.map(h=>h.v?raw(cont(h),h.sl.length):0),w=goal(p),o=ship(p);return{blocks:b,writer:w,other:o,total:w+o+b.reduce((a,x)=>a+x,0)}}
+// the counts of one player at the end, for the statistics
+function profile(p){const A=all(p),d=score(p),v={leg:0,items:0,adv:0},n=f=>A.filter(f).length,tag=t=>A.reduce((a,c)=>a+[...c.g].filter(q=>q==t).length,0);for(const h of p.ch)if(h.v)raw(cont(h),h.sl.length,(k,x)=>{v[k]+=x});
+  return{vp:d.total,vL:v.leg,vO:v.items+d.other,vA:v.adv,vP:d.writer,tiles:A.length,nC:n(c=>c.t=="C"),nL:n(c=>c.t=="L"),nO:n(c=>c.t=="O"),nA:n(c=>c.t=="A"),done:p.ch.filter(h=>h.v&&h.sl.every(s=>s.c)).length,tC:tag("C"),tF:tag("F"),tR:tag("R"),tI:tag("I"),tM:tag("M"),good:n(c=>c.s=="G"),bad:n(c=>c.s=="B")}}
 // ---- how a bot sees a book: a Chapter is worth its points, plus a part of what good tiles would bring to its empty spaces
 const mk=(t,n,g,s="")=>({t,n,g,s});
 const pool=["G","B"].flatMap(s=>[...T,"M"].map(g=>mk("C","_",g,s)).concat(["","C","FR","CIM"].map(g=>mk("L","_"+g,g,s)))).concat(["Miroir","Epee","Tapis","Horloge","Rose","Pomme"].map((n,i)=>mk("O",n,"CFRICF"[i])),["Q_C","Q_F","Q_R","Q_I","Briques","Pacte","MaisonSept"].map(n=>mk("A",n,"")));
@@ -95,7 +98,7 @@ function botTurn(g,k,log){const z=g.played[k],p=g.P[z.id];startTurn(g,k);
   const lot=g.lots[b[0]];g.lots[b[0]]=null;st("prises",lot.length);for(const s of p.ch[0].sl)s.c=null;lot.concat(w).forEach((c,i)=>{const a=b[2][i];if(a){put(p,c,a,i<lot.length||!a[0]?(i<lot.length?log:null):log);if(!a[0])st("attente");else if(i>=lot.length)st("sortie")}else{st("perdue");if(g.round==1)st("perdue1");if(log)log.push(["lost",c]);g.dis.push(c)}})}
 function endRound(g){for(const l of g.lots)if(l){st("reste_"+l.length);g.dis.push(...l)}g.lots=[];g.first=g.played[0].id;for(const p of g.P)if(p.deck.length)p.hand.push(p.deck.pop())}
 function autoGame(){const g=newGame();for(const p of g.P)setWriter(p,p.offer[R()*2|0]);for(let r=0;r<RN;r++){startRound(g);for(const p of order(g))play(g,p,botChapter(g,p));sortPlayed(g);g.played.forEach((_,k)=>botTurn(g,k));endRound(g)}return g}
-return{N,RN,LEGV,WAIT,ST,CH:ch,WR:wr,item,adv,newGame,setWriter,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,all,cont,slots,fits,put,raw,blockScore:h=>raw(cont(h),h.sl.length),tileScore:(c,h)=>tileV(c,count(cont(h),h.sl.length)),seed:()=>seed,setSeed:v=>{seed=v}};
+return{simple:true,profile,N,RN,LEGV,WAIT,ST,CH:ch,WR:wr,item,adv,newGame,setWriter,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,all,cont,slots,fits,put,raw,blockScore:h=>raw(cont(h),h.sl.length),tileScore:(c,h)=>tileV(c,count(cont(h),h.sl.length)),seed:()=>seed,setSeed:v=>{seed=v}};
 }
 root.OUATPUZZLE={makeEngine,CHARS,LEGVP,ITEMS,ADV,CH,WR};
 if(typeof module!=="undefined")module.exports=root.OUATPUZZLE;
