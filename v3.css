@@ -1,10 +1,9 @@
-/* Once Upon a Time V3 — cards page, Chapter and Preface faces. Common styles come from ../v2/styles.css. */
+/* Once Upon a Time V3 — cards page, Chapter and Preface faces. Common styles come from common/styles.css. */
 html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #5b3219, #2f190d 900px) #2f190d; color: #fbecc8; font: 500 17px/1.5 "Alegreya Sans", sans-serif; }
 .v3-top { position: relative; padding: 56px 20px 14px; text-align: center; }
 .v3-top .biglogo { margin: 0; color: #ffe7a8; }
 .v3-top #v3Title { margin: 4px 0 14px; font: 700 22px/1.2 "Alegreya", serif; color: #fff3d6; }
-#v3Back { position: absolute; left: 20px; top: 18px; color: #ffe0a0; text-decoration: none; font-weight: 700; }
 .v3-top .lang-switch { position: absolute; right: 20px; top: 12px; margin: 0; }
 #v3Nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 #v3Nav a { padding: 6px 14px; border: 1px solid #c9953f; border-radius: 999px; color: #ffe7a8; text-decoration: none; font-weight: 700; }
@@ -68,4 +67,4 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-body .fc-common .skill-tag:has(+ .skill-tag), .v3-body .fc-common .skill-tag + .skill-tag { width: 23px; height: 23px; }
 .v3-body .fc-common .fc-head:has(.skill-tag + .skill-tag) .fc-name { font-size: 9.8px !important; overflow-wrap: normal; word-break: normal; hyphens: none; padding-left: 2px; padding-right: 2px; }
 @media (max-width: 900px) { .v3-intro { grid-template-columns: 1fr; } }
-@media (max-width: 620px) { .v3-top { padding-top: 88px; } #v3Back { top: 58px; left: 0; right: 0; } .v3-spread .sp.bottom { width: 300px; } .v3-spread { zoom: .62; } .v3-grid { justify-content: center; gap: 14px; } .v3-top .biglogo { font-size: 36px; } }
+@media (max-width: 620px) { .v3-spread .sp.bottom { width: 300px; } .v3-spread { zoom: .62; } .v3-grid { justify-content: center; gap: 14px; } .v3-top .biglogo { font-size: 36px; } }

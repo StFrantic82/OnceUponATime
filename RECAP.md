@@ -104,8 +104,9 @@ Phrase de démarrage pour la nouvelle discussion :
 
 > Clone le dépôt `StFrantic82/OnceUponATime` dans `/home/claude/OnceUponATime`, lis `RECAP.md` puis `CLAUDE.md`, et aide-moi à concevoir une nouvelle version du jeu.
 
-## 9. V3 en cours (23 décembre 2026)
+## 9. V3 : la seule version de l'app (23 décembre 2026)
 
-- Principe : les Chapitres joués restent devant soi et les cartes prises se placent dans leurs emplacements. 6 manches, 10 Chapitres par joueur, plus d'effets Activation, Préfaces à la place des Écrivains.
-- État : les cartes sont visibles dans l'app (`v3/`), en FR, EN et IT. La version n'est pas encore jouable et n'a pas encore de Sheet ni de Print & Play.
-- Détails et derniers chiffres : section « V3 » de `CLAUDE.md`.
+- **La V1 et la V2 ont été retirées de l'app.** Elles sont conservées en entier sur la branche GitHub `archive-v1-v2` ; leurs Google Sheets ne bougent pas. Les sections 2 à 8 ci-dessus décrivent ces anciennes versions.
+- Principe de la V3 : les Chapitres joués restent devant soi et les cartes prises se placent dans leurs emplacements. 6 manches, 10 Chapitres par joueur, plus d'effets Activation, Préfaces à la place des Écrivains.
+- État : les cartes sont visibles dans l'app en FR, EN et IT. Le jeu n'est pas encore jouable dans l'app.
+- Détails et derniers chiffres : `CLAUDE.md`.

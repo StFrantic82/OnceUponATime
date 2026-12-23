@@ -17,7 +17,7 @@ with sync_playwright() as p:
             pg.on("pageerror", lambda e: errs.append(str(e)))
             pg.on("requestfailed", lambda r: errs.append(r.url))
             pg.add_init_script(f"localStorage.setItem('ouat-lang','{lang}')")
-            pg.goto("file:///home/claude/OnceUponATime/v3/index.html")
+            pg.goto("file:///home/claude/OnceUponATime/index.html")
             pg.wait_for_timeout(500)
             print(lang, w, "errors", errs, "overflow", pg.evaluate(JS))
             if lang == "fr" or w == 1280:

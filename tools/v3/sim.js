@@ -1,5 +1,5 @@
 // Once Upon a Time V3 prototype: rules + greedy bots (no blocking, no bluff).  node tools/v3/sim.js players games seed ['{"xpRound":0,...}']
-// The card effects are coded here by hand: change them here AND in v3/game-data.js.
+// The card effects are coded here by hand: change them here AND in game-data.js.
 // Internal Chapter ids -> printed numbers: 1 2 3 5 6 7 8 9 10 12 -> 1 2 3 4 5 6 7 8 9 10 (4 and 11 were dropped).
 // Output: averages per player, completion per Chapter, then "score edge / win edge" by pick order, Chapter, Preface, Legendary, Item, Adventure, Common.
 const N=+process.argv[2]||3,G=+process.argv[3]||300;let seed=+process.argv[4]||1;const OPT=Object.assign({rounds:6,deck:[1,2,3,5,6,7,8,9,10,12],com:[5,5,4,4,5,4,1,1,2,2,2],xpRound:0,c2:2,CH:{7:'CO*',5:'L**'},c3:4,B:{six:3}},JSON.parse(process.argv[5]||'{}'));
