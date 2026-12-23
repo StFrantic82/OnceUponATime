@@ -6,7 +6,7 @@
   const grid = (cls, list, cols, mm) => `<div class="grid" style="grid-template-columns:repeat(${cols},${mm}mm)">${list.map((h) => `<div class="cut ${cls}">${h}</div>`).join("")}</div>`;
   const pages = (title, cls, list, cols, rows, mm) => Array.from({ length: Math.ceil(list.length / (cols * rows)) }, (_, i) => sheet(title, grid(cls, list.slice(i * cols * rows, (i + 1) * cols * rows), cols, mm)));
   const L = PZ.L(), ex = (n) => PZ.list().find((c) => c.n === n);
-  const role = [["C", "Pirate", "1 tag, Gentil ou Méchant. Aucun point : il aide les autres tuiles."], ["L", "Belle", "0 à 3 tags. Gentil, Méchant, les deux ou aucun. Moins il a d’icônes, plus il vaut cher. Il ferme le lot."], ["O", "Epee", "1 tag, et des points pour chaque tuile qui convient ici."], ["A", "Q_C", "Pas de tag : un défi pour son Chapitre. Beaucoup de points, ou rien."]];
+  const role = [["C", "Pirate", "En général 1 tag, et Gentil ou Méchant : il aide les autres tuiles. Quelques-uns valent 1 PV."], ["L", "Belle", "0 à 3 tags. Gentil, Méchant, les deux ou aucun. Moins il a d’icônes, plus il vaut cher. Il ferme le lot."], ["O", "Epee", "1 tag, et des points pour chaque tuile qui convient ici."], ["A", "Q_C", "Pas de tag : un défi pour son Chapitre. Beaucoup de points, ou rien."]];
   const rules = sheet("Version simple · prototype de décembre 2026", `<div class="txt"><h1>Once Upon a Time</h1><p>Écrivez votre livre de contes : jouez des Chapitres, et placez autour d’eux des tuiles qui vont bien ensemble. Après 6 manches, le plus de points gagne.</p>
     <h2>Quatre types de tuiles</h2><div class="four">${role.map(([t, n, x]) => `<div>${PZ.tile(ex(n))}<b class="h">${L[t]}</b><p>${x}</p></div>`).join("")}</div>
     <h2>Mise en place</h2><ul><li>Mélangez les 92 tuiles, face cachée ou dans un sac.</li><li>Chacun prend 10 Chapitres d’une couleur, les mélange et en pioche 4.</li><li>Chacun pioche 2 Écrivains et en garde 1. Il donne un objectif, et 1 place d’attente.</li><li>Désignez le premier joueur au hasard.</li></ul>
@@ -16,9 +16,12 @@
   const lines = ["1er", "2e", "3e", "4e", "5e", "6e"].map((n) => [`${n} Chapitre`, ""]).concat([["Écrivain", "wr"], ["Total", "tot"]]);
   const pad = `<div class="pad"><b class="pad-t">Once Upon a Time</b><table><tr class="nm"><th>Nom</th>${"<td></td>".repeat(4)}</tr>${lines.map(([n, c]) => `<tr class="${c}"><th>${n}</th>${"<td></td>".repeat(4)}</tr>`).join("")}</table></div>`;
   const tiles = PZ.list().flatMap((c) => Array(c.k).fill(PZ.tile(c)));
-  const back = (c, t) => V3.back("H", c).replace(/<b>.*?<\/b>/, `<b>${t}</b>`);
+  // Backs: no words, one picture for each kind: a castle (tiles), an open book (Chapters), a quill (Writers)
+  const CASTLE = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2.5 29.500V14.500L6 7l3.500 7.500V18h2v-2h2v2h5v-2h2v2h2v-3.500L26 7l3.500 7.500v15H20V25a4 4 0 0 0-8 0v4.500z"/><path d="M11.500 10L16 1.500 20.500 10H19.500v4.500h-7V10z"/></svg>`.replace(/\.500/g, ".5");
+  const back = (k, c) => V3.back(k, c).replace(/<b>.*?<\/b>/, "");
+  const tileBack = back("H", "#5a4632").replace(/<svg viewBox="0 0 32 32"[\s\S]*?<\/svg>/, CASTLE);
   document.getElementById("sheets").innerHTML = [rules, ...pages("Tuiles (44 × 44 mm)", "t", tiles, 4, 6, 44), ...SETS.flatMap((c, i) => pages(`Chapitres du joueur ${i + 1}`, "c", ten.map((v) => PZ.chapter(v, c)), 3, 4, 63)), ...pages("Écrivains", "c", Object.keys(OUATPUZZLE.WR).map(PZ.writer), 3, 4, 63),
     sheet("Carnet de score (à découper)", `<div class="pads">${pad.repeat(4)}</div>`),
-    ...pages("Dos des tuiles, facultatif (à imprimer 4 fois)", "t bkt", Array(24).fill(back("#5a4632", "Il était une fois")), 4, 6, 44), ...SETS.flatMap((c, i) => pages(`Dos des Chapitres du joueur ${i + 1}, facultatif`, "c", Array(12).fill(back(c, "Chapitre")), 3, 4, 63))].join("");
+    ...pages("Dos des tuiles, facultatif (à imprimer 4 fois)", "t bkt", Array(24).fill(tileBack), 4, 6, 44), ...SETS.flatMap((c, i) => pages(`Dos des Chapitres du joueur ${i + 1}, facultatif`, "c", Array(12).fill(back("H", c)), 3, 4, 63)), ...pages("Dos des Écrivains, facultatif", "c", Array(12).fill(back("F", "#2f4d3a")), 3, 4, 63)].join("");
   document.fonts.ready.then(() => { document.body.dataset.overflow = JSON.stringify([...document.querySelectorAll(".sheet")].filter((s) => s.scrollHeight > s.clientHeight + 1).map((s) => `${s.innerText.slice(0, 30)} ${s.scrollHeight}>${s.clientHeight}`)); document.body.dataset.ready = "1"; });
 })();

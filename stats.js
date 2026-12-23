@@ -49,7 +49,7 @@
   // Winner, average, last (and you): one table for the gains, the VP, the tiles and the icons. P = the counts of tally.js, me = my own profiles
   function compare(P, me) {
     const R = (k) => resourceIcon(k, ""), S = (k) => V3.slotIcon(k), tags = V3.label("tags");
-    const groups = SIMPLE ? [["gVP", [["vp", R("vp"), T("m_vp")], ["vL", S("L"), T("L")], ["vO", S("O"), T("O")], ["vA", S("A"), T("A")], ["vP", S("P"), T("goal")]]],
+    const groups = SIMPLE ? [["gVP", [["vp", R("vp"), T("m_vp")], ["vC", S("C"), T("C")], ["vL", S("L"), T("L")], ["vO", S("O"), T("O")], ["vA", S("A"), T("A")], ["vP", S("P"), T("goal")]]],
       ["gTiles", [["tiles", S("*"), T("m_tiles")], ["nC", S("C"), T("C")], ["nL", S("L"), T("L")], ["nO", S("O"), T("O")], ["nA", S("A"), T("A")], ["done", V3.whenIcon.full(), T("m_done")]]],
       ["gTags", [["tC", R("Charm"), tags[0]], ["tF", R("Strength"), tags[1]], ["tR", R("Dexterity"), tags[2]], ["tI", R("Intelligence"), tags[3]], ["tM", R("Sorcery"), PZ.L().tags.M], ["good", R("Good"), V3.label("G")], ["bad", R("Bad"), V3.label("B")]]]] : [["gGain", [["vp", R("vp"), T("m_vp")], ["xp", R("xp"), T("m_xp")], ["coins", R("coins"), T("m_coins")], ["left", R("coins"), T("m_left")]]],
       ["gVP", [["vTok", R("vp"), T("m_vTok")], ["vChap", V3.whenIcon.end(), T("V")], ["vC", S("C"), T("C")], ["vL", S("L"), T("L")], ["vO", S("O"), T("O")], ["vA", S("A"), T("A")], ["vP", `<span class="st-n3">3</span>`, T("lvl3")]]],

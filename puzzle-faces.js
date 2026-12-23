@@ -11,7 +11,7 @@ window.PZ = (function () {
       W: { O: "{v} PV per Oggetto", A: "{v} PV per Avventura", L: "{v} PV per Leggendario", G: "{v} PV per Buono", M: "{v} PV per Magia", gb: "{v} PV per Capitolo con un Buono e un Cattivo", empty: "{v} PV per spazio vuoto", full: "{v} PV per Capitolo completo", tags3: "{v} PV per Capitolo con 3 tag diversi", com2: "{v} PV per Capitolo con 2 Comuni" } },
   };
   const L = () => TXT[I18N.lang] || TXT.en, fill = (s, v) => s.replace(/\{(\w)\}/g, (_, k) => v[k]);
-  const E0 = P.makeEngine(2, {}, 1), item = E0.item, adv = E0.adv, legv = (c) => E0.LEGV[P.icons(c)];
+  const E0 = P.makeEngine(2, {}, 1), item = E0.item, adv = E0.adv, legv = (c) => E0.LEGV[P.icons(c)], flat = (c) => (c.t === "C" ? P.COMVP - P.icons(c) : legv(c));
   const ico = (k) => resourceIcon(k, ""), VP = `<i class="vp">${ico("vp")}</i>`, name = (n) => tc(OUATNAMES[n]);
   const plural = (n, w) => (n > 1 && /[a-zé]$/.test(w) && I18N.lang !== "it" && !/s$/.test(w) && !Object.values(L().tags).includes(w) ? `${w}s` : w);
   // ---- symbols of the rules
@@ -19,7 +19,7 @@ window.PZ = (function () {
   const sym = (a) => (a[0] === "g" ? `<i class="tg">${ico(TAG[a[1]])}</i>` : a[0] === "t" ? slot(a[1]) : a[0] === "s" ? `<i class="tg">${ico(a[1] === "G" ? "Good" : "Bad")}</i>` : a[0] === "ty" ? `<i class="ty">${["C", "L", "O", "A"].map((k) => `<u class="u-${k}"></u>`).join("")}</i>` : TAG_ICON);
   const word = (a) => (a[0] === "g" ? L().tags[a[1]] : a[0] === "t" || a[0] === "s" ? L()[a[1]] : L()[a[0]]);
   function rule(c) {
-    if (c.t === "L") return `<b>${legv(c)}</b>${VP}`;
+    if (c.t === "L" || c.t === "C") return flat(c) ? `<b>${flat(c)}</b>${VP}` : "";
     if (c.t === "O") { const r = item[c.n]; return `<b>${r.v}</b>${VP}<em>/</em>${sym(r.a)}`; }
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0], n = (x, s) => `<span><b class="n">${x}</b>${s}</span>`, eq = (x) => `<em>:</em><b>${x}</b>${VP}`;
@@ -30,7 +30,7 @@ window.PZ = (function () {
   }
   function text(c) { // the same rule in words
     const l = L();
-    if (c.t === "L") return fill(l.leg, { v: legv(c) });
+    if (c.t === "L" || c.t === "C") return flat(c) ? fill(l.leg, { v: flat(c) }) : "";
     if (c.t === "O") { const r = item[c.n]; return fill(l.per, { v: r.v, x: word(r.a) }); }
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0];
@@ -45,7 +45,7 @@ window.PZ = (function () {
   const things = (a) => (a[0] === "g" ? WORD[a[1]] : a[0] === "t" || a[0] === "s" ? L()[a[1]] : L()[a[0]]);
   function phrase(c) {
     const l = L(), [per, here, si] = OF[I18N.lang] || OF.en;
-    if (c.t === "L") return `${legv(c)} VP`;
+    if (c.t === "L" || c.t === "C") return flat(c) ? `${flat(c)} VP` : "";
     if (c.t === "O") { const q = item[c.n]; return `${q.v} VP ${per} ${things(q.a)} ${here}`; }
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0];
@@ -63,7 +63,7 @@ window.PZ = (function () {
     return `<span class="pzt pzt-${c.t} ${c.s ? "" : "nos"} ${two ? "two-s" : ""} ${c.s === "GB" ? "mix" : ""}">${many ? html.replace('<div class="fc-art">', `<div class="fc-art"><span class="pz-tags">${tagRow(c.g)}</span>`) : html}</span>`;
   }
   // small tile in a book: the tags, the side, and the points or the name
-  const mini = (c) => `<span class="mini mi-${c.t}">${CardArt.art(OUATNAMES[c.n])}<span class="mi-tags">${tagRow(c.g)}</span>${c.s ? `<span class="mi-side">${[...c.s].map((s) => ico(s === "G" ? "Good" : "Bad")).join("")}</span>` : ""}${c.t === "C" ? `<span class="mi-name">${esc(name(c.n))}</span>` : `<span class="ru">${rule(c)}</span>`}</span>`;
+  const mini = (c) => `<span class="mini mi-${c.t}">${CardArt.art(OUATNAMES[c.n])}<span class="mi-tags">${tagRow(c.g)}</span>${c.s ? `<span class="mi-side">${[...c.s].map((s) => ico(s === "G" ? "Good" : "Bad")).join("")}</span>` : ""}${c.t === "C" ? `<span class="mi-name">${esc(name(c.n))}</span>` : ""}${rule(c) ? `<span class="ru">${rule(c)}</span>` : ""}</span>`;
   // how many of each tag are in the bag, the most frequent first
   const tagCount = () => { const n = {}; list().forEach((c) => [...c.g].forEach((t) => { n[t] = (n[t] || 0) + c.k; })); return Object.entries(n).sort((a, b) => b[1] - a[1]); };
   const tagKey = () => `<div class="pz-freq">${tagCount().map(([t, n]) => `<span>${skillIcon(WORD[t])}<b>${esc(L().tags[t])}</b> ×${n}</span>`).join("")}</div>`;
