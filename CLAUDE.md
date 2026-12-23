@@ -31,7 +31,8 @@ Jeu de **Simone Luciani & Matthieu Verdier**. Matthieu écrit en français : **t
 - `engine.js` : règles et bots (`OUATENGINE`). `faces.js` : dessins et textes des tuiles, Chapitres, Écrivains (`PZ`). `game.css` : leur style et la table. `play.html/js/css` : partie seul, en ligne, reprise (`ouat-simple-game-N` : changer N si la forme de la partie change). `cards.html` : cartes et règles, même `play.js` (`data-page="cards"`). `tutorial.js` : textes, donne fixe (graine 4064 : la revérifier si les tuiles changent).
 - `net.js` : salles en ligne (Firebase de Minikin City ; `?local` = onglets d'un même navigateur, pour les tests).
 - `stats.html/js/css`, `tally.js` : mes parties (`ouat-simple-stats`) et simulations entre bots.
-- `print.html/js/css` + `python3 tools/make_pdf.py`, puis qpdf : Print & Play dans `pnp/` (17 pages, français).
+- `rules.html/js/css` + `python3 tools/make_rules.py` : règles illustrées, 4 pages, FR / EN / IT (`pnp/once-upon-a-time-rules-xx.pdf`). **À relire à chaque changement de règle** ; l’exemple est compté par le moteur.
+- `print.html/js/css` + `python3 tools/make_pdf.py` (après make_rules) : Print & Play en français, qui commence par ces règles.
 - Repris de l'ancienne version : `cards.js` (`V3` : icônes, dos), `game-data.js` (noms et traductions), `names.js`, `v3.css`, `common/`.
 - Tests : `node tools/sim.js joueurs parties graine` (équilibre), `node tools/check-tiles.js` (tags, doublons), `python3 tools/checks/nettest.py - 0123` (en ligne).
 - Version du cache : `?v=N` dans tous les html, à augmenter à chaque changement.
