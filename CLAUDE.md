@@ -1,6 +1,7 @@
 # Once Upon a Time — handoff notes for Claude
 
 Board game by **Simone Luciani & Matthieu Verdier**: vanilla-JS web app + Print & Play.
+French summary of the whole project (versions, design rules, state, open points, how to start a new version): `RECAP.md`.
 The owner (Matthieu) writes in French: **always answer in French**.
 
 - Repo: `StFrantic82/OnceUponATime`, cloned at `/home/claude/OnceUponATime`
