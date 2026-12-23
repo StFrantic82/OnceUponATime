@@ -61,3 +61,4 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Magie et « tag différent » : elle peut remplacer un tag manquant, jamais compter comme un 5e (max 4, donc 8 PV au Chapitre 1). Sablier à gauche du texte sur les Chapitres. Dos : seulement le type de carte, en Caveat.
 - Textes courts (Matthieu, 2026-12-23) : viser UNE ligne par carte. « 5 PV si 3 tags différents ici », « 2+ Méchants et 0 Gentil », « dépensez 0-3 pièces : 2 PV chacune ». La défausse des 2 autres Communs piochés est dans les règles.
 - Dans les effets des cartes, « Commun » et « Légendaire » sont remplacés par leur icône d'emplacement (tagTokens, common/card-faces.js). Chapitre 7 : « 6 PV si 3 Gentils ou 3 Méchants ».
+- Cases XP = 8 mm imprimées (Légendaires 36,4 px, Préfaces 32,6 px), jetons XP 8 mm ; dessins des Légendaires réduits à 86 % pour dégager les visages. Baum (0 pièce) n'affiche rien. Chapitres 4 et 5 : « Quand complété », sans icône.

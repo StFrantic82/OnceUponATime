@@ -53,7 +53,7 @@
       <li><b>Prenez 1 Aventure</b> si l’effet immédiat de votre Chapitre, ou un autre effet, vous en donne une. Placez-la dans n’importe quel emplacement compatible libre.</li>
       <li><b>Placez tout votre XP</b> (${ico("xp", "XP")}) sur votre Préface ou sur vos Légendaires bloqués. L’XP placé ne bouge plus. S’il ne reste aucune case, gardez-le : il ira sur votre prochaine carte qui en demande.</li></ol>
     <h2>À savoir</h2><ul>
-      <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand il est complet »"}. Une seule fois par Chapitre.</li>
+      <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand complété »"}. Une seule fois par Chapitre.</li>
       <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix, sans être un 5<sup>e</sup> tag différent.</li>
       <li><b>Légendaire</b> : ses tags comptent tout de suite. Son effet se débloque quand ses cases XP sont pleines. S’il est défaussé, son XP est perdu.</li>
       <li><b>Piocher 3 Communs</b> : placez-en 1, défaussez les autres.</li>

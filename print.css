@@ -19,7 +19,7 @@ body.print-body { margin: 0; background: #8a7a68; -webkit-print-color-adjust: ex
 
 .toks { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto 5mm; max-width: 190mm; }
 .tok { display: grid; place-items: center; position: relative; outline: .2mm dashed #a89c8c; }
-.t18 { width: 19mm; height: 19mm; } .t18 .game-icon { width: 15mm; height: 15mm; } .t12 { width: 9mm; height: 9mm; } .t12 .game-icon { width: 7.5mm; height: 7.5mm; }
+.t18 { width: 19mm; height: 19mm; } .t18 .game-icon { width: 15mm; height: 15mm; } .t12 { width: 8mm; height: 8mm; } .t12 .game-icon { width: 6.8mm; height: 6.8mm; }
 .five b { position: absolute; right: 1.5mm; bottom: 1mm; padding: 0 1.6mm; border-radius: 3mm; background: #2f7a3a; color: #fff; font: 800 13pt/1.2 "Alegreya", serif; }
 .mark { width: 12mm; height: 15mm; } .mark svg { height: 13mm; }
 .first { width: 44mm; height: 26mm; background: #7a3a24; color: #ffe7a8; font: 700 11pt "Alegreya Sans", sans-serif; } .first b { font: 800 26pt/1 "Alegreya", serif; }
