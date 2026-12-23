@@ -52,7 +52,7 @@
       <li><b>Placez tout votre XP</b> (${ico("xp", "XP")}) sur votre Préface ou sur vos Légendaires bloqués. L’XP placé ne bouge plus. S’il ne reste aucune case, gardez-le : il ira sur votre prochaine carte qui en demande.</li></ol>
     <h2>À savoir</h2><ul>
       <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand il est complet »"}. Une seule fois par Chapitre.</li>
-      <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix.</li>
+      <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix, sans être un 5<sup>e</sup> tag différent.</li>
       <li><b>Légendaire</b> : ses tags comptent tout de suite. Son effet se débloque quand ses cases XP sont pleines. S’il est défaussé, son XP est perdu.</li>
       <li><b>« Ici »</b> : dans le Chapitre où se trouve la carte. Sinon, l’effet compte tout votre livre.</li>
       <li><b>Sorcières</b> : ce sont des Communs identiques.</li>

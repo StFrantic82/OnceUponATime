@@ -58,3 +58,4 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Sorcière des mers (2026-12-23) : 3 PV par Légendaire bloqué (tout le livre), miroir de la Marraine fée. Les 4 Sorcières restent des Communs identiques, dit seulement dans les règles, plus sur la Maison des Sept. Dos = reliure de cuir (`common/leather.png`), plus de rayures.
 - Valeur d'un tag (sim, 3-4 j.) : Magie +0,8 à +1 PV, Force +0,1/+0,2, Ruse 0, Charme et Intelligence −0,2.
 - « 2 PV par ce tag ici » existe pour les 5 tags (2026-12-23) : Méchante Reine (Charme), Épée (Force), Shérif (Ruse, 2 XP), Magicien d'Oz (Intelligence, 1 XP), Fée Clochette (Magie). Dos : texture de cuir très légère, la lisibilité d'abord (Matthieu).
+- Magie et « tag différent » : elle peut remplacer un tag manquant, jamais compter comme un 5e (max 4, donc 8 PV au Chapitre 1). Sablier à gauche du texte sur les Chapitres. Dos : seulement le type de carte, en Caveat.
