@@ -3,11 +3,11 @@
 window.PZ = (function () {
   const P = OUATPUZZLE, TAG = { C: "Charm", F: "Strength", R: "DexteritySq", I: "Intelligence", M: "Sorcery" }, COL = { C: "#8e3f97", F: "#d8321f", R: "#ee9a1a", I: "#2f5f9e", M: "#2fa58c" };
   const TXT = {
-    en: { C: "Common", L: "Legendary", O: "Item", A: "Adventure", X: "Item or Adventure", G: "Good", B: "Bad", tags: { C: "Charm", F: "Strength", R: "Cunning", I: "Intelligence", M: "Magic" }, here: "here", per: "{v} VP per {x} here.", kt: "different tag", bO: "{v} VP per Item in your whole book.", step: "{a} {x} here: {v} VP. {b}: {w} VP.", all: "{a} {x} here: {v} VP.", pure: "{a} {x} and no {y} here: {v} VP.", pair: "1 Good and 1 Bad here: {v} VP.", ty: "kinds of tiles", dt: "different tags", leg: "{v} VP.", empty: "space", wait: "A tile can wait here",
+    en: { C: "Common", L: "Legendary", O: "Item", A: "Adventure", X: "Item or Adventure", G: "Good", B: "Bad", tags: { C: "Charm", F: "Strength", R: "Cunning", I: "Intelligence", M: "Magic" }, here: "here", per: "{v} VP per {x} here.", kt: "different tag", step: "{a} {x} here: {v} VP. {b}: {w} VP.", all: "{a} {x} here: {v} VP.", pure: "{a} {x} and no {y} here: {v} VP.", pair: "1 Good and 1 Bad here: {v} VP.", ty: "kinds of tiles", dt: "different tags", leg: "{v} VP.", empty: "space", wait: "A tile can wait here",
       W: { O: "{v} VP per Item", A: "{v} VP per Adventure", L: "{v} VP per Legendary", G: "{v} VP per Good", M: "{v} VP per Magic", gb: "{v} VP per Chapter with a Good and a Bad", empty: "{v} VP per empty space", full: "{v} VP per complete Chapter", tags3: "{v} VP per Chapter with 3 different tags", com2: "{v} VP per Chapter with 2 Commons" } },
-    fr: { C: "Commun", L: "Légendaire", O: "Objet", A: "Aventure", X: "Objet ou Aventure", G: "Gentil", B: "Méchant", tags: { C: "Charme", F: "Force", R: "Ruse", I: "Intelligence", M: "Magie" }, here: "ici", per: "{v} PV par {x} ici.", kt: "tag différent", bO: "{v} PV par Objet dans tout votre livre.", step: "{a} {x} ici : {v} PV. {b} : {w} PV.", all: "{a} {x} ici : {v} PV.", pure: "{a} {x} et aucun {y} ici : {v} PV.", pair: "1 Gentil et 1 Méchant ici : {v} PV.", ty: "types de tuiles", dt: "tags différents", leg: "{v} PV.", empty: "place", wait: "Une tuile peut attendre ici",
+    fr: { C: "Commun", L: "Légendaire", O: "Objet", A: "Aventure", X: "Objet ou Aventure", G: "Gentil", B: "Méchant", tags: { C: "Charme", F: "Force", R: "Ruse", I: "Intelligence", M: "Magie" }, here: "ici", per: "{v} PV par {x} ici.", kt: "tag différent", step: "{a} {x} ici : {v} PV. {b} : {w} PV.", all: "{a} {x} ici : {v} PV.", pure: "{a} {x} et aucun {y} ici : {v} PV.", pair: "1 Gentil et 1 Méchant ici : {v} PV.", ty: "types de tuiles", dt: "tags différents", leg: "{v} PV.", empty: "place", wait: "Une tuile peut attendre ici",
       W: { O: "{v} PV par Objet", A: "{v} PV par Aventure", L: "{v} PV par Légendaire", G: "{v} PV par Gentil", M: "{v} PV par Magie", gb: "{v} PV par Chapitre avec un Gentil et un Méchant", empty: "{v} PV par emplacement vide", full: "{v} PV par Chapitre complet", tags3: "{v} PV par Chapitre avec 3 tags différents", com2: "{v} PV par Chapitre avec 2 Communs" } },
-    it: { C: "Comune", L: "Leggendario", O: "Oggetto", A: "Avventura", X: "Oggetto o Avventura", G: "Buono", B: "Cattivo", tags: { C: "Fascino", F: "Forza", R: "Astuzia", I: "Intelligenza", M: "Magia" }, here: "qui", per: "{v} PV per {x} qui.", kt: "tag diverso", bO: "{v} PV per Oggetto in tutto il libro.", step: "{a} {x} qui: {v} PV. {b}: {w} PV.", all: "{a} {x} qui: {v} PV.", pure: "{a} {x} e nessun {y} qui: {v} PV.", pair: "1 Buono e 1 Cattivo qui: {v} PV.", ty: "tipi di tessere", dt: "tag diversi", leg: "{v} PV.", empty: "spazio", wait: "Una tessera può aspettare qui",
+    it: { C: "Comune", L: "Leggendario", O: "Oggetto", A: "Avventura", X: "Oggetto o Avventura", G: "Buono", B: "Cattivo", tags: { C: "Fascino", F: "Forza", R: "Astuzia", I: "Intelligenza", M: "Magia" }, here: "qui", per: "{v} PV per {x} qui.", kt: "tag diverso", step: "{a} {x} qui: {v} PV. {b}: {w} PV.", all: "{a} {x} qui: {v} PV.", pure: "{a} {x} e nessun {y} qui: {v} PV.", pair: "1 Buono e 1 Cattivo qui: {v} PV.", ty: "tipi di tessere", dt: "tag diversi", leg: "{v} PV.", empty: "spazio", wait: "Una tessera può aspettare qui",
       W: { O: "{v} PV per Oggetto", A: "{v} PV per Avventura", L: "{v} PV per Leggendario", G: "{v} PV per Buono", M: "{v} PV per Magia", gb: "{v} PV per Capitolo con un Buono e un Cattivo", empty: "{v} PV per spazio vuoto", full: "{v} PV per Capitolo completo", tags3: "{v} PV per Capitolo con 3 tag diversi", com2: "{v} PV per Capitolo con 2 Comuni" } },
   };
   const L = () => TXT[I18N.lang] || TXT.en, fill = (s, v) => s.replace(/\{(\w)\}/g, (_, k) => v[k]);
@@ -16,11 +16,11 @@ window.PZ = (function () {
   const plural = (n, w) => (n > 1 && /[a-zé]$/.test(w) && I18N.lang !== "it" && !/s$/.test(w) && !Object.values(L().tags).includes(w) ? `${w}s` : w);
   // ---- symbols of the rules
   const slot = (t) => (t === "X" ? `<span class="v3-slot s-X" title="${esc(L().X)}" role="img" aria-label="${esc(L().X)}">${V3.slotIcon("O").replace(/^<span[^>]*>|<\/span>$/g, "")}${V3.slotIcon("A").replace(/^<span[^>]*>|<\/span>$/g, "")}</span>` : V3.slotIcon(t));
-  const sym = (a) => (a[0] === "g" ? `<i class="tg">${ico(TAG[a[1]])}</i>` : a[0] === "t" ? slot(a[1]) : a[0] === "s" ? `<i class="tg">${ico(a[1] === "G" ? "Good" : "Bad")}</i>` : a[0] === "bO" ? slot("O") : a[0] === "ty" ? `<i class="ty">${["C", "L", "O", "A"].map((k) => `<u class="u-${k}"></u>`).join("")}</i>` : TAG_ICON);
+  const sym = (a) => (a[0] === "g" ? `<i class="tg">${ico(TAG[a[1]])}</i>` : a[0] === "t" ? slot(a[1]) : a[0] === "s" ? `<i class="tg">${ico(a[1] === "G" ? "Good" : "Bad")}</i>` : a[0] === "ty" ? `<i class="ty">${["C", "L", "O", "A"].map((k) => `<u class="u-${k}"></u>`).join("")}</i>` : TAG_ICON);
   const word = (a) => (a[0] === "g" ? L().tags[a[1]] : a[0] === "t" || a[0] === "s" ? L()[a[1]] : L()[a[0]]);
   function rule(c) {
     if (c.t === "L") return `<b>${legv(c)}</b>${VP}`;
-    if (c.t === "O") { const r = item[c.n]; return `<b>${r.v}</b>${VP}<em>/</em>${sym(r.a)}${r.a[0] === "bO" ? `<i class="bk">${V3.whenIcon.full()}</i>` : ""}`; }
+    if (c.t === "O") { const r = item[c.n]; return `<b>${r.v}</b>${VP}<em>/</em>${sym(r.a)}`; }
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0], n = (x, s) => `<span><b class="n">${x}</b>${s}</span>`, eq = (x) => `<em>:</em><b>${x}</b>${VP}`;
     if (k === "g" || k === "m") { const lo = k === "g" ? 2 : 1, s = sym(k === "m" ? ["g", "M"] : a); return `<span class="two">${n(lo, s)}${eq(v[0])}</span><span class="two">${n(lo + 1, s)}${eq(v[1])}</span>`; }
@@ -31,7 +31,7 @@ window.PZ = (function () {
   function text(c) { // the same rule in words
     const l = L();
     if (c.t === "L") return fill(l.leg, { v: legv(c) });
-    if (c.t === "O") { const r = item[c.n]; return r.a[0] === "bO" ? fill(l.bO, { v: r.v }) : fill(l.per, { v: r.v, x: word(r.a) }); }
+    if (c.t === "O") { const r = item[c.n]; return fill(l.per, { v: r.v, x: word(r.a) }); }
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0];
     if (k === "g" || k === "m") { const lo = k === "g" ? 2 : 1; return fill(l.step, { a: lo, b: lo + 1, x: k === "m" ? l.tags.M : word(a), v: v[0], w: v[1] }); }
@@ -46,7 +46,7 @@ window.PZ = (function () {
   function phrase(c) {
     const l = L(), [per, here, si] = OF[I18N.lang] || OF.en;
     if (c.t === "L") return `${legv(c)} VP`;
-    if (c.t === "O") { const q = item[c.n]; return q.a[0] === "bO" ? `${q.v} VP ${per} ${l.O}` : `${q.v} VP ${per} ${things(q.a)} ${here}`; }
+    if (c.t === "O") { const q = item[c.n]; return `${q.v} VP ${per} ${things(q.a)} ${here}`; }
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0];
     if (k === "g" || k === "m") return `${k === "g" ? "2 / 3" : "1 / 2"} ${k === "m" ? WORD.M : things(a)} ${here}${I18N.lang === "fr" ? " :" : ":"} ${v.join(" / ")} VP.`;
