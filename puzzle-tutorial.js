@@ -1,5 +1,5 @@
 // Once Upon a Time, simple version — texts of the tutorial (a real 2-player game with a fixed deal, explained step by step by puzzle.js).
-window.OUATPZTUTO = { seed: 158, players: 2, text: {
+window.OUATPZTUTO = { seed: 255936, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",
@@ -19,11 +19,11 @@ window.OUATPZTUTO = { seed: 158, players: 2, text: {
   ],
   "wait": [
    "La place d’attente",
-   "Une tuile peut aussi attendre à côté de votre Écrivain, sur l’une des 2 places à l’horloge. Vous la placerez à un prochain tour. Tant qu’elle attend, elle ne rapporte rien."
+   "Une tuile peut aussi attendre à côté de votre Écrivain, sur la place à l’horloge. Vous la placerez à un prochain tour. Tant qu’elle attend, elle ne rapporte rien."
   ],
   "leg": [
    "Un Légendaire",
-   "Il rapporte toujours ses PV, où qu’il soit. Moins il a de tags, plus il vaut cher. Ses tags aident les Objets et les Aventures du même Chapitre."
+   "Il rapporte toujours ses PV, où qu’il soit. Moins il a d’icônes, plus il vaut cher. Ses icônes aident les Objets et les Aventures du même Chapitre."
   ],
   "item": [
    "Un Objet",
@@ -71,11 +71,11 @@ window.OUATPZTUTO = { seed: 158, players: 2, text: {
   ],
   "wait": [
    "The waiting space",
-   "A tile can also wait beside your Writer, on one of the 2 spaces with a clock. You will place it on a later turn. While it waits, it scores nothing."
+   "A tile can also wait beside your Writer, on the space with a clock. You will place it on a later turn. While it waits, it scores nothing."
   ],
   "leg": [
    "A Legendary",
-   "It always scores its VP, wherever it is. The fewer tags it has, the more it is worth. Its tags help the Items and Adventures of the same Chapter."
+   "It always scores its VP, wherever it is. The fewer icons it has, the more it is worth. Its icons help the Items and Adventures of the same Chapter."
   ],
   "item": [
    "An Item",
@@ -123,11 +123,11 @@ window.OUATPZTUTO = { seed: 158, players: 2, text: {
   ],
   "wait": [
    "Lo spazio d’attesa",
-   "Una tessera può anche aspettare accanto allo Scrittore, su uno dei 2 spazi con l’orologio. La piazzerai in un prossimo turno. Finché aspetta, non dà niente."
+   "Una tessera può anche aspettare accanto allo Scrittore, sullo spazio con l’orologio. La piazzerai in un prossimo turno. Finché aspetta, non dà niente."
   ],
   "leg": [
    "Un Leggendario",
-   "Dà sempre i suoi PV, ovunque sia. Meno tag ha, più vale. I suoi tag aiutano gli Oggetti e le Avventure dello stesso Capitolo."
+   "Dà sempre i suoi PV, ovunque sia. Meno icone ha, più vale. Le sue icone aiutano gli Oggetti e le Avventure dello stesso Capitolo."
   ],
   "item": [
    "Un Oggetto",
