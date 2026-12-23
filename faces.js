@@ -76,5 +76,5 @@ window.PZ = (function () {
   const waits = () => `<span class="v3-slot s-W" title="${esc(L().wait)}" role="img" aria-label="${esc(L().wait)}">${CLOCK}</span>`;
   const writer = (n) => `<span class="pw"><i class="at-right">${waits()}</i>${CardFace.writerPortrait(OUATNAMES[n])}<strong>${esc(name(n))}</strong>${goalSym(n)}<small>${esc(goalText(n))}</small></span>`;
   const list = () => [...P.CHARS.map(([k, n, t, s, g]) => ({ n, t, s, g, k })), ...P.ITEMS.map((i) => ({ n: i[0], t: "O", s: "", g: i[1], k: 1 })), ...P.ADV.map((a) => ({ n: a[0], t: "A", s: "", g: "", k: 1 }))];
-  return { L, tagCount, tagKey, tile, mini, waits, legv, chapter, writer, goalSym, goalText, slot, rule, text, about, name, list, spaces, COL, POS };
+  return { L, tagIcon: (t) => skillIcon(WORD[t]), tagCount, tagKey, tile, mini, waits, legv, chapter, writer, goalSym, goalText, slot, rule, text, about, name, list, spaces, COL, POS };
 })();
