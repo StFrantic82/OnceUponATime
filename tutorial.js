@@ -27,7 +27,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "item": [
    "Un Objet",
-   "Il rapporte ses PV si au moins un des personnages montrés est dans votre livre, n’importe où. C’est aussi un joker pour l’objectif : dans le Chapitre 4, il remplace le type qui manque."
+   "Il rapporte ses PV si au moins un des personnages montrés est dans votre livre, n’importe où. Cherchez-les dans les prochains lots."
   ],
   "quest": [
    "Une Aventure",
@@ -79,7 +79,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "item": [
    "An Item",
-   "It scores its VP if at least one of the characters shown is in your book, anywhere. It is also wild for the objective: in Chapter 4, it replaces a missing kind."
+   "It scores its VP if at least one of the characters shown is in your book, anywhere. Look for them in the next groups."
   ],
   "quest": [
    "An Adventure",
@@ -131,7 +131,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "item": [
    "Un Oggetto",
-   "Dà i suoi PV se almeno uno dei personaggi mostrati è nel tuo libro, ovunque. È anche un jolly per l’obiettivo: nel Capitolo 4 sostituisce il tipo che manca."
+   "Dà i suoi PV se almeno uno dei personaggi mostrati è nel tuo libro, ovunque. Cercali nei prossimi gruppi."
   ],
   "quest": [
    "Un’Avventura",

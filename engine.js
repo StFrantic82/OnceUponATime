@@ -2,7 +2,7 @@
 // A Chapter is a number, 2 to 4 free spaces, and an objective of its own, scored if it is complete ("only Good characters"). Each type of tile has its own logic, with as little information as possible:
 //   Common               two elements: a tag and a side for most; the single ones swap one for a second tag, a second side or 1 VP (COMVP less 1 per icon). No two names are alike
 //   Legendary            0 to 3 tags and 0 to 2 sides (Good, Bad, or one of each); 8 VP, less 1 per icon and 1 per Item that it sets off (legVP)
-//   Item                 1 tag, and VP if a character of its tale is in the book; it is wild for the objective of its Chapter
+//   Item                 1 tag, and VP if a character of its tale is in the book
 //   Adventure            no tag: a challenge for the whole book, many VP or nothing: a bet
 // So: only the objective of a Chapter looks at the tiles around it; Items, Adventures and the Writer look at the whole book.
 // Every tile comes out of the same bag. Each round: as many groups as players; a group is closed by a Legendary, or at 3 tiles. Used by play.js and tools/sim.js.
@@ -29,12 +29,11 @@ const legVP=c=>LV[c.n]??LEG-1-icons(c);
 const ADV=[["Q_R",["g","R",5,7],[4,9]],["Q_C",["g","C",4,6],[4,9]],["Q_F",["g","F",4,6],[5,10]],["Q_I",["g","I",3,5],[5,10]],["Q_M",["g","M",2,4],[5,11]],["PaysImaginaire",["each",2],8],["Morsure",["more"],9],["MaisonSept",["s","G",7],7],["Briques",["t","C",6],7],["TridentRoi",["even"],10],["Pacte",["t","L",5],9],["DernierVoeu",["goals",3],7]];
 // ---- Chapters: [number of spaces, objective, VP]. Any tile fits any space. The objective counts once the Chapter is complete:
 // full nothing more; P only characters; C, L, X only Commons, Legendaries, Items and Adventures; G, B only Good, Bad characters; kinds one tile of each kind; same: 3 times the same tag; five: the 5 tags
-const CH={1:[4,"full",9],2:[4,"five",18],3:[4,"G",13],4:[4,"kinds",12],5:[3,"X",13],6:[3,"C",9],7:[3,"same",10],8:[3,"L",10],9:[2,"B",6],10:[2,"",0]};
+const CH={1:[4,"full",8],2:[4,"five",20],3:[4,"G",15],4:[4,"kinds",12],5:[3,"X",11],6:[3,"C",11],7:[3,"same",10],8:[3,"L",13],9:[2,"B",8],10:[2,"",0]};
 // can the tiles cs, with e spaces left, still meet the objective? and how easily one more space is filled well (bots)
-// an Item is wild: it counts as anything for the objective
-const W_=c=>c.t=="O",only=f=>cs=>cs.every(c=>W_(c)||f(c)),GOAL={full:[()=>true,.8],P:[only(c=>c.t=="C"||c.t=="L"),.8],C:[only(c=>c.t=="C"),.62],L:[only(c=>c.t=="L"),.58],X:[only(c=>c.t=="A"),.45],G:[only(c=>c.s.includes("G")),.65],B:[only(c=>c.s.includes("B")),.52],
-  kinds:[cs=>{const k=cs.filter(c=>!W_(c)).map(c=>c.t);return new Set(k).size==k.length},.6],same:[(cs,e)=>[..."CFRIM"].some(x=>cs.reduce((a,c)=>a+(W_(c)?1:[...c.g].filter(q=>q==x).length),0)+e>2),.6],
-  five:[(cs,e)=>5-new Set(cs.filter(c=>!W_(c)).flatMap(c=>[...c.g])).size<=e*2+cs.filter(W_).length,.5]};
+const only=f=>cs=>cs.every(f),GOAL={full:[()=>true,.8],P:[only(c=>c.t=="C"||c.t=="L"),.8],C:[only(c=>c.t=="C"),.55],L:[only(c=>c.t=="L"),.5],X:[only(c=>c.t=="O"||c.t=="A"),.5],G:[only(c=>c.s.includes("G")),.58],B:[only(c=>c.s.includes("B")),.42],
+  kinds:[cs=>new Set(cs.map(c=>c.t)).size==cs.length,.55],same:[(cs,e)=>[..."CFRIM"].some(x=>cs.reduce((a,c)=>a+[...c.g].filter(q=>q==x).length,0)+e>2),.55],
+  five:[(cs,e)=>5-new Set(cs.flatMap(c=>[...c.g])).size<=e*2,.45]};
 // ---- Writers: a goal for the whole book: [kind, VP]. Tiles may also wait on the Writer (WAIT spaces), to be placed on a later turn;
 // a waiting tile counts for nothing: no points, no tags, no goal
 const WR={Perrault:["O",2],Grimm:["gb",3],Andersen:["empty",2],Collodi:["full",2],Carroll:["tags3",3],Barrie:["com2",4],Baum:["A",3],Beaumont:["L",2],Galland:["M",3],Pyle:["G",1]};
