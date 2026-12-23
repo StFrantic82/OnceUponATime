@@ -1,4 +1,6 @@
 /* Once Upon a Time V3 — cards page, Chapter and Preface faces. Common styles come from common/styles.css. */
+/* Caveat (SIL Open Font License): handwritten Chapter titles */
+@font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url("assets/fonts/caveat-700.woff2") format("woff2"); }
 html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #5b3219, #2f190d 900px) #2f190d; color: #fbecc8; font: 500 17px/1.5 "Alegreya Sans", sans-serif; }
 .v3-top { position: relative; padding: 56px 20px 14px; text-align: center; }
@@ -47,7 +49,7 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .at-top { top: 4px; left: 50%; transform: translateX(-50%); } .at-bottom { bottom: 4px; left: 50%; transform: translateX(-50%); }
 .at-left { left: 4px; top: 50%; transform: translateY(-50%); } .at-right { right: 4px; top: 50%; transform: translateY(-50%); }
 .v3-mid { position: absolute; inset: 42px 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-#v3Main .v3-ctitle, .v3-ctitle { margin: 0 -4px 6px; padding: 0; border: 0; background: none; font: 800 16.5px/1.05 "Alegreya", serif; color: #7a2b1c; text-wrap: balance; }
+#v3Main .v3-ctitle, .v3-ctitle { margin: 0 -6px 3px; padding: 0; border: 0; background: none; font: 700 16px/1 "Caveat", "Segoe Script", "Bradley Hand", cursive; color: #6b5138; transform: rotate(-2deg); white-space: nowrap; }
 .v3-when { display: flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; }
 .v3-when .game-icon, .when-book { width: 21px; height: 21px; flex: none; }
 .v3-when em { font: 600 12.5px/1.1 "Alegreya Sans", sans-serif; color: var(--muted); }

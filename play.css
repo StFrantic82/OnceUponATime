@@ -80,3 +80,8 @@
   .b-ch { padding: 3px; border-width: 4px; } .b-ch > b { font-size: 19px; } .b-ch .v3-eff { font-size: 9px; } .b-ch .v3-eff.big { font-size: 16px; } .b-pre .portrait { width: 30px; height: 30px; } .b-pre em { font-size: 11px; } .b-ch .v3-tiers { width: 54px; }
   .play-body { padding-bottom: 260px; } #bar { gap: 6px 10px; padding: 8px 10px; } .b-txt p { font-size: 16px; } .hc .zoom { zoom: .56; } .b-tray .lead .big .zoom { zoom: .62; }
 }
+
+/* Online */
+.home label { display: block; margin: 0 0 12px; font-weight: 700; } .home input { display: block; width: 100%; max-width: 280px; margin: 4px auto 0; padding: 9px 12px; border: 2px solid #c9953f; border-radius: 10px; background: #fff; color: #3a2412; font: 600 17px "Alegreya Sans", sans-serif; text-align: center; } #cd { text-transform: uppercase; }
+.code { font: 800 46px/1 "Alegreya", serif; letter-spacing: .12em; color: #a8323a; } .share { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .share input { margin: 0; font-size: 14px; } .share button { padding: 8px 16px; border: 2px solid #7a3a16; border-radius: 10px; background: #fff; color: #7a3a16; font-weight: 700; cursor: pointer; } .members { margin: 18px auto; padding: 0; max-width: 320px; list-style: none; } .members li { margin: 5px 0; padding: 8px 12px; border-radius: 10px; background: #fff; font-weight: 700; } .members .free { background: none; border: 2px dashed #c9b07c; font-weight: 500; } .err { padding: 10px; border-radius: 10px; background: #ffe0d4; color: #7a1c10; font-weight: 700; }
+.chip small { font-weight: 600; opacity: .7; } .backin { padding: 5px 10px; border: 1px solid #c9953f; border-radius: 999px; background: none; color: #ffe7a8; font-size: 14px; cursor: pointer; }

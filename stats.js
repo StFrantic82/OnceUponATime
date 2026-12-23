@@ -1,0 +1,75 @@
+// Once Upon a Time — statistics. OUATSTATS keeps the finished games of this browser (called by play.js); on stats.html this file
+// also draws the page: my games, and simulations of bots against bots.
+(function () {
+  const KEY = "ouat-v3-stats", read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }, write = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l.slice(-500))); } catch (e) { /* full or blocked */ } };
+  window.OUATSTATS = {
+    read,
+    add(E, g, scores, o) {
+      const l = read(); if (l.some((x) => x.gid === g.gid)) return;
+      l.push({ gid: g.gid || String(Date.now()), at: Date.now(), n: E.N, me: o.me, online: o.online, players: g.P.map((p, i) => { const s = scores[i], cs = E.all(p); return { name: o.names[i], bot: o.bots[i], pre: p.pre, total: s.total, tokens: s.tokens, blocks: s.blocks.reduce((a, b) => a + b, 0), preface: s.preface, other: s.other, ch: p.ch.slice(1).map((c) => c.v), done: p.ch.filter((c) => c.done).length, awake: cs.filter((c) => c.t === "L" && c.up).map((c) => c.n), tiles: cs.map((c) => `${c.t}:${c.n}`) }; }) });
+      write(l);
+    },
+  };
+  const root = document.getElementById("stats"); if (!root) return;
+
+  const TXT = {
+    en: { home: "Home", title: "Statistics", mine: "My games", sims: "AI simulations", empty: "No finished game yet. Your games appear here as soon as they end.", play: "Play a game", games: "Games", wins: "Wins", avg: "My average score", best: "My best score", byPre: "By Preface", byN: "By number of players", byCh: "My Chapters", hist: "History", played: "played", won: "won", score: "average score", place: "Place", you: "You", online: "online", solo: "solo", erase: "Erase my statistics", sure: "Erase all your games for good?", yes: "Erase", no: "Keep them", copy: "Copy the data", copied: "Copied", note: "Kept in this browser only (the last 500 games).", 
+      simI: "Bots play full games against each other. For each card, the difference compares the final score of the players who had it with the average of their table.", players: "Players", number: "Number of games", run: "Run the simulation", stop: "Stop", going: "{a} of {b} games", res: "Result of {g} games with {n} players", read: "Near 0: balanced. Above +1 VP: rather strong. Below −1 VP: rather weak. The bots play simply and never block each other: these are trends, and small gaps are often chance.", simScore: "Average score", range: "Lowest / highest", gap: "Gap between 1st and 2nd", done: "Complete blocks", awake: "Awake Legendaries", items: "Items", quests: "Adventures", coins: "Coins left", lvl3: "Preface at level 3", from: "Where the VP come from", tokens: "VP tokens", blocks: "Chapters and Adventures", preface: "Preface", other: "Other", V: "Chapters", P: "Prefaces", L: "Legendaries", O: "Items", A: "Adventures", C: "Commons", card: "Card", freq: "In a player’s book", diff: "Difference (VP)", win: "Wins", of: "of 7", chapter: "Chapter {n}" },
+    fr: { home: "Accueil", title: "Statistiques", mine: "Mes parties", sims: "Simulations IA", empty: "Aucune partie terminée pour l’instant. Vos parties apparaîtront ici dès qu’elles seront finies.", play: "Jouer une partie", games: "Parties", wins: "Victoires", avg: "Mon score moyen", best: "Mon meilleur score", byPre: "Par Préface", byN: "Par nombre de joueurs", byCh: "Mes Chapitres", hist: "Historique", played: "jouées", won: "gagnées", score: "score moyen", place: "Place", you: "Vous", online: "en ligne", solo: "solo", erase: "Effacer mes statistiques", sure: "Effacer définitivement toutes vos parties ?", yes: "Effacer", no: "Les garder", copy: "Copier les données", copied: "Copié", note: "Conservées dans ce navigateur uniquement (les 500 dernières parties).",
+      simI: "Des bots jouent des parties complètes entre eux. Pour chaque carte, l’écart compare le score final des joueurs qui l’ont eue à la moyenne de leur table.", players: "Joueurs", number: "Nombre de parties", run: "Lancer la simulation", stop: "Arrêter", going: "{a} parties sur {b}", res: "Résultat de {g} parties à {n} joueurs", read: "Près de 0 : équilibré. Au-dessus de +1 PV : plutôt fort. En dessous de −1 PV : plutôt faible. Les bots jouent simplement et ne se gênent jamais : ce sont des tendances, et les petits écarts sont souvent dus au hasard.", simScore: "Score moyen", range: "Plus bas / plus haut", gap: "Écart entre le 1er et le 2e", done: "Blocs complets", awake: "Légendaires éveillés", items: "Objets", quests: "Aventures", coins: "Pièces restantes", lvl3: "Préface au niveau 3", from: "D’où viennent les PV", tokens: "Jetons PV", blocks: "Chapitres et Aventures", preface: "Préface", other: "Autres", V: "Chapitres", P: "Préfaces", L: "Légendaires", O: "Objets", A: "Aventures", C: "Communs", card: "Carte", freq: "Dans le livre d’un joueur", diff: "Écart (PV)", win: "Victoires", of: "sur 7", chapter: "Chapitre {n}" },
+    it: { home: "Home", title: "Statistiche", mine: "Le mie partite", sims: "Simulazioni IA", empty: "Nessuna partita finita per ora. Le tue partite appariranno qui appena finite.", play: "Gioca una partita", games: "Partite", wins: "Vittorie", avg: "Il mio punteggio medio", best: "Il mio miglior punteggio", byPre: "Per Prefazione", byN: "Per numero di giocatori", byCh: "I miei Capitoli", hist: "Cronologia", played: "giocate", won: "vinte", score: "punteggio medio", place: "Posto", you: "Tu", online: "online", solo: "solo", erase: "Cancella le mie statistiche", sure: "Cancellare per sempre tutte le tue partite?", yes: "Cancella", no: "Tienile", copy: "Copia i dati", copied: "Copiato", note: "Conservate solo in questo browser (le ultime 500 partite).",
+      simI: "I bot giocano partite complete tra loro. Per ogni carta, lo scarto confronta il punteggio finale dei giocatori che l’hanno avuta con la media del loro tavolo.", players: "Giocatori", number: "Numero di partite", run: "Avvia la simulazione", stop: "Ferma", going: "{a} partite su {b}", res: "Risultato di {g} partite con {n} giocatori", read: "Vicino a 0: equilibrato. Sopra +1 PV: piuttosto forte. Sotto −1 PV: piuttosto debole. I bot giocano in modo semplice e non si ostacolano mai: sono tendenze, e i piccoli scarti sono spesso dovuti al caso.", simScore: "Punteggio medio", range: "Più basso / più alto", gap: "Scarto tra 1º e 2º", done: "Blocchi completi", awake: "Leggendari risvegliati", items: "Oggetti", quests: "Avventure", coins: "Monete rimaste", lvl3: "Prefazione al livello 3", from: "Da dove vengono i PV", tokens: "Segnalini PV", blocks: "Capitoli e Avventure", preface: "Prefazione", other: "Altro", V: "Capitoli", P: "Prefazioni", L: "Leggendari", O: "Oggetti", A: "Avventure", C: "Comuni", card: "Carta", freq: "Nel libro di un giocatore", diff: "Scarto (PV)", win: "Vittorie", of: "su 7", chapter: "Capitolo {n}" },
+  };
+  const T = (k, v = {}) => (TXT[I18N.lang] || TXT.en)[k].replace(/\{(\w+)\}/g, (_, n) => v[n]);
+  const num = (x, d = 1) => x.toLocaleString(I18N.lang, { minimumFractionDigits: d, maximumFractionDigits: d }), pct = (x) => `${num(100 * x, 0)} %`, sign = (x, d = 1) => `${x > 0.049 ? "+" : x < -0.049 ? "−" : ""}${num(Math.abs(x), d)}`;
+  const avg = (l, f) => (l.length ? l.reduce((a, x) => a + f(x), 0) / l.length : 0);
+  let tab = location.hash === "#sims" ? "sims" : "mine", ask = false, copied = false, simN = 3, simG = 500, sim = null, running = false;
+  const tile = (label, value) => `<div class="st-tile"><b>${value}</b><span>${esc(label)}</span></div>`;
+  const placeOf = (g) => 1 + g.players.filter((p) => p.total > g.players[g.me].total).length, share = (g) => (placeOf(g) === 1 ? 1 / g.players.filter((p) => p.total === g.players[g.me].total).length : 0);
+  function table(groups) { return `<div class="st-scroll"><table><tr><th></th><th>${T("played")}</th><th>${T("won")}</th><th>${T("score")}</th></tr>${groups.map(([k, l]) => `<tr><th>${esc(k)}</th><td>${l.length}</td><td>${pct(avg(l, (g) => (placeOf(g) === 1 ? 1 : 0)))}</td><td>${num(avg(l, (g) => g.players[g.me].total))}</td></tr>`).join("")}</table></div>`; }
+  const group = (l, f) => { const m = new Map(); l.forEach((g) => [].concat(f(g)).forEach((k) => m.set(k, [...(m.get(k) || []), g]))); return m; };
+  function mine() {
+    const l = read().filter((g) => g.me >= 0);
+    if (!l.length) return `<p class="st-empty">${T("empty")}</p><p><a class="st-go" href="play.html">${T("play")}</a></p>`;
+    const by = (f, name, sort) => table([...group(l, f)].sort(sort).map(([k, x]) => [name(k), x]));
+    return `<div class="st-tiles">${tile(T("games"), l.length)}${tile(T("wins"), pct(avg(l, (g) => (placeOf(g) === 1 ? 1 : 0))))}${tile(T("avg"), num(avg(l, (g) => g.players[g.me].total)))}${tile(T("best"), Math.max(...l.map((g) => g.players[g.me].total)))}</div>
+      <div class="st-cols"><section><h2>${T("byN")}</h2>${by((g) => g.n, (k) => `${k} ${T("players").toLowerCase()}`, (a, b) => a[0] - b[0])}</section><section><h2>${T("byPre")}</h2>${by((g) => g.players[g.me].pre, (k) => tc(OUATNAMES[k]), (a, b) => b[1].length - a[1].length)}</section><section><h2>${T("byCh")}</h2>${by((g) => g.players[g.me].ch, (k) => T("chapter", { n: k }), (a, b) => a[0] - b[0])}</section></div>
+      <section><h2>${T("hist")}</h2>${l.slice().reverse().slice(0, 60).map((g) => { const m = g.players[g.me]; return `<details><summary><b>${placeOf(g)}/${g.n}</b> <span>${m.total} ${T("tokens").includes("PV") ? "PV" : "VP"}</span> <span>${esc(tc(OUATNAMES[m.pre]))}</span> <small>${new Date(g.at).toLocaleString(I18N.lang, { dateStyle: "medium", timeStyle: "short" })} · ${T(g.online ? "online" : "solo")}</small></summary><div class="st-scroll"><table><tr><th></th><th>${T("preface")}</th><th>${T("V")}</th><th>${T("tokens")}</th><th>${T("blocks")}</th><th>${T("lvl3")}</th><th>${T("other")}</th><th>Total</th></tr>${g.players.map((p, i) => [p, i]).sort((a, b) => b[0].total - a[0].total).map(([p, i]) => `<tr><th>${esc(i === g.me ? T("you") : p.name)}</th><td>${esc(tc(OUATNAMES[p.pre]))}</td><td>${p.ch.join(" · ")}</td><td>${p.tokens}</td><td>${p.blocks}</td><td>${p.preface}</td><td>${p.other}</td><td><b>${p.total}</b></td></tr>`).join("")}</table></div></details>`; }).join("")}</section>
+      <p class="st-foot">${T("note")} <button type="button" data-a="copy">${T(copied ? "copied" : "copy")}</button> ${ask ? `<b>${T("sure")}</b> <button type="button" data-a="yes">${T("yes")}</button> <button type="button" data-a="no">${T("no")}</button>` : `<button type="button" data-a="erase">${T("erase")}</button>`}</p>`;
+  }
+  function results() {
+    const t = sim.t, np = t.games * sim.n, per = (x) => num(x / np), src = Object.entries(t.src), tot = src.reduce((a, [, v]) => a + v, 0);
+    const kind = (k) => {
+      const l = Object.values(sim.rows).filter((r) => r.kind === k).sort((a, b) => b.d / b.n - a.d / a.n), top = 3;
+      return `<section><h2>${T(k)}</h2><div class="st-scroll"><table class="st-sim"><tr><th>${T("card")}</th><th>${T("freq")}</th><th class="st-w">${T("diff")}</th><th>${T("win")}</th></tr>${l.map((r) => { const d = r.d / r.n, w = Math.min(50, (Math.abs(d) / top) * 50), name = k === "V" ? `${r.name} · ${tc(GAME_DATA.actions[r.name - 1].name)}` : tc(OUATNAMES[r.name]); return `<tr><th>${esc(name)}</th><td>${pct(r.n / np)}</td><td class="st-w"><div><span class="st-bar"><i class="${d < 0 ? "neg" : "pos"}" style="width:${w.toFixed(1)}%"></i></span><b>${sign(d)}</b></div></td><td>${pct(r.w / r.n + 1 / sim.n)}</td></tr>`; }).join("")}</table></div></section>`;
+    };
+    return `<h2>${T("res", { g: t.games, n: sim.n })}</h2><div class="st-tiles">${tile(T("simScore"), per(t.score))}${tile(T("range"), `${t.min} / ${t.max}`)}${tile(T("gap"), num(t.gap / t.games))}${tile(T("done"), `${per(t.done)} <small>${T("of")}</small>`)}${tile(T("awake"), per(t.awake))}${tile(T("items"), per(t.items))}${tile(T("quests"), per(t.quests))}${tile(T("coins"), per(t.coins))}${tile(T("lvl3"), pct(t.level3 / np))}</div>
+      <h3>${T("from")}</h3><ul class="st-src">${src.map(([k, v]) => `<li><span>${T(k)}</span><i style="width:${((100 * v) / tot).toFixed(1)}%"></i><b>${per(v)}</b></li>`).join("")}</ul><p class="st-read">${T("read")}</p><div class="st-cols two">${["V", "P", "L", "O", "A", "C"].map(kind).join("")}</div>`;
+  }
+  function sims() {
+    const seg = (name, list, cur) => `<div class="st-seg" role="group" aria-label="${T(name)}"><span>${T(name)}</span>${list.map((n) => `<button type="button" data-${name}="${n}" aria-pressed="${n === cur}" ${running ? "disabled" : ""}>${n}</button>`).join("")}</div>`;
+    return `<p class="st-lead">${T("simI")}</p><div class="st-form">${seg("players", [2, 3, 4], simN)}${seg("number", [100, 500, 1000, 3000], simG)}<button type="button" class="st-run" data-a="${running ? "stop" : "run"}">${T(running ? "stop" : "run")}</button></div><div id="prog">${progress()}</div>${sim && !running ? results() : ""}`;
+  }
+  const progress = () => (running ? `<progress max="${simG}" value="${sim.t.games}"></progress> <span>${T("going", { a: sim.t.games, b: simG })}</span>` : "");
+  function run() {
+    const E = OUAT.makeEngine(simN, {}, (Math.random() * 2 ** 31) | 0), tally = OUATTALLY(E), goal = simG;
+    sim = { n: simN, t: tally.t, rows: tally.rows }; running = true; draw();
+    const slice = () => { // short slices, so that the page stays responsive
+      if (!running) { if (!sim.t.games) sim = null; draw(); return; }
+      const end = performance.now() + 60; do tally.add(E.autoGame()); while (performance.now() < end && tally.t.games < goal);
+      if (tally.t.games >= goal) { running = false; draw(); } else { const p = document.getElementById("prog"); if (p) p.innerHTML = progress(); setTimeout(slice, 0); }
+    };
+    setTimeout(slice, 30);
+  }
+  function draw() {
+    I18N.apply(); document.title = `Once Upon a Time · ${T("title")}`; document.getElementById("stHome").textContent = `⌂ ${T("home")}`; document.getElementById("stTitle").textContent = T("title");
+    root.innerHTML = `<div class="st-tabs" role="tablist">${["mine", "sims"].map((k) => `<button type="button" role="tab" aria-selected="${tab === k}" data-tab="${k}">${T(k)}</button>`).join("")}</div><div role="tabpanel">${tab === "mine" ? mine() : sims()}</div>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+    if (d.tab) { tab = d.tab; draw(); } if (d.players) { simN = +d.players; draw(); } if (d.number) { simG = +d.number; draw(); }
+    if (d.a === "run") run(); if (d.a === "stop") running = false; if (d.a === "erase") { ask = true; draw(); } if (d.a === "no") { ask = false; draw(); } if (d.a === "yes") { ask = false; write([]); draw(); }
+    if (d.a === "copy") navigator.clipboard.writeText(JSON.stringify(read())).then(() => { copied = true; draw(); setTimeout(() => { copied = false; draw(); }, 1600); }, () => {});
+  });
+  window.addEventListener("langchange", draw); draw();
+})();

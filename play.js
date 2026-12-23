@@ -3,21 +3,24 @@
 (function () {
   const D = GAME_DATA, $ = (id) => document.getElementById(id);
   const TXT = {
-    en: { back: "Home", rules: "Rules", fresh: "New game", round: "Round {n} / {t}", you: "You", start: "Start", resume: "Resume my game", solo: "Play against bots", players: "Number of players", intro: "Your game is saved in this browser at the start of each round.",
+    en: { connecting: "Connecting…", roomT: "Your room", roomShare: "Send this code or this link to your friends.", roomLink: "Link", copy: "Copy the link", copied: "Copied", hostTag: "host", freeSeat: "Bot, or a friend who joins", waitHost: "The host will start the game.", leave: "Leave", online: "Play online", name: "Your name", code: "Room code", join: "Join", openSite: "Play online on the website", bot: "bot", away: "Let a bot play for {n}", backin: "Give {n} the seat back", sureNet: "Leave this online game?", errNet: "Online play is not available here.", errNoRoom: "This room does not exist. Check the code.", errStarted: "This game has already started.", errFull: "This room is full (4 players).", errClosed: "The room was closed.",
+      back: "Home", rules: "Rules", fresh: "New game", round: "Round {n} / {t}", you: "You", start: "Start", resume: "Resume my game", solo: "Play against bots", players: "Number of players", intro: "Your game is saved in this browser after each turn.",
       preface: "Choose your Preface.", chapter: "Choose the Chapter you play this round.", chapterHint: "The highest chooses its group first. Already played: {l}", none: "none", lot: "Choose a group.", place: "Place {c}.", replace: "No free slot for {c}. Click an older tile to replace it, or discard the new one.", discard: "Discard it",
       menu: "Your turn: do what you want, then end it.", m_item: "Buy an Item", m_quest: "take an Adventure", m_xp: "place your XP ({n}) on your Preface or a sleeping Legendary", left: "You can still take an Adventure this turn. End your turn anyway?", endAny: "End without it", end: "End my turn", endXp: "End my turn ({n} XP kept)", move: "Move or swap", swap: "Swap 2 tiles", undo1: "Undo", play: "Play Chapter {n}", undo: "Restart my turn", skip: "Skip", cancel: "Back", ok: "OK",
       moveFrom: "Which tile do you want to move?", moveTo: "Where does {c} go? A tile already there takes its place.", free: "Which Legendary do you awaken?", quest: "Choose an Adventure.", buy: "Choose an Item.", common: "Choose the Common you place.", back1: "Choose a Chapter to put back under your deck.", genie: "Wish {n} of 3: what do you gain?",
       wolf: "The Wolf: discard 1 Good Common from his Chapter for 5 VP?", hunter: "The Hunter: discard 1 Bad character from your book for 6 VP?", hook: "Captain Hook: which of your Commons do you swap?", hook2: "Swap {c} with which tile?", robin: "Robin Hood: how many coins do you spend? 2 VP each.", ander: "Discard a tile for 2 coins and 2 XP?", nothing: "No possible choice: {w}.", 
       groups: "Groups", items: "Items", quests: "Adventures", book: "Your book", bookOf: "Book of {n}", hand: "Hand", thinks: "{n} is playing…", took: "takes {l}", bought: "buys {l}", adv: "takes the Adventure {l}", full: "completes {l}", woke: "awakens {l}", dropped: "discards {l}", prefaceW: "the Preface", level: "Level {n}", 
       final: "Final score", tokens: "VP tokens", blocks: "Chapters and Adventures", lvl3: "Preface level 3", other: "Other effects", total: "Total", win: "{n} wins!", youwin: "You win!", tie: "Shared victory!", again: "New game", see: "See the books", zoom: "Hover a tile to enlarge it. On a touch screen, press and hold.", coins: "coins", journal: "What happened", sure: "Leave this game and start a new one?", yes: "New game" },
-    fr: { back: "Accueil", rules: "Règles", fresh: "Nouvelle partie", round: "Manche {n} / {t}", you: "Vous", start: "Commencer", resume: "Reprendre ma partie", solo: "Jouer contre des bots", players: "Nombre de joueurs", intro: "Votre partie est enregistrée dans ce navigateur au début de chaque manche.",
+    fr: { connecting: "Connexion…", roomT: "Votre salle", roomShare: "Envoyez ce code ou ce lien à vos amis.", roomLink: "Lien", copy: "Copier le lien", copied: "Copié", hostTag: "hôte", freeSeat: "Bot, ou un ami qui rejoint", waitHost: "L’hôte va lancer la partie.", leave: "Quitter", online: "Jouer en ligne", name: "Votre nom", code: "Code de la salle", join: "Rejoindre", openSite: "Jouer en ligne sur le site", bot: "bot", away: "Laisser un bot jouer pour {n}", backin: "Rendre sa place à {n}", sureNet: "Quitter cette partie en ligne ?", errNet: "Le jeu en ligne n’est pas disponible ici.", errNoRoom: "Cette salle n’existe pas. Vérifiez le code.", errStarted: "Cette partie a déjà commencé.", errFull: "Cette salle est pleine (4 joueurs).", errClosed: "La salle a été fermée.",
+      back: "Accueil", rules: "Règles", fresh: "Nouvelle partie", round: "Manche {n} / {t}", you: "Vous", start: "Commencer", resume: "Reprendre ma partie", solo: "Jouer contre des bots", players: "Nombre de joueurs", intro: "Votre partie est enregistrée dans ce navigateur après chaque tour.",
       preface: "Choisissez votre Préface.", chapter: "Choisissez le Chapitre que vous jouez cette manche.", chapterHint: "Le plus grand choisit son lot en premier. Déjà joués : {l}", none: "aucun", lot: "Choisissez un lot.", place: "Placez {c}.", replace: "Aucune place libre pour {c}. Cliquez sur une ancienne tuile pour la remplacer, ou défaussez la nouvelle.", discard: "La défausser",
       menu: "Votre tour : faites ce que vous voulez, puis terminez-le.", m_item: "Achetez un Objet", m_quest: "prenez une Aventure", m_xp: "placez votre XP ({n}) sur votre Préface ou un Légendaire endormi", left: "Vous pouvez encore prendre une Aventure ce tour-ci. Finir quand même ?", endAny: "Finir sans la prendre", end: "Finir mon tour", endXp: "Finir mon tour ({n} XP en réserve)", move: "Déplacer ou échanger", swap: "Échanger 2 tuiles", undo1: "Annuler", play: "Jouer le Chapitre {n}", undo: "Recommencer mon tour", skip: "Passer", cancel: "Retour", ok: "OK",
       moveFrom: "Quelle tuile voulez-vous déplacer ?", moveTo: "Où va {c} ? Une tuile déjà présente prend sa place.", free: "Quel Légendaire éveillez-vous ?", quest: "Choisissez une Aventure.", buy: "Choisissez un Objet.", common: "Choisissez le Commun que vous placez.", back1: "Choisissez un Chapitre à remettre sous votre pioche.", genie: "Vœu {n} sur 3 : que gagnez-vous ?",
       wolf: "Le Loup : défausser 1 Commun Gentil de son Chapitre pour 5 PV ?", hunter: "Le Chasseur : défausser 1 personnage Méchant de votre livre pour 6 PV ?", hook: "Capitaine Crochet : lequel de vos Communs échangez-vous ?", hook2: "Contre quelle tuile échangez-vous {c} ?", robin: "Robin des Bois : combien de pièces dépensez-vous ? 2 PV chacune.", ander: "Défausser une tuile pour 2 pièces et 2 XP ?", nothing: "Aucun choix possible : {w}.",
       groups: "Les lots", items: "Objets", quests: "Aventures", book: "Votre livre", bookOf: "Le livre de {n}", hand: "Main", thinks: "{n} joue…", took: "prend {l}", bought: "achète {l}", adv: "prend l’Aventure {l}", full: "complète {l}", woke: "éveille {l}", dropped: "défausse {l}", prefaceW: "la Préface", level: "Niveau {n}",
       final: "Décompte final", tokens: "Jetons PV", blocks: "Chapitres et Aventures", lvl3: "Préface niveau 3", other: "Autres effets", total: "Total", win: "{n} gagne !", youwin: "Vous gagnez !", tie: "Victoire partagée !", again: "Nouvelle partie", see: "Voir les livres", zoom: "Passez la souris sur une tuile pour l’agrandir. Sur un écran tactile, appuyez longuement.", coins: "pièces", journal: "Ce qui s’est passé", sure: "Quitter cette partie et en commencer une nouvelle ?", yes: "Nouvelle partie" },
-    it: { back: "Home", rules: "Regole", fresh: "Nuova partita", round: "Round {n} / {t}", you: "Tu", start: "Inizia", resume: "Riprendi la partita", solo: "Gioca contro i bot", players: "Numero di giocatori", intro: "La partita viene salvata in questo browser all’inizio di ogni round.",
+    it: { connecting: "Connessione…", roomT: "La tua stanza", roomShare: "Invia questo codice o questo link ai tuoi amici.", roomLink: "Link", copy: "Copia il link", copied: "Copiato", hostTag: "host", freeSeat: "Bot, o un amico che si unisce", waitHost: "L’host avvierà la partita.", leave: "Esci", online: "Gioca online", name: "Il tuo nome", code: "Codice della stanza", join: "Entra", openSite: "Gioca online sul sito", bot: "bot", away: "Lascia giocare un bot per {n}", backin: "Restituisci il posto a {n}", sureNet: "Lasciare questa partita online?", errNet: "Il gioco online non è disponibile qui.", errNoRoom: "Questa stanza non esiste. Controlla il codice.", errStarted: "Questa partita è già iniziata.", errFull: "Questa stanza è piena (4 giocatori).", errClosed: "La stanza è stata chiusa.",
+      back: "Home", rules: "Regole", fresh: "Nuova partita", round: "Round {n} / {t}", you: "Tu", start: "Inizia", resume: "Riprendi la partita", solo: "Gioca contro i bot", players: "Numero di giocatori", intro: "La partita viene salvata in questo browser dopo ogni turno.",
       preface: "Scegli la tua Prefazione.", chapter: "Scegli il Capitolo che giochi in questo round.", chapterHint: "Il più alto sceglie per primo il gruppo. Già giocati: {l}", none: "nessuno", lot: "Scegli un gruppo.", place: "Piazza {c}.", replace: "Nessuno spazio libero per {c}. Clicca una vecchia tessera per sostituirla, o scarta la nuova.", discard: "Scartala",
       menu: "Il tuo turno: fai quello che vuoi, poi terminalo.", m_item: "Compra un Oggetto", m_quest: "prendi un’Avventura", m_xp: "piazza i tuoi XP ({n}) sulla Prefazione o su un Leggendario addormentato", left: "Puoi ancora prendere un’Avventura in questo turno. Finire lo stesso?", endAny: "Finire senza prenderla", end: "Fine del turno", endXp: "Fine del turno ({n} XP in riserva)", move: "Sposta o scambia", swap: "Scambia 2 tessere", undo1: "Annulla", play: "Gioca il Capitolo {n}", undo: "Ricomincia il turno", skip: "Salta", cancel: "Indietro", ok: "OK",
       moveFrom: "Quale tessera vuoi spostare?", moveTo: "Dove va {c}? Una tessera già presente prende il suo posto.", free: "Quale Leggendario risvegli?", quest: "Scegli un’Avventura.", buy: "Scegli un Oggetto.", common: "Scegli il Comune da piazzare.", back1: "Scegli un Capitolo da rimettere sotto il mazzo.", genie: "Desiderio {n} di 3: cosa ottieni?",
@@ -26,11 +29,7 @@
       final: "Punteggio finale", tokens: "Segnalini PV", blocks: "Capitoli e Avventure", lvl3: "Prefazione livello 3", other: "Altri effetti", total: "Totale", win: "Vince {n}!", youwin: "Hai vinto!", tie: "Vittoria condivisa!", again: "Nuova partita", see: "Guarda i libri", zoom: "Passa il mouse su una tessera per ingrandirla. Su uno schermo tattile, tieni premuto.", coins: "monete", journal: "Che cosa è successo", sure: "Lasciare questa partita e iniziarne una nuova?", yes: "Nuova partita" },
   };
   const T = (k, v = {}) => (TXT[I18N.lang] || TXT.en)[k].replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
-  const NAME = { Nain: "Dwarf", Souris: "Mice", GarconPerdu: "The Lost Boys", Pirate: "Pirate", Soldat: "Playing Card Soldier", Fee: "The Fairies", SorciereG: "Wicked Witch of the North", SorciereB: "Wicked Witch of the West", Epouvantail: "Scarecrow", FerBlanc: "The Tin Woodman", Lion: "The Cowardly Lion",
-    Belle: "Belle", ReineCoeur: "Queen of Hearts", Cheshire: "Cheshire Cat", PeterPan: "Peter Pan", Sirene: "Little Mermaid", Chapelier: "Mad Hatter", Alice: "Alice", Genie: "Genie", Loup: "The Wolf", Chasseur: "The Hunter", Crochet: "Captain Hook", Cendrillon: "Cinderella", Robin: "Robin Hood", Clochette: "Tinker Bell", BlancheNeige: "Snow White", MechanteReine: "The Evil Queen", Bete: "Beast", Dorothy: "Dorothy Gale", Pinocchio: "Pinocchio", ChatBotte: "Puss in Boots", BonneFee: "Fairy Godmother", Sherif: "Sheriff of Nottingham", MagicienOz: "The Wizard of Oz", SorciereMers: "The Sea Witch",
-    Livre: "The Book of Tales", Miroir: "The Magic Mirror", Tapis: "Magic Carpet", Rose: "Enchanted Rose", Horloge: "Rabbit's Clock", Bottes: "Seven-League Boots", Lampe: "Magic Lamp", Carrosse: "Pumpkin Carriage", Pomme: "Poisoned Apple", Pantoufle: "Glass Slipper", Epee: "Enchanted Sword", Trone: "Undersea Throne",
-    Q_C: "The Midnight Ball", Q_F: "The Duel with Hook", Q_R: "Down the Rabbit Hole", Q_I: "The Lost Voice", Q_M: "The Fairies’ Gift", PaysImaginaire: "Neverland", Morsure: "The Apple's Bite", MaisonSept: "The House of Seven", Briques: "The Yellow Brick Road", TridentRoi: "The King's Trident", Pacte: "The Pact with the Beast", DernierVoeu: "The Final Wish",
-    Perrault: "Charles Perrault", Grimm: "Brothers Grimm", Andersen: "Hans Christian Andersen", Collodi: "Carlo Collodi", Carroll: "Lewis Carroll", Barrie: "J. M. Barrie", Baum: "L. Frank Baum", Beaumont: "Leprince de Beaumont" };
+  const NAME = OUATNAMES;
   const TAGS = { C: "Charm", F: "Strength", R: "Dexterity", I: "Intelligence", M: "Sorcery" };
   const deckOf = { C: D.common, L: D.legendary, O: D.items, A: D.quests };
   const data = (c) => deckOf[c.t].find((d) => d.name === NAME[c.n]);
@@ -38,14 +37,15 @@
   const writer = (n) => D.writers.find((w) => w.name === NAME[n]);
   const slotsOf = (v, p) => Object.entries(v ? D.actions[v - 1].slots : writer(p.pre).slots);
   const BOTS = ["", "Léa", "Hugo", "Nina"], COLORS = ["#a8323a", "#2f6aa8", "#3f7a32", "#8a5aa0"];
-  const who = (id) => (id ? BOTS[id] : T("you"));
+  const who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]);
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms * SPEED));
-  const SPEED = new URLSearchParams(location.search).has("fast") ? 0 : 1;
+  const SPEED = window.OUATFAST || new URLSearchParams(location.search).has("fast") ? 0 : 1;
   const SAVE = "ouat-v3-game";
   class Undo extends Error {}
 
   let E = null, g = null, ask = null, view = 0, log = [], busy = "", over = null, run = 0;
-  const me = () => g.P[0];
+  let ME = 0, SEATS = null, NET = null, stepN = 0, base = "", incoming = null, wake = null, shownLive = false;
+  const me = () => g.P[ME];
   const ctx = (lines) => ({ g, rl: g.rl, real: 1, human: 1, log: lines });
   let x = null;
   // Undo: the choices of the turn are recorded (done); undoing one replays the others from the start of the turn, with the
@@ -62,7 +62,7 @@
   // opts: {key: value} of the clickable elements (data-key); btns: [[value, label]]; tray: tiles shown in the bar.
   function pick(a) {
     if (turn && replay.length) { const q = replay.shift(); done.push(q); return Promise.resolve(q.key != null ? a.opts[q.key] : a.btns[q.btn][0]); }
-    view = 0; busy = "";
+    view = ME; busy = "";
     return new Promise((ok, ko) => { ask = { opts: {}, btns: [], tray: [], ...a, ok, ko, run }; draw(); });
   }
   function answer(v, q) {
@@ -178,7 +178,7 @@
       const o = await pick({ prompt: T("hunter"), opts: optsOf(l), btns: [["skip", T("skip")]] }); if (o !== "skip") { E.discard(me(), o.s, x); me().vp += 6; }
     },
     async Crochet(t) {
-      const theirs = g.P.slice(1).flatMap((p) => tiles((c) => c.t === "C", p).map((o) => ({ ...o, p })));
+      const theirs = g.P.filter((p) => p.id !== ME).flatMap((p) => tiles((c) => c.t === "C", p).map((o) => ({ ...o, p })));
       const mine = tiles((c) => c.t === "C" && theirs.some((o) => o.c.s === c.s && o.c.n !== c.n));
       if (!mine.length) return note(T("nothing", { w: label(t.c) }));
       const a = await pick({ prompt: T("hook"), opts: optsOf(mine), btns: [["skip", T("skip")]] }); if (a === "skip") return;
@@ -200,7 +200,7 @@
     const snap = JSON.stringify(g), seed = E.seed(); replay = [];
     for (;;) {
       try { turn = true; done = []; floor = 0; await myTurnOnce(k); turn = false; return; } catch (e) {
-        if (!(e instanceof Undo) || e.message === "stopped") throw e;
+        if (!(e instanceof Undo) || e.message) throw e;
         g = JSON.parse(snap); E.setSeed(seed);
       }
     }
@@ -237,7 +237,7 @@
       if (r.xp) { p.xp -= 1; r.xp.xp += 1; if (r.xp.xp >= r.xp.cost) E.awaken(p, r.xp, x); }
       await resolve();
     }
-    say(0, v, lines);
+    say(ME, v, lines);
   }
 
   // ---------- the game ----------
@@ -251,39 +251,94 @@
   function saved() { try { return JSON.parse(localStorage.getItem(SAVE)); } catch (e) { return null; } }
   function forget() { try { localStorage.removeItem(SAVE); } catch (e) { /* nothing */ } }
 
-  async function start(n, old) {
-    const mine = (run += 1), alive = () => { if (mine !== run) throw new Undo("stopped"); };
-    try {
-      over = null; view = 0; busy = ""; turn = false; replay = [];
-      if (old) { E = OUAT.makeEngine(old.N, {}, old.seed); g = old.g; log = old.log; }
-      else {
-        E = OUAT.makeEngine(n, {}, (Math.random() * 2 ** 31) | 0); g = E.newGame(); log = [];
-        const w = await pick({ prompt: T("preface"), opts: Object.fromEntries(me().offer.map((o) => [`offer:${o}`, o])), offer: true }); E.setPreface(me(), w);
+  // The game is a list of steps: each player chooses a Preface, then in each round a Chapter, then plays a turn. After each step
+  // the table is saved (solo) or sent to the others (online). Online, a step is played by the browser of its player, or by the
+  // host for a bot; the others wait for the new table.
+  const isBot = (id) => (SEATS ? SEATS[id].kind === "bot" : id !== ME);
+  const actor = () => (g.phase === "over" ? -1 : g.phase === "preface" ? g.k : g.phase === "chapter" ? E.order(g)[g.k].id : g.played[g.k].id);
+  const mineToPlay = (id) => (id < 0 ? false : NET ? (isBot(id) ? NET.host : id === ME) : true);
+  function advance() {
+    g.k += 1;
+    if (g.k < E.N) { g.now = g.phase === "turn" ? g.k : -1; return; }
+    g.k = 0;
+    if (g.phase === "chapter") { E.sortPlayed(g); g.phase = "turn"; g.now = 0; return; }
+    if (g.phase === "turn") E.endRound(g);
+    g.now = -1; g.played = [];
+    if (g.round >= E.RN) g.phase = "over"; else { E.startRound(g); g.phase = "chapter"; }
+  }
+  const pack = () => JSON.stringify({ n: stepN, seed: E.seed(), g, log: log.slice(0, 16) });
+  function commit() { stepN += 1; base = pack(); shownLive = false; if (NET) NET.publish(base); else save(); }
+  function take(raw) { // a table received from another browser
+    const t = JSON.parse(raw); base = raw; stepN = t.n; g = t.g; log = t.log || []; shownLive = false;
+    if (!E || E.N !== g.N) E = OUAT.makeEngine(g.N, {}, t.seed); E.setSeed(t.seed);
+  }
+  function poke() { // something changed elsewhere: stop waiting, or stop asking if this step is no longer mine
+    if (wake) { const w = wake; wake = null; w(); }
+    if (ask && NET && (incoming || !mineToPlay(actor()))) { const a = ask; ask = null; hide(); a.ko(new Undo("remote")); }
+  }
+  async function step(id, alive) {
+    const p = g.P[id], bot = isBot(id);
+    if (g.phase === "preface") { if (!bot) E.setPreface(p, await pick({ prompt: T("preface"), opts: Object.fromEntries(p.offer.map((o) => [`offer:${o}`, o])), offer: true })); return; }
+    if (bot) busy = T("thinks", { n: who(id) });
+    if (g.phase === "chapter") {
+      if (bot) { draw(); await wait(450); alive(); E.play(g, p, E.botChapter(g, p)); return; }
+      const o = E.chapterOptions(g, p), l = g.played.map((z) => z.v).sort((a, b) => b - a).join(", "); let v = null;
+      for (;;) { // a first click selects, a second one (or the button) plays
+        const q = await pick({ prompt: T("chapter"), hint: T("chapterHint", { l: l || T("none") }), opts: Object.fromEntries(o.map((h) => [`hand:${h}`, h])), hand: true, chosen: v, btns: v ? [["go", T("play", { n: v }), 1]] : [] });
+        if (q === "go" || q === v) break; v = q;
       }
-      for (let resumed = Boolean(old); g.round < E.RN || resumed; resumed = false) {
-        if (!resumed) { E.startRound(g); g.now = -1; save(); }
-        for (const p of E.order(g)) {
-          if (p.id) { busy = T("thinks", { n: who(p.id) }); draw(); await wait(450); alive(); E.play(g, p, E.botChapter(g, p)); draw(); }
-          else {
-            const o = E.chapterOptions(g, p), l = g.played.map((z) => z.v).sort((a, b) => b - a).join(", "); let v = null;
-            for (;;) { // a first click selects, a second one (or the button) plays
-              const q = await pick({ prompt: T("chapter"), hint: T("chapterHint", { l: l || T("none") }), opts: Object.fromEntries(o.map((h) => [`hand:${h}`, h])), hand: true, chosen: v, btns: v ? [["go", T("play", { n: v }), 1]] : [] });
-              if (q === "go" || q === v) break; v = q;
-            }
-            E.play(g, p, v);
-          }
-        }
-        busy = ""; E.sortPlayed(g); draw(); await wait(500); alive();
-        for (let k = 0; k < g.played.length; k += 1) {
-          const z = g.played[k]; g.now = k;
-          if (z.id) { busy = T("thinks", { n: who(z.id) }); draw(); await wait(500); alive(); const lines = []; E.botTurn(g, k, lines); say(z.id, z.v, lines); draw(); await wait(1300); alive(); }
-          else await myTurn(k);
-          busy = ""; draw();
-        }
-        E.endRound(g); g.now = -1; g.played = [];
+      E.play(g, p, v); return;
+    }
+    if (bot) { draw(); await wait(500); alive(); const lines = []; E.botTurn(g, g.k, lines); say(id, g.played[g.k].v, lines); draw(); await wait(1300); alive(); } else await myTurn(g.k);
+  }
+  async function loop() {
+    const mine = (run += 1), alive = () => { if (mine !== run) throw new Undo("stopped"); if (NET && incoming) throw new Undo("remote"); };
+    over = null; turn = false; replay = []; view = ME; busy = ""; g.k ??= 0; g.phase ??= "chapter";
+    while (g.phase !== "over") {
+      if (incoming) { const raw = incoming; incoming = null; take(raw); draw(); if (g.phase !== "over") await wait(700); if (mine !== run) return; continue; }
+      if (shownLive) take(base);
+      const id = actor();
+      if (!mineToPlay(id)) { busy = T("thinks", { n: who(id) }); draw(); await new Promise((ok) => { wake = ok; }); if (mine !== run) return; continue; }
+      try { await step(id, alive); alive(); busy = ""; advance(); commit(); draw(); if (g.phase === "turn" && !g.k) await wait(500); } catch (e) {
+        turn = false; replay = [];
+        if (!(e instanceof Undo)) { console.error(e); throw e; }
+        if (e.message === "stopped" || mine !== run) return;
+        take(base);
       }
-      forget(); over = g.P.map((p) => ({ id: p.id, ...E.score(p) })); draw(); finalScore();
-    } catch (e) { if (!(e instanceof Undo)) { console.error(e); throw e; } }
+      if (mine !== run) return;
+    }
+    if (!NET) forget();
+    busy = ""; over = g.P.map((p) => ({ id: p.id, ...E.score(p) }));
+    if (window.OUATSTATS) OUATSTATS.add(E, g, over, { me: ME, online: Boolean(NET), names: g.P.map((p) => (SEATS ? SEATS[p.id].name : p.id ? BOTS[p.id] : "")), bots: g.P.map((p) => isBot(p.id)) });
+    draw(); finalScore();
+  }
+  function deal(n) { E = OUAT.makeEngine(n, {}, (Math.random() * 2 ** 31) | 0); g = E.newGame(); g.phase = "preface"; g.k = 0; g.now = -1; g.gid = Math.random().toString(36).slice(2, 10); log = []; }
+  function start(n, old) {
+    NET = null; SEATS = null; ME = 0; incoming = null; stepN = 0;
+    if (old) { E = OUAT.makeEngine(old.N, {}, old.seed); g = old.g; log = old.log; } else deal(n);
+    base = pack(); loop();
+  }
+
+  // ---------- online ----------
+  let lobby = null, netMsg = "", copied = false;
+  function goOnline(what) { // {create, name, n} or {code, name}
+    netMsg = T("connecting"); g = null; ask = null; lobby = null;
+    NET = OUATNET({
+      lobby(l) { lobby = l; netMsg = ""; if (!g) draw(); },
+      seats(seats, mySeat) { SEATS = seats; if (mySeat >= 0) ME = mySeat; if (g) { poke(); if (!ask) draw(); } },
+      state(raw) { const n = JSON.parse(raw).n; if (!g) { lobby = null; take(raw); loop(); return; } if (n <= stepN) return; incoming = raw; poke(); },
+      live(raw) { const l = JSON.parse(raw); if (!g || over || l.n !== stepN || incoming || mineToPlay(actor())) return; g = l.g; shownLive = true; draw(); },
+      error(k) { netMsg = T(k); NET = null; lobby = null; g = null; ask = null; run += 1; draw(); },
+      deal(seats, mySeat) { SEATS = seats; ME = mySeat; deal(seats.length); stepN = 1; base = pack(); loop(); return base; },
+    });
+    draw();
+    if (what.create) NET.create(what.name, what.n); else NET.join(what.code, what.name);
+  }
+  let liveAt = 0, liveT = 0;
+  function sendLive() { // the others see the turn as it goes
+    if (!NET || !turn || !ask) return;
+    clearTimeout(liveT); const go = () => { liveAt = Date.now(); if (NET && turn) NET.live(JSON.stringify({ n: stepN, g })); };
+    if (Date.now() - liveAt > 600) go(); else liveT = setTimeout(go, 600);
   }
 
   // ---------- drawing ----------
@@ -304,25 +359,25 @@
   }
   function block(p, h, i) {
     const names = slotsOf(h.v, p), sc = E.blockScore(h);
-    const cells = h.sl.map((s, j) => { const k = p.id ? "" : key(i, j); return `<div class="b-${names[j][0]}">${s.c ? mini(s.c, k) : `<button type="button" class="hole ${cls(k)}"${live(k)}>${V3.slotIcon(s.t)}</button>`}</div>`; }).join("");
+    const cells = h.sl.map((s, j) => { const k = p.id !== ME ? "" : key(i, j); return `<div class="b-${names[j][0]}">${s.c ? mini(s.c, k) : `<button type="button" class="hole ${cls(k)}"${live(k)}>${V3.slotIcon(s.t)}</button>`}</div>`; }).join("");
     let mid;
     if (h.v) {
       const a = D.actions[h.v - 1];
       mid = `<button type="button" class="b-ch" style="--c:${COLORS[p.id]}" ${preview(V3.chapter(a))} aria-label="${esc(tc(a.name))}"><b>${h.v}</b>${a.when ? V3.whenIcon[a.when]() : ""}${V3.effect(a)}</button>`;
     } else {
-      const l = E.lvl(p), w = writer(p.pre), done = l === 1 ? p.pxp : p.pxp - E.C2, need = l === 1 ? E.C2 : E.C3 - E.C2, k = p.id ? "" : "pre";
+      const l = E.lvl(p), w = writer(p.pre), done = l === 1 ? p.pxp : p.pxp - E.C2, need = l === 1 ? E.C2 : E.C3 - E.C2, k = p.id !== ME ? "" : "pre";
       mid = `<button type="button" class="b-ch b-pre ${cls(k)}"${live(k)} style="--c:${COLORS[p.id]}" ${preview(V3.preface(w, { level: l, xpPlaced: l === 3 ? 0 : done }))} aria-label="${esc(tc(w.name))}">${CardFace.writerPortrait(w.name)}<em>${esc(tc(w.name).split(" ").pop())}</em><small>${T("level", { n: l })}</small>${l < 3 ? `<span class="mi-xp">${Array.from({ length: need }, (_, q) => `<i class="${q < done ? "on" : ""}"></i>`).join("")}</span>` : ""}</button>`;
     }
     return `<div class="block">${cells}<div class="b-mid">${mid}${h.done ? `<span class="b-done" title="${esc(V3.label("full"))}">✓</span>` : ""}${sc ? `<span class="b-vp">${sc}${ICO("vp")}</span>` : ""}</div></div>`;
   }
   function chip(p) {
     const z = g.played.find((q) => q.id === p.id), now = g.now >= 0 && g.played[g.now] && g.played[g.now].id === p.id;
-    return `<button type="button" class="chip ${view === p.id ? "on" : ""} ${now ? "now" : ""}" data-view="${p.id}" style="--c:${COLORS[p.id]}"><b>${esc(who(p.id))}</b>${z ? `<span class="lg-ch">${z.v}</span>` : ""}${p.id === g.first ? `<span class="one">1</span>` : ""}<span>${p.coins}${ICO("coins")}</span><span>${p.xp}${ICO("xp")}</span><span>${p.vp}${ICO("vp")}</span></button>`;
+    return `<button type="button" class="chip ${view === p.id ? "on" : ""} ${now ? "now" : ""}" data-view="${p.id}" style="--c:${COLORS[p.id]}"><b>${esc(who(p.id))}</b>${SEATS && isBot(p.id) ? `<small>${T("bot")}</small>` : ""}${z ? `<span class="lg-ch">${z.v}</span>` : ""}${p.id === g.first ? `<span class="one">1</span>` : ""}<span>${p.coins}${ICO("coins")}</span><span>${p.xp}${ICO("xp")}</span><span>${p.vp}${ICO("vp")}</span></button>${NET && NET.host && SEATS[p.id].uid && isBot(p.id) ? `<button type="button" class="backin" data-back="${p.id}">${T("backin", { n: esc(who(p.id)) })}</button>` : ""}`;
   }
   function draw() {
     I18N.apply(); prev = {};
     $("plBack").textContent = `⌂ ${T("back")}`; $("plRules").textContent = T("rules"); $("plNew").textContent = T("fresh");
-    $("plNew").hidden = !g; $("plRound").textContent = g && g.round ? T("round", { n: g.round, t: E.RN }) : "";
+    $("plNew").hidden = !g; if (NET) $("plNew").textContent = T("leave"); $("plRound").textContent = g && g.round ? T("round", { n: g.round, t: E.RN }) : "";
     if (!g) return home();
     if (ask && ask.offer) {
       $("play").innerHTML = `<section class="offers">${me().offer.map((o) => `<button type="button" class="offer" data-key="offer:${o}">${V3.preface(writer(o))}</button>`).join("")}</section>`;
@@ -338,14 +393,16 @@
         <div class="mk-lots"><h2>${T("groups")}</h2><div class="row">${g.lots.map((l, i) => (l ? `<div class="lot ${cls(`lot:${i}`)}"${live(`lot:${i}`)}>${l.map((c) => tile(c, "")).join("")}</div>` : "")).join("")}</div></div>
         <div class="mk-two"><div><h2>${T("items")}</h2><div class="row small">${g.items.map((c, i) => (c ? tile(c, `item:${i}`, E.price(me(), c, red)) : "")).join("")}</div></div>
         <div><h2>${T("quests")}</h2><div class="row small">${g.quests.map((c, i) => (c ? tile(c, `quest:${i}`) : "")).join("")}</div></div></div></section>`}
-      <section class="book" id="book"><h2>${view ? T("bookOf", { n: who(view) }) : T("book")}</h2><div class="blocks">${p.ch.map((h, i) => block(p, h, i)).join("")}</div></section>
+      <section class="book" id="book"><h2>${view !== ME ? T("bookOf", { n: who(view) }) : T("book")}</h2><div class="blocks">${p.ch.map((h, i) => block(p, h, i)).join("")}</div></section>
       <section class="journal"><h2>${T("journal")}</h2>${log.slice(0, 12).map(logHtml).join("")}<p class="tip">${T("zoom")}</p></section>`;
-    bar();
+    bar(); sendLive();
   }
   function bar() {
     const el = $("bar"); el.hidden = false;
     if (over) { el.innerHTML = `<div class="b-txt"><p>${winText()}</p></div><div class="b-btns"><button type="button" data-act="score">${T("final")}</button><button type="button" class="main" data-act="new">${T("again")}</button></div>`; return; }
-    if (!ask) { const e = log[0]; el.innerHTML = `<div class="b-txt"><p>${esc(busy || "…")}</p>${e ? logHtml(e) : ""}</div>`; return; }
+    if (!ask) { const e = log[0]; 
+      const id = NET && NET.host && !over ? actor() : -1, away = id >= 0 && id !== ME && !isBot(id);
+      el.innerHTML = `<div class="b-txt"><p>${esc(busy || "…")}</p>${e ? logHtml(e) : ""}</div>${away ? `<div class="b-btns"><button type="button" data-act="away">${T("away", { n: esc(who(id)) })}</button></div>` : ""}`; return; }
     const hand = ask.hand ? `<div class="b-hand">${me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${ask.chosen === v ? "chosen" : ""} ${`hand:${v}` in ask.opts ? "can" : "off"}"${live(`hand:${v}`)} ${preview(V3.chapter(D.actions[v - 1]))}><span class="zoom">${V3.chapter(D.actions[v - 1])}</span></button>`).join("")}</div>` : "";
     const tray = ask.tray.length ? `<div class="b-tray">${ask.tray.map((c, i) => `<div class="${ask.lead && !i ? "lead" : ""}">${tile(c, `tray:${i}`)}${ask.names ? `<small>${esc(ask.names[i])}</small>` : ""}</div>`).join("")}</div>` : "";
     const chips = !ask.hand && !ask.offer ? `<span class="b-chips">${T("hand")} ${me().hand.slice().sort((a, b) => a - b).map((v) => `<span class="lg-ch" ${preview(V3.chapter(D.actions[v - 1]))}>${v}</span>`).join("")}</span>` : "";
@@ -353,7 +410,7 @@
       <div class="b-btns">${ask.btns.map(([, l, main], i) => `<button type="button" data-btn="${i}" class="${main ? "main" : ""}">${l}</button>`).join("")}${turn ? `<button type="button" data-act="undo1" ${canUndo() ? "" : "disabled"}>↶ ${T("undo1")}</button>${canUndo() && !floor && done.length > 1 ? `<button type="button" class="quiet" data-act="undo">${T("undo")}</button>` : ""}` : ""}</div>`;
   }
   const ranking = () => over.slice().sort((a, b) => b.total - a.total);
-  function winText() { const r = ranking(), top = r.filter((o) => o.total === r[0].total); return top.length > 1 ? T("tie") : top[0].id ? T("win", { n: who(top[0].id) }) : T("youwin"); }
+  function winText() { const r = ranking(), top = r.filter((o) => o.total === r[0].total); return top.length > 1 ? T("tie") : top[0].id !== ME ? T("win", { n: who(top[0].id) }) : T("youwin"); }
   function finalScore() {
     const r = ranking(), row = (k, f, c = "") => `<tr class="${c}"><th>${T(k)}</th>${r.map((o) => `<td>${f(o)}</td>`).join("")}</tr>`;
     show(`<h2>${winText()}</h2><table class="final"><tr><th></th>${r.map((o) => `<th style="color:${COLORS[o.id]}">${esc(who(o.id))}</th>`).join("")}</tr>${row("tokens", (o) => o.tokens)}${row("blocks", (o) => o.blocks.reduce((a, b) => a + b, 0))}${row("lvl3", (o) => o.preface)}${row("other", (o) => o.other)}${row("total", (o) => o.total, "tot")}</table><div class="b-btns"><button type="button" data-act="close">${T("see")}</button><button type="button" class="main" data-act="new">${T("again")}</button></div>`);
@@ -363,12 +420,29 @@
   }
   function show(html) { $("dlg").innerHTML = html; if (!$("dlg").open) $("dlg").showModal(); }
   let players = 3;
+  const myName = () => { try { return localStorage.getItem("ouat-name") || ""; } catch (e) { return ""; } };
+  const setName = (n) => { try { localStorage.setItem("ouat-name", n); } catch (e) { /* not remembered */ } };
+  const urlRoom = () => (location.search.match(/[?&]room=([A-Za-z0-9]+)/) || [])[1] || "";
+  const SITE = "https://stfrantic82.github.io/OnceUponATime/";
   function home() {
     $("bar").hidden = true;
-    const s = saved();
+    if (lobby) {
+      const l = lobby, total = Math.max(l.members.length, l.n);
+      $("play").innerHTML = `<section class="home"><h1>${T("roomT")}</h1><p class="code">${esc(l.code)}</p><p>${T("roomShare")}</p><div class="share"><input id="shareLink" readonly value="${esc(l.link)}" aria-label="${T("roomLink")}"><button type="button" data-act="copy">${T(copied ? "copied" : "copy")}</button></div>
+        <ul class="members">${l.members.map((m) => `<li>${esc(m.name)}${m.host ? ` <small>${T("hostTag")}</small>` : ""}${m.me ? ` <small>${T("you")}</small>` : ""}</li>`).join("")}${Array.from({ length: total - l.members.length }, () => `<li class="free">${T("freeSeat")}</li>`).join("")}</ul>
+        <div class="b-btns">${l.host ? `<button type="button" class="main" data-act="launch">${T("start")}</button>` : `<p>${T("waitHost")}</p>`}<button type="button" class="quiet" data-act="leave">${T("leave")}</button></div></section>`;
+      return;
+    }
+    if (netMsg && NET) { $("play").innerHTML = `<section class="home"><p>${esc(netMsg)}</p></section>`; return; }
+    const s = saved(), code = urlRoom(), err = netMsg ? `<p class="err" role="alert">${esc(netMsg)} ${location.href.startsWith(SITE) ? "" : `<a href="${SITE}" target="_blank" rel="noopener">${T("openSite")}</a>`}</p>` : "";
+    if (code || err) { $("play").innerHTML = `<section class="home"><h1>${T("online")}</h1>${err}<label>${T("name")}<input id="nm" maxlength="16" value="${esc(myName())}"></label><label>${T("code")}<input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off" value="${esc(code.toUpperCase())}"></label><div class="b-btns"><button type="button" class="main" data-act="join">${T("join")}</button></div></section>`; return; }
     $("play").innerHTML = `<section class="home"><h1>${T("solo")}</h1><p>${T("players")}</p><div class="seg">${[2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === players}">${n}</button>`).join("")}</div><div class="b-btns">${s && s.g ? `<button type="button" class="main" data-act="resume">${T("resume")}</button>` : ""}<button type="button" class="${s && s.g ? "" : "main"}" data-act="start">${T("start")}</button><button type="button" class="quiet" data-act="rules">${T("rules")}</button></div><p class="tip">${T("intro")}</p></section>`;
   }
-  function reset() { run += 1; turn = false; replay = []; ask = null; g = null; over = null; forget(); if ($("dlg").open) $("dlg").close(); draw(); }
+  function reset() {
+    const was = NET; run += 1; turn = false; replay = []; ask = null; over = null; if ($("dlg").open) $("dlg").close();
+    if (was) { was.leave(); location.href = "index.html"; return; }
+    g = null; forget(); draw();
+  }
 
   // ---------- events ----------
   let held = 0, skipClick = false;
@@ -399,12 +473,19 @@
     const at = (s) => e.target.closest(s), k = at("[data-key]"), b = at("[data-btn]"), a = at("[data-act]"), v = at("[data-view]"), n = at("[data-n]");
     if (k && ask) return answer(ask.opts[k.dataset.key], { key: k.dataset.key });
     if (b && ask) return answer(ask.btns[+b.dataset.btn][0], { btn: +b.dataset.btn });
+    const bk = at("[data-back]");
+    if (bk) { const id = +bk.dataset.back; SEATS = SEATS.map((q, i) => (i === id ? { ...q, kind: "human" } : q)); NET.setSeats(SEATS); poke(); if (!ask) draw(); return undefined; }
     if (v) { view = +v.dataset.view; draw(); return undefined; }
     if (n) { players = +n.dataset.n; return draw(); }
     if (e.target === $("plRules")) return rules();
-    if (e.target === $("plNew")) return over ? reset() : show(`<h2>${T("sure")}</h2><div class="b-btns"><button type="button" data-act="close">${T("cancel")}</button><button type="button" class="main" data-act="new">${T("yes")}</button></div>`);
+    if (e.target === $("plNew")) return over ? reset() : show(`<h2>${T(NET ? "sureNet" : "sure")}</h2><div class="b-btns"><button type="button" data-act="close">${T("cancel")}</button><button type="button" class="main" data-act="new">${T(NET ? "leave" : "yes")}</button></div>`);
     if (!a) return undefined;
     const act = a.dataset.act;
+    if (act === "away") { const id = actor(); SEATS = SEATS.map((q, i) => (i === id ? { ...q, kind: "bot" } : q)); NET.setSeats(SEATS); poke(); }
+    if (act === "launch") NET.launch();
+    if (act === "leave") { NET.leave(); location.href = "index.html"; }
+    if (act === "copy") { const i = $("shareLink"); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).catch(() => {}); copied = true; draw(); setTimeout(() => { copied = false; if (lobby && !g) draw(); }, 1600); }
+    if (act === "join") { const nm = $("nm").value.trim(), cd = $("cd").value.trim(); if (!nm) { $("nm").focus(); return undefined; } setName(nm); goOnline({ code: cd, name: nm }); }
     if (act === "undo") undoTo(0);
     if (act === "undo1") undoOne();
     if (act === "close") $("dlg").close();
@@ -416,9 +497,9 @@
     return undefined;
   });
   window.addEventListener("langchange", () => { hide(); draw(); });
-  window.OUATPLAY = { state: () => ({ g, ask, over, E, undo: canUndo(), done: done.length, floor }) };
+  window.OUATPLAY = { state: () => ({ g, ask, over, E, ME, SEATS, stepN, busy, NET, undo: canUndo(), done: done.length, floor }) };
   document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && canUndo() && !$("dlg").open) { e.preventDefault(); undoOne(); } });
-  let go = null; try { go = sessionStorage.getItem("ouat-go"); sessionStorage.removeItem("ouat-go"); } catch (e) { /* asked here instead */ }
-  const old = go === "resume" ? saved() : null;
-  if (old && old.g) start(old.N, old); else if (/^[234]$/.test(go || "")) start(players = Number(go)); else draw();
+  let go = null; try { go = JSON.parse(sessionStorage.getItem("ouat-go")); sessionStorage.removeItem("ouat-go"); } catch (e) { /* asked here instead */ }
+  const old = go && go.resume ? saved() : null, back = OUATNET.rejoin(urlRoom());
+  if (go && go.online) goOnline(go.online); else if (back) goOnline(back); else if (old && old.g) start(old.N, old); else if (go && go.n) start(players = go.n); else draw();
 })();
