@@ -100,7 +100,6 @@ window.CARD_I18N = [
   ["Rumpelstiltskin", "Tracassin", "Tremotino"],
   ["Puss in Boots", "Le Chat botté", "Il Gatto con gli stivali"],
   ["Fairy Godmother", "La Marraine fée", "La Fata Madrina"],
-  ["Aladin", "Aladin", "Aladino"],
   ["Genie", "Le Génie", "Il Genio"],
   ["Belle", "Belle", "Belle"],
   ["Beast", "La Bête", "La Bestia"],

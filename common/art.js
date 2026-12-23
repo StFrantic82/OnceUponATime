@@ -265,7 +265,7 @@
     "Rumpelstiltskin": { bg: "lair", m: [["wheel", 152, 96, 0.65, 0], F({ style: "beard", hair: "#a8692f", coat: "#6b5a2a" }), ["coins", 50, 120, 0.45, 0]] },
     "Puss in Boots": { bg: "village", m: [["cathead", 100, 70, 0.75, 0, { c: "#e8a24a", s: "#b5591a" }], ["boot", 76, 118, 0.5, 0, { feather: true }], ["boot", 124, 118, 0.5, 0], ["tophat", 100, 40, 0.5, -10, { c: "#3a3a3a", c2: "#2b2b2b" }]] },
     "Fairy Godmother": { bg: "night", m: [F({ style: "bun", hair: "#e9e2d0", coat: "#8fa8e0", collar: "#fbf4e2" }), ["wand", 154, 90, 0.7, 0], ["pumpkin", 48, 120, 0.45, 0]] },
-    "Aladin": { bg: "desert", m: [["carpet", 100, 120, 0.9, 0], F({ style: "short", hair: "#2b2b2b", coat: "#8f5bb5" }), ["lamp", 160, 70, 0.45, 0]] },
+    "Aladdin": { bg: "desert", m: [["carpet", 100, 120, 0.9, 0], F({ style: "short", hair: "#2b2b2b", coat: "#8f5bb5" }), ["lamp", 160, 70, 0.45, 0]] },
     "Genie": { bg: "desert", m: [["lamp", 100, 124, 0.7, 0], ["smoke", 100, 92, 1, 0], ["figure", 112, 60, 0.6, 0, { style: "whitebeard", skin: "#c9a8e8", coat: "#8f5bb5" }], ["sparkles", 112, 60, 1, 0]] },
     "Belle": { bg: "study", m: [F({ style: "long", hair: "#6b3f1f", coat: "#e7b43a" }), ["book", 154, 116, 0.5, 0], ["rose", 48, 104, 0.6, 0, { dome: true }]] },
     "Beast": { bg: "castle", m: [["mane", 100, 78, 1.1, 0], ["horns", 100, 58, 0.9, 0], F({ style: "none", skin: "#a8692f", coat: "#3f6fa8", collar: "#e7b43a" }), ["rose", 156, 106, 0.5, 0, { dome: true }]] },

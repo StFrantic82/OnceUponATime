@@ -26,7 +26,7 @@
   common(1, "The Cowardly Lion", "Good", "Charm 1, Strength 1", "");
   common(1, "Geppetto", "Good", "Intelligence 1, Strength 1", "");
   common(1, "The White Rabbit", "Good", "Intelligence 1, Dexterity 1", "");
-  common(1, "Aladin", "Good", "Strength 1, Dexterity 1", "");
+  common(1, "Aladdin", "Good", "Strength 1, Dexterity 1", "");
 
   // ---- Legendaries: tags at once; the effect sleeps until its XP spaces are full ----
   const legend = (name, alignment, icons, cost, upgrade, base = "") =>
