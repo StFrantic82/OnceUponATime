@@ -75,7 +75,7 @@ const V3 = (function () {
     return `<article class="v3-chapter"><div class="v3-page">
       ${Object.entries(c.slots).map(([pos, s]) => `<span class="v3-at at-${pos}">${slotIcon(s)}</span>`).join("")}
       <span class="v3-num" aria-label="${esc(l("chapter"))} ${c.number}">${c.number}</span><div class="v3-mid">
-      ${bonus(c)}${c.when && c.when !== "end" ? `<span class="v3-when">${whenIcon[c.when]()}${c.when === "full" ? `<em>${esc(l("full"))}</em>` : ""}</span>` : ""}${c.when === "end" && c.number !== 2 ? `<div class="v3-side">${whenIcon.end()}${effect(c)}</div>` : effect(c)}</div>
+      ${bonus(c)}${c.when && c.when !== "end" ? `<span class="v3-when">${whenIcon[c.when]()}${c.when === "full" ? `<em>${esc(l("full"))}</em>` : ""}</span>` : ""}${c.when === "end" && c.number !== 2 ? effect(c).replace(/^(<div class="v3-eff[^>]*>)(<span class="nb[^>]*>.*?<\/span>)/, `$1<span class="v3-gain">${whenIcon.end()}$2</span>`) : effect(c)}</div>
     </div></article>`;
   }
   const preface = (w, o) => CardFace.writer(w, { ...(typeof o === "object" ? o : {}), cls: "v3-preface" });

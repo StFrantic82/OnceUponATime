@@ -58,7 +58,7 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-eff .game-icon { width: 20px; height: 20px; vertical-align: -5px; margin-left: 1px; }
 .v3-eff.big { font-size: 28px; } .v3-eff.big .game-icon { width: 30px; height: 30px; vertical-align: -7px; }
 .v3-eff.none { color: var(--muted); font-weight: 500; font-style: italic; }
-.v3-side { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 6px; } .v3-side > .game-icon { width: 28px; height: 28px; flex: none; } .v3-side .v3-eff { margin: 0; text-align: left; }
+.v3-gain { display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 2px; font-size: 22px; } .v3-gain > .game-icon { width: 28px; height: 28px; } .v3-gain .nb .game-icon { width: 25px; height: 25px; }
 .v3-tier-what { display: block; }
 .v3-tiers { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; width: 96px; margin: 2px auto 0; background: #ecd9ae; border-radius: 4px; padding: 1px 0; }
 .v3-tiers.gain { background: #8a2b1e; color: #fff; } .v3-tiers.gain .game-icon { position: absolute; right: -21px; top: 0; margin: 0; }

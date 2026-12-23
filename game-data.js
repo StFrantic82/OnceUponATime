@@ -103,7 +103,7 @@
   chapter(4, T("The Hero Awakens", "Le réveil du héros", "Il risveglio dell’eroe"), { top: "L", left: "*", right: "*" }, "full", T("Unlock 1 Legendary here and gain 3 VP", "Débloquez 1 Légendaire ici et gagnez 3 VP", "Sblocca 1 Leggendario qui e ottieni 3 VP"));
   chapter(5, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { left: "G", right: "B", bottom: "*" }, "full", T("3 XP and 3 VP", "3 XP et 3 VP", "3 XP e 3 VP"));
   chapter(6, T("Market Day", "Jour de marché", "Giorno di mercato"), { left: "C", right: "*", bottom: "O" }, "play", T("2 coins", "2 coins", "2 coins"));
-  chapter(7, T("All for One", "Tous pour un", "Tutti per uno"), { top: "P", left: "P", right: "P" }, "end", T("6 VP if the 3 characters are on the same side", "6 VP si les 3 personnages sont du même camp", "6 VP se i 3 personaggi sono della stessa fazione"));
+  chapter(7, T("All for One", "Tous pour un", "Tutti per uno"), { top: "P", left: "P", right: "P" }, "end", T("6 VP if 3 Good or 3 Bad", "6 VP si 3 Gentils ou 3 Méchants", "6 VP se 3 Buoni o 3 Cattivi"));
   chapter(8, T("The Moral of the Story", "La morale de l’histoire", "La morale della favola"), { left: "C", right: "C", bottom: "*" }, "play", T("2 XP", "2 XP", "2 XP"));
   chapter(9, T("A Twist in the Tale", "Coup de théâtre", "Colpo di scena"), { top: "L", bottom: "*" }, "play", T("Move 1 card or swap 2 cards", "Déplacez 1 carte ou échangez 2 cartes", "Sposta 1 carta o scambia 2 carte"));
   chapter(10, T("The Blank Page", "La page blanche", "La pagina bianca"), { left: "*", right: "*" }, "", "");
