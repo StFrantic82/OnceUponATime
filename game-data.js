@@ -3,7 +3,7 @@
 (function () {
   const I = (window.CARD_I18N = window.CARD_I18N || []);
   const T = (en, fr, it) => { if (fr) I.push([en, fr, it]); return en; };
-  const D = { v3: true, rounds: 6, hand: 3, common: [], legendary: [], items: [], quests: [], writers: [], actions: [], families: {} };
+  const D = { v3: true, rounds: 6, hand: 4, common: [], legendary: [], items: [], quests: [], writers: [], actions: [], families: {} };
 
   // Tags: Charm, Strength, Dexterity (Cunning) and Intelligence are equally common. Sorcery (Magic) is rarer and wild.
   // ---- Commons: 1 tag and 1 small effect, or 2 tags and no effect ----
@@ -12,16 +12,21 @@
   };
   common(5, "Mice", "Good", "Charm 1", T("Instant: gain 1 XP.", "Instant: gagnez 1 XP.", "Instant: ottieni 1 XP."));
   common(4, "The Lost Boys", "Good", "Dexterity 1", T("Instant: gain 2 coins.", "Instant: gagnez 2 coins.", "Instant: ottieni 2 coins."));
-  common(5, "Playing Card Soldier", "Bad", "Intelligence 1", T("Instant: draw 1 Chapter, then put 1 from your hand under your deck.", "Instant: piochez 1 Chapitre, puis remettez-en 1 de votre main sous votre pioche.", "Instant: pesca 1 Capitolo, poi rimettine 1 dalla mano sotto il mazzo."));
+  common(6, "Dwarf", "Good", "Strength 1", T("Ongoing: whenever you complete a Chapter, gain 1 coin.", "Ongoing: quand vous complétez un Chapitre, gagnez 1 coin.", "Ongoing: quando completi un Capitolo, ottieni 1 coin."));
+  common(3, "The Fairies", "Good", "Sorcery 1", T("Ongoing: whenever you take a Legendary, gain 1 XP.", "Ongoing: quand vous prenez un Légendaire, gagnez 1 XP.", "Ongoing: quando prendi un Leggendario, ottieni 1 XP."));
+  common(4, "Playing Card Soldier", "Bad", "Intelligence 1", T("Instant: draw 1 Chapter, then put 1 from your hand under your deck.", "Instant: piochez 1 Chapitre, puis remettez-en 1 de votre main sous votre pioche.", "Instant: pesca 1 Capitolo, poi rimettine 1 dalla mano sotto il mazzo."));
   common(4, "Pirate", "Bad", "Dexterity 1", T("Instant: steal 1 coin from each opponent.", "Instant: volez 1 coin à chaque adversaire.", "Instant: ruba 1 coin a ogni avversario."));
   const witch = T("Instant: place 1 XP on your Preface.", "Instant: placez 1 XP sur votre Préface.", "Instant: metti 1 XP sulla tua Prefazione.");
   common(1, "Wicked Witch of the North", "Good", "Sorcery 1", witch);
   common(1, "Wicked Witch of the West", "Bad", "Sorcery 1", witch);
-  common(7, "Dwarf", "Good", "Strength 1", T("Ongoing: when you complete this Chapter, gain 2 coins.", "Ongoing: quand vous complétez ce Chapitre, gagnez 2 coins.", "Ongoing: quando completi questo Capitolo, ottieni 2 coins."));
-  common(4, "The Fairies", "Good", "Sorcery 1", T("Ongoing: whenever you take a Legendary, gain 1 XP.", "Ongoing: quand vous prenez un Légendaire, gagnez 1 XP.", "Ongoing: quando prendi un Leggendario, ottieni 1 XP."));
+  common(1, "Wicked Witch of the South", "Good", "Sorcery 1", witch);
+  common(1, "Wicked Witch of the East", "Bad", "Sorcery 1", witch);
   common(1, "Scarecrow", "Good", "Charm 1, Intelligence 1", "");
-  common(1, "The Tin Woodman", "Good", "Charm 1, Strength 1", "");
+  common(1, "The Tin Woodman", "Good", "Charm 1, Dexterity 1", "");
   common(1, "The Cowardly Lion", "Good", "Charm 1, Strength 1", "");
+  common(1, "Geppetto", "Good", "Intelligence 1, Strength 1", "");
+  common(1, "The White Rabbit", "Good", "Intelligence 1, Dexterity 1", "");
+  common(1, "Aladin", "Good", "Strength 1, Dexterity 1", "");
 
   // ---- Legendaries: tags at once; the effect sleeps until its XP spaces are full ----
   const legend = (name, alignment, icons, cost, upgrade, base = "") =>
@@ -29,7 +34,7 @@
   legend("Belle", "Good", "Intelligence 1", 1, T("Ongoing: your Items cost 1 coin less.", "Ongoing: vos Objets coûtent 1 coin de moins.", "Ongoing: i tuoi Oggetti costano 1 coin in meno."));
   legend("Queen of Hearts", "Bad", "Strength 1", 1, T("Ongoing: your Chapters count as +1 for turn order and you win ties.", "Ongoing: vos Chapitres comptent +1 pour l’ordre du tour et vous gagnez les égalités.", "Ongoing: i tuoi Capitoli valgono +1 per l’ordine di turno e vinci i pareggi."));
   legend("Cheshire Cat", "Bad", "Dexterity 1, Intelligence 1", 1, T("Ongoing: at the start of your turn, you may move this card to another Chapter.", "Ongoing: au début de votre tour, vous pouvez déplacer cette carte vers un autre Chapitre.", "Ongoing: all’inizio del tuo turno puoi spostare questa carta in un altro Capitolo."));
-  legend("Peter Pan", "Good", "Dexterity 1", 1, T("Ongoing: whenever you move or swap cards, gain 1 VP.", "Ongoing: quand vous déplacez ou échangez des cartes, gagnez 1 VP.", "Ongoing: quando sposti o scambi carte, ottieni 1 VP."));
+  legend("Peter Pan", "Good", "Dexterity 1", 1, T("Instant: draw 3 Commons, place 1 and discard the others.", "Instant: piochez 3 Communs, placez-en 1 et défaussez les autres.", "Instant: pesca 3 Comuni, piazzane 1 e scarta gli altri."));
   legend("Little Mermaid", "Good", "Charm 1", 1, T("Ongoing: whenever you take an Adventure, gain 1 coin and 1 XP.", "Ongoing: quand vous prenez une Aventure, gagnez 1 coin et 1 XP.", "Ongoing: quando prendi un’Avventura, ottieni 1 coin e 1 XP."));
   legend("Mad Hatter", "Good", "Intelligence 1", 2, T("Ongoing: whenever you play the lowest Chapter of the round, gain 1 VP per opponent.", "Ongoing: quand vous jouez le plus petit Chapitre de la manche, gagnez 1 VP par adversaire.", "Ongoing: quando giochi il Capitolo più basso del round, ottieni 1 VP per avversario."));
   legend("Alice", "Good", "Intelligence 1", 1, T("Instant: take 1 Adventure.", "Instant: prenez 1 Aventure.", "Instant: prendi 1 Avventura."));
@@ -55,7 +60,7 @@
   const item = (name, cost, icons, effect) => D.items.push({ id: `O${D.items.length + 1}`, deck: "item", name, cost, icons, effect });
   item("The Book of Tales", 7, "Sorcery 2", "");
   item("The Magic Mirror", 3, "", T("Ongoing: has the tags of the Legendary in this Chapter.", "Ongoing: possède les tags du Légendaire de ce Chapitre.", "Ongoing: ha i tag del Leggendario di questo Capitolo."));
-  item("Magic Carpet", 3, "Dexterity 1", T("Ongoing: whenever you discard a card from your book, gain 2 coins.", "Ongoing: quand vous défaussez une carte de votre livre, gagnez 2 coins.", "Ongoing: quando scarti una carta dal tuo libro, ottieni 2 coins."));
+  item("Magic Carpet", 3, "Dexterity 1", T("Instant: draw 3 Commons, place 1 and discard the others.", "Instant: piochez 3 Communs, placez-en 1 et défaussez les autres.", "Instant: pesca 3 Comuni, piazzane 1 e scarta gli altri."));
   item("Enchanted Rose", 4, "Charm 1", T("Ongoing: whenever you awaken a Legendary, gain 2 VP.", "Ongoing: quand vous éveillez un Légendaire, gagnez 2 VP.", "Ongoing: quando risvegli un Leggendario, ottieni 2 VP."));
   item("Rabbit's Clock", 3, "Intelligence 1", T("Ongoing: whenever you play a Chapter of 3 or lower, gain 2 VP.", "Ongoing: quand vous jouez un Chapitre de 3 ou moins, gagnez 2 VP.", "Ongoing: quando giochi un Capitolo di 3 o meno, ottieni 2 VP."));
   item("Seven-League Boots", 4, "Dexterity 1", T("Instant: move or swap cards up to 2 times.", "Instant: déplacez ou échangez des cartes jusqu’à 2 fois.", "Instant: sposta o scambia carte fino a 2 volte."));

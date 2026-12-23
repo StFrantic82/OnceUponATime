@@ -108,7 +108,6 @@
       if (to === "skip") return false;
       if (to === "cancel") continue;
       [from.s.c, to.s.c] = [to.s.c, from.s.c];
-      if (E.has(me(), "PeterPan")) me().vp += 1;
       E.complete(me(), x);
       return true;
     }
