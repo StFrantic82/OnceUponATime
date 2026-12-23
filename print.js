@@ -28,7 +28,7 @@
   const lot = (c, l) => `<span class="lot">${small("C").repeat(c)}${small("L").repeat(l)}</span>`;
 
   const rules = sheet("Règles de la partie de test", `<div class="rules">
-    <h1>Once Upon a Time <small>V3, prototype de test</small></h1>
+    <h1>Once Upon a Time</h1>
     <p>Chaque Chapitre que vous jouez reste devant vous. Placez autour de lui des personnages, des Objets et des Aventures. Après 6 manches, le plus de points de victoire (${ico("vp", "PV")}) gagne.</p>
     <div class="cols"><div>
     <h2>Mise en place</h2><ul>
@@ -52,6 +52,7 @@
       <li><b>Placez votre XP</b> (${ico("xp", "XP")}) sur votre Préface ou sur vos Légendaires endormis. L’XP placée ne bouge plus. Le reste attend dans votre réserve.</li></ol>
     <h2>À savoir</h2><ul>
       <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand il est complet »"}. Une seule fois par Chapitre.</li>
+      <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix.</li>
       <li><b>Légendaire</b> : ses tags comptent tout de suite. Son effet s’éveille quand ses cases XP sont pleines. S’il est défaussé, son XP est perdue.</li>
       <li><b>« Ici »</b> et <b>« ce Chapitre »</b> désignent le Chapitre, ou la Préface, où se trouve la carte.</li>
       <li><b>Échanger ou déplacer</b> : la carte doit convenir à son nouvel emplacement.</li></ul>
