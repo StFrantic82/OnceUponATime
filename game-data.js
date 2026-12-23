@@ -99,10 +99,10 @@
   const chapter = (number, name, slots, when, effect) => D.actions.push({ number, name, slots, when, effect });
   chapter(1, T("A Motley Crew", "Une drôle de troupe", "Una strana compagnia"), { top: "L", left: "C", right: "C", bottom: "A" }, "end", T("2 VP for each different tag", "2 VP par tag différent", "2 VP per tag diverso"));
   chapter(2, T("Birds of a Feather", "Qui se ressemble…", "Chi si somiglia…"), { top: "A", left: "P", right: "P", bottom: "O" }, "end", T("1 / 2 / 3 identical tags: 1 / 3 / 6 VP", "1 / 2 / 3 tags identiques : 1 / 3 / 6 VP", "1 / 2 / 3 tag identici: 1 / 3 / 6 VP"));
-  chapter(3, T("The Traveller’s Purse", "La bourse du voyageur", "La borsa del viandante"), { left: "P", right: "*", bottom: "A" }, "play", T("1 coin", "1 coin", "1 coin"));
+  chapter(3, T("The Traveller’s Purse", "La bourse du voyageur", "La borsa del viandante"), { left: "P", right: "*", bottom: "A" }, "end", T("2 VP per Adventure", "2 VP par Aventure", "2 VP per Avventura"));
   chapter(4, T("The Hero Awakens", "Le réveil du héros", "Il risveglio dell’eroe"), { top: "L", left: "*", right: "*" }, "full", T("Unlock 1 Legendary here and gain 3 VP", "Débloquez 1 Légendaire ici et gagnez 3 VP", "Sblocca 1 Leggendario qui e ottieni 3 VP"));
   chapter(5, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { left: "G", right: "B", bottom: "*" }, "full", T("3 XP and 3 VP", "3 XP et 3 VP", "3 XP e 3 VP"));
-  chapter(6, T("Market Day", "Jour de marché", "Giorno di mercato"), { left: "C", right: "*", bottom: "O" }, "play", T("2 coins", "2 coins", "2 coins"));
+  chapter(6, T("Market Day", "Jour de marché", "Giorno di mercato"), { left: "C", right: "*", bottom: "O" }, "end", T("3 VP per Item", "3 VP par Objet", "3 VP per Oggetto"));
   chapter(7, T("All for One", "Tous pour un", "Tutti per uno"), { top: "P", left: "P", right: "P" }, "end", T("6 VP if 3 Good or 3 Bad", "6 VP si 3 Gentils ou 3 Méchants", "6 VP se 3 Buoni o 3 Cattivi"));
   chapter(8, T("The Moral of the Story", "La morale de l’histoire", "La morale della favola"), { left: "C", right: "C", bottom: "*" }, "play", T("2 XP", "2 XP", "2 XP"));
   chapter(9, T("A Twist in the Tale", "Coup de théâtre", "Colpo di scena"), { top: "L", bottom: "*" }, "play", T("Move 1 tile or swap 2 tiles", "Déplacez 1 tuile ou échangez 2 tuiles", "Sposta 1 tessera o scambia 2 tessere"));

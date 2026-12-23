@@ -64,3 +64,4 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Cases XP = 8 mm imprimées (Légendaires 36,4 px, Préfaces 32,6 px), jetons XP 8 mm ; dessins des Légendaires réduits à 86 % pour dégager les visages. Baum (0 pièce) n'affiche rien. Chapitres 4 et 5 : « Quand complété », sans icône.
 - Le Loup : défausse 1 Gentil ici, Commun ou Légendaire (Matthieu, 2026-12-23).
 - Vocabulaire (Matthieu, 2026-12-23) : seuls les Chapitres sont des CARTES ; Communs, Légendaires, Objets et Aventures sont des TUILES (tile / tessera). Les Préfaces : grandes cartes ou grandes tuiles, au choix.
+- Chapitres 3 et 6 (2026-12-23) : plus de pièces, il en restait trop en fin de partie (3,6 à 4,7 par joueur, 2,9 à 3,8 maintenant). Ch. 3 = éclair Aventure + 2 PV par Aventure (`t3`), Ch. 6 = 3 PV par Objet (`six`). Aucun Chapitre ne donne de pièces.

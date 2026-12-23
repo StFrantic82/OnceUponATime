@@ -44,7 +44,7 @@
       <li><b>Jouez les tours</b>, du plus grand Chapitre au plus petit. En cas d’égalité, le plus proche du premier joueur passe devant.</li>
       <li><b>Fin de manche</b> : défaussez les personnages restants, complétez les Objets et les Aventures, et piochez 1 Chapitre. Qui a joué le plus grand Chapitre devient premier joueur.</li></ol>
     <h2>Fin de partie</h2>
-    <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis chaque Chapitre avec les tuiles qui l’entourent (${ico("endgame", "Fin")}), et le niveau 3 de votre Préface. En cas d’égalité, la victoire est partagée.</p>
+    <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis les effets de fin de partie (${ico("endgame", "Fin")}) de vos Chapitres et de vos tuiles, et le niveau 3 de votre Préface. En cas d’égalité, la victoire est partagée.</p>
     </div><div>
     <h2>Votre tour</h2><ol>
       <li><b>Posez votre Chapitre</b> devant vous. Son effet ${ico("instant", "Instant")} s’applique une fois, au moment de votre choix pendant ce tour.</li>

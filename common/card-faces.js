@@ -43,7 +43,7 @@
   function tagTokens(text) {
     return dropCardWord(text)
       // Common / Legendary / Item: the picture of the slot replaces the word, "a Legendary" becomes "1 [icon]".
-      .replace(/(?:\b(an?|un|una|uno) )?( ?)\b(Commons?|Communs?|Comun[ei]|Legendar(?:y|ies)|Légendaires?|Leggendari[o]?|Items?|Objets?|Oggett[oi])\b([.,;:!?)]?)/g, (_, a, sp, w, p) => `${a ? "1" : ""}<span class="nb">${a || sp ? "\u00a0" : ""}${(/^C/.test(w) ? COMMON_ICON : /^L/.test(w) ? LEGEND_ICON : ITEM_ICON)(w)}${p}</span>`)
+      .replace(/(?:\b(an?|une?|una|uno) |\b(un’))?( ?)\b(Commons?|Communs?|Comun[ei]|Legendar(?:y|ies)|Légendaires?|Leggendari[o]?|Items?|Objets?|Oggett[oi]|Adventures?|Aventures?|Avventur[ae])\b([.,;:!?)]?)/g, (_, a1, a2, sp, w, p) => `${a1 || a2 ? "1" : ""}<span class="nb">${a1 || a2 || sp ? "\u00a0" : ""}${/^A/.test(w) ? QUEST_ICON : (/^C/.test(w) ? COMMON_ICON : /^L/i.test(w) ? LEGEND_ICON : ITEM_ICON)(w)}${p}</span>`)
       // Caps ("max 14 VP") go on their own line, in brackets (drawn at the end of formatGameText).
       .replace(/[,.;]?\s*\b(max(?:imum)?|massimo)\s+(\d+)(\s*(?:VP|PV|XP|coins?))?\s*\.?/gi, (_, word, n, unit) => `.\u0002(${word.toLowerCase()} ${n}${unit || ""})\u0003 `)
       // Good / Bad / Neutral in the text: the round icon of the card corner replaces the word.

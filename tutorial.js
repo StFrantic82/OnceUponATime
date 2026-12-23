@@ -3,7 +3,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",
-   "Vous écrivez un livre de contes. Pendant 6 manches, vous jouez des Chapitres et vous placez des tuiles autour. À la fin, chaque Chapitre rapporte des PV selon ce qui l’entoure. Commençons : cliquez sur la Préface de votre choix. Elle donne vos pièces de départ et un pouvoir qui grandit avec l’XP."
+   "Vous écrivez un livre de contes. Pendant 6 manches, vous jouez des Chapitres et vous placez des tuiles autour. À la fin, vos tuiles et certains Chapitres rapportent des PV. Commençons : cliquez sur la Préface de votre choix. Elle donne vos pièces de départ et un pouvoir qui grandit avec l’XP."
   ],
   "chapter": [
    "Votre Chapitre",
@@ -55,7 +55,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
  "en": {
   "welcome": [
    "Welcome!",
-   "You are writing a book of tales. For 6 rounds, you play Chapters and place tiles around them. At the end, each Chapter scores VP for what surrounds it. Let’s start: click the Preface you like. It gives your starting coins and a power that grows with XP."
+   "You are writing a book of tales. For 6 rounds, you play Chapters and place tiles around them. At the end, your tiles and some Chapters score VP. Let’s start: click the Preface you like. It gives your starting coins and a power that grows with XP."
   ],
   "chapter": [
    "Your Chapter",
@@ -107,7 +107,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
  "it": {
   "welcome": [
    "Benvenuto!",
-   "Stai scrivendo un libro di fiabe. Per 6 round giochi Capitoli e piazzi tessere attorno a loro. Alla fine ogni Capitolo dà PV in base a ciò che lo circonda. Cominciamo: clicca la Prefazione che preferisci. Dà le monete iniziali e un potere che cresce con gli XP."
+   "Stai scrivendo un libro di fiabe. Per 6 round giochi Capitoli e piazzi tessere attorno a loro. Alla fine le tue tessere e alcuni Capitoli danno PV. Cominciamo: clicca la Prefazione che preferisci. Dà le monete iniziali e un potere che cresce con gli XP."
   ],
   "chapter": [
    "Il tuo Capitolo",
