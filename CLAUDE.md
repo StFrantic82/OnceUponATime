@@ -70,7 +70,7 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Tous les Chapitres doivent être utiles au tour 1. « Déplacer / échanger » n'est plus sur un Chapitre : Peter Pan (2 fois, une fois débloqué), Bottes (2 fois), Cheshire, Préfaces Collodi et Carroll.
 - Reine de cœur débloquée : la main et le numéro joué affichent +1, en doré (`played[].q`).
 - Tutoriel : Chapitre 5 conseillé (graine choisie pour l'avoir en main). `FX` (engine.js) relie chaque numéro à son effet.
-- « Préface » s'appelle « Écrivain » partout (Writer / Scrittore) depuis le 2026-12-23 ; les noms internes du code (`preface`, `pre`, `PRE`) restent. Clé de sauvegarde `ouat-v3-game-7`.
+- « Préface » s'appelle « Écrivain » partout (Writer / Scrittore) depuis le 2026-12-23 ; les noms internes du code (`preface`, `pre`, `PRE`) restent. Clé de sauvegarde `ouat-v3-game-8`.
 - Reine de cœur : son propriétaire peut jouer un numéro égal à un numéro déjà joué, et gagne l'égalité ; pour les autres, c'est le numéro +1 qui bloque.
 - Statistiques : 3 000 parties gardées, colonnes triables, simulation « 2 à 4 » joueurs (une partie de chaque à tour de rôle), bouton Effacer en haut. Bandeau du bas réduit (cartes en main à 47 %).
 - Force des Communs (régression, 7 500 parties, PV par exemplaire de plus) : Sorcières 1,9, Fées 1,9, Aladin 1,3, Geppetto/Fer-blanc/Grillon 1,2, Pirate et Soldat 1,1, Souris 1,05, Nain 1,0, Lion 0,9, Garçons perdus et Épouvantail 0,9.
@@ -82,3 +82,7 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Pièces de départ des Écrivains (2026-12-23) : Perrault 4, Grimm 3, Andersen 0, Collodi 2, Carroll 5, Barrie 5, Baum 1, Beaumont 3. Les bots sous-estiment Carroll (échange à chaque manche).
 - **PV selon les types de tuiles du Chapitre** (Matthieu, 2026-12-23 : « créer son petit chapitre ») : Blanche-Neige et Rouet 2 PV par Commun ici, Maison des Sept 3 PV par Commun ici, Petite Sirène 4 PV par Objet ici, Chapelier fou 4 PV par Aventure ici, Dorothy 2 PV par type de tuile ici, Route de brique jaune 3 / 4 types ici : 5 / 8, Souliers de rubis 5 PV si 2 Objets ici, Dernier Vœu 8 PV si 2 Aventures ici (la tuile elle-même compte). Les anciens effets de ces tuiles, décrits plus haut, sont périmés.
 - Nain (2026-12-23) : gagnez 2 pièces (immédiat, une fois) au lieu d'une pièce à chaque Chapitre complété ; Garçons perdus : 2 PV si 1 Aventure ici. Il reste environ 2 pièces en fin de partie. Pièces des Écrivains : Perrault 5, Grimm 3, Andersen 0, Collodi 2, Carroll 5, Barrie 4, Baum 1, Beaumont 4. Livre des contes : 6 pièces.
+- Lots (Matthieu, 2026-12-23) : 1 Légendaire par joueur et par manche. 2 j. : L, CC, LC ; 3 j. : L, CC, LC, LC ; 4 j. : L, LC, LL, CC, CC (9 tuiles).
+- Carroll : échange contre 1 pièce (pas automatique, Matthieu ne veut pas de manipulation à chaque manche) ; niveau 2 « Non-anniversaire » : 1 pièce et 1 XP par Chapitre incomplet (effets bizarres voulus). Andersen niveau 3 : 1 PV par Légendaire. Pièces : Perrault 7, Grimm 3, Andersen 3, Collodi 3, Carroll 5, Barrie 6, Baum 1, Beaumont 3.
+- Lapin blanc (1 XP) : « ⚡ Regagnez les effets ⚡ des Communs ici » (avant : l'effet d'un Chapitre, qui n'avait plus de sens). Une source d'Aventure en moins : 10 au plus pour 12.
+- Pirate et Pomme empoisonnée : « Volez 1 … à chaque adversaire ».

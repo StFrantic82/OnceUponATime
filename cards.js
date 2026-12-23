@@ -62,7 +62,6 @@ const V3 = (function () {
   const whenIcon = { play: () => resourceIcon("instant", l("play")), full: () => book, end: () => resourceIcon("endgame", l("end")) };
   const glue = (html) => html.replace(/(\d+)\s*(<img[^>]*>)/g, '<span class="nb">$1$2</span>');
 
-  const again = (c) => effect(c); // White Rabbit: the effect to gain once more
   const isTiers = (c) => c.effect.startsWith("1 / 2"); // the small table of identical tags
   function effect(c) {
     const tiers = isTiers(c) ? tc(c.effect).match(/^([\d /]+)(.*?)\s*:\s*([\d /]+)VP$/) : null;
@@ -108,7 +107,7 @@ const V3 = (function () {
       ${section("quests", l("h_quests"), `${n(D.quests.length)}. ${l("s_quests")}`, D.quests.map(quest).join(""), "g-qu")}
       ${section("backs", l("h_backs"), l("s_backs"), `${back("H", "#7a3a24")}${back("F")}${back("C")}${back("L")}${back("O")}${back("A")}`, "g-ba")}`;
   }
-  return { chapter, effect, isTiers, again, whenIcon, preface, legendary, common, item, quest, back, slotIcon, label: l, render };
+  return { chapter, effect, isTiers, whenIcon, preface, legendary, common, item, quest, back, slotIcon, label: l, render };
 })();
 if (document.getElementById("v3Main")) {
   window.addEventListener("langchange", V3.render);

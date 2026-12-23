@@ -39,7 +39,7 @@
       <li>Désignez le premier joueur au hasard.</li></ul>
     <h2>Une manche</h2><ol>
       <li><b>Révélez les lots</b> selon le nombre de joueurs :
-        <table class="lots"><tr><th>2 joueurs</th><td>${lot(0, 1)}${lot(2, 0)}${lot(1, 1)}</td></tr><tr><th>3 joueurs</th><td>${lot(0, 1)}${lot(2, 0)}${lot(1, 1)}${lot(2, 0)}</td></tr><tr><th>4 joueurs</th><td>${lot(0, 1)}${lot(2, 0)}${lot(1, 1)}${lot(2, 0)}${lot(0, 1)}</td></tr></table></li>
+        <table class="lots"><tr><th>2 joueurs</th><td>${lot(0, 1)}${lot(2, 0)}${lot(1, 1)}</td></tr><tr><th>3 joueurs</th><td>${lot(0, 1)}${lot(2, 0)}${lot(1, 1)}${lot(1, 1)}</td></tr><tr><th>4 joueurs</th><td>${lot(0, 1)}${lot(1, 1)}${lot(0, 2)}${lot(2, 0)}${lot(2, 0)}</td></tr></table></li>
       <li><b>Jouez un Chapitre</b>, à partir du premier joueur, dans le sens horaire. Vous ne pouvez pas jouer un numéro déjà joué cette manche.</li>
       <li><b>Jouez les tours</b>, du plus grand Chapitre au plus petit. En cas d’égalité, le plus proche du premier joueur passe devant.</li>
       <li><b>Fin de manche</b> : défaussez les personnages restants, complétez les Objets et les Aventures, et piochez 1 Chapitre. Qui a joué le plus grand Chapitre devient premier joueur.</li></ol>
