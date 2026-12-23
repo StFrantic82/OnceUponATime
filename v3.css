@@ -38,8 +38,10 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-slot { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 9px; border: 2px solid #fff3d0; box-shadow: 0 0 0 1.5px #5a3a1c; background: #8a5a2b; color: #fff8e6; }
 .v3-slot svg { width: 26px; height: 26px; fill: currentColor; }
 .v3-slot .game-icon { width: 28px; height: 28px; }
-.v3-slot.s-C { background: #7d6249; } .v3-slot.s-L { background: #a8323a; } .v3-slot.s-P { background: linear-gradient(135deg, #7d6249 50%, #a8323a 50%); }
-.v3-slot.s-O { background: #a8692f; } .v3-slot.s-A { background: #6b4a8a; } .v3-slot.s-any { background: #2f7a5c; } .v3-slot.s-G, .v3-slot.s-B { background: #fff3d6; }
+/* One colour per kind: slot, frame of the tile, badge on its picture, back */
+:root { --k-C: #66727a; --k-L: #c98a12; --k-O: #b4552d; --k-A: #6b4a8a; }
+.v3-slot.s-C { background: var(--k-C); } .v3-slot.s-L { background: var(--k-L); } .v3-slot.s-P { background: linear-gradient(135deg, var(--k-C) 50%, var(--k-L) 50%); }
+.v3-slot.s-O { background: var(--k-O); } .v3-slot.s-A { background: var(--k-A); } .v3-slot.s-any { background: #2f7a5c; } .v3-slot.s-G, .v3-slot.s-B { background: #fff3d6; }
 
 /* Chapter: a 63 mm square page. The number stands in a corner, the slots on the edge where the tile goes. */
 .v3-chapter { width: 236px; height: 236px; padding: 6px; border-radius: 12px; background: #7a3a24; box-shadow: 0 8px 18px rgba(20, 10, 4, .4); color: var(--ink); }
@@ -101,3 +103,14 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-body .skill-tag.sk-sorcery::after { content: "?"; position: absolute; right: -4px; bottom: -4px; width: 15px; height: 15px; border-radius: 50%; background: #2f7a5c; border: 1.5px solid #fff3d0; color: #fff; font: 800 11px/12px "Alegreya", serif; text-align: center; }
 .v3-body .txt-tag.sk-sorcery::after { width: 10px; height: 10px; font-size: 8px; line-height: 9px; border-width: 1px; right: -3px; bottom: -3px; }
 .v3-tags { display: flex; flex-wrap: wrap; gap: 4px 16px; } .v3-tags span:not(.skill-tag) { display: inline-flex; align-items: center; gap: 5px; } .v3-tags .skill-tag { width: 26px; height: 26px; }
+
+/* Frames in the colour of the kind (the side, Good or Bad, stays in the name band and its round icon) */
+.v3-body .fcard { border-style: solid; border-width: 6px; } .v3-body .fc-common { border-color: var(--k-C); } .v3-body .fc-item { border-color: var(--k-O); } .v3-body .fc-quest { border-color: var(--k-A); }
+.v3-body .fc-legendary { border-color: transparent; background: linear-gradient(#fbf3df, #efe0c0) padding-box, linear-gradient(135deg, #f2c14a, #c98a12 35%, #f6d67c 55%, #b57708) border-box; }
+.v3-body .fc-item .fc-head, .v3-body .fc-item .fc-head .fc-name { background: var(--k-O); }
+.v3-type { position: absolute; left: 3px; bottom: 3px; z-index: 2; line-height: 0; } .v3-type .v3-slot { width: 25px; height: 25px; border-width: 1.5px; border-radius: 7px; } .v3-type .v3-slot svg { width: 19px; height: 19px; }
+.v3-back { --c: #7a3a24; width: 200px; height: 200px; padding: 9px; border-radius: 12px; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .09) 0 7px, transparent 7px 14px) var(--c); color: #fff3d0; box-shadow: 0 6px 14px rgba(20, 10, 4, .35); }
+.v3-back > div { height: 100%; display: grid; place-content: center; justify-items: center; gap: 3px; border: 2.5px solid currentColor; border-radius: 9px; outline: 1px solid currentColor; outline-offset: -7px; }
+.v3-back svg { width: 96px; height: 96px; fill: currentColor; } .v3-back b { font: 700 23px/1 "Caveat", cursive; } .v3-back small { font: 700 13px/1 "Alegreya Sans", sans-serif; opacity: .85; }
+.bk-C { --c: var(--k-C); } .bk-L { --c: var(--k-L); } .bk-O { --c: var(--k-O); } .bk-A { --c: var(--k-A); } .bk-F { --c: #3f5a3a; width: 200px; height: 300px; } .bk-H { width: 236px; height: 236px; }
+.g-ba { align-items: center !important; }

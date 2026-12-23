@@ -18,31 +18,37 @@ const V3 = (function () {
       h_book: "Your book grows around your Chapters", p_book: "Each Chapter you play stays in front of you. The cards you take go into its slots. Here, Chapter 1 is complete.",
       h_turn: "Your turn", turn: ["Place the Chapter you played, then choose a group. The highest Chapter chooses first.", "Place its cards in matching slots, in any Chapter. If none is free, discard the new card, or an older one to take its place.", "You may buy 1 Item, if a matching slot is free.", "Take 1 Adventure if your Chapter shows “+1” beside its Adventure slot, or if an effect allows it. Place it in any matching slot.", "Place your XP on your Preface or your sleeping Legendaries."],
       note: "6 rounds. Each player has the same 10 Chapters, starts with 3 in hand and draws 1 per round. The effect of a complete Chapter is gained only once. Magic is a wild tag: for each effect, it counts as the tag of your choice.",
-      key: "The slots", h_chapters: "Chapters", s_chapters: "10 per player", h_prefaces: "Prefaces", s_prefaces: "8 cards, one per player. They replace the Writer cards.", h_commons: "Commons", h_legends: "Legendaries", s_legends: "Their tags count at once. Their effect sleeps until its XP spaces are full.", h_items: "Items", h_quests: "Adventures", s_quests: "Each one scores only for the Chapter where it is placed.", cards: "{n} cards", none: "No effect" },
+      key: "The slots", h_chapters: "Chapters", s_chapters: "10 per player", h_prefaces: "Prefaces", s_prefaces: "8 cards, one per player. They replace the Writer cards.", h_commons: "Commons", h_legends: "Legendaries", s_legends: "Their tags count at once. Their effect sleeps until its XP spaces are full.", h_items: "Items", h_backs: "The backs", s_backs: "Each kind has its colour: on the slot, around the front of the tile, and on its back.", h_quests: "Adventures", s_quests: "Each one scores only for the Chapter where it is placed.", cards: "{n} cards", none: "No effect" },
     fr: { chapter: "Chapitre", preface: "Préface", C: "Commun", L: "Légendaire", O: "Objet", A: "Aventure", P: "Personnage au choix", G: "Personnage gentil", B: "Personnage méchant", "*": "Carte au choix", play: "Quand vous le jouez", full: "Quand il est complet", end: "Fin de partie",
       title: "Les cartes", home: "Accueil", tags: ["Charme", "Force", "Ruse", "Intelligence", "Magie (joker)"], play_btn: "Jouer une partie", pdf: "Print & Play (PDF)",
       h_book: "Votre livre grandit autour de vos Chapitres", p_book: "Chaque Chapitre joué reste devant vous. Les cartes prises vont dans ses emplacements. Ici, le Chapitre 1 est complet.",
       h_turn: "Votre tour", turn: ["Posez le Chapitre joué, puis choisissez un lot. Le plus grand Chapitre choisit en premier.", "Placez ses cartes dans des emplacements compatibles, dans n’importe quel Chapitre. Si aucun n’est libre, défaussez la nouvelle carte, ou une ancienne pour prendre sa place.", "Vous pouvez acheter 1 Objet, si un emplacement compatible est libre.", "Prenez 1 Aventure si votre Chapitre montre « +1 » à côté de son emplacement Aventure, ou si un effet le permet. Placez-la dans n’importe quel emplacement compatible.", "Placez votre XP sur votre Préface ou vos Légendaires endormis."],
       note: "6 manches. Chaque joueur a les 10 mêmes Chapitres, commence avec 3 en main et en pioche 1 par manche. L’effet d’un Chapitre complet ne se gagne qu’une fois. Magie est un tag joker : pour chaque effet, il compte comme le tag de votre choix.",
-      key: "Les emplacements", h_chapters: "Chapitres", s_chapters: "10 par joueur", h_prefaces: "Préfaces", s_prefaces: "8 cartes, une par joueur. Elles remplacent les Écrivains.", h_commons: "Communs", h_legends: "Légendaires", s_legends: "Leurs tags comptent tout de suite. Leur effet dort tant que ses cases XP ne sont pas remplies.", h_items: "Objets", h_quests: "Aventures", s_quests: "Chacune ne marque que pour le Chapitre où elle est placée.", cards: "{n} cartes", none: "Aucun effet" },
+      key: "Les emplacements", h_chapters: "Chapitres", s_chapters: "10 par joueur", h_prefaces: "Préfaces", s_prefaces: "8 cartes, une par joueur. Elles remplacent les Écrivains.", h_commons: "Communs", h_legends: "Légendaires", s_legends: "Leurs tags comptent tout de suite. Leur effet dort tant que ses cases XP ne sont pas remplies.", h_items: "Objets", h_backs: "Les dos", s_backs: "Chaque type a sa couleur : sur l’emplacement, autour de la tuile et sur son dos.", h_quests: "Aventures", s_quests: "Chacune ne marque que pour le Chapitre où elle est placée.", cards: "{n} cartes", none: "Aucun effet" },
     it: { chapter: "Capitolo", preface: "Prefazione", C: "Comune", L: "Leggendario", O: "Oggetto", A: "Avventura", P: "Personaggio a scelta", G: "Personaggio buono", B: "Personaggio cattivo", "*": "Carta a scelta", play: "Quando lo giochi", full: "Quando è completo", end: "Fine partita",
       title: "Le carte", home: "Home", tags: ["Fascino", "Forza", "Astuzia", "Intelligenza", "Magia (jolly)"], play_btn: "Gioca una partita", pdf: "Print & Play (PDF, in francese)",
       h_book: "Il tuo libro cresce attorno ai Capitoli", p_book: "Ogni Capitolo giocato resta davanti a te. Le carte prese vanno nei suoi spazi. Qui il Capitolo 1 è completo.",
       h_turn: "Il tuo turno", turn: ["Metti in gioco il Capitolo giocato, poi scegli un gruppo. Il Capitolo più alto sceglie per primo.", "Piazza le sue carte in spazi compatibili, in qualsiasi Capitolo. Se nessuno è libero, scarta la nuova carta, oppure una vecchia per prenderne il posto.", "Puoi comprare 1 Oggetto, se c’è uno spazio compatibile libero.", "Prendi 1 Avventura se il tuo Capitolo mostra «+1» accanto allo spazio Avventura, o se un effetto lo permette. Piazzala in qualsiasi spazio compatibile.", "Piazza i tuoi XP sulla Prefazione o sui Leggendari addormentati."],
       note: "6 round. Ogni giocatore ha gli stessi 10 Capitoli, inizia con 3 in mano e ne pesca 1 per round. L’effetto di un Capitolo completo si ottiene una sola volta. Magia è un tag jolly: per ogni effetto, vale come il tag che preferisci.",
-      key: "Gli spazi", h_chapters: "Capitoli", s_chapters: "10 per giocatore", h_prefaces: "Prefazioni", s_prefaces: "8 carte, una per giocatore. Sostituiscono gli Scrittori.", h_commons: "Comuni", h_legends: "Leggendari", s_legends: "I loro tag contano subito. Il loro effetto dorme finché gli spazi XP non sono pieni.", h_items: "Oggetti", h_quests: "Avventure", s_quests: "Ognuna conta solo per il Capitolo in cui è piazzata.", cards: "{n} carte", none: "Nessun effetto" },
+      key: "Gli spazi", h_chapters: "Capitoli", s_chapters: "10 per giocatore", h_prefaces: "Prefazioni", s_prefaces: "8 carte, una per giocatore. Sostituiscono gli Scrittori.", h_commons: "Comuni", h_legends: "Leggendari", s_legends: "I loro tag contano subito. Il loro effetto dorme finché gli spazi XP non sono pieni.", h_items: "Oggetti", h_backs: "I dorsi", s_backs: "Ogni tipo ha il suo colore: sullo spazio, attorno alla tessera e sul dorso.", h_quests: "Avventure", s_quests: "Ognuna conta solo per il Capitolo in cui è piazzata.", cards: "{n} carte", none: "Nessun effetto" },
   };
   const l = (k) => (L[I18N.lang] || L.en)[k];
   const svg = (inner) => `<svg viewBox="0 0 32 32" aria-hidden="true">${inner}</svg>`;
   const who = (y) => `<circle cx="16" cy="${y}" r="5.2"/><path d="M6.5 ${y + 15}q0-8.5 9.5-8.5t9.5 8.5z"/>`;
-  const crown = `<path d="M10 9.5L9 3.5l4 2.6 3-4 3 4 4-2.6-1 6z" fill="#ffe08a"/>`;
+  const crown = `<path d="M9.5 10.5L8 3.2l4.4 3 3.6-4.7 3.6 4.7 4.4-3-1.5 7.3z"/>`;
   const SLOT = {
     C: svg(who(11)), L: svg(`${who(14)}${crown}`), P: svg(`<g transform="translate(-4 1) scale(.86)">${who(11)}</g><g transform="translate(9 3) scale(.8)" opacity=".75">${who(12)}</g>`),
-    O: svg(`<path d="M5 13q0-6 6-6h10q6 0 6 6v2H5z"/><path d="M5 17h22v8H5z"/><rect x="14" y="13.5" width="4" height="6" rx="1" fill="#ffe08a"/>`),
+    O: svg(`<path d="M5 13q0-6 6-6h10q6 0 6 6v2H5z"/><path d="M5 17h22v8H5z"/><rect x="14" y="13.5" width="4" height="6" rx="1" fill="#5a3010"/>`),
     A: svg(`<path d="M9 28V4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M10 5h15l-4 5 4 5H10z"/>`),
     "*": svg(`<text x="16" y="26.5" text-anchor="middle" font-family="Alegreya, Georgia, serif" font-weight="800" font-size="31">?</text>`),
   };
   const slotIcon = (s) => `<span class="v3-slot s-${s === "*" ? "any" : s}" title="${esc(l(s))}" role="img" aria-label="${esc(l(s))}">${s === "G" ? resourceIcon("Good", l(s)) : s === "B" ? resourceIcon("Bad", l(s)) : SLOT[s]}</span>`;
+  // Backs: the colour and the picture of the slot. H = Chapter (an open book), F = Preface (a quill).
+  const BACK = { C: SLOT.C, L: SLOT.L, O: SLOT.O, A: SLOT.A,
+    H: svg(`<path d="M4 7q6-3 12 1 6-4 12-1v18q-6-3-12 1-6-4-12-1z"/><path d="M16 8v18" stroke="var(--c)" stroke-width="1.6"/><path d="M7.5 12q3-1 5.500.300M7.500 16q3-1 5.500.300M19 12.300q2.500-1.300 5.500-.300M19 16.300q2.500-1.300 5.500-.300" stroke="var(--c)" stroke-width="1.300" fill="none" stroke-linecap="round"/>`.replace(/(\.\d)00\b/g, "$1")),
+    F: svg(`<path d="M27 3Q11 5 8 22l-3 7 2 .5 2.500-5.500Q23 23 27 3z"/><path d="M9 24Q15 13 23 7" stroke="var(--c)" stroke-width="1.400" fill="none"/>`.replace(/(\.\d)00\b/g, "$1")) };
+  const back = (k, color) => `<div class="v3-back bk-${k}" ${color ? `style="--c:${color}"` : ""}><div>${BACK[k]}<b>Once Upon a Time</b><small>${esc(l({ C: "C", L: "L", O: "O", A: "A", H: "chapter", F: "preface" }[k]))}</small></div></div>`;
+  const badge = (html, k) => html.replace('<div class="fc-art">', `<div class="fc-art"><span class="v3-type">${slotIcon(k)}</span>`);
   const book = `<svg class="when-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5q4-2 8 .8 4-2.8 8-.8v14q-4-1.8-8 1-4-2.8-8-1z" fill="#fff8e6" stroke="#8a5a2b" stroke-width="1.6"/><path d="M7.5 11.5l3.2 3.2 6-6.5" fill="none" stroke="#3f8f4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const whenIcon = { play: () => resourceIcon("instant", l("play")), full: () => book, end: () => resourceIcon("endgame", l("end")) };
   const glue = (html) => html.replace(/(\d+)\s*(<img[^>]*>)/g, '<span class="nb">$1$2</span>');
@@ -61,7 +67,8 @@ const V3 = (function () {
     </div></article>`;
   }
   const preface = (w, o) => CardFace.writer(w, { ...(typeof o === "object" ? o : {}), cls: "v3-preface", extra: `<div class="v3-pslots"><span>${esc(l("preface"))}</span>${slotIcon(w.slots.left)}${slotIcon(w.slots.right)}</div>` });
-  const legendary = (c, up) => CardFace.legendary({ ...c, upgraded: up }, { cost: c.cost, cls: c.base ? "" : "v3-asleep" });
+  const legendary = (c, up, xp = 0) => badge(CardFace.legendary({ ...c, upgraded: Boolean(up), xpOn: xp }, { cost: c.cost, cls: c.base ? "" : "v3-asleep" }), "L");
+  const common = (c) => badge(CardFace.common(c), "C"), item = (c, o) => badge(CardFace.item(c, o), "O"), quest = (c) => badge(CardFace.quest(c), "A");
   const uniq = (list) => list.filter((c, i) => list.findIndex((x) => x.name === c.name) === i);
   const find = (list, name) => list.find((c) => c.name === name);
 
@@ -72,22 +79,23 @@ const V3 = (function () {
     document.title = `Once Upon a Time · ${l("title")}`;
     document.getElementById("v3Title").textContent = l("title");
     document.getElementById("v3Home").textContent = `⌂ ${l("home")}`;
-    document.getElementById("v3Nav").innerHTML = `<a class="v3-play" href="play.html">${esc(l("play_btn"))}</a>` + ["chapters", "prefaces", "commons", "legends", "items", "quests"].map((k) => `<a href="#${k}">${esc(l(`h_${k}`))}</a>`).join("") + `<a class="v3-pdf" href="https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-v3-print-and-play-fr.pdf" target="_blank" rel="noopener">${esc(l("pdf"))}</a>`;
+    document.getElementById("v3Nav").innerHTML = `<a class="v3-play" href="play.html">${esc(l("play_btn"))}</a>` + ["chapters", "prefaces", "commons", "legends", "items", "quests", "backs"].map((k) => `<a href="#${k}">${esc(l(`h_${k}`))}</a>`).join("") + `<a class="v3-pdf" href="https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-v3-print-and-play-fr.pdf" target="_blank" rel="noopener">${esc(l("pdf"))}</a>`;
     document.getElementById("v3Main").innerHTML = `
       <section class="v3-intro" id="rules"><div class="v3-spread">
-          <div class="sp top">${legendary(find(D.legendary, "Snow White"), true)}</div><div class="sp left">${CardFace.common(find(D.common, "Dwarf"))}</div>
-          <div class="sp mid">${chapter(D.actions[0])}</div><div class="sp right">${CardFace.common(find(D.common, "Scarecrow"))}</div>
-          <div class="sp bottom">${CardFace.quest(find(D.quests, "Neverland"))}</div></div>
+          <div class="sp top">${legendary(find(D.legendary, "Snow White"), true)}</div><div class="sp left">${common(find(D.common, "Dwarf"))}</div>
+          <div class="sp mid">${chapter(D.actions[0])}</div><div class="sp right">${common(find(D.common, "Scarecrow"))}</div>
+          <div class="sp bottom">${quest(find(D.quests, "The Yellow Brick Road"))}</div></div>
         <div class="v3-how"><h2>${esc(l("h_book"))}</h2><p>${esc(l("p_book"))}</p><h3>${esc(l("h_turn"))}</h3><ol>${l("turn").map((x) => `<li>${esc(x)}</li>`).join("")}</ol><p>${esc(l("note"))}</p><p class="v3-tags">${["Charm", "Strength", "Dexterity", "Intelligence", "Sorcery"].map((t, i) => `<span>${skillIcon(t)} ${esc(l("tags")[i])}</span>`).join("")}</p>
           <h3>${esc(l("key"))}</h3><ul class="v3-key">${["C", "L", "P", "G", "B", "O", "A", "*"].map((s) => `<li>${slotIcon(s)}${esc(l(s))}</li>`).join("")}</ul></div></section>
       ${section("chapters", l("h_chapters"), l("s_chapters"), D.actions.map(chapter).join(""), "g-ch")}
       ${section("prefaces", l("h_prefaces"), l("s_prefaces"), D.writers.map(preface).join(""), "g-pr")}
-      ${section("commons", l("h_commons"), n(D.common.length), uniq(D.common).map((c) => CardFace.common(c)).join(""), "g-co")}
+      ${section("commons", l("h_commons"), n(D.common.length), uniq(D.common).map(common).join(""), "g-co")}
       ${section("legends", l("h_legends"), `${n(D.legendary.length)}. ${l("s_legends")}`, D.legendary.map((c) => legendary(c)).join(""), "g-le")}
-      ${section("items", l("h_items"), n(D.items.length), D.items.map((c) => CardFace.item(c)).join(""), "g-it")}
-      ${section("quests", l("h_quests"), `${n(D.quests.length)}. ${l("s_quests")}`, D.quests.map((c) => CardFace.quest(c)).join(""), "g-qu")}`;
+      ${section("items", l("h_items"), n(D.items.length), D.items.map((c) => item(c)).join(""), "g-it")}
+      ${section("quests", l("h_quests"), `${n(D.quests.length)}. ${l("s_quests")}`, D.quests.map(quest).join(""), "g-qu")}
+      ${section("backs", l("h_backs"), l("s_backs"), `${back("H", "#7a3a24")}${back("F")}${back("C")}${back("L")}${back("O")}${back("A")}`, "g-ba")}`;
   }
-  return { chapter, effect, whenIcon, preface, legendary, slotIcon, label: l, render };
+  return { chapter, effect, whenIcon, preface, legendary, common, item, quest, back, slotIcon, label: l, render };
 })();
 if (document.getElementById("v3Main")) {
   window.addEventListener("langchange", V3.render);

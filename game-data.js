@@ -71,15 +71,15 @@
   const tagQuest = (tag) => T(`2 / 3 ${tag} icons: 4 / 8 VP.`, `2 / 3 icônes ${tag} : 4 / 8 VP.`, `2 / 3 icone ${tag}: 4 / 8 VP.`);
   quest("The Midnight Ball", "Cinderella", tagQuest("Charm"));
   quest("The Duel with Hook", "Peter Pan", tagQuest("Strength"));
-  quest("Down the Rabbit Hole", "Alice", tagQuest("Dexterity"));
-  quest("The Lost Voice", "The Little Mermaid", tagQuest("Intelligence"));
+  quest("The Marquis of Carabas", "Puss in Boots", tagQuest("Dexterity"));
+  quest("The Hatter's Tea Party", "Alice", tagQuest("Intelligence"));
   quest("The Fairies’ Gift", "Sleeping Beauty", T("1 / 2 Sorcery icons: 3 / 7 VP.", "1 / 2 icônes Sorcery : 3 / 7 VP.", "1 / 2 icone Sorcery: 3 / 7 VP."));
-  quest("Neverland", "Peter Pan", T("5 VP if there are 3 different tags here.", "5 VP s’il y a 3 tags différents ici.", "5 VP se qui ci sono 3 tag diversi."));
+  quest("The Yellow Brick Road", "The Wizard of Oz", T("5 VP if there are 3 different tags here.", "5 VP s’il y a 3 tags différents ici.", "5 VP se qui ci sono 3 tag diversi."));
   quest("The Apple's Bite", "Snow White", T("7 VP if there are at least 2 characters here, all Bad.", "7 VP s’il y a au moins 2 personnages ici, tous Méchants.", "7 VP se qui ci sono almeno 2 personaggi, tutti Cattivi."));
-  quest("The House of Seven", "Snow White", T("4 VP if there are at least 2 characters here, all Good.", "4 VP s’il y a au moins 2 personnages ici, tous Gentils.", "4 VP se qui ci sono almeno 2 personaggi, tutti Buoni."));
-  quest("The Yellow Brick Road", "The Wizard of Oz", T("5 VP if there are 2 identical Commons here (Witches are identical).", "5 VP s’il y a 2 Communs identiques ici (les Sorcières sont identiques).", "5 VP se qui ci sono 2 Comuni identici (le Streghe sono identiche)."));
+  quest("A Real Boy", "Pinocchio", T("4 VP if there are at least 2 characters here, all Good.", "4 VP s’il y a au moins 2 personnages ici, tous Gentils.", "4 VP se qui ci sono almeno 2 personaggi, tutti Buoni."));
+  quest("The House of Seven", "Snow White", T("5 VP if there are 2 identical Commons here (Witches are identical).", "5 VP s’il y a 2 Communs identiques ici (les Sorcières sont identiques).", "5 VP se qui ci sono 2 Comuni identici (le Streghe sono identiche)."));
   quest("The King's Trident", "The Little Mermaid", T("4 VP if there is an Item here.", "4 VP s’il y a un Objet ici.", "4 VP se qui c’è un Oggetto."));
-  quest("The Pact with the Beast", "Beauty and the Beast", T("5 VP if there is an awake Legendary here.", "5 VP s’il y a un Légendaire éveillé ici.", "5 VP se qui c’è un Leggendario risvegliato."));
+  quest("The Hundred-Year Sleep", "Sleeping Beauty", T("5 VP if there is an awake Legendary here.", "5 VP s’il y a un Légendaire éveillé ici.", "5 VP se qui c’è un Leggendario risvegliato."));
   quest("The Final Wish", "Aladdin", T("4 VP if this Chapter is complete.", "4 VP si ce Chapitre est complet.", "4 VP se questo Capitolo è completo."));
 
   // ---- Chapters. Slots: C Common, L Legendary, O Item, A Adventure, P any character, G Good, B Bad, * free ----

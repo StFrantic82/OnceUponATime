@@ -22,7 +22,7 @@
     }
     return out;
   }
-  const back = (label, color) => `<div class="card-back" style="background-color:${color}"><div class="back-frame"><b>Once Upon<br>a Time</b><small>${label}</small></div></div>`;
+  const back = V3.back;
   const ico = resourceIcon;
   const small = (n) => ({ C: S("C"), L: S("L") })[n];
   const lot = (c, l) => `<span class="lot">${small("C").repeat(c)}${small("L").repeat(l)}</span>`;
@@ -80,11 +80,11 @@
     sheet("XP, marque-pages et Premier joueur", `<div class="toks">${tok("t12", ico("xp", "XP"), 40)}</div><div class="toks">${tok("mark", mark, 28)}</div><div class="toks"><div class="tok first"><b>1</b>Premier joueur</div></div>
       <table class="score"><tr><th>Partie de test</th>${"<td></td>".repeat(4)}</tr>${["Préface choisie", "Jetons PV", "Chapitre joué, manche 1", "Manche 2", "Manche 3", "Manche 4", "Manche 5", "Manche 6", "Préface : ses cartes et son niveau 3", "Total"].map((r) => `<tr><th>${r}</th>${"<td></td>".repeat(4)}</tr>`).join("")}</table><p class="tip">Pour chaque manche, notez le numéro du Chapitre et tous les PV de son bloc.</p>`),
   ];
-  const itemsAdv = [...D.items.map((c) => CardFace.item(c)), ...D.quests.map((c) => CardFace.quest(c))];
+  const itemsAdv = [...D.items.map((c) => V3.item(c)), ...D.quests.map((c) => V3.quest(c))];
   const chapters = SETS.map((c) => D.actions.map((a) => V3.chapter(a).replace('class="v3-chapter"', `class="v3-chapter" style="background:${c}"`)));
-  const fronts = [...pages("sq", D.common.map((c) => CardFace.common(c)), "Communs"), ...pages("sq", D.legendary.map((c) => V3.legendary(c)), "Légendaires"), ...pages("sq", itemsAdv, "Objets et Aventures"), ...chapters.flatMap((set, i) => pages("ch", set, `Chapitres du joueur ${i + 1}`)), ...pages("pr", D.writers.map(V3.preface), "Préfaces"), ...tokens];
+  const fronts = [...pages("sq", D.common.map((c) => V3.common(c)), "Communs"), ...pages("sq", D.legendary.map((c) => V3.legendary(c)), "Légendaires"), ...pages("sq", itemsAdv, "Objets et Aventures"), ...chapters.flatMap((set, i) => pages("ch", set, `Chapitres du joueur ${i + 1}`)), ...pages("pr", D.writers.map(V3.preface), "Préfaces"), ...tokens];
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-  const backs = [...pages("sq", rep(24, () => back("Commun", "#5a4030")), "Dos des Communs (à imprimer 2 fois)", true), ...pages("sq", rep(24, () => back("Légendaire", "#1f3f63")), "Dos des Légendaires", true), ...pages("sq", rep(24, (i) => (i < 12 ? back("Objet", "#8a5a2b") : back("Aventure", "#6b4a8a"))), "Dos des Objets et des Aventures", true), ...SETS.flatMap((c, i) => pages("ch", rep(10, () => back("Chapitre", c)), `Dos des Chapitres du joueur ${i + 1}`, true))];
+  const backs = [...pages("sq", rep(24, () => back("C")), "Dos des Communs (à imprimer 2 fois)", true), ...pages("sq", rep(24, () => back("L")), "Dos des Légendaires", true), ...pages("sq", rep(24, (i) => (i < 12 ? back("O") : back("A"))), "Dos des Objets et des Aventures", true), ...SETS.flatMap((c, i) => pages("ch", rep(10, () => back("H", c)), `Dos des Chapitres du joueur ${i + 1}`, true)), ...pages("pr", rep(4, () => back("F")), "Dos des Préfaces (à imprimer 2 fois)", true)];
   const f0 = 3, f1 = 2 + fronts.length;
   document.getElementById("sheets").innerHTML = [rules, guide.replace("@F@", `${f0} à ${f1}`).replace("@B@", `${f1 + 1} à ${f1 + backs.length}`), ...fronts, ...backs].join("");
 
