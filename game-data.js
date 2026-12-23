@@ -11,8 +11,8 @@
     for (let i = 0; i < copies; i += 1) D.common.push({ id: `C${D.common.length + 1}`, deck: "common", name, alignment, icons, effect });
   };
   common(5, "Mice", "Good", "Charm 1", T("Instant: gain 1 XP.", "Instant: gagnez 1 XP.", "Instant: ottieni 1 XP."));
-  common(4, "The Lost Boys", "Good", "Dexterity 1", T("Instant: gain 2 coins.", "Instant: gagnez 2 coins.", "Instant: ottieni 2 coins."));
-  common(6, "Dwarf", "Good", "Strength 1", T("Game End: 2 VP if 1 Item here.", "Game End: 2 VP si 1 Objet ici.", "Game End: 2 VP se 1 Oggetto qui."));
+  common(4, "The Lost Boys", "Good", "Dexterity 1", T("Game End: 2 VP if 1 Adventure here.", "Game End: 2 VP si 1 Aventure ici.", "Game End: 2 VP se 1 Avventura qui."));
+  common(6, "Dwarf", "Good", "Strength 1", T("Instant: gain 2 coins.", "Instant: gagnez 2 coins.", "Instant: ottieni 2 coins."));
   common(3, "The Fairies", "Good", "Sorcery 1", T("Ongoing: whenever you take a Legendary, gain 1 XP.", "Ongoing: quand vous prenez un Légendaire, gagnez 1 XP.", "Ongoing: quando prendi un Leggendario, ottieni 1 XP."));
   common(4, "Playing Card Soldier", "Bad", "Intelligence 1", T("Instant: draw 1 Chapter, discard 1 under your deck.", "Instant: piochez 1 Chapitre, défaussez-en 1 sous votre pioche.", "Instant: pesca 1 Capitolo, scartane 1 sotto il mazzo."));
   common(4, "Pirate", "Bad", "Dexterity 1", T("Instant: steal 1 coin per opponent.", "Instant: volez 1 coin par adversaire.", "Instant: ruba 1 coin a ogni avversario."));
