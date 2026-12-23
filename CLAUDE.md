@@ -72,3 +72,5 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Tutoriel : graine 819, Chapitre 3 conseillé.
 - « Préface » s'appelle « Écrivain » partout (Writer / Scrittore) depuis le 2026-12-23 ; les noms internes du code (`preface`, `pre`, `PRE`) restent. Clé de sauvegarde `ouat-v3-game-3`.
 - Reine de cœur : son propriétaire peut jouer un numéro égal à un numéro déjà joué, et gagne l'égalité ; pour les autres, c'est le numéro +1 qui bloque.
+- Statistiques : 3 000 parties gardées, colonnes triables, simulation « 2 à 4 » joueurs (une partie de chaque à tour de rôle), bouton Effacer en haut. Bandeau du bas réduit (cartes en main à 47 %).
+- Force des Communs (régression, 7 500 parties, PV par exemplaire de plus) : Sorcières 1,9, Fées 1,9, Aladin 1,3, Geppetto/Fer-blanc/Grillon 1,2, Pirate et Soldat 1,1, Souris 1,05, Nain 1,0, Lion 0,9, Garçons perdus et Épouvantail 0,9.

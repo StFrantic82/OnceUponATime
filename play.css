@@ -1,5 +1,5 @@
 /* Once Upon a Time V3 — game table. Tiles come from v3.css (209 px faces, scaled with zoom). */
-.play-body { padding-bottom: 230px; }
+.play-body { padding-bottom: 170px; }
 .play-body h2 { margin: 0 0 8px; padding: 0; border: 0; background: none; font: 800 19px/1.1 "Alegreya", serif; color: #ffe7a8; } .play-body h2::after { display: none; }
 .play-body button { font: inherit; }
 .pl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; background: #24120a; }
@@ -57,12 +57,12 @@
 .b-vp { position: absolute; right: -6px; bottom: -6px; display: inline-flex; align-items: center; padding: 0 6px; border-radius: 11px; border: 1.5px solid #3f7a32; background: #fff; color: #24592c; font: 800 14px/20px "Alegreya", serif; } .b-vp .game-icon { width: 14px; height: 14px; }
 .journal { max-width: 900px; } .journal p { margin: 3px 0; padding: 5px 10px; border-radius: 8px; background: rgba(255, 243, 214, .94); color: #3a2412; font-size: 15px; line-height: 1.35; } .journal .tip { background: none; color: #ecd3a4; }
 
-#bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; max-height: 60vh; overflow: auto; padding: 10px 16px; border-top: 3px solid #c9953f; background: #fff3d6; color: #3a2412; box-shadow: 0 -8px 24px rgba(0, 0, 0, .45); } #bar[hidden] { display: none; }
-.b-txt { flex: 0 1 460px; } .b-txt p { margin: 0; font: 700 18px/1.25 "Alegreya", serif; } .b-txt p + p { font: 500 14.5px/1.3 "Alegreya Sans", sans-serif; } .b-txt small { display: block; font-size: 14.5px; line-height: 1.3; }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; max-height: 60vh; overflow: auto; padding: 6px 14px; border-top: 3px solid #c9953f; background: #fff3d6; color: #3a2412; box-shadow: 0 -8px 24px rgba(0, 0, 0, .45); } #bar[hidden] { display: none; }
+.b-txt { flex: 0 1 460px; } .b-txt p { margin: 0; font: 700 17px/1.2 "Alegreya", serif; } .b-txt p + p { font: 500 14.5px/1.3 "Alegreya Sans", sans-serif; } .b-txt small { display: block; font-size: 14.5px; line-height: 1.3; }
 .b-chips { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 14px; }
-.b-hand, .b-tray { display: flex; gap: 10px; max-width: 100%; overflow-x: auto; padding: 5px; } .hc .zoom { display: block; zoom: .66; } .hc.off { opacity: .45; } .b-tray .big .zoom { zoom: .62; } .b-tray .lead .big .zoom { zoom: .8; } .b-tray { align-items: center; } .b-tray small { display: block; text-align: center; font-weight: 700; }
+.b-hand, .b-tray { display: flex; gap: 8px; max-width: 100%; overflow-x: auto; padding: 4px; } .hc .zoom { display: block; zoom: .47; } .hc.off { opacity: .45; } .b-tray .big .zoom { zoom: .5; } .b-tray .lead .big .zoom { zoom: .6; } .b-tray { align-items: center; } .b-tray small { display: block; text-align: center; font-weight: 700; }
 .b-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.b-btns button { min-height: 44px; padding: 8px 18px; border: 2px solid #7a3a16; border-radius: 12px; background: #fff; color: #7a3a16; font-weight: 700; cursor: pointer; } .b-btns button.main { background: #a8323a; border-color: #a8323a; color: #fff; } .b-btns button.quiet { border-color: transparent; background: none; text-decoration: underline; } .b-btns button:disabled { opacity: .4; cursor: default; }
+.b-btns button { min-height: 40px; padding: 6px 16px; border: 2px solid #7a3a16; border-radius: 12px; background: #fff; color: #7a3a16; font-weight: 700; cursor: pointer; } .b-btns button.main { background: #a8323a; border-color: #a8323a; color: #fff; } .b-btns button.quiet { border-color: transparent; background: none; text-decoration: underline; } .b-btns button:disabled { opacity: .4; cursor: default; }
 
 .b-btns .game-icon { width: 24px; height: 24px; vertical-align: -6px; }
 .play-body button:focus-visible { outline: 3px solid #2f8fe0; outline-offset: 2px; }
@@ -78,7 +78,7 @@
   .row { flex-wrap: nowrap; overflow-x: auto; padding: 5px 5px 8px; } .row > * { flex: none; } .mk-two > div { width: 100%; }
   .blocks { --t: 50px; --m: 82px; gap: 10px 4px; justify-content: center; } .mi-tags .skill-tag { width: 16px !important; height: 16px !important; } .mi-side .game-icon { width: 13px; height: 13px; } .mi-name { font-size: 0; padding: 0; } .mini .mi-xp { bottom: 2px; } .mi-xp i { width: 10px; height: 10px; } .hole .v3-slot { width: 28px; height: 28px; } .hole .v3-slot svg { width: 21px; height: 21px; }
   .b-ch { padding: 3px; border-width: 4px; } .b-ch > b { font-size: 19px; } .b-ch .v3-eff { font-size: 9px; } .b-ch .v3-eff.big { font-size: 16px; } .b-pre .portrait { width: 30px; height: 30px; } .b-pre em { font-size: 11px; } .b-ch .v3-tiers { width: 54px; }
-  .play-body { padding-bottom: 260px; } #bar { gap: 6px 10px; padding: 8px 10px; } .b-txt p { font-size: 16px; } .hc .zoom { zoom: .56; } .b-tray .lead .big .zoom { zoom: .62; }
+  .play-body { padding-bottom: 200px; } #bar { gap: 6px 10px; padding: 8px 10px; } .b-txt p { font-size: 16px; } .hc .zoom { zoom: .42; } .b-tray .lead .big .zoom { zoom: .52; }
 }
 
 /* Online */
