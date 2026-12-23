@@ -82,17 +82,17 @@
   quest("The Final Wish", "Aladdin", T("4 VP if this Chapter is complete.", "4 VP si ce Chapitre est complet.", "4 VP se questo Capitolo è completo."));
 
   // ---- Chapters. Slots: C Common, L Legendary, O Item, A Adventure, P any character, G Good, B Bad, * free ----
-  const chapter = (number, slots, when, effect) => D.actions.push({ number, slots, when, effect });
-  chapter(1, { top: "L", left: "C", right: "C", bottom: "A" }, "end", T("2 VP for each different tag", "2 VP par tag différent", "2 VP per tag diverso"));
-  chapter(2, { top: "A", left: "P", right: "P", bottom: "O" }, "end", T("1 / 2 / 3 identical tags: 1 / 3 / 6 VP", "1 / 2 / 3 tags identiques : 1 / 3 / 6 VP", "1 / 2 / 3 tag identici: 1 / 3 / 6 VP"));
-  chapter(3, { left: "P", right: "*", bottom: "A" }, "play", T("2 coins", "2 coins", "2 coins"));
-  chapter(4, { top: "L", left: "*", right: "*" }, "full", T("Awaken this Legendary and gain 2 VP", "Éveillez ce Légendaire et gagnez 2 VP", "Risveglia questo Leggendario e ottieni 2 VP"));
-  chapter(5, { left: "G", right: "B", bottom: "*" }, "full", T("3 XP and 3 VP", "3 XP et 3 VP", "3 XP e 3 VP"));
-  chapter(6, { left: "C", right: "*", bottom: "O" }, "play", T("3 coins", "3 coins", "3 coins"));
-  chapter(7, { top: "P", left: "P", right: "P" }, "end", T("5 VP if the 3 characters are on the same side", "5 VP si les 3 personnages sont du même camp", "5 VP se i 3 personaggi sono della stessa fazione"));
-  chapter(8, { left: "C", right: "C", bottom: "*" }, "play", T("2 XP", "2 XP", "2 XP"));
-  chapter(9, { top: "L", bottom: "*" }, "play", T("Move 1 card or swap 2 cards", "Déplacez 1 carte ou échangez 2 cartes", "Sposta 1 carta o scambia 2 carte"));
-  chapter(10, { left: "*", right: "*" }, "", "");
+  const chapter = (number, name, slots, when, effect) => D.actions.push({ number, name, slots, when, effect });
+  chapter(1, T("A Motley Crew", "Une drôle de troupe", "Una strana compagnia"), { top: "L", left: "C", right: "C", bottom: "A" }, "end", T("2 VP for each different tag", "2 VP par tag différent", "2 VP per tag diverso"));
+  chapter(2, T("Birds of a Feather", "Qui se ressemble…", "Chi si somiglia…"), { top: "A", left: "P", right: "P", bottom: "O" }, "end", T("1 / 2 / 3 identical tags: 1 / 3 / 6 VP", "1 / 2 / 3 tags identiques : 1 / 3 / 6 VP", "1 / 2 / 3 tag identici: 1 / 3 / 6 VP"));
+  chapter(3, T("The Traveller’s Purse", "La bourse du voyageur", "La borsa del viandante"), { left: "P", right: "*", bottom: "A" }, "play", T("2 coins", "2 coins", "2 coins"));
+  chapter(4, T("The Hero Awakens", "Le réveil du héros", "Il risveglio dell’eroe"), { top: "L", left: "*", right: "*" }, "full", T("Awaken this Legendary and gain 2 VP", "Éveillez ce Légendaire et gagnez 2 VP", "Risveglia questo Leggendario e ottieni 2 VP"));
+  chapter(5, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { left: "G", right: "B", bottom: "*" }, "full", T("3 XP and 3 VP", "3 XP et 3 VP", "3 XP e 3 VP"));
+  chapter(6, T("Market Day", "Jour de marché", "Giorno di mercato"), { left: "C", right: "*", bottom: "O" }, "play", T("3 coins", "3 coins", "3 coins"));
+  chapter(7, T("All for One", "Tous pour un", "Tutti per uno"), { top: "P", left: "P", right: "P" }, "end", T("5 VP if the 3 characters are on the same side", "5 VP si les 3 personnages sont du même camp", "5 VP se i 3 personaggi sono della stessa fazione"));
+  chapter(8, T("The Moral of the Story", "La morale de l’histoire", "La morale della favola"), { left: "C", right: "C", bottom: "*" }, "play", T("2 XP", "2 XP", "2 XP"));
+  chapter(9, T("A Twist in the Tale", "Coup de théâtre", "Colpo di scena"), { top: "L", bottom: "*" }, "play", T("Move 1 card or swap 2 cards", "Déplacez 1 carte ou échangez 2 cartes", "Sposta 1 carta o scambia 2 carte"));
+  chapter(10, T("The Blank Page", "La page blanche", "La pagina bianca"), { left: "*", right: "*" }, "", "");
 
   // ---- Prefaces (the Writers): 2 slots, 3 levels ----
   const preface = (name, slots, coins, level1, level2, level3) => D.writers.push({ name, slots, coins, level1, level2, level3, cost2: 2, cost3: 4 });
