@@ -3,7 +3,7 @@
 (function () {
   const I = (window.CARD_I18N = window.CARD_I18N || []);
   const T = (en, fr, it) => { if (fr) I.push([en, fr, it]); return en; };
-  const D = { v3: true, rounds: 6, hand: 4, common: [], legendary: [], items: [], quests: [], writers: [], actions: [], families: {} };
+  const D = { v3: true, rounds: 6, hand: 3, common: [], legendary: [], items: [], quests: [], writers: [], actions: [], families: {} };
 
   // ---- Commons: 1 tag and 1 small effect, or 2 tags and no effect ----
   const common = (copies, name, alignment, icons, effect) => {
@@ -16,7 +16,7 @@
   const witch = T("Instant: place 2 XP on your Preface.", "Instant: placez 2 XP sur votre Préface.", "Instant: metti 2 XP sulla tua Prefazione.");
   common(1, "Wicked Witch of the North", "Good", "Sorcery 1", witch);
   common(1, "Wicked Witch of the West", "Bad", "Sorcery 1", witch);
-  common(7, "Dwarf", "Good", "Strength 1", T("Ongoing: whenever you complete a Chapter, gain 1 coin.", "Ongoing: quand vous complétez un Chapitre, gagnez 1 coin.", "Ongoing: quando completi un Capitolo, ottieni 1 coin."));
+  common(7, "Dwarf", "Good", "Strength 1", T("Ongoing: when you complete this Chapter, gain 2 coins.", "Ongoing: quand vous complétez ce Chapitre, gagnez 2 coins.", "Ongoing: quando completi questo Capitolo, ottieni 2 coins."));
   common(4, "The Fairies", "Good", "Sorcery 1", T("Ongoing: whenever you take a Legendary, gain 1 XP.", "Ongoing: quand vous prenez un Légendaire, gagnez 1 XP.", "Ongoing: quando prendi un Leggendario, ottieni 1 XP."));
   common(1, "Scarecrow", "Good", "Intelligence 1, Sorcery 1", "");
   common(1, "The Tin Woodman", "Good", "Charm 1, Dexterity 1", "");
@@ -44,7 +44,7 @@
   legend("Beast", "Bad", "Strength 1", 3, T("Game End: 6 VP if this is the only Bad character in this Chapter.", "Game End: 6 VP si c’est le seul personnage Méchant de ce Chapitre.", "Game End: 6 VP se è l’unico personaggio Cattivo in questo Capitolo."));
   legend("Dorothy Gale", "Good", "Charm 1", 3, T("Game End: 2 VP for each different tag in this Chapter.", "Game End: 2 VP par tag différent dans ce Chapitre.", "Game End: 2 VP per ogni tag diverso in questo Capitolo."));
   legend("Pinocchio", "Good", "Intelligence 1", 3, T("Game End: 7 VP if this Chapter is complete.", "Game End: 7 VP si ce Chapitre est complet.", "Game End: 7 VP se questo Capitolo è completo."));
-  legend("Puss in Boots", "Good", "Dexterity 1", 2, T("Game End: 1 VP for every 2 coins.", "Game End: 1 VP pour 2 coins.", "Game End: 1 VP ogni 2 coins."), T("Instant: gain 4 coins.", "Instant: gagnez 4 coins.", "Instant: ottieni 4 coins."));
+  legend("Puss in Boots", "Good", "Dexterity 1", 2, T("Game End: 1 VP for every 2 coins.", "Game End: 1 VP pour 2 coins.", "Game End: 1 VP ogni 2 coins."), T("Instant: gain 3 coins.", "Instant: gagnez 3 coins.", "Instant: ottieni 3 coins."));
   legend("Fairy Godmother", "Good", "Sorcery 1", 3, T("Game End: 1 VP for each of your awake Legendaries.", "Game End: 1 VP par Légendaire éveillé dans votre livre.", "Game End: 1 VP per ogni Leggendario risvegliato nel tuo libro."), T("Instant: awaken another Legendary.", "Instant: éveillez un autre Légendaire.", "Instant: risveglia un altro Leggendario."));
   legend("Sheriff of Nottingham", "Bad", "Dexterity 1", 1, T("Game End: 1 VP for each Bad character in this Chapter.", "Game End: 1 VP par personnage Méchant de ce Chapitre.", "Game End: 1 VP per personaggio Cattivo in questo Capitolo."), "Instant: steal 1 coin from each opponent.");
   legend("The Wizard of Oz", "Good", "Intelligence 1", 2, T("Game End: 2 VP for each Common in this Chapter.", "Game End: 2 VP par Commun de ce Chapitre.", "Game End: 2 VP per Comune in questo Capitolo."), T("Instant: draw 2 Commons, place 1 and discard the other.", "Instant: piochez 2 Communs, placez-en 1 et défaussez l’autre.", "Instant: pesca 2 Comuni, piazzane 1 e scarta l’altro."));
@@ -85,10 +85,10 @@
   const chapter = (number, name, slots, when, effect) => D.actions.push({ number, name, slots, when, effect });
   chapter(1, T("A Motley Crew", "Une drôle de troupe", "Una strana compagnia"), { top: "L", left: "C", right: "C", bottom: "A" }, "end", T("2 VP for each different tag", "2 VP par tag différent", "2 VP per tag diverso"));
   chapter(2, T("Birds of a Feather", "Qui se ressemble…", "Chi si somiglia…"), { top: "A", left: "P", right: "P", bottom: "O" }, "end", T("1 / 2 / 3 identical tags: 1 / 3 / 6 VP", "1 / 2 / 3 tags identiques : 1 / 3 / 6 VP", "1 / 2 / 3 tag identici: 1 / 3 / 6 VP"));
-  chapter(3, T("The Traveller’s Purse", "La bourse du voyageur", "La borsa del viandante"), { left: "P", right: "*", bottom: "A" }, "play", T("2 coins", "2 coins", "2 coins"));
+  chapter(3, T("The Traveller’s Purse", "La bourse du voyageur", "La borsa del viandante"), { left: "P", right: "*", bottom: "A" }, "play", T("1 coin", "1 coin", "1 coin"));
   chapter(4, T("The Hero Awakens", "Le réveil du héros", "Il risveglio dell’eroe"), { top: "L", left: "*", right: "*" }, "full", T("Awaken this Legendary and gain 2 VP", "Éveillez ce Légendaire et gagnez 2 VP", "Risveglia questo Leggendario e ottieni 2 VP"));
   chapter(5, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { left: "G", right: "B", bottom: "*" }, "full", T("3 XP and 3 VP", "3 XP et 3 VP", "3 XP e 3 VP"));
-  chapter(6, T("Market Day", "Jour de marché", "Giorno di mercato"), { left: "C", right: "*", bottom: "O" }, "play", T("3 coins", "3 coins", "3 coins"));
+  chapter(6, T("Market Day", "Jour de marché", "Giorno di mercato"), { left: "C", right: "*", bottom: "O" }, "play", T("2 coins", "2 coins", "2 coins"));
   chapter(7, T("All for One", "Tous pour un", "Tutti per uno"), { top: "P", left: "P", right: "P" }, "end", T("5 VP if the 3 characters are on the same side", "5 VP si les 3 personnages sont du même camp", "5 VP se i 3 personaggi sono della stessa fazione"));
   chapter(8, T("The Moral of the Story", "La morale de l’histoire", "La morale della favola"), { left: "C", right: "C", bottom: "*" }, "play", T("2 XP", "2 XP", "2 XP"));
   chapter(9, T("A Twist in the Tale", "Coup de théâtre", "Colpo di scena"), { top: "L", bottom: "*" }, "play", T("Move 1 card or swap 2 cards", "Déplacez 1 carte ou échangez 2 cartes", "Sposta 1 carta o scambia 2 carte"));

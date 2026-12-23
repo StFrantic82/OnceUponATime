@@ -10,7 +10,7 @@ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[
 const T='CFRIM';// Charme Force Ruse Intelligence Magie
 let uid=0;const mk=(t,n,s,tags,x={})=>({t,n,s,tags,...x});
 const COM=[[7,'Nain','G','F'],[5,'Souris','G','C'],[4,'GarconPerdu','G','R'],[4,'Pirate','B','R'],[5,'Soldat','B','I'],[4,'Fee','G','M'],[1,'SorciereG','G','M'],[1,'SorciereB','B','M'],[1,'Epouvantail','G','IM'],[1,'FerBlanc','G','CR'],[1,'Lion','G','FC']];
-const RN=6,DK=[1,2,3,4,5,6,7,8,9,10];
+const RN=6,HAND=OPT.hand||3,DK=[1,2,3,4,5,6,7,8,9,10];
 const LEG=[['Belle','G','I',1],['ReineCoeur','B','F',1],['Cheshire','B','RM',1],['PeterPan','G','R',1],['Sirene','G','C',1],['Chapelier','G','I',2],['Alice','G','I',1],['Genie','G','M',2],['Loup','B','FR',1],['Chasseur','G','F',1],['Crochet','B','R',2],['Cendrillon','G','C',1],['Robin','G','FR',1],['Clochette','G','M',1],['BlancheNeige','G','C',2],['MechanteReine','B','CM',2],['Bete','B','F',3],['Dorothy','G','C',3],['Pinocchio','G','I',3],['ChatBotte','G','R',2],['BonneFee','G','M',3],['Sherif','B','R',1],['MagicienOz','G','I',2],['SorciereMers','B','M',2]];
 const ITE=[['Livre',7,'CFRIM'],['Miroir',3,''],['Tapis',3,'R'],['Rose',4,'M'],['Horloge',3,'I'],['Bottes',3,'R'],['Lampe',5,'M'],['Carrosse',5,'C'],['Pomme',3,'M','B'],['Pantoufle',4,'C'],['Epee',4,'F'],['Trone',5,'I']];
 const QUE=['Q_C','Q_F','Q_R','Q_I','Q_M','PaysImaginaire','Morsure','MaisonSept','Briques','TridentRoi','Pacte','DernierVoeu'];
@@ -18,7 +18,7 @@ const CH=Object.assign({1:'LCCA',2:'APPO',3:'P*A',4:'L**',5:'GB*',6:'C*O',7:'PPP
 const PRE={Perrault:['O*',2],Grimm:['GB',2],Andersen:['L*',1],Collodi:['P*',4],Carroll:['PP',4],Barrie:['C*',1],Baum:['P*',1],Beaumont:['LC',2]};
 const LOTS={2:[[0,1],[2,0],[1,1]],3:[[0,1],[2,0],[1,1],[2,0]],4:[[0,1],[2,0],[1,1],[2,0],[0,1]]}[N];
 const fits=(s,c)=>s=='*'||(s==c.t)||((c.t=='C'||c.t=='L')&&(s=='P'||s==c.s));
-const C2=OPT.c2||2,C3=C2+(OPT.c3||4);const B=Object.assign({Grimm:3,Collodi:3,Carroll:3,four:2,trone:4,six:3},OPT.B||{});
+const C2=OPT.c2||2,C3=C2+(OPT.c3||4);const B=Object.assign({Grimm:3,Collodi:3,Carroll:3,four:2,trone:4,six:2,three:1,puss:3,boys:2,dwarf:2},OPT.B||{});
 // ---- scoring of one chapter
 const cand=[['C','G','C'],['C','G','F'],['C','G','R'],['C','G','I'],['C','G','M'],['C','B','R'],['C','B','I']].map(a=>mk(a[0],'_','x',a[2],{s:a[1]}));
 const cl=[['G','C'],['G','F'],['G','I'],['G','M'],['B','F']].map(a=>mk('L','_',a[0],a[1],{cost:3,xp:0,up:0}));
@@ -43,7 +43,8 @@ function raw(v,cs,nslots,est,src){
   const tk=cs.find(c=>c.n=='Clochette');let bt=null,s;if(tk&&(tk.up||est)){let bs=-99;for(const t of T){const x=calc(t);if(x>bs){bs=x;bt=t}}s=bs;if(!tk.up){const s0=calc(null);s=s0+(bs-s0)*w(tk)}}else s=calc(null);
   if(src)calc(tk&&tk.up?bt:null,true);return s}
 const memo=new Map();
-function compVal(v,cs){if(v==4)return B.four+(cs.some(c=>c.t=='L'&&!c.up)?3.5:0);if(v==5)return 5.5;return 0}
+function compVal(v,cs){return(B.dwarf?.55*B.dwarf*cs.filter(c=>c.n=='Nain').length:0)+compV(v,cs)}
+function compV(v,cs){if(v==4)return B.four+(cs.some(c=>c.t=='L'&&!c.up)?3.5:0);if(v==5)return 5.5;return 0}
 function chEst(c,rl){let key=c.v+(c.done?'d':'')+'|'+rl+'|';const cs=[];for(const s of c.sl){key+=s.c?s.c.n+(s.c.t=='L'?s.c.up?'!':s.c.xp:''):s.t;key+=',';if(s.c)cs.push(s.c)}
   let m=memo.get(key);if(m!==undefined)return m;const n=c.sl.length,a=raw(c.v,cs,n,true);let e=n-cs.length,r=a;
   if(e){if(rl>0){const f=cs.slice();for(const s of c.sl)if(!s.c){const pool=s.t=='O'?cO:s.t=='A'?cA:s.t=='L'?cl:cand.filter(x=>fits(s.t,x));let b=null,bs=-99;for(const x of pool){f.push(x);const y=raw(c.v,f,n,true);f.pop();if(y>bs){bs=y;b=x}}f.push(b)}
@@ -64,7 +65,7 @@ function E(p,rl){let s=p.vp+coinV(p.coins,rl)+p.xp*(rl>0?.95:.5);for(const c of 
   const b=book(p),l=lvl(p);if(l==3)s+=b+rl*.7;else if(rl>=0){const bb=(b+rl*.7);s+=bb*(.15+.75*p.pxp/C3)*(rl>0?1:0)+(l>1?0:.7*p.pxp)}
   let up=0;for(const c of all(p)){if(c.t=='L'){if(c.up)up++;const w=c.up?1:(.25+.55*c.xp/c.cost)*(rl>0?1:0);if(PV[c.n])s+=PV[c.n]*rl*w*(c.up?1:.8);
       else if(!c.up){const iv={Alice:3.5,Genie:2.4,Loup:3.6,Chasseur:4.2,Crochet:1.5,Cendrillon:4,Robin:Math.min(3,p.coins+1)*1.4}[c.n];if(iv)s+=iv*w}}
-    else if(c.n=='Nain')s+=.55*.35*rl;else if(c.n=='Fee')s+=.45*rl;else if(c.n=='Tapis')s+=.3*rl;else if(c.n=='Rose')s+=.55*rl;else if(c.n=='Horloge')s+=.6*rl}
+    else if(c.n=='Nain'&&!B.dwarf)s+=.55*.35*rl;else if(c.n=='Fee')s+=.45*rl;else if(c.n=='Tapis')s+=.3*rl;else if(c.n=='Rose')s+=.55*rl;else if(c.n=='Horloge')s+=.6*rl}
   if(has(p,'ChatBotte'))s+=(p.coins>>1)*(rl?0.6:1);if(has(p,'BonneFee'))s+=up+.3*rl;return s}
 const cpCard=c=>c.t=='L'?{...c}:c;
 function clone(p){return{...p,ch:p.ch.map(c=>({v:c.v,done:c.done,sl:c.sl.map(s=>({t:s.t,c:s.c?cpCard(s.c):null}))}))}}
@@ -75,17 +76,17 @@ const note=(x,...a)=>{if(x.real&&x.log)x.log.push(a)};
 function gain(p,k,n,x){p[k]+=n;if(x.real&&n>0)st('gain_'+k,n)}
 const opp=(p,x)=>x.g.P.filter(q=>q.id!=p.id);
 function drawC(g){if(!g.cd.length){g.cd=shuf(g.cdis);g.cdis=[]}return g.cd.pop()}
-function complete(p,x){for(const c of p.ch)if(!c.done&&c.sl.every(s=>s.c)){c.done=true;if(x.real)st('complete');note(x,'full',c.v);const d=cnt(p,'Nain');if(d)gain(p,'coins',d,x);
+function complete(p,x){for(const c of p.ch)if(!c.done&&c.sl.every(s=>s.c)){c.done=true;if(x.real)st('complete');note(x,'full',c.v);const d=B.dwarf?c.sl.filter(s=>s.c.n=='Nain').length*B.dwarf:cnt(p,'Nain');if(d)gain(p,'coins',d,x);
   if(c.v==5){p.vp+=3;gain(p,'xp',3,x)}if(c.v==4){p.vp+=B.four;const l=c.sl.find(s=>s.c.t=='L'&&!s.c.up);if(l)awaken(p,l.c,x)}}}
 function discard(p,s,x){const c=s.c;s.c=null;note(x,'drop',c);if(has(p,'Tapis')||c.n=='Tapis')gain(p,'coins',2,x);if(x.real){st('defausse');if(c.t=='C')x.g.cdis.push(c)}}
 function slots(p,c){const o=[];p.ch.forEach((h,i)=>h.sl.forEach((s,j)=>{if(!s.c&&fits(s.t,c))o.push([i,j])}));return o}
 function put(p,c,a,x){const s=p.ch[a[0]].sl[a[1]];if(s.c)discard(p,s,x);s.c=c;note(x,'put',c);
   if(c.t=='L'){const f=cnt(p,'Fee');if(f)gain(p,'xp',f,x);if(p.pre=='Andersen'&&!p.fl){p.fl=1;gain(p,'xp',1,x)}}
   const o=x.sim?[]:opp(p,x);
-  switch(c.n){case'Souris':gain(p,'xp',1,x);break;case'GarconPerdu':gain(p,'coins',2,x);break;case'SorciereG':case'SorciereB':addP(p,2,x);break;
+  switch(c.n){case'Souris':gain(p,'xp',1,x);break;case'GarconPerdu':gain(p,'coins',B.boys,x);break;case'SorciereG':case'SorciereB':addP(p,2,x);break;
    case'Soldat':if(x.sim)p.vp+=.3;else if(p.deck.length&&later(x,{k:'soldier',n:1})){}else if(p.deck.length){p.hand.push(p.deck.pop());p.deck.unshift(p.hand.splice(R()*p.hand.length|0,1)[0])}break;
    case'Pirate':case'Sherif':if(x.sim)p.coins+=x.steal;else for(const q of o)if(q.coins){q.coins--;gain(p,'coins',1,x)}break;
-   case'ChatBotte':gain(p,'coins',4,x);break;case'SorciereMers':gain(p,'xp',4,x);break;case'BonneFee':freeUp(p,x,c);break;
+   case'ChatBotte':gain(p,'coins',B.puss,x);break;case'SorciereMers':gain(p,'xp',4,x);break;case'BonneFee':freeUp(p,x,c);break;
    case'MagicienOz':takeCommon(p,2,x);break;
    case'Bottes':move(p,x);move(p,x);break;case'Lampe':freeUp(p,x);break;case'Carrosse':quest(p,x);break;case'Pomme':if(x.sim)p.vp+=N-1;else for(const q of o){if(q.vp>0)q.vp--;p.vp++}}
   if(p.pre=='Grimm'&&c.s=='B'&&c.t!='O')gain(p,'coins',1,x);
@@ -123,12 +124,12 @@ function bestLot(p,lot,x){let bs=-1e9,b=null;const rec=(q,i,act)=>{if(i==lot.len
     for(const a of o){const k=a[0]+q.ch[a[0]].sl[a[1]].t+(q.ch[a[0]].sl[a[1]].c?a[1]:'');if(seen.has(k))continue;seen.add(k);const r=clone(q);put(r,cpCard(c),a,x);rec(r,i+1,[...act,a])}};
   rec(p,0,[]);return[bs,b]}
 const newCh=v=>({v,done:false,sl:[...CH[v]].map(t=>({t,c:null}))});
-function pose(p,v,x){p.ch.push(newCh(v));if(p.pre=='Barrie'&&v<4)gain(p,'xp',1,x);if(v==3)gain(p,'coins',2,x);if(v==6)gain(p,'coins',B.six,x);if(v==8)gain(p,'xp',2,x);if(v<4&&has(p,'Horloge'))p.vp+=2}
+function pose(p,v,x){p.ch.push(newCh(v));if(p.pre=='Barrie'&&v<4)gain(p,'xp',1,x);if(v==3)gain(p,'coins',B.three,x);if(v==6)gain(p,'coins',B.six,x);if(v==8)gain(p,'xp',2,x);if(v<4&&has(p,'Horloge'))p.vp+=2}
 // ---- the game, step by step ----
 function newGame(){const g={N,round:0,first:R()*N|0,P:[],items:[],quests:[],cd:[],cdis:[],lots:[],played:[],todo:[],pk:Array(N).fill(0)};
   for(const[k,n,s,t]of COM)for(let i=0;i<k;i++)g.cd.push(mk('C',n,s,t));shuf(g.cd);g.ld=shuf(LEG.map(([n,s,t,c])=>mk('L',n,s,t,{cost:c,xp:0,up:0})));
   g.id=shuf(ITE.map(([n,c,t,s])=>mk('O',n,s||null,t,{price:c})));g.qd=shuf(QUE.map(n=>mk('A',n,null,'')));
-  const prs=shuf(Object.keys(PRE));for(let i=0;i<N;i++){const h=shuf(DK.slice());g.P.push({id:i,offer:[prs[2*i],prs[2*i+1]],ch:[],coins:0,xp:0,pxp:0,vp:0,hand:h.slice(0,4),deck:h.slice(4)});setPreface(g.P[i],prs[2*i])}
+  const prs=shuf(Object.keys(PRE));for(let i=0;i<N;i++){const h=shuf(DK.slice());g.P.push({id:i,offer:[prs[2*i],prs[2*i+1]],ch:[],coins:0,xp:0,pxp:0,vp:0,hand:h.slice(0,HAND),deck:h.slice(HAND)});setPreface(g.P[i],prs[2*i])}
   refill(g);return g}
 function setPreface(p,name){p.pre=name;p.coins=PRE[name][1];p.ch=[{v:0,done:false,sl:[...PRE[name][0]].map(t=>({t,c:null}))}]}
 function refill(g){for(let i=0;i<=N;i++){if(!g.items[i])g.items[i]=g.id.pop()||null;if(!g.quests[i])g.quests[i]=g.qd.pop()||null}}
