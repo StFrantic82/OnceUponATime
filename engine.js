@@ -79,7 +79,7 @@ const ST={};const st=(k,x=1)=>{ST[k]=(ST[k]||0)+x};
 // x: {g,real}
 const later=(x,o)=>{if(!x.human)return false;x.g.todo.push(o);return true};
 const note=(x,...a)=>{if(x.real&&x.log)x.log.push(a)};
-function gain(p,k,n,x){p[k]+=n;if(k=='xp'&&has(p,'Tracassin'))gain(p,'coins',n,x);if(x.real&&n>0)st('gain_'+k,n)}
+function gain(p,k,n,x){p[k]+=n;if(k=='xp'&&has(p,'Tracassin'))gain(p,'coins',n,x);if(x.real&&n>0){st('gain_'+k,n);p.tot[k]+=n}}
 const opp=(p,x)=>x.g.P.filter(q=>q.id!=p.id);
 function drawC(g){if(!g.cd.length){g.cd=shuf(g.cdis);g.cdis=[]}return g.cd.pop()}
 function unlockHere(p,h,x){const l=h.sl.filter(s=>s.c&&s.c.t=='L'&&!s.c.up).map(s=>s.c);if(!l.length||(l.length>1&&later(x,{k:'free',only:l})))return;awaken(p,l.sort((a,b)=>(b.cost-b.xp)-(a.cost-a.xp))[0],x)}
@@ -97,7 +97,7 @@ function bookmark(p,h,x){if(later(x,{k:'mark',h:h?p.ch.indexOf(h):-1}))return;if
 const INST=['Fee','Souris','Nain','SorciereG','SorciereB','SorciereS','SorciereE','Soldat','Pirate'];
 const nearby=(p,c)=>{const h=p.ch.find(h=>h.sl.some(s=>s.c===c));return h?h.sl.filter(s=>s.c&&INST.includes(s.c.n)).map(s=>s.c):[]};
 function instant(p,c,x){
-  switch(c.n){case'Souris':gain(p,'xp',1,x);break;case'Fee':bookmark(p,p.ch.find(h=>h.sl.some(s=>s.c===c)),x);break;case'Nain':gain(p,'coins',B.dwarf,x);break;case'SorciereG':case'SorciereB':case'SorciereS':case'SorciereE':addP(p,B.witch,x);break;
+  switch(c.n){case'Souris':gain(p,'xp',1,x);break;case'Fee':bookmark(p,p.ch.find(h=>h.sl.some(s=>s.c===c)),x);break;case'Nain':gain(p,'coins',B.dwarf,x);break;case'SorciereG':case'SorciereB':case'SorciereS':case'SorciereE':if(x.real)p.tot.xp+=B.witch;addP(p,B.witch,x);break;
    case'Soldat':if(x.sim)p.vp+=.3;else if(p.deck.length&&!later(x,{k:'soldier',n:1})){p.hand.push(p.deck.pop());p.deck.unshift(p.hand.splice(R()*p.hand.length|0,1)[0])}break;
    case'Pirate':if(x.sim)p.coins+=x.steal;else for(const q of opp(p,x))if(q.coins){q.coins--;gain(p,'coins',1,x)}}}
 function discard(p,s,x){const c=s.c;s.c=null;note(x,'drop',c);if(x.real){st('defausse');if(c.t=='C')x.g.cdis.push(c)}}
@@ -159,7 +159,7 @@ function pose(p,v,x){p.ch.push(newCh(v));if(p.pre=='Barrie'&&v<4)gain(p,'xp',1,x
 function newGame(){const g={N,round:0,first:R()*N|0,P:[],items:[],quests:[],marks:[],cd:[],cdis:[],lots:[],played:[],todo:[],pk:Array(N).fill(0)};
   for(const[k,n,s,t]of COM)for(let i=0;i<k;i++)g.cd.push(mk('C',n,s,t));shuf(g.cd);g.ld=shuf(LEG.map(([n,s,t,c])=>mk('L',n,s,t,{cost:c,xp:0,up:0})));
   g.id=shuf(ITE.map(([n,c,t,s])=>mk('O',n,s||null,t,{price:c})));g.qd=shuf(QUE.map(n=>mk('A',n,null,'')));
-  const prs=shuf(Object.keys(PRE));for(let i=0;i<N;i++){const h=shuf(DK.slice());g.P.push({id:i,offer:[prs[2*i],prs[2*i+1]],ch:[],coins:0,xp:0,pxp:0,vp:0,hand:h.slice(0,HAND),deck:h.slice(HAND)});setPreface(g.P[i],prs[2*i])}
+  const prs=shuf(Object.keys(PRE));for(let i=0;i<N;i++){const h=shuf(DK.slice());g.P.push({id:i,offer:[prs[2*i],prs[2*i+1]],ch:[],coins:0,xp:0,pxp:0,vp:0,tot:{coins:0,xp:0},hand:h.slice(0,HAND),deck:h.slice(HAND)});setPreface(g.P[i],prs[2*i])}
   g.marks=MARKS.slice();refill(g);return g}
 function setPreface(p,name){p.pre=name;p.coins=PRE[name];p.ch=[{v:0,done:false,bk:'',mk:'',sl:[]}]}
 function refill(g){for(let i=0;i<=N;i++){if(!g.items[i])g.items[i]=g.id.pop()||null;if(!g.quests[i])g.quests[i]=g.qd.pop()||null}}
@@ -181,10 +181,16 @@ function botTurn(g,k,log){const z=g.played[k],p=g.P[z.id],x={g,rl:g.rl,real:1,lo
 function endRound(g){for(const l of g.lots)if(l)for(const c of l)if(c.t=='C')g.cdis.push(c);g.lots=[];g.first=g.played[0].id;refill(g);for(const p of g.P)if(p.deck.length)p.hand.push(p.deck.pop())}
 const blockScore=(c,src)=>raw(c.v,c.sl.filter(s=>s.c).map(s=>s.c),c.sl.length,false,src,c.bk);
 function score(p){const d={tokens:p.vp,blocks:p.ch.map(c=>blockScore(c)),preface:p.pxp>=c3(p)?book(p):0,other:(has(p,'ChatBotte')?p.coins:0)-(has(p,'Contrat')?B.pacte:0)+(has(p,'BonneFee')?2*all(p).filter(c=>c.t=='L'&&c.up).length:0)+(has(p,'SorciereMers')?B.mers*all(p).filter(c=>c.t=='L'&&!c.up).length:0)+(has(p,'Navire')?B.navire*all(p).filter(c=>c.t=='O').length:0)};d.total=d.tokens+d.preface+d.other+d.blocks.reduce((a,b)=>a+b,0);return d}
+// What a player did in a finished game, for the statistics: gains, VP by source (their sum is the score), tiles, tags and sides
+function profile(p){const d=score(p),A=all(p),n=f=>A.filter(f).length,tag=t=>A.reduce((a,c)=>a+[...c.tags].filter(q=>q==t).length,0)+p.ch.reduce((a,h)=>a+[...h.bk].filter(q=>q==t).length,0),up=n(c=>c.t=='L'&&c.up),v={chap:0,commun:0,legende:0,objet:0,quete:0};
+  for(const h of p.ch)blockScore(h,(k,x)=>v[k]+=x);v.legende+=(has(p,'ChatBotte')?p.coins:0)+(has(p,'BonneFee')?2*up:0)+(has(p,'SorciereMers')?B.mers*(n(c=>c.t=='L')-up):0);v.objet+=(has(p,'Navire')?B.navire*n(c=>c.t=='O'):0)-(has(p,'Contrat')?B.pacte:0);
+  return{vp:d.total,xp:p.tot.xp,coins:PRE[p.pre]+p.tot.coins,left:p.coins,vTok:d.tokens,vChap:v.chap,vC:v.commun,vL:v.legende,vO:v.objet,vA:v.quete,vP:d.preface,
+    tiles:A.length,nC:n(c=>c.t=='C'),nL:n(c=>c.t=='L'),up,nO:n(c=>c.t=='O'),nA:n(c=>c.t=='A'),mk:p.ch.reduce((a,h)=>a+h.mk.length,0),done:p.ch.filter(c=>c.done).length,
+    tC:tag('C'),tF:tag('F'),tR:tag('R'),tI:tag('I'),tM:tag('M'),good:n(c=>c.s=='G'),bad:n(c=>c.s=='B')}}
 function autoGame(){const g=newGame();for(let r=0;r<RN;r++){startRound(g);for(const p of order(g))play(g,p,botChapter(g,p));sortPlayed(g);g.played.forEach((_,k)=>botTurn(g,k));endRound(g)}
   for(const p of g.P){const d=score(p);p.score=d.total;st('src_jetons',d.tokens);st('src_preface',d.preface);st('src_legende',d.other);if(p.pxp>=c3(p))st('pref3');for(const c of p.ch)blockScore(c,(k,v)=>st('src_'+k,v));st('coins_fin',p.coins);st('xp_fin',p.xp);st('cartes',all(p).length);st('places',p.ch.reduce((a,c)=>a+c.sl.length,0))}
   return g}
-return{N,RN,ADV,c2,c3,CH,PRE,ST,newGame,setPreface,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,blockScore,book,lvl,has,all,slots,fits,price,put,discard,complete,awaken,addP,drawC,drawPair,setMark,tagsIn,gain,clone,seed:()=>seed,setSeed:v=>{seed=v}};
+return{N,RN,ADV,c2,c3,CH,PRE,ST,newGame,setPreface,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,profile,blockScore,book,lvl,has,all,slots,fits,price,put,discard,complete,awaken,addP,drawC,drawPair,setMark,tagsIn,gain,clone,seed:()=>seed,setSeed:v=>{seed=v}};
 }
 root.OUAT = { makeEngine };
 if (typeof module !== "undefined") module.exports = root.OUAT;

@@ -40,7 +40,7 @@
   const who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]);
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms * SPEED));
   const SPEED = window.OUATFAST || new URLSearchParams(location.search).has("fast") ? 0 : 1;
-  const SAVE = "ouat-v3-game-14";
+  const SAVE = "ouat-v3-game-15";
   class Undo extends Error {}
 
   let E = null, g = null, ask = null, view = 0, log = [], busy = "", over = null, run = 0;
