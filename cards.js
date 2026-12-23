@@ -9,9 +9,9 @@ function formatGameText(text) {
   for (const tag of ["Strength", "Dexterity", "Intelligence", "Sorcery", "Charm"]) s = s.replace(new RegExp(`\\b${tag}\\b`, "g"), skillIcon(tag));
   return s.replace(/\b(?:bookmarks?|marque-pages?|segnalibr[oi])\b/g, MARK_ICON).replace(/\bVP\b/g, resourceIcon("vp", "VP")).replace(/\bXP\b/g, resourceIcon("xp", "XP")).replace(/\bcoins?\b/g, resourceIcon("coins", "coins")).replace(/\u0002/g, "<span>").replace(/\u0003/g, "</span>");
 }
-// Bookmark: a red ribbon, alone in the texts, with its bonus on the token
-const RIBBON = `<path d="M3 1.500h22v36l-11-8-11 8z" fill="#b3353d" stroke="#5e1519" stroke-width="1.600" stroke-linejoin="round"/><path d="M5.600 1.500v31.500M22.400 1.500v31.500" stroke="#f0c36a" stroke-width="1"/>`;
-const MARK_ICON = `<svg class="mark-ico" viewBox="0 0 28 40" role="img" aria-label="bookmark">${RIBBON}</svg>`;
+// Bookmark: a beige ribbon, alone in the texts, with its bonus on the token
+const RIBBON = `<path d="M3 1.500h22v36l-11-8-11 8z" fill="#f1dfb8" stroke="#6b4423" stroke-width="1.800" stroke-linejoin="round"/><path d="M5.600 1.500v31.500M22.400 1.500v31.500" stroke="#c79a4b" stroke-width="1"/>`;
+const MARK_ICON = `<svg class="mark-ico" viewBox="0 0 28 40" role="img" aria-label="bookmark">${RIBBON.replace("#f1dfb8", "#d9a95c").replace("#c79a4b", "#fff3d6").replace("1.800", "2.600")}</svg>`;
 function iconAmount(card, icon) { const m = String(card.icons || "").match(new RegExp(`${icon}\\s*(\\d+)`)); return m ? Number(m[1]) : 0; }
 
 const V3 = (function () {
@@ -67,7 +67,7 @@ const V3 = (function () {
 
   // Bookmark token: C F R I = that tag, v c x = 1 VP, coin or XP per different tag of the Chapter, m = move or swap once
   const MARK_TAG = { C: "Charm", F: "Strength", R: "DexteritySq", I: "Intelligence" }, MARK_RES = { v: "vp", c: "coins", x: "xp" };
-  const MOVE = `<svg class="mv" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h17V5l8 8.500-8 8V16H4zM28 21v5H11v5l-8-7.500 8-7.500v5z" fill="#fff3d6" stroke="#5e1519" stroke-width="1.200" stroke-linejoin="round"/></svg>`;
+  const MOVE = `<svg class="mv" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h17V5l8 8.500-8 8V16H4zM28 21v5H11v5l-8-7.500 8-7.500v5z" fill="#7a3a16" stroke="none" stroke-linejoin="round"/></svg>`;
   const mark = (m) => `<span class="v3-mark" title="${esc(l("marks")[m])}" role="img" aria-label="${esc(l("marks")[m])}"><svg class="rb" viewBox="0 0 28 40" preserveAspectRatio="none" aria-hidden="true">${RIBBON}</svg><span class="in">${MARK_TAG[m] ? resourceIcon(MARK_TAG[m], "") : m === "m" ? MOVE : `<b>1${resourceIcon(MARK_RES[m], "")}</b><i>/</i>${TAG_ICON}`}</span></span>`;
   const isTiers = (c) => c.effect.startsWith("1 / 2"); // the small table of identical tags
   function effect(c) {
