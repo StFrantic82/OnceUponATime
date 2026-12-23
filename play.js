@@ -409,15 +409,28 @@
     const tags = COUNTS.map(([k, t], i) => one(ICO(k), n((c) => [...c.tags].filter((q) => q === t).length), V3.label("tags")[i])), sides = [["Good", "G"], ["Bad", "B"]].map(([k, s]) => one(ICO(k), n((c) => (c.s === s ? 1 : 0)), V3.label(s)));
     return `<span class="holds"><span>${tags.join("")}</span><span>${sides.join("")}</span><span>${["L", "C", "O", "A"].map((t) => one(V3.slotIcon(t), n((c) => (c.t === t ? 1 : 0)), V3.label(t))).join("")}</span></span>`;
   }
+  // A Chapter of the hand as a low label: number, effect, slots. The whole card shows on hover or on a long press.
+  function strip(v) {
+    const c = D.actions[v - 1], q = queen();
+    return `<span class="hs"><b class="${q ? "plus" : ""}">${v + q}</b><span class="hs-fx">${c.when && c.number !== 5 ? (c.when === "full" ? `<em>${esc(V3.label("full"))}</em>` : V3.whenIcon[c.when]()) : ""}${c.when ? V3.effect(c) : ""}</span><span class="hs-sl">${Object.values(c.slots).map(V3.slotIcon).join("")}</span></span>`;
+  }
   const queen = () => (E.has(me(), "ReineCoeur") ? 1 : 0); // Queen of Hearts: my Chapters count as +1
   function chip(p) {
     const z = g.played.find((q) => q.id === p.id), now = g.now >= 0 && g.played[g.now] && g.played[g.now].id === p.id;
     return `<button type="button" class="chip ${view === p.id ? "on" : ""} ${now ? "now" : ""}" data-view="${p.id}" style="--c:${COLORS[p.id]}"><b>${esc(who(p.id))}</b>${SEATS && isBot(p.id) ? `<small>${T("bot")}</small>` : ""}${z ? `<span class="lg-ch ${z.q ? "plus" : ""}">${z.v + (z.q || 0)}</span>` : ""}${p.id === g.first ? `<span class="one">1</span>` : ""}<span>${p.coins}${ICO("coins")}</span><span>${p.xp}${ICO("xp")}</span><span class="live" title="${esc(T("live"))}">${E.score(p).total}${ICO("vp")}</span>${recap(p)}</button>${NET && NET.host && SEATS[p.id].uid && isBot(p.id) ? `<button type="button" class="backin" data-back="${p.id}">${T("backin", { n: esc(who(p.id)) })}</button>` : ""}`;
   }
+  // The lots, then the Items and Adventures, each fit on one line beside the left column (computer only)
+  function fit() {
+    if (!g) return; const w = $("play").clientWidth - 32, wide = matchMedia("(min-width: 1000px)").matches, lots = { 2: [5, 3], 3: [7, 4], 4: [8, 5] }[E.N], n = 2 * (E.N + 1);
+    const z = (max, min, x) => (wide ? Math.max(min, Math.min(max, x)) : max).toFixed(3);
+    $("play").style.setProperty("--z", z(0.78, 0.42, (w - 32 * lots[1]) / (lots[0] * 213))); $("play").style.setProperty("--z2", z(0.66, 0.38, (w - 44 - 9 * n) / (n * 209)));
+  }
+  window.addEventListener("resize", fit);
   function draw() {
     I18N.apply(); prev = {};
     $("plBack").textContent = `⌂ ${T("back")}`; $("plRules").textContent = T("rules"); $("plNew").textContent = T("fresh");
     $("plNew").hidden = !g; if (NET) $("plNew").textContent = T("leave"); $("plRound").textContent = g && g.round ? T("round", { n: g.round, t: E.RN }) : "";
+    $("chips").innerHTML = ""; document.body.classList.remove("tabled");
     if (!g) return home();
     if (ask && ask.offer) {
       $("play").innerHTML = `<section class="offers">${me().offer.map((o) => `<button type="button" class="offer" data-key="offer:${o}">${V3.preface(writer(o))}</button>`).join("")}</section>`;
@@ -428,8 +441,8 @@
     const keys = ask ? Object.keys(ask.opts) : [], only = keys.length > 0 && keys.every((k) => /^(slot|tray)/.test(k)) && !ask.btns.some((b) => b[0] === "end");
     if (only && !focus) scrollTo(0, 0);
     focus = only;
-    $("play").innerHTML = `<nav class="chips">${g.P.map(chip).join("")}</nav>
-      ${over || only ? "" : `<section class="market">
+    $("chips").innerHTML = g.P.map(chip).join(""); document.body.classList.add("tabled"); fit();
+    $("play").innerHTML = `${over || only ? "" : `<section class="market">
         <div class="mk-lots"><h2>${T("groups")}</h2><div class="row">${g.lots.map((l, i) => (l ? `<div class="lot ${cls(`lot:${i}`)}"${live(`lot:${i}`)}>${l.map((c) => tile(c, "")).join("")}</div>` : "")).join("")}</div></div>
         <div class="mk-two"><div><h2>${T("items")}</h2><div class="row small">${g.items.map((c, i) => (c ? tile(c, `item:${i}`, E.price(me(), c, red)) : "")).join("")}</div></div>
         <div><h2>${T("quests")}</h2><div class="row small">${g.quests.map((c, i) => (c ? tile(c, `quest:${i}`) : "")).join("")}</div></div></div></section>`}
@@ -444,7 +457,7 @@
     if (!ask) { const e = log[0]; 
       const id = NET && NET.host && !over ? actor() : -1, away = id >= 0 && id !== ME && !isBot(id);
       el.innerHTML = `<div class="b-txt"><p>${esc(busy || "…")}</p>${e ? logHtml(e) : ""}</div>${away ? `<div class="b-btns"><button type="button" data-act="away">${T("away", { n: esc(who(id)) })}</button></div>` : ""}`; return; }
-    const hand = ask.hand ? `<div class="b-hand">${me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${`hand:${v}` in ask.opts ? "can" : "off"}"${live(`hand:${v}`)} ${preview(V3.chapter(D.actions[v - 1], queen()))}><span class="zoom">${V3.chapter(D.actions[v - 1], queen())}</span></button>`).join("")}</div>` : "";
+    const hand = ask.hand ? `<div class="b-hand">${me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${`hand:${v}` in ask.opts ? "can" : "off"}"${live(`hand:${v}`)} ${preview(V3.chapter(D.actions[v - 1], queen()))}>${strip(v)}</button>`).join("")}</div>` : "";
     const tray = ask.tray.length ? `<div class="b-tray">${ask.tray.map((c, i) => `<div class="${ask.lead && !i ? "lead" : ""}">${tile(c, `tray:${i}`)}${ask.names ? `<small>${esc(ask.names[i])}</small>` : ""}</div>`).join("")}</div>` : "";
     const chips = !ask.hand && !ask.offer ? `<span class="b-chips">${T("hand")} ${me().hand.slice().sort((a, b) => a - b).map((v) => `<span class="lg-ch ${queen() ? "plus" : ""}" ${preview(V3.chapter(D.actions[v - 1], queen()))}>${v + queen()}</span>`).join("")}</span>` : "";
     el.innerHTML = `${tray}<div class="b-txt"><p>${esc(ask.prompt)}</p>${ask.hint ? `<small>${esc(ask.hint)}</small>` : ""}${chips}</div>${hand}
@@ -492,6 +505,7 @@
     const html = prev[el.dataset.prev]; if (!html) return hide();
     const b = $("preview"); b.innerHTML = html; b.hidden = false;
     const w = b.offsetWidth, h = b.offsetHeight;
+    if (el.classList.contains("hc") && innerWidth >= 1000) cx = el.getBoundingClientRect().right; // beside the hand, never over it
     b.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, cx + 18 + w > innerWidth ? cx - w - 18 : cx + 18))}px`;
     b.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, cy - h / 2))}px`;
   }
@@ -500,7 +514,7 @@
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || (e.clientX === mx && e.clientY === my)) return;
     mx = e.clientX; my = e.clientY;
-    const t = e.target.closest && e.target.closest("[data-prev]"), el = t && !t.classList.contains("hc") ? t : null;
+    const t = e.target.closest && e.target.closest("[data-prev]"), el = t || null;
     if (el === over1) return;
     over1 = el; clearTimeout(held); hide();
     if (el) held = setTimeout(() => { if (el.isConnected) peek(el, mx, my); }, 350);

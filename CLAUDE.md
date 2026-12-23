@@ -76,3 +76,4 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Force des Communs (régression, 7 500 parties, PV par exemplaire de plus) : Sorcières 1,9, Fées 1,9, Aladin 1,3, Geppetto/Fer-blanc/Grillon 1,2, Pirate et Soldat 1,1, Souris 1,05, Nain 1,0, Lion 0,9, Garçons perdus et Épouvantail 0,9.
 - Emplacements : toujours un en haut (Matthieu). 1 = haut ; 2 = haut et bas ; 3 = haut, gauche, droite ; 4 = tous.
 - Accueil : tient sur un écran d'ordinateur sans défiler (environ 600 px), 2 joueurs par défaut, bouton à droite du nombre de joueurs.
+- Table de jeu sur ordinateur (Matthieu, 2026-12-23) : colonne en haut à gauche (`#side` : consigne, Chapitres en étiquettes `strip()`, récap des joueurs), plus de bandeau en bas ; `fit()` règle la taille des lots et des Objets/Aventures pour tenir sur une ligne. Sous 1000 px de large : bandeau en bas.
