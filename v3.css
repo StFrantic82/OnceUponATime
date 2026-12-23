@@ -129,3 +129,5 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 /* Tag table of the Adventures: "tag + here" side by side, and more room for the figures */
 .v3-body .fc-quest .q-tiers { justify-content: center; gap: 7px; } .v3-body .fc-quest .q-grid { grid-template-columns: 62px repeat(var(--n), 38px); }
 .v3-body .fc-quest .q-what { display: flex !important; flex-direction: row; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; font-size: 13px; line-height: 1; }
+/* Reduced price: the price to pay only, in green */
+.v3-body .fc-price.less { background: #2f7a3a; border-color: #1f5527; color: #fff; }
