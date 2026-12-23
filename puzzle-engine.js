@@ -10,21 +10,21 @@ const T="CFRI"; // Charm, Force (Strength), Ruse (Cunning), Intelligence; M = Ma
 const RN=6,HAND=4;
 // ---- characters: [copies, name, type, side, tags]
 const CHARS=[
-[5,"Souris","C","G","C"],[4,"GarconPerdu","C","G","R"],[6,"Nain","C","G","F"],[3,"Fee","C","G","M"],[4,"Soldat","C","B","I"],[4,"Pirate","C","B","R"],[1,"SorciereG","C","G","M"],[1,"SorciereB","C","B","M"],[1,"SorciereS","C","G","M"],[1,"SorciereE","C","B","M"],[1,"Epouvantail","C","G","I"],[1,"FerBlanc","C","G","C"],[1,"Lion","C","G","R"],[1,"Geppetto","C","G","I"],[1,"Grillon","C","G","I"],[1,"Aladin","C","G","R"],
+[5,"Souris","C","G","C"],[4,"GarconPerdu","C","G","R"],[6,"Nain","C","G","F"],[3,"Fee","C","G","M"],[4,"Soldat","C","B","F"],[4,"Pirate","C","B","R"],[1,"SorciereG","C","G","M"],[1,"SorciereB","C","B","M"],[1,"SorciereS","C","G","M"],[1,"SorciereE","C","B","M"],[1,"Epouvantail","C","G","I"],[1,"FerBlanc","C","G","C"],[1,"Lion","C","G","F"],[1,"Geppetto","C","G","I"],[1,"Grillon","C","G","I"],[1,"Aladin","C","G","R"],
 [1,"Genie","L","",""],[1,"ReineCoeur","L","B",""],[1,"Chasseur","L","G",""],[1,"Loup","L","BB",""],[1,"Pinocchio","L","GB",""],
-[1,"LapinBlanc","L","","IR"],[1,"Crochet","L","B","R"],[1,"Alice","L","G","I"],[1,"Tracassin","L","B","I"],[1,"Cendrillon","L","GG","C"],[1,"Bete","L","GB","F"],[1,"Clochette","L","GB","M"],
-[1,"MagicienOz","L","","CRI"],[1,"PeterPan","L","G","RF"],[1,"Sherif","L","B","FR"],[1,"Chaperon","L","G","CC"],[1,"Belle","L","GG","CI"],[1,"BlancheNeige","L","GG","CF"],[1,"SorciereMers","L","BB","MF"],
-[1,"Dorothy","L","G","CFI"],[1,"BelleBois","L","G","CCM"],[1,"Sirene","L","G","CRM"],[1,"Robin","L","G","FFR"],[1,"MechanteReine","L","BB","CII"],[1,"Cheshire","L","GB","RRI"],[1,"Chapelier","L","GB","IIF"],[1,"ChatBotte","L","GB","CRR"],[1,"BonneFee","L","GG","CIM"]];
+[1,"LapinBlanc","L","","RI"],[1,"Crochet","L","B","R"],[1,"Alice","L","G","I"],[1,"Tracassin","L","B","R"],[1,"Cendrillon","L","GG","C"],[1,"Bete","L","GB","F"],[1,"Clochette","L","GB","M"],
+[1,"MagicienOz","L","","CRI"],[1,"PeterPan","L","G","RF"],[1,"Sherif","L","B","FR"],[1,"Chaperon","L","G","CR"],[1,"Belle","L","GG","CI"],[1,"BlancheNeige","L","GG","CC"],[1,"SorciereMers","L","BB","RM"],
+[1,"Dorothy","L","G","FI"],[1,"BelleBois","L","G","CC"],[1,"Sirene","L","G","CCM"],[1,"Robin","L","G","FRR"],[1,"MechanteReine","L","BB","CRI"],[1,"Cheshire","L","GB","RRI"],[1,"Chapelier","L","GB","IIR"],[1,"ChatBotte","L","GB","CRR"],[1,"BonneFee","L","GG","CIM"]];
 const LEGVP=[7,6,5,4,3,2],icons=c=>c.g.length+c.s.length;// VP of a Legendary: 7, less 1 per icon (0 to 3 tags, 0 to 2 sides; "GB" = both, an ambivalent character)
 // ---- Items: [name, tag, what is counted in the Chapter, VP for each]. g tag, t type of tile, s side, kt different tags, ty kinds of tiles, e empty spaces, bO Items of the whole book
-const ITEMS=[["Miroir","C",["g","C"],2],["Epee","F",["g","F"],2],["Tapis","R",["g","R"],2],["Horloge","I",["g","I"],2],["Lampe","M",["g","M"],2],["Rose","C",["s","G"],2],["Couronne","I",["s","G"],2],["Pomme","R",["s","B"],3],["Contrat","I",["s","B"],3],["Rouet","I",["t","C"],2],["Pantoufle","C",["t","L"],3],["Bottes","R",["t","L"],3],["Carrosse","C",["t","A"],4],["Souliers","C",["t","O"],3],["Livre","F",["kt"],1],["Navire","R",["bO"],1]];
-// ---- Adventures: [name, condition, VP]. g / m: 2 / 3 tags (Magic 1 / 2); pure: n of one side and none of the other; t, kt, pair: all or nothing
-const ADV=[["Q_C",["g","C"],[5,9]],["Q_F",["g","F"],[5,9]],["Q_R",["g","R"],[5,9]],["Q_I",["g","I"],[5,9]],["Q_M",["m"],[5,9]],["PaysImaginaire",["ty",0,3],6],["Morsure",["pure","B","G",2],9],["MaisonSept",["pure","G","B",2],6],["Briques",["t","C",2],6],["TridentRoi",["pair"],6],["Pacte",["t","L",2],7],["DernierVoeu",["kt",0,4],9]];
+const ITEMS=[["Miroir","C",["g","C"],2],["Epee","F",["g","F"],2],["Tapis","R",["g","R"],2],["Horloge","I",["g","I"],3],["Lampe","M",["g","M"],4],["Rose","C",["s","G"],2],["Couronne","F",["s","G"],2],["Pomme","R",["s","B"],3],["Contrat","R",["s","B"],3],["Rouet","I",["t","C"],2],["Pantoufle","C",["t","L"],3],["Bottes","F",["t","L"],3],["Carrosse","C",["t","A"],4],["Souliers","C",["t","O"],3],["Livre","I",["kt"],1],["Navire","F",["bO"],1]];
+// ---- Adventures: [name, condition, VP]. g: 2 / 3 tags (the rarer the tag, the more VP: Cunning 28 in the bag, Charm 24, Strength 20, Intelligence 16, Magic 12); pure: n of one side and none of the other; t, kt, pair: all or nothing
+const ADV=[["Q_R",["g","R"],[4,8]],["Q_C",["g","C"],[5,9]],["Q_F",["g","F"],[5,10]],["Q_I",["g","I"],[6,11]],["Q_M",["g","M"],[7,12]],["PaysImaginaire",["ty",0,3],6],["Morsure",["pure","B","G",2],9],["MaisonSept",["pure","G","B",2],6],["Briques",["t","C",2],6],["TridentRoi",["pair"],6],["Pacte",["t","L",2],7],["DernierVoeu",["kt",0,4],9]];
 // ---- Chapters: 4 for the 1 to 4, 3 for the 5 to 8, 2 for the 9 and 10; few wild ones, except on the 1 and the 10; in the order top, left, right, bottom ("" = none). C, L, O, A a type; P a character; G / B a Good / Bad one; X an Item or an Adventure; * any tile
 const CH={1:["*","*","*","*"],2:["*","P","C","O"],3:["*","G","L","X"],4:["*","C","B","A"],5:["P","L","","O"],6:["*","C","","O"],7:["G","P","","A"],8:["B","L","","X"],9:["P","","","X"],10:["*","","","*"]};
 // ---- Writers: a goal for the whole book: [kind, VP]. Tiles may also wait on the Writer (WAIT spaces), to be placed on a later turn;
 // a waiting tile counts for nothing: no points, no tags, no goal
-const WR={Perrault:["O",2],Grimm:["gb",3],Andersen:["empty",1],Collodi:["full",2],Carroll:["tags3",3],Barrie:["com2",3],Baum:["A",3],Beaumont:["L",2],Galland:["M",3],Pyle:["G",1]};
+const WR={Perrault:["O",2],Grimm:["gb",3],Andersen:["empty",1],Collodi:["full",2],Carroll:["tags3",3],Barrie:["com2",4],Baum:["A",3],Beaumont:["L",2],Galland:["M",3],Pyle:["G",1]};
 function makeEngine(N,OPT={},seed=1){
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -38,7 +38,7 @@ function count(cs,nsl){const g={C:0,F:0,R:0,I:0,M:0},t={C:0,L:0,O:0,A:0},s={G:0,
 const tag=(n,x)=>n.g[x];
 const of=(n,a)=>a[0]=="g"?tag(n,a[1]):a[0]=="t"||a[0]=="s"?n[a[0]][a[1]]:a[0]=="bO"?0:n[a[0]];
 function advV(c,n){const q=adv[c.n],a=q.a,k=a[0],step=(x,lo)=>x>lo?q.v[1]:x>=lo?q.v[0]:0;
-  return k=="g"?step(tag(n,a[1]),2):k=="m"?step(n.g.M,1):k=="pure"?(n.s[a[1]]>=a[3]&&!n.s[a[2]]?q.v:0):k=="pair"?(n.s.G&&n.s.B?q.v:0):of(n,a)>=a[2]?q.v:0}
+  return k=="g"?step(tag(n,a[1]),2):k=="pure"?(n.s[a[1]]>=a[3]&&!n.s[a[2]]?q.v:0):k=="pair"?(n.s.G&&n.s.B?q.v:0):of(n,a)>=a[2]?q.v:0}
 const tileV=(c,n)=>c.t=="O"?item[c.n].v*of(n,item[c.n].a):c.t=="A"?advV(c,n):c.t=="L"?LEGV[icons(c)]:0;
 function raw(cs,nsl,src){const n=count(cs,nsl);let s=0;for(const c of cs){const x=tileV(c,n);s+=x;if(src&&x)src(c.t=="O"?"items":c.t=="A"?"adv":"leg",x,c)}return s}
 const cont=h=>h.sl.filter(s=>s.c).map(s=>s.c),all=p=>p.ch.flatMap(h=>h.v?cont(h):[]);

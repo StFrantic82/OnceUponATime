@@ -1,5 +1,5 @@
 // Once Upon a Time, simple version — texts of the tutorial (a real 2-player game with a fixed deal, explained step by step by puzzle.js).
-window.OUATPZTUTO = { seed: 11201, players: 2, text: {
+window.OUATPZTUTO = { seed: 4064, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",

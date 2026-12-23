@@ -64,6 +64,9 @@ window.PZ = (function () {
   }
   // small tile in a book: the tags, the side, and the points or the name
   const mini = (c) => `<span class="mini mi-${c.t}">${CardArt.art(OUATNAMES[c.n])}<span class="mi-tags">${tagRow(c.g)}</span>${c.s ? `<span class="mi-side">${[...c.s].map((s) => ico(s === "G" ? "Good" : "Bad")).join("")}</span>` : ""}${c.t === "C" ? `<span class="mi-name">${esc(name(c.n))}</span>` : `<span class="ru">${rule(c)}</span>`}</span>`;
+  // how many of each tag are in the bag, the most frequent first
+  const tagCount = () => { const n = {}; list().forEach((c) => [...c.g].forEach((t) => { n[t] = (n[t] || 0) + c.k; })); return Object.entries(n).sort((a, b) => b[1] - a[1]); };
+  const tagKey = () => `<div class="pz-freq">${tagCount().map(([t, n]) => `<span>${skillIcon(WORD[t])}<b>${esc(L().tags[t])}</b> ×${n}</span>`).join("")}</div>`;
   const POS = ["top", "left", "right", "bottom"];
   const spaces = (v) => P.CH[v].map((t, i) => [POS[i], t]).filter((x) => x[1]);
   const chapter = (v, color = "#7a3a24") => `<span class="pc" style="--c:${color}">${spaces(v).map(([p, t]) => `<i class="at-${p}">${slot(t)}</i>`).join("")}<b>${v}</b></span>`;
@@ -73,5 +76,5 @@ window.PZ = (function () {
   const waits = () => `<span class="v3-slot s-W" title="${esc(L().wait)}" role="img" aria-label="${esc(L().wait)}">${CLOCK}</span>`;
   const writer = (n) => `<span class="pw"><i class="at-right">${waits()}</i>${CardFace.writerPortrait(OUATNAMES[n])}<strong>${esc(name(n))}</strong>${goalSym(n)}<small>${esc(goalText(n))}</small></span>`;
   const list = () => [...P.CHARS.map(([k, n, t, s, g]) => ({ n, t, s, g, k })), ...P.ITEMS.map((i) => ({ n: i[0], t: "O", s: "", g: i[1], k: 1 })), ...P.ADV.map((a) => ({ n: a[0], t: "A", s: "", g: "", k: 1 }))];
-  return { L, tile, mini, waits, legv, chapter, writer, goalSym, goalText, slot, rule, text, about, name, list, spaces, COL, POS };
+  return { L, tagCount, tagKey, tile, mini, waits, legv, chapter, writer, goalSym, goalText, slot, rule, text, about, name, list, spaces, COL, POS };
 })();

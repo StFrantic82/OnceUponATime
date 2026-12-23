@@ -35,3 +35,4 @@
 .stats-body[data-version="simple"] { --k: 1; } .stats-body .st-pic .pc, .stats-body #stBig .pc { --s: 170px; } .stats-body .st-pic .pw, .stats-body #stBig .pw { --s: 200px; } .stats-body .st-pic.p-V > span > *, .stats-body .st-pic.p-P > span > * { flex: none; }
 /* Legendaries with two side icons, both sides, or none */
 .v3-body .pzt-L.mix .fc-head { background: linear-gradient(90deg, #2c5c8f 35%, #8a2b2b 65%); } .v3-body .pzt-L.mix .fc-head .fc-name { background: none; } .v3-body .pzt-L.nos .fc-head, .v3-body .pzt-L.nos .fc-head .fc-name { background: #6d5a3c; }
+.pz-freq { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 14px; } .pz-freq span { display: inline-flex; align-items: center; gap: 6px; } .pz-freq .skill-tag { width: 26px; height: 26px; margin: 0; }
