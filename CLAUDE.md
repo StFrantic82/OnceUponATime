@@ -3,7 +3,7 @@
 Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes in French: **always answer in French**. French history of the project: `RECAP.md`.
 
 - Repo: `StFrantic82/OnceUponATime`, cloned at `/home/claude/OnceUponATime`. Live site: https://stfrantic82.github.io/OnceUponATime/
-- Claude artifact: slug `4f6794dc-7dd7-45c5-bee3-28b919e22270` (latest version `1798031281-aace`; re-read it with get_artifact before publishing). Served paths mirror the repo.
+- Claude artifact: slug `4f6794dc-7dd7-45c5-bee3-28b919e22270` (latest version `(voir get_artifact)`; re-read it with get_artifact before publishing). Served paths mirror the repo.
 - **V1 and V2 were removed from the app on 2026-12-23** (Matthieu's request). Everything (engines, bots, online play, rules, Print & Play, Sheet imports, their CLAUDE.md) is kept on the branch **`archive-v1-v2`**: `git show archive-v1-v2:v2/app.js`, or `git worktree add /tmp/old archive-v1-v2`. Their Google Sheets still exist (ids in RECAP.md).
 
 ## Standing instructions
@@ -19,7 +19,7 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Turn: place the Chapter, choose a group, place its cards in matching slots of any Chapter (no free slot: discard the new card or an older one), buy 1 Item (free slot needed), take 1 Adventure (Chapters with an Adventure slot, marked "+1", i.e. 1-3, or an effect; any matching free slot), place XP. A "complete" bonus is gained once.
 - Files: `game-data.js` (cards with EN/FR/IT together), `cards.js` (Chapter/Preface faces + cards page), `v3.css`; `common/` holds what came from V2 (`styles.css`, `i18n.js`, `i18n-cards.js`, `art.js`, `card-faces.js`). `v2/` and `v3/` only hold a redirect to the root. No Google Sheet yet.
 - `tools/v3/sim.js`: simulation (effects coded by hand, keep in step with game-data.js). `tools/checks/v3shot.py`: errors, overflow, screenshots.
-- Cache version of the V3 files: `?v=N` in the html files, v=425 for everything outside common/; v=400 for the rest.
+- Cache version of the V3 files: `?v=N` in the html files, v=426 for everything outside common/; v=400 for the rest.
 - Last results (1200 games each for 2/3/4 players): score 37.6-39.5, about 4.4 complete blocks out of 7, 2.3-3 awake Legendaries out of 2.8-3.7 taken, Preface level 3 reached in 63-75 % of games. Chapters within about +/-1 VP (Chapter 4 weakest at 4 players, -1.1). To watch: Barrie (+0.5 to +2.7) and Andersen (+0.8 to +2) strong; Grimm, Carroll, Collodi, Beaumont weak at 4 players (-1.3 to -1.5).
 - **Formats (Matthieu, 2026-12-23)**: the game goes to tiles. Commons (and for now Legendaries, Items, Adventures) = 44 mm squares, Chapters = 63 mm squares, Prefaces 70 x 105 mm. Same faces in the app and in print (`v3.css`). A full block is 15.1 x 15.1 cm.
 - Print & Play (French only for now): `print.html` / `print.js` / `print.css`, `python3 tools/v3/make_pdf.py` then qpdf -> `pnp/` (rules, printing guide with a playtest form, tiles, Chapters, Prefaces, tokens, optional backs). Not in the artifact.
@@ -49,3 +49,4 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - 2026-12-23, après-midi (Matthieu) : l'**XP doit être placé dès que c'est possible** (bouton « Placer mon XP » à la place de « Finir mon tour » ; le reste attend la prochaine carte qui en demande). Les Chapitres 1 à 3 donnent leur Aventure par un éclair (plus de « +1 »). Titres des tuiles sur une ligne (`fit` dans cards.js). Récap des joueurs : PV en direct (`E.score(p).total`), tags, camps, types. Pas de bouton « Reprendre » sur l'accueil. Ne jamais écrire « Aucun effet ».
 - Formulation : « 2 PV par [Méchant] dans ce Chapitre », sans « personnage ». L'icône ronde compte où qu'elle soit (la Pomme empoisonnée est donc un Méchant).
 - Équilibrage du 2026-12-23 : pièces de départ Perrault 1, Grimm 3, Andersen 1, Collodi 4, Carroll 5, Barrie 2, Baum 0, Beaumont 4 ; toutes les Préfaces entre −1 et +1 PV. Restent forts : Navire pirate, Bottes ; faibles : Carrosse, Maison des Sept.
+- Pas de titre visible sur les Chapitres (retirés le 2026-12-23) ; ils restent dans game-data.js et dans le tableau.

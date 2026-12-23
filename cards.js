@@ -72,7 +72,7 @@ const V3 = (function () {
   function chapter(c) {
     return `<article class="v3-chapter"><div class="v3-page">
       ${Object.entries(c.slots).map(([pos, s]) => `<span class="v3-at at-${pos}">${slotIcon(s)}</span>`).join("")}
-      <span class="v3-num" aria-label="${esc(l("chapter"))} ${c.number}">${c.number}</span><div class="v3-mid"><h3 class="v3-ctitle">${esc(tc(c.name))}</h3>
+      <span class="v3-num" aria-label="${esc(l("chapter"))} ${c.number}">${c.number}</span><div class="v3-mid">
       ${bonus(c)}${c.when && c.number !== 2 ? `<span class="v3-when">${whenIcon[c.when]()}${c.when === "full" ? `<em>${esc(l("full"))}</em>` : ""}</span>` : ""}${effect(c)}</div>
     </div></article>`;
   }
