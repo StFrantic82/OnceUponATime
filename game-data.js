@@ -16,7 +16,7 @@
   const witch = T("Instant: place 2 XP on your Preface.", "Instant: placez 2 XP sur votre Préface.", "Instant: metti 2 XP sulla tua Prefazione.");
   common(1, "Wicked Witch of the North", "Good", "Sorcery 1", witch);
   common(1, "Wicked Witch of the West", "Bad", "Sorcery 1", witch);
-  common(5, "Dwarf", "Good", "Strength 1", T("Ongoing: whenever you complete a Chapter, gain 1 coin.", "Ongoing: quand vous complétez un Chapitre, gagnez 1 coin.", "Ongoing: quando completi un Capitolo, ottieni 1 coin."));
+  common(7, "Dwarf", "Good", "Strength 1", T("Ongoing: whenever you complete a Chapter, gain 1 coin.", "Ongoing: quand vous complétez un Chapitre, gagnez 1 coin.", "Ongoing: quando completi un Capitolo, ottieni 1 coin."));
   common(4, "The Fairies", "Good", "Sorcery 1", T("Ongoing: whenever you take a Legendary, gain 1 XP.", "Ongoing: quand vous prenez un Légendaire, gagnez 1 XP.", "Ongoing: quando prendi un Leggendario, ottieni 1 XP."));
   common(1, "Scarecrow", "Good", "Intelligence 1, Sorcery 1", "");
   common(1, "The Tin Woodman", "Good", "Charm 1, Dexterity 1", "");

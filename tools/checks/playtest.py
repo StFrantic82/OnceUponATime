@@ -5,7 +5,7 @@ n = int(sys.argv[1]) if len(sys.argv) > 1 else 6; out = sys.argv[2] if len(sys.a
 CHECK = """()=>{const {g,over,E}=OUATPLAY.state();if(!g)return [];const bad=[];
 g.P.forEach(p=>{if(p.coins<0||p.xp<0||p.vp<0)bad.push('negative');p.ch.forEach(h=>h.sl.forEach(s=>{if(s.c&&!E.fits(s.t,s.c))bad.push('misfit '+s.t+' '+s.c.n)}))});
 const cs=[...g.cd,...g.cdis,...g.lots.flat().filter(c=>c&&c.t=='C'),...g.P.flatMap(p=>E.all(p)).filter(c=>c.t=='C'),...((OUATPLAY.state().ask||{}).tray||[]).filter(c=>c.t=='C')];
-return bad.concat(over?[]:[]).concat(over&&cs.length!==32?['commons '+cs.length]:[])}"""
+return bad.concat(over?[]:[]).concat(over&&cs.length!==34?['commons '+cs.length]:[])}"""
 with sync_playwright() as p:
     b = p.chromium.launch()
     for i in range(n):
