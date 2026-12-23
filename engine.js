@@ -18,12 +18,12 @@ const ITE=[['Livre',B0.livre,'MM'],['Miroir',3,''],['Tapis',3,'R'],['Rose',4,'C'
 const QUE=['Q_C','Q_F','Q_R','Q_I','Q_M','PaysImaginaire','Morsure','MaisonSept','Briques','TridentRoi','Pacte','DernierVoeu'];
 const CH=Object.assign({1:'****',2:'LCCO',3:'PPP',4:'LC*',5:'APP*',6:'*GB',7:'COO',8:'A*',9:'C',10:'**'},OPT.CH||{});// FX: the effect of each Chapter, by number. 1 completed 5 VP, 2 different tags, 3 and 8 Adventure, 4 unlock, 5 identical tags, 6 completed 2 XP + 3 VP, 7 Items, 9 XP, 0 none
 const FX=Object.assign({0:0,1:1,2:2,3:5,4:4,5:3,6:6,7:7,8:8,9:9,10:0},OPT.fx||{});const ADV=Object.keys(FX).map(Number).filter(v=>FX[v]==3||FX[v]==8);// the 2 Chapters that give an Adventure, and nothing else
-const PRE={Perrault:7,Grimm:3,Andersen:3,Collodi:3,Carroll:5,Barrie:6,Baum:1,Beaumont:3};// starting coins; a Preface holds no tile (Matthieu)
+const PRE={Perrault:7,Grimm:3,Andersen:3,Collodi:3,Carroll:5,Barrie:6,Baum:2,Beaumont:3};// starting coins; a Preface holds no tile (Matthieu)
 for(const k in OPT.pc||{})PRE[k]=OPT.pc[k];
 // one Legendary per player in each round, and one group more than players
 const LOTS=OPT.lots||{2:[[0,1],[2,0],[1,1]],3:[[0,1],[2,0],[1,1],[1,1]],4:[[0,1],[1,1],[0,2],[2,0],[2,0]]}[N];
 const fits=(s,c)=>s=='*'||(s==c.t)||((c.t=='C'||c.t=='L')&&(s=='P'||s==c.s));
-const C2=OPT.c2||2,C3=C2+(OPT.c3||4);const B=Object.assign({Grimm:3,Collodi:2,Carroll:3,ander:1,Barrie:2,Baum:2,Perrault:3,witch:1,four:4,mers:3,crown:3,crownV:2,pacte:3,pactXP:4,belle:2,briques:3,pair:5,wish:8,garcon:5,Beaumont:4,navire:2,items:2,same:[0,1,3,6,10],sir:4,hat:4,road:5,road2:8,wheel:2,all:5,nine:2,gx:2,boys:2,dwarf:2},OPT.B||{});
+const C2=OPT.c2||2,C3=C2+(OPT.c3||4);const B=Object.assign({Grimm:3,Collodi:2,Carroll:3,ander:1,Barrie:2,Baum:3,Perrault:3,witch:1,four:4,mers:3,crown:3,crownV:2,pacte:3,pactXP:4,belle:2,briques:3,pair:5,wish:8,garcon:5,Beaumont:4,navire:2,items:2,same:[0,1,3,6,10],sir:4,hat:4,road:5,road2:8,wheel:2,all:5,nine:2,gx:2,boys:2,dwarf:2},OPT.B||{});
 // ---- scoring of one chapter
 const cand=[['C','G','C'],['C','G','F'],['C','G','R'],['C','G','I'],['C','G','M'],['C','B','R'],['C','B','I']].map(a=>mk(a[0],'_','x',a[2],{s:a[1]}));
 const cl=[['G','C'],['G','F'],['G','I'],['G','M'],['B','F']].map(a=>mk('L','_',a[0],a[1],{cost:3,xp:0,up:0}));
@@ -62,7 +62,7 @@ const lvl=p=>p.pxp>=C3?3:p.pxp>=C2?2:1;
 function book(p){const real=p.ch.slice(1),A=all(p);const f=(c,g)=>{const cs=c.sl.filter(s=>s.c).map(s=>s.c);return g(cs,c)?1:0},cn=g=>p.ch.reduce((a,c)=>a+f(c,g),0);
   switch(p.pre){case'Perrault':return B.Perrault*A.filter(c=>c.t=='O').length;case'Grimm':return B.Grimm*cn(cs=>cs.some(c=>c.s=='G')&&cs.some(c=>c.s=='B'));case'Andersen':return B.ander*A.filter(c=>c.t=='L').length;
   case'Collodi':return B.Collodi*cn((cs,c)=>c.v&&cs.length==c.sl.length);case'Carroll':return B.Carroll*cn(cs=>kinds(cs)>2);case'Barrie':return B.Barrie*cn(cs=>cs.filter(c=>c.t=='C').length>1);
-  case'Baum':{const k={};for(const c of A)for(const t of c.tags)k[t]=(k[t]||0)+1;let J=k.M||0,n=0;for(const v of T.split('').map(t=>k[t]||0).sort((a,b)=>b-a)){const u=Math.max(0,4-v);if(u<=J){J-=u;n++}}return B.Baum*n}case'Beaumont':return B.Beaumont*A.filter(c=>c.t=='L'&&c.up).length}}
+  case'Baum':return B.Baum*A.filter(c=>c.t=='A').length;case'Beaumont':return B.Beaumont*A.filter(c=>c.t=='L'&&c.up).length}}
 const coinV=(x,rl)=>rl<=0?0.02*x:.55*Math.min(x,7)+.2*Math.max(0,x-7);
 const PV={Belle:.35,ReineCoeur:.45,Cheshire:.3};
 function E(p,rl){let s=p.vp+coinV(p.coins,rl)+p.xp*(rl>0?.95:.5);for(const c of p.ch)s+=chEst(c,rl);
