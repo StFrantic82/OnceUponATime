@@ -98,3 +98,12 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Statistiques : `profile(p)` (engine.js) = tout ce qu’un joueur a fait (gains, PV par source, tuiles, tags, camps) ; tableau « Gagnant, moyenne et dernier » dans les deux onglets (OUATPROF dans tally.js, compare() dans stats.js), plus « Vous » dans Mes parties. Les anciennes parties enregistrées sans `m` ne comptent pas dans ce tableau.
 - Carroll niveau 1 (Matthieu) : une fois par manche, 1 pièce pour déplacer 1 tuile ou en échanger 2 (de n'importe quel type).
 - **Chaque Écrivain marque sur autre chose** (Matthieu) : Perrault Objets, Grimm Chapitres Gentil + Méchant, Andersen emplacements vides (1 PV ; niv. 2 : défausser jusqu'à 2 tuiles, 2 PV chacune), Collodi Chapitres complets, Carroll 3 tags différents, Barrie 2 Communs, Baum Aventures, Beaumont Légendaires débloqués, Antoine Galland tags Magie (3 PV ; niv. 1 : 1 pièce par tuile Magie placée ; niv. 2 : 1 Objet gratuit de 4 pièces ou moins), Howard Pyle Gentils (1 PV ; niv. 1 : vole 1 pièce au plus riche au début du tour ; niv. 2 : 0-3 pièces, 2 PV chacune).
+
+## Version Puzzle (prototype parallèle, 2026-12-23) : `puzzle.html`
+Née du retour de Simone (chapitres + puzzle, enchère au cœur, tuiles très simples). **La version normale reste intacte** ; ne pas mélanger les deux.
+- Ni pièces, ni XP, ni effets immédiats. **Chapitres = seulement un numéro et des emplacements.** Tout le score est sur les tuiles (choix de Matthieu).
+- Commun : 1 tag + camp, 0 PV. Légendaire : 2 tags + camp + 3 PV (toujours meilleur qu'un Commun). Objet : 1 tag + « N PV par X ici ». Aventure : sans tag, un défi (tout ou rien). Peu d'infos par tuile, 44 × 44 mm.
+- Face : un médaillon (dessin = type, couleur = tag) en haut à gauche, nom en haut à droite, camp en bas à gauche, score en symboles en bas à droite (principe des tuiles de « Sur les traces de Darwin »).
+- Lots : un seul sac, un seul dos ; autant de lots que de joueurs ; un lot se ferme dès qu'un Légendaire sort, ou à 4 tuiles. Pose obligatoire si possible. Le dernier prend le lot restant.
+- Écrivain = carte de départ : 1 emplacement libre + 1 objectif.
+- Fichiers : `puzzle-engine.js` (règles, bots), `puzzle-faces.js` (dessins, textes FR/EN/IT), `puzzle.js/css/html` (jeu solo), `puzzle-print.*` + `tools/v3/make_puzzle_pdf.py` (PDF), `tools/v3/puzzle-sim.js` (équilibrage). Pas encore : en ligne, tutoriel, statistiques, Google Sheet.

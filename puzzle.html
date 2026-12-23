@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Once Upon a Time · Puzzle version</title>
+    <meta name="claude:search" content="Playable prototype of the Puzzle version of the fairy-tale tile game Once Upon a Time, against bots, in English, French or Italian: Chapters are only spaces, and four types of tiles, drawn from one bag in groups of two, give the points." />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="common/styles.css?v=400" />
+    <link rel="stylesheet" href="v3.css?v=476" />
+    <link rel="stylesheet" href="play.css?v=476" />
+    <link rel="stylesheet" href="puzzle.css?v=476" />
+  </head>
+  <body class="v3-body play-body pz">
+    <header class="pl-top">
+      <a class="to-home" href="index.html" id="plBack"></a>
+      <strong class="pl-logo">Once Upon a Time <span id="plRound"></span></strong>
+      <button type="button" id="plRules"></button>
+      <button type="button" id="plNew"></button>
+      <div class="lang-switch" role="group" aria-label="Language"></div>
+    </header>
+    <div id="table">
+      <aside id="side"><div id="bar" aria-live="polite" hidden></div><nav id="chips"></nav></aside>
+      <main id="play"></main>
+    </div>
+    <div id="pzPrev" hidden></div>
+    <dialog id="dlg"></dialog>
+    <script src="common/i18n-cards.js?v=476"></script>
+    <script src="game-data.js?v=476"></script>
+    <script src="common/i18n.js?v=400"></script>
+    <script src="common/art.js?v=476"></script>
+    <script src="common/card-faces.js?v=476"></script>
+    <script src="cards.js?v=476"></script>
+    <script src="names.js?v=476"></script>
+    <script src="puzzle-engine.js?v=476"></script>
+    <script src="puzzle-faces.js?v=476"></script>
+    <script src="puzzle.js?v=476"></script>
+  </body>
+</html>
