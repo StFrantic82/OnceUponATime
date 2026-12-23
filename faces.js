@@ -13,7 +13,7 @@ window.PZ = (function () {
   const L = () => TXT[I18N.lang] || TXT.en, fill = (s, v) => s.replace(/\{(\w)\}/g, (_, k) => v[k]);
   const E0 = P.makeEngine(2, {}, 1), adv = E0.adv, legv = P.legVP, flat = (c) => (c.t === "C" ? P.COMVP - P.icons(c) : legv(c));
   const ico = (k) => resourceIcon(k, ""), VP = `<i class="vp">${ico("vp")}</i>`, name = (n) => tc(OUATNAMES[n]);
-  const plural = (n, w) => (n < 2 || I18N.lang === "it" || Object.values(L().tags).includes(w) ? w : I18N.lang === "en" ? { Common: "Commons", Legendary: "Legendaries", Item: "Items", Good: "Good icons", Bad: "Bad icons" }[w] || w : `${w}s`);
+  const plural = (n, w) => (n < 2 || I18N.lang === "it" || Object.values(L().tags).includes(w) ? w : I18N.lang === "en" ? { Common: "Commons", Legendary: "Legendaries", Item: "Items", Adventure: "Adventures", Good: "Good icons", Bad: "Bad icons" }[w] || w : `${w}s`);
   // ---- symbols of the rules
   const slot = (t) => V3.slotIcon(t);
   const sym = (a) => (a[0] === "g" ? `<i class="tg">${ico(TAG[a[1]])}</i>` : a[0] === "t" ? slot(a[1]) : a[0] === "s" ? `<i class="tg">${ico(a[1] === "G" ? "Good" : "Bad")}</i>` : a[0] === "ty" ? `<i class="ty">${["C", "L", "O", "A"].map((k) => `<u class="u-${k}"></u>`).join("")}</i>` : TAG_ICON);
