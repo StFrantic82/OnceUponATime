@@ -54,7 +54,7 @@
       <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand il est complet »"}. Une seule fois par Chapitre.</li>
       <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix.</li>
       <li><b>Légendaire</b> : ses tags comptent tout de suite. Son effet se débloque quand ses cases XP sont pleines. S’il est défaussé, son XP est perdue.</li>
-      <li><b>« Ici »</b> et <b>« ce Chapitre »</b> désignent le Chapitre où se trouve la carte.</li>
+      <li><b>« Ici »</b> : dans le Chapitre où se trouve la carte. Sinon, l’effet compte tout votre livre.</li>
       <li><b>Échanger ou déplacer</b> : la carte doit convenir à son nouvel emplacement.</li></ul>
     <h2>Fin de partie</h2>
     <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis chaque Chapitre avec les cartes qui l’entourent (${ico("endgame", "Fin")}), et le niveau 3 de votre Préface. En cas d’égalité, la victoire est partagée.</p>
