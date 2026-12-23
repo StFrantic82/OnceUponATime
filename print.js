@@ -43,6 +43,8 @@
       <li><b>Jouez un Chapitre</b>, à partir du premier joueur, dans le sens horaire. Vous ne pouvez pas jouer un numéro déjà joué cette manche.</li>
       <li><b>Jouez les tours</b>, du plus grand Chapitre au plus petit. En cas d’égalité, le plus proche du premier joueur passe devant.</li>
       <li><b>Fin de manche</b> : défaussez les personnages restants, complétez les Objets et les Aventures, et piochez 1 Chapitre. Qui a joué le plus grand Chapitre devient premier joueur.</li></ol>
+    <h2>Fin de partie</h2>
+    <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis chaque Chapitre avec les cartes qui l’entourent (${ico("endgame", "Fin")}), et le niveau 3 de votre Préface. En cas d’égalité, la victoire est partagée.</p>
     </div><div>
     <h2>Votre tour</h2><ol>
       <li><b>Posez votre Chapitre</b> devant vous. Son effet ${ico("instant", "Instant")} s’applique une fois, au moment de votre choix pendant ce tour.</li>
@@ -54,11 +56,10 @@
       <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand il est complet »"}. Une seule fois par Chapitre.</li>
       <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix, sans être un 5<sup>e</sup> tag différent.</li>
       <li><b>Légendaire</b> : ses tags comptent tout de suite. Son effet se débloque quand ses cases XP sont pleines. S’il est défaussé, son XP est perdu.</li>
+      <li><b>Piocher 3 Communs</b> : placez-en 1, défaussez les autres.</li>
       <li><b>« Ici »</b> : dans le Chapitre où se trouve la carte. Sinon, l’effet compte tout votre livre.</li>
       <li><b>Sorcières</b> : ce sont des Communs identiques.</li>
       <li><b>Échanger ou déplacer</b> : la carte doit convenir à son nouvel emplacement.</li></ul>
-    <h2>Fin de partie</h2>
-    <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis chaque Chapitre avec les cartes qui l’entourent (${ico("endgame", "Fin")}), et le niveau 3 de votre Préface. En cas d’égalité, la victoire est partagée.</p>
     </div></div>
     <h2>Les emplacements</h2><div class="keys">${[["C", "Commun"], ["L", "Légendaire"], ["P", "Commun ou Légendaire"], ["G", "Personnage Gentil"], ["B", "Personnage Méchant"], ["O", "Objet"], ["A", "Aventure"], ["*", "N’importe quelle carte"]].map(([s, n]) => `<span>${S(s)}${n}</span>`).join("")}</div>
   </div>`, "rules-sheet");

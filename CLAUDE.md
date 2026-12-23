@@ -59,3 +59,4 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Valeur d'un tag (sim, 3-4 j.) : Magie +0,8 à +1 PV, Force +0,1/+0,2, Ruse 0, Charme et Intelligence −0,2.
 - « 2 PV par ce tag ici » existe pour les 5 tags (2026-12-23) : Méchante Reine (Charme), Épée (Force), Shérif (Ruse, 2 XP), Magicien d'Oz (Intelligence, 1 XP), Fée Clochette (Magie). Dos : texture de cuir très légère, la lisibilité d'abord (Matthieu).
 - Magie et « tag différent » : elle peut remplacer un tag manquant, jamais compter comme un 5e (max 4, donc 8 PV au Chapitre 1). Sablier à gauche du texte sur les Chapitres. Dos : seulement le type de carte, en Caveat.
+- Textes courts (Matthieu, 2026-12-23) : viser UNE ligne par carte. « 5 PV si 3 tags différents ici », « 2+ Méchants et 0 Gentil », « dépensez 0-3 pièces : 2 PV chacune ». La défausse des 2 autres Communs piochés est dans les règles.

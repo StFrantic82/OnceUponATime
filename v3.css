@@ -121,3 +121,6 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-body .fc-head .fc-skills { gap: 2px; margin: 0; } .v3-body .fc-head .skill-tag { width: 22px; height: 22px; flex: none; } .v3-body .fc-head .skill-tag > .game-icon { width: 100%; height: 100%; } .v3-body .fc-head .fc-align-ico { flex: none; width: 22px; height: 22px; line-height: 0; } .v3-body .fc-head .fc-align-ico .game-icon { width: 22px; height: 22px; margin: 0; }
 .v3-body .fc-quest .fc-name { white-space: nowrap; padding: 5px 4px; }
 .v3-tier-what .game-icon { width: 21px; height: 21px; vertical-align: -5px; }
+/* Effects on one line whenever the words allow it */
+.v3-body .fc-quest .fc-text, .v3-body .fc-item .fc-text { padding: 5px 5px; } .v3-body .fc-quest .fc-text p { white-space: nowrap; font-size: 12px; letter-spacing: -.1px; }
+.v3-body .fc-legendary .fc-side { padding-left: 3px; padding-right: 1px; letter-spacing: -.1px; }
