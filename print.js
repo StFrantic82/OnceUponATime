@@ -33,7 +33,7 @@
     <div class="cols"><div>
     <h2>Mise en place</h2><ul>
       <li>Mélangez séparément les Communs, les Légendaires, les Objets et les Aventures.</li>
-      <li>Révélez des Objets et des Aventures : <b>nombre de joueurs + 1</b> de chaque.</li>
+      <li>Révélez des Objets, des Aventures et des marque-pages : <b>nombre de joueurs + 1</b> de chaque.</li>
       <li>Chacun pioche 2 Écrivains, en garde 1 et prend les pièces indiquées.</li>
       <li>Chacun mélange ses 10 Chapitres et en pioche 4.</li>
       <li>Désignez le premier joueur au hasard.</li></ul>
@@ -45,6 +45,8 @@
       <li><b>Fin de manche</b> : défaussez les personnages restants, complétez les Objets et les Aventures, et piochez 1 Chapitre. Qui a joué le plus grand Chapitre devient premier joueur.</li></ol>
     <h2>Fin de partie</h2>
     <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis les effets de fin de partie (${ico("endgame", "Fin")}) de vos Chapitres et de vos tuiles, et le niveau 3 de votre Écrivain. En cas d’égalité, la victoire est partagée.</p>
+    <h2>Les marque-pages</h2>
+    <p>Il donne tout de suite son bonus (${ico("vp", "PV")}, ${ico("coins", "pièce")} ou ${ico("xp", "XP")} : 1 par tag différent du Chapitre, ou 1 déplacement ou échange), ou bien ajoute son tag au Chapitre. Complétez l’offre à la fin de chaque tour.</p>
     </div><div>
     <h2>Votre tour</h2><ol>
       <li><b>Posez votre Chapitre</b> devant vous. Son effet ${ico("instant", "Instant")} s’applique une fois, au moment de votre choix pendant ce tour.</li>
@@ -53,7 +55,7 @@
       <li><b>Prenez 1 Aventure</b> si l’effet immédiat de votre Chapitre, ou un autre effet, vous en donne une. Placez-la dans n’importe quel emplacement compatible libre.</li>
       <li><b>Placez tout votre XP</b> (${ico("xp", "XP")}) sur votre Écrivain ou sur vos Légendaires bloqués. L’XP placé ne bouge plus. S’il ne reste aucune case, gardez-le : il ira sur la prochaine case XP libre.</li></ol>
     <h2>À savoir</h2><ul>
-      <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand complété »"}. Une seule fois par Chapitre.</li>
+      <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, gagnez son effet ${"« Quand complété »"}, puis choisissez 1 marque-page visible et posez-le dessus. Une seule fois par Chapitre.</li>
       <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix, sans être un 5<sup>e</sup> tag différent.</li>
       <li><b>Légendaire</b> : ses tags comptent tout de suite. Son effet se débloque quand ses cases XP sont pleines. S’il est défaussé, son XP est perdu.</li>
       <li><b>Piocher 3 Communs</b> : placez-en 1, défaussez les autres.</li>
@@ -68,7 +70,7 @@
     <h1>Avant de découper</h1>
     <p>Imprimez en couleur sur du papier A4 épais, à <b>100 %</b> (« taille réelle »). Cette barre doit mesurer 10 cm :</p><div class="ruler"></div>
     <ul><li>Pages <b>@F@</b> : le matériel à découper, en recto seul. Collez les tuiles sur du carton fin pour les manipuler plus facilement. De petits cubes remplacent bien les jetons XP.</li><li>Pages <b>@B@</b> : les dos, facultatifs. Imprimez chaque page au verso de la page du même type (recto verso, bord long). Sans les dos, utilisez des protège-cartes opaques.</li></ul>
-    <h2>Le matériel</h2><p>${D.common.length} Communs, ${D.legendary.length} Légendaires, ${D.items.length} Objets et 12 Aventures (tuiles de 46 × 46 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Écrivains (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 28 marque-pages, 1 jeton Premier joueur.</p>
+    <h2>Le matériel</h2><p>${D.common.length} Communs, ${D.legendary.length} Légendaires, ${D.items.length} Objets et 12 Aventures (tuiles de 46 × 46 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Écrivains (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 32 marque-pages, 1 jeton Premier joueur.</p>
     <h2>Un bloc sur la table</h2>
     <div class="block-demo">${[["L", "top"], ["C", "left"], ["C", "right"], ["O", "bottom"]].map(([s, p]) => `<div class="bd bd-${p}">${S(s)}</div>`).join("")}<div class="bd bd-mid">Chapitre 2</div><p>Un bloc à 4 tuiles mesure <b>15,5 × 15,5 cm</b>. Les blocs sans tuile en haut ou en bas sont plus petits.</p></div>
     <h2>À observer pendant la partie</h2>
@@ -76,10 +78,9 @@
   </div>`, "rules-sheet");
 
   const tok = (cls, html, n) => `<div class="tok ${cls}">${html}</div>`.repeat(n);
-  const mark = `<svg viewBox="0 0 20 28"><path d="M3 1h14v25l-7-6-7 6z" fill="#3f8f4c" stroke="#24592c"/><path d="M6 10l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4"/></svg>`;
   const tokens = [
     sheet("Pièces et points de victoire", `<div class="toks">${tok("t18", ico("coins", "pièce"), 40)}${tok("t18", ico("vp", "PV"), 30)}${tok("t18 five", `${ico("vp", "PV")}<b>5</b>`, 10)}</div>`),
-    sheet("XP, marque-pages et Premier joueur", `<div class="toks">${tok("t12", ico("xp", "XP"), 40)}</div><div class="toks">${tok("mark", mark, 28)}</div><div class="toks"><div class="tok first"><b>1</b>Premier joueur</div></div>
+    sheet("XP, marque-pages et Premier joueur", `<div class="toks">${tok("t12", ico("xp", "XP"), 40)}</div><div class="toks">${D.marks.map((m) => tok("mark", V3.mark(m), D.markCopies)).join("")}</div><div class="toks"><div class="tok first"><b>1</b>Premier joueur</div></div>
       <table class="score"><tr><th>Partie de test</th>${"<td></td>".repeat(4)}</tr>${["Écrivain choisi", "Jetons PV", "Chapitre joué, manche 1", "Manche 2", "Manche 3", "Manche 4", "Manche 5", "Manche 6", "Écrivain : son niveau 3", "Total"].map((r) => `<tr><th>${r}</th>${"<td></td>".repeat(4)}</tr>`).join("")}</table><p class="tip">Pour chaque manche, notez le numéro du Chapitre et tous les PV de son bloc.</p>`),
   ];
   // Commons, Legendaries, Items and Adventures follow each other, so that their 92 tiles fill 4 sheets; the backs follow the same order

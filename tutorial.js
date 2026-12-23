@@ -1,5 +1,5 @@
 // Once Upon a Time — texts of the tutorial (a real 2-player game with a fixed deal, explained step by step by play.js).
-window.OUATTUTO = { seed: 803, players: 2, text: {
+window.OUATTUTO = { seed: 811, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",
@@ -39,7 +39,7 @@ window.OUATTUTO = { seed: 803, players: 2, text: {
   ],
   "done": [
    "Chapitre complet !",
-   "Un ✓ vert signale un bloc complet. Certains Chapitres et certaines tuiles vous récompensent à ce moment-là. La petite plume montre les PV que chaque bloc rapporte pour l’instant."
+   "Un ✓ vert signale un bloc complet. À chaque Chapitre complété, vous choisissez un marque-page : un tag de plus, un bonus par tag différent, ou un déplacement. Certains Chapitres vous récompensent aussi. La petite plume montre les PV que chaque bloc rapporte pour l’instant."
   ],
   "last": [
    "Dernière manche",
@@ -91,7 +91,7 @@ window.OUATTUTO = { seed: 803, players: 2, text: {
   ],
   "done": [
    "Chapter complete!",
-   "A green ✓ marks a complete block. Some Chapters and tiles reward you at that moment. The small feather shows the VP each block is worth for now."
+   "A green ✓ marks a complete block. Each time you complete a Chapter, you choose a bookmark: one more tag, a bonus per different tag, or a move. Some Chapters reward you too. The small feather shows the VP each block is worth for now."
   ],
   "last": [
    "Last round",
@@ -143,7 +143,7 @@ window.OUATTUTO = { seed: 803, players: 2, text: {
   ],
   "done": [
    "Capitolo completo!",
-   "Un ✓ verde segnala un blocco completo. Alcuni Capitoli e alcune tessere ti premiano in quel momento. La piccola piuma mostra i PV che ogni blocco vale per ora."
+   "Un ✓ verde segnala un blocco completo. Ogni volta che completi un Capitolo scegli un segnalibro: un tag in più, un bonus per tag diverso o uno spostamento. Anche alcuni Capitoli ti premiano. La piccola piuma mostra i PV che ogni blocco vale per ora."
   ],
   "last": [
    "Ultimo round",

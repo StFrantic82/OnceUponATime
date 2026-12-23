@@ -8,7 +8,7 @@
       preface: "Choose your Writer.", chapter: "Choose the Chapter you play this round.", chapterHint: "The highest chooses its group first. Already played: {l}", none: "none", lot: "Choose a group.", place: "Place {c}.", replace: "No free slot for {c}. Click an older tile to replace it, or discard the new one.", discard: "Discard it",
       menu: "Your turn: do what you want, then end it.", m_item: "Buy an Item", m_quest: "take an Adventure", m_xp: "place your XP ({n}) on your Writer or a locked Legendary", left: "You can still take an Adventure this turn. End your turn anyway?", endAny: "End without it", end: "End my turn", live: "VP if the game ended now", putXp: "Place my XP ({n})", xpTo: "Where do you place your XP?", move: "Move or swap", swap: "Swap 2 tiles (1 coin)", undo1: "Undo", play: "Play Chapter {n}", undo: "Restart my turn", skip: "Skip", cancel: "Back", ok: "OK",
       moveFrom: "Which tile do you want to move?", moveTo: "Where does {c} go? A tile already there takes its place.", free: "Which Legendary do you unlock?", quest: "Choose an Adventure.", buy: "Choose an Item.", common: "Choose the Common you place.", back1: "Choose a Chapter to put back under your deck.", hood: "What do you gain?", genie: "Wish {n} of 3: what do you gain?",
-      wolf: "The Wolf: discard 1 Good here for 5 VP?", hunter: "The Hunter: discard 1 Bad for 6 VP?", hook: "Captain Hook: which of your Commons do you swap?", hook2: "Swap {c} with which tile?", robin: "{w}: how many coins do you spend? 2 VP each.", legend: "Choose the Legendary you place.", nothing: "No possible choice: {w}.", 
+      wolf: "The Wolf: discard 1 Good here for 5 VP?", hunter: "The Hunter: discard 1 Bad for 6 VP?", hook: "Captain Hook: which of your Commons do you swap?", hook2: "Swap {c} with which tile?", robin: "{w}: how many coins do you spend? 2 VP each.", legend: "Choose the Legendary you place.", mark: "Choose a bookmark.", markOn: "Which Chapter do you put it on?", marks: "Bookmarks", nothing: "No possible choice: {w}.", 
       groups: "Groups", items: "Items", quests: "Adventures", book: "Your book", bookOf: "Book of {n}", hand: "Hand", thinks: "{n} is playing…", took: "takes {l}", bought: "buys {l}", adv: "takes the Adventure {l}", full: "completes {l}", woke: "unlocks {l}", dropped: "discards {l}", prefaceW: "the Writer", level: "Level {n}", 
       final: "Final score", tokens: "VP tokens", blocks: "Chapters and Adventures", lvl3: "Writer level 3", other: "Other effects", total: "Total", win: "{n} wins!", youwin: "You win!", tie: "Shared victory!", again: "New game", see: "See the books", zoom: "Hover a tile to enlarge it. On a touch screen, press and hold.", coins: "coins", journal: "What happened", sure: "Leave this game and start a new one?", yes: "New game" },
     fr: { tuto: "Tutoriel", connecting: "Connexion…", roomT: "Votre salle", roomShare: "Envoyez ce code ou ce lien à vos amis.", roomLink: "Lien", copy: "Copier le lien", copied: "Copié", hostTag: "hôte", freeSeat: "Bot, ou un ami qui rejoint", waitHost: "L’hôte va lancer la partie.", leave: "Quitter", online: "Jouer en ligne", name: "Votre nom", code: "Code de la salle", join: "Rejoindre", openSite: "Jouer en ligne sur le site", bot: "bot", away: "Laisser un bot jouer pour {n}", backin: "Rendre sa place à {n}", sureNet: "Quitter cette partie en ligne ?", errNet: "Le jeu en ligne n’est pas disponible ici.", errNoRoom: "Cette salle n’existe pas. Vérifiez le code.", errStarted: "Cette partie a déjà commencé.", errFull: "Cette salle est pleine (4 joueurs).", errClosed: "La salle a été fermée.",
@@ -16,7 +16,7 @@
       preface: "Choisissez votre Écrivain.", chapter: "Choisissez le Chapitre que vous jouez cette manche.", chapterHint: "Le plus grand choisit son lot en premier. Déjà joués : {l}", none: "aucun", lot: "Choisissez un lot.", place: "Placez {c}.", replace: "Aucune place libre pour {c}. Cliquez sur une ancienne tuile pour la remplacer, ou défaussez la nouvelle.", discard: "La défausser",
       menu: "Votre tour : faites ce que vous voulez, puis terminez-le.", m_item: "Achetez un Objet", m_quest: "prenez une Aventure", m_xp: "placez votre XP ({n}) sur votre Écrivain ou un Légendaire bloqué", left: "Vous pouvez encore prendre une Aventure ce tour-ci. Finir quand même ?", endAny: "Finir sans la prendre", end: "Finir mon tour", live: "PV si la partie se terminait maintenant", putXp: "Placer mon XP ({n})", xpTo: "Où placez-vous votre XP ?", move: "Déplacer ou échanger", swap: "Échanger 2 tuiles (1 pièce)", undo1: "Annuler", play: "Jouer le Chapitre {n}", undo: "Recommencer mon tour", skip: "Passer", cancel: "Retour", ok: "OK",
       moveFrom: "Quelle tuile voulez-vous déplacer ?", moveTo: "Où va {c} ? Une tuile déjà présente prend sa place.", free: "Quel Légendaire débloquez-vous ?", quest: "Choisissez une Aventure.", buy: "Choisissez un Objet.", common: "Choisissez le Commun que vous placez.", back1: "Choisissez un Chapitre à remettre sous votre pioche.", hood: "Que gagnez-vous ?", genie: "Vœu {n} sur 3 : que gagnez-vous ?",
-      wolf: "Le Loup : défausser 1 Gentil ici pour 5 PV ?", hunter: "Le Chasseur : défausser 1 Méchant pour 6 PV ?", hook: "Capitaine Crochet : lequel de vos Communs échangez-vous ?", hook2: "Contre quelle tuile échangez-vous {c} ?", robin: "{w} : combien de pièces dépensez-vous ? 2 PV chacune.", legend: "Choisissez le Légendaire que vous placez.", nothing: "Aucun choix possible : {w}.",
+      wolf: "Le Loup : défausser 1 Gentil ici pour 5 PV ?", hunter: "Le Chasseur : défausser 1 Méchant pour 6 PV ?", hook: "Capitaine Crochet : lequel de vos Communs échangez-vous ?", hook2: "Contre quelle tuile échangez-vous {c} ?", robin: "{w} : combien de pièces dépensez-vous ? 2 PV chacune.", legend: "Choisissez le Légendaire que vous placez.", mark: "Choisissez un marque-page.", markOn: "Sur quel Chapitre le posez-vous ?", marks: "Marque-pages", nothing: "Aucun choix possible : {w}.",
       groups: "Les lots", items: "Objets", quests: "Aventures", book: "Votre livre", bookOf: "Le livre de {n}", hand: "Main", thinks: "{n} joue…", took: "prend {l}", bought: "achète {l}", adv: "prend l’Aventure {l}", full: "complète {l}", woke: "débloque {l}", dropped: "défausse {l}", prefaceW: "l’Écrivain", level: "Niveau {n}",
       final: "Décompte final", tokens: "Jetons PV", blocks: "Chapitres et Aventures", lvl3: "Écrivain niveau 3", other: "Autres effets", total: "Total", win: "{n} gagne !", youwin: "Vous gagnez !", tie: "Victoire partagée !", again: "Nouvelle partie", see: "Voir les livres", zoom: "Passez la souris sur une tuile pour l’agrandir. Sur un écran tactile, appuyez longuement.", coins: "pièces", journal: "Ce qui s’est passé", sure: "Quitter cette partie et en commencer une nouvelle ?", yes: "Nouvelle partie" },
     it: { tuto: "Tutorial", connecting: "Connessione…", roomT: "La tua stanza", roomShare: "Invia questo codice o questo link ai tuoi amici.", roomLink: "Link", copy: "Copia il link", copied: "Copiato", hostTag: "host", freeSeat: "Bot, o un amico che si unisce", waitHost: "L’host avvierà la partita.", leave: "Esci", online: "Gioca online", name: "Il tuo nome", code: "Codice della stanza", join: "Entra", openSite: "Gioca online sul sito", bot: "bot", away: "Lascia giocare un bot per {n}", backin: "Restituisci il posto a {n}", sureNet: "Lasciare questa partita online?", errNet: "Il gioco online non è disponibile qui.", errNoRoom: "Questa stanza non esiste. Controlla il codice.", errStarted: "Questa partita è già iniziata.", errFull: "Questa stanza è piena (4 giocatori).", errClosed: "La stanza è stata chiusa.",
@@ -24,7 +24,7 @@
       preface: "Scegli il tuo Scrittore.", chapter: "Scegli il Capitolo che giochi in questo round.", chapterHint: "Il più alto sceglie per primo il gruppo. Già giocati: {l}", none: "nessuno", lot: "Scegli un gruppo.", place: "Piazza {c}.", replace: "Nessuno spazio libero per {c}. Clicca una vecchia tessera per sostituirla, o scarta la nuova.", discard: "Scartala",
       menu: "Il tuo turno: fai quello che vuoi, poi terminalo.", m_item: "Compra un Oggetto", m_quest: "prendi un’Avventura", m_xp: "piazza i tuoi XP ({n}) sullo Scrittore o su un Leggendario bloccato", left: "Puoi ancora prendere un’Avventura in questo turno. Finire lo stesso?", endAny: "Finire senza prenderla", end: "Fine del turno", live: "PV se la partita finisse ora", putXp: "Piazza i miei XP ({n})", xpTo: "Dove piazzi i tuoi XP?", move: "Sposta o scambia", swap: "Scambia 2 tessere (1 moneta)", undo1: "Annulla", play: "Gioca il Capitolo {n}", undo: "Ricomincia il turno", skip: "Salta", cancel: "Indietro", ok: "OK",
       moveFrom: "Quale tessera vuoi spostare?", moveTo: "Dove va {c}? Una tessera già presente prende il suo posto.", free: "Quale Leggendario sblocchi?", quest: "Scegli un’Avventura.", buy: "Scegli un Oggetto.", common: "Scegli il Comune da piazzare.", back1: "Scegli un Capitolo da rimettere sotto il mazzo.", hood: "Cosa ottieni?", genie: "Desiderio {n} di 3: cosa ottieni?",
-      wolf: "Il Lupo: scartare 1 Buono qui per 5 PV?", hunter: "Il Cacciatore: scartare 1 Cattivo per 6 PV?", hook: "Capitan Uncino: quale dei tuoi Comuni scambi?", hook2: "Con quale tessera scambi {c}?", robin: "{w}: quante monete spendi? 2 PV ciascuna.", legend: "Scegli il Leggendario da piazzare.", nothing: "Nessuna scelta possibile: {w}.",
+      wolf: "Il Lupo: scartare 1 Buono qui per 5 PV?", hunter: "Il Cacciatore: scartare 1 Cattivo per 6 PV?", hook: "Capitan Uncino: quale dei tuoi Comuni scambi?", hook2: "Con quale tessera scambi {c}?", robin: "{w}: quante monete spendi? 2 PV ciascuna.", legend: "Scegli il Leggendario da piazzare.", mark: "Scegli un segnalibro.", markOn: "Su quale Capitolo lo metti?", marks: "Segnalibri", nothing: "Nessuna scelta possibile: {w}.",
       groups: "I gruppi", items: "Oggetti", quests: "Avventure", book: "Il tuo libro", bookOf: "Il libro di {n}", hand: "Mano", thinks: "{n} gioca…", took: "prende {l}", bought: "compra {l}", adv: "prende l’Avventura {l}", full: "completa {l}", woke: "sblocca {l}", dropped: "scarta {l}", prefaceW: "lo Scrittore", level: "Livello {n}",
       final: "Punteggio finale", tokens: "Segnalini PV", blocks: "Capitoli e Avventure", lvl3: "Scrittore livello 3", other: "Altri effetti", total: "Totale", win: "Vince {n}!", youwin: "Hai vinto!", tie: "Vittoria condivisa!", again: "Nuova partita", see: "Guarda i libri", zoom: "Passa il mouse su una tessera per ingrandirla. Su uno schermo tattile, tieni premuto.", coins: "monete", journal: "Che cosa è successo", sure: "Lasciare questa partita e iniziarne una nuova?", yes: "Nuova partita" },
   };
@@ -40,7 +40,7 @@
   const who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]);
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms * SPEED));
   const SPEED = window.OUATFAST || new URLSearchParams(location.search).has("fast") ? 0 : 1;
-  const SAVE = "ouat-v3-game-11";
+  const SAVE = "ouat-v3-game-12";
   class Undo extends Error {}
 
   let E = null, g = null, ask = null, view = 0, log = [], busy = "", over = null, run = 0;
@@ -135,15 +135,11 @@
       if (!list.length) return note(T("nothing", { w: T("free") }));
       const o = await pick({ prompt: T("free"), opts: optsOf(list) }); E.awaken(me(), o.c, x);
     },
-    async quest(t = {}) { // t.any (Baum): on any free slot
-      const free = (v) => g.quests.forEach((o) => o && (o.any = v));
+    async quest() {
       for (;;) {
-        free(t.any || 0);
-        const l = takeable(); if (!l.length) { free(0); return note(T("nothing", { w: T("quests") })); }
-        const q = await pick({ prompt: T("quest"), opts: Object.fromEntries(l.map((o) => [`quest:${o.i}`, o])), btns: [["skip", T("skip")]] });
-        const ok = q === "skip" || (await takeQuest(q));
-        free(0); if (q !== "skip") q.o.any = 0;
-        if (ok) return;
+        const l = takeable(); if (!l.length) return note(T("nothing", { w: T("quests") }));
+        const o = await pick({ prompt: T("quest"), opts: Object.fromEntries(l.map((q) => [`quest:${q.i}`, q])), btns: [["skip", T("skip")]] });
+        if (o === "skip" || (await takeQuest(o))) return;
       }
     },
     async buy(t) {
@@ -205,6 +201,13 @@
         if (r.other) cs.reverse(); else cs.shift();
       }
     },
+    async mark(t) { // a bookmark, on the Chapter just completed or on the one of your choice
+      const l = g.marks.map((m, i) => [i, m]).filter(([, m]) => m); if (!l.length) return;
+      const i = await pick({ prompt: T("mark"), hint: t.h >= 0 ? `${V3.label("chapter")} ${me().ch[t.h].v}` : "", btns: l.map(([k, m]) => [k, V3.mark(m)]), mark: true }), m = g.marks[i];
+      const books = me().ch.map((h, j) => [`chap:${j}`, h]).filter(([, h]) => h.v);
+      const h = t.h >= 0 ? me().ch[t.h] : books.length < 2 || m === "m" ? books[books.length - 1][1] : await pick({ prompt: T("markOn"), opts: Object.fromEntries(books) });
+      g.marks[i] = null; E.setMark(me(), h, m, x);
+    },
     async legends(t) { // Andersen: one of the drawn Legendaries, the others go back under the pile
       floor = done.length; const cs = g.ld.splice(-t.n); if (!cs.length) return;
       const c = await pick({ prompt: T("legend"), opts: Object.fromEntries(cs.map((q, i) => [`tray:${i}`, q])), tray: cs });
@@ -263,7 +266,7 @@
       if (r.xp) { p.xp -= 1; r.xp.xp += 1; if (r.xp.xp >= r.xp.cost) E.awaken(p, r.xp, x); }
       await resolve();
     }
-    say(ME, v, lines);
+    E.refillMarks(g); say(ME, v, lines);
   }
 
   // ---------- tutorial: one explanation at a time, the first time it is useful ----------
@@ -273,7 +276,7 @@
     if (!tuto || (!ask && !over)) return "";
     const o = ask ? Object.keys(ask.opts) : [], has = (k) => o.some((q) => q.startsWith(k)), menu = ask && ask.btns.some((b) => b[0] === "end"), list = [];
     if (over) return "";
-    if (ask.offer) list.push("welcome");
+    if (ask.offer) list.push("welcome"); else if (ask.mark) list.push("done");
     else if (ask.hand && g.phase === "chapter") list.push(g.round === 1 ? "chapter" : g.round === E.RN ? "last" : "round2");
     else if (has("lot")) { if (me().ch.some((c) => c.done)) list.push("done"); list.push("lot"); }
     else if (ask.lead) list.push("place");
@@ -404,18 +407,19 @@
     let mid;
     if (h.v) {
       const a = D.actions[h.v - 1];
-      mid = `<button type="button" class="b-ch" style="--c:${COLORS[p.id]}" ${preview(V3.chapter(a))} aria-label="${esc(tc(a.name))}"><b>${h.v}</b>${a.when && !V3.isTiers(a) ? V3.whenIcon[a.when]() : ""}${V3.effect(a)}</button>`;
+      const k = p.id !== ME ? "" : `chap:${i}`;
+      mid = `<button type="button" class="b-ch ${cls(k)}"${live(k)} style="--c:${COLORS[p.id]}" ${preview(V3.chapter(a))} aria-label="${esc(tc(a.name))}"><b>${h.v}</b>${a.when && !V3.isTiers(a) ? V3.whenIcon[a.when]() : ""}${V3.effect(a)}</button>`;
     } else {
       const l = E.lvl(p), w = writer(p.pre), done = l === 1 ? p.pxp : p.pxp - E.c2(p), need = l === 1 ? E.c2(p) : E.c3(p) - E.c2(p), k = p.id !== ME ? "" : "pre";
       mid = `<button type="button" class="b-ch b-pre ${cls(k)}"${live(k)} style="--c:${COLORS[p.id]}" ${preview(V3.preface(w, { level: l, xpPlaced: l === 3 ? 0 : done }))} aria-label="${esc(tc(w.name))}">${CardFace.writerPortrait(w.name)}<em>${esc(tc(w.name).split(" ").pop())}</em><small>${T("level", { n: l })}</small>${l < 3 ? `<span class="mi-xp">${Array.from({ length: need }, (_, q) => `<i class="${q < done ? "on" : ""}"></i>`).join("")}</span>` : ""}</button>`;
     }
-    return `<div class="block ${h.v ? "" : "solo"}">${cells}<div class="b-mid">${mid}${h.done ? `<span class="b-done" title="${esc(V3.label("full"))}">✓</span>` : ""}${sc ? `<span class="b-vp">${sc}${ICO("vp")}</span>` : ""}</div></div>`;
+    return `<div class="block ${h.v ? "" : "solo"}">${cells}<div class="b-mid">${mid}${h.mk ? `<span class="b-marks">${[...h.mk].map(V3.mark).join("")}</span>` : ""}${h.done ? `<span class="b-done" title="${esc(V3.label("full"))}">✓</span>` : ""}${sc ? `<span class="b-vp">${sc}${ICO("vp")}</span>` : ""}</div></div>`;
   }
   // What a book holds: tags, sides and kinds of tiles
   const COUNTS = [["Charm", "C"], ["Strength", "F"], ["Dexterity", "R"], ["Intelligence", "I"], ["Sorcery", "M"]];
   function recap(p) {
     const l = E.all(p), n = (f) => l.reduce((a, c) => a + f(c), 0), one = (icon, v, name) => `<span class="${v ? "" : "zero"}" title="${esc(name)}">${icon}${v}</span>`;
-    const tags = COUNTS.map(([k, t], i) => one(ICO(k), n((c) => [...c.tags].filter((q) => q === t).length), V3.label("tags")[i])), sides = [["Good", "G"], ["Bad", "B"]].map(([k, s]) => one(ICO(k), n((c) => (c.s === s ? 1 : 0)), V3.label(s)));
+    const tags = COUNTS.map(([k, t], i) => one(ICO(k), n((c) => [...c.tags].filter((q) => q === t).length) + p.ch.reduce((a, h) => a + [...h.bk].filter((q) => q === t).length, 0), V3.label("tags")[i])), sides = [["Good", "G"], ["Bad", "B"]].map(([k, s]) => one(ICO(k), n((c) => (c.s === s ? 1 : 0)), V3.label(s)));
     return `<span class="holds"><span>${tags.join("")}</span><span>${sides.join("")}</span><span>${["L", "C", "O", "A"].map((t) => one(V3.slotIcon(t), n((c) => (c.t === t ? 1 : 0)), V3.label(t))).join("")}</span></span>`;
   }
   const queen = () => (E.has(me(), "ReineCoeur") ? 1 : 0); // Queen of Hearts: my Chapters count as +1
@@ -442,12 +446,12 @@
     }
     const red = ask && ask.red ? ask.red : 0, p = g.P[view];
     // While a tile is being placed or chosen in the book, only the book is shown (no scrolling to reach a slot).
-    const keys = ask ? Object.keys(ask.opts) : [], only = keys.length > 0 && keys.every((k) => /^(slot|tray)/.test(k)) && !ask.btns.some((b) => b[0] === "end");
+    const keys = ask ? Object.keys(ask.opts) : [], only = keys.length > 0 && keys.every((k) => /^(slot|tray|chap)/.test(k)) && !ask.btns.some((b) => b[0] === "end");
     if (only && !focus) scrollTo(0, 0);
     focus = only;
     $("chips").innerHTML = g.P.map(chip).join(""); document.body.classList.add("tabled"); fit();
     $("play").innerHTML = `${over || only ? "" : `<section class="market">
-        <div class="mk-lots"><h2>${T("groups")}</h2><div class="row">${g.lots.map((l, i) => (l ? `<div class="lot ${cls(`lot:${i}`)}"${live(`lot:${i}`)}>${l.map((c) => tile(c, "")).join("")}</div>` : "")).join("")}</div></div>
+        <div class="mk-lots"><h2>${T("groups")}<span class="mk-marks">${T("marks")} ${g.marks.filter(Boolean).map(V3.mark).join("")}</span></h2><div class="row">${g.lots.map((l, i) => (l ? `<div class="lot ${cls(`lot:${i}`)}"${live(`lot:${i}`)}>${l.map((c) => tile(c, "")).join("")}</div>` : "")).join("")}</div></div>
         <div class="mk-two"><div><h2>${T("items")}</h2><div class="row small">${g.items.map((c, i) => (c ? tile(c, `item:${i}`, E.price(me(), c, red)) : "")).join("")}</div></div>
         <div><h2>${T("quests")}</h2><div class="row small">${g.quests.map((c, i) => (c ? tile(c, `quest:${i}`) : "")).join("")}</div></div></div></section>`}
       <section class="book" id="book"><h2>${view !== ME ? T("bookOf", { n: who(view) }) : T("book")}</h2><div class="blocks">${p.ch.map((h, i) => block(p, h, i)).join("")}</div></section>
@@ -465,7 +469,7 @@
     const tray = ask.tray.length ? `<div class="b-tray">${ask.tray.map((c, i) => `<div class="${ask.lead && !i ? "lead" : ""}">${tile(c, `tray:${i}`)}${ask.names ? `<small>${esc(ask.names[i])}</small>` : ""}</div>`).join("")}</div>` : "";
     const chips = !ask.hand && !ask.offer ? `<span class="b-chips">${T("hand")} ${me().hand.slice().sort((a, b) => a - b).map((v) => `<span class="lg-ch ${queen() ? "plus" : ""}" ${preview(V3.chapter(D.actions[v - 1], queen()))}>${v + queen()}</span>`).join("")}</span>` : "";
     el.innerHTML = `${tray}<div class="b-txt"><p>${esc(ask.prompt)}</p>${ask.hint ? `<small>${esc(ask.hint)}</small>` : ""}${chips}</div>${hand}
-      <div class="b-btns">${ask.btns.map(([, l, main], i) => `<button type="button" data-btn="${i}" class="${main ? "main" : ""}">${l}</button>`).join("")}${turn ? `<button type="button" data-act="undo1" ${canUndo() ? "" : "disabled"}>↶ ${T("undo1")}</button>${canUndo() && !floor && done.length > 1 ? `<button type="button" class="quiet" data-act="undo">${T("undo")}</button>` : ""}` : ""}</div>`;
+      <div class="b-btns ${ask.mark ? "marks" : ""}">${ask.btns.map(([, l, main], i) => `<button type="button" data-btn="${i}" class="${main ? "main" : ""}">${l}</button>`).join("")}${turn ? `<button type="button" data-act="undo1" ${canUndo() ? "" : "disabled"}>↶ ${T("undo1")}</button>${canUndo() && !floor && done.length > 1 ? `<button type="button" class="quiet" data-act="undo">${T("undo")}</button>` : ""}` : ""}</div>`;
   }
   const ranking = () => over.slice().sort((a, b) => b.total - a.total);
   function winText() { const r = ranking(), top = r.filter((o) => o.total === r[0].total); return top.length > 1 ? T("tie") : top[0].id !== ME ? T("win", { n: who(top[0].id) }) : T("youwin"); }

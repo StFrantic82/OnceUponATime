@@ -113,3 +113,9 @@
 }
 @media (max-width: 999px) { .play-body { padding-bottom: 210px; } #side { display: contents; } #chips { padding: 12px 16px 0; } }
 @media (max-width: 640px) { #chips { padding: 10px 8px 0; } .b-hand { gap: 6px; } }
+
+/* Bookmarks: beside the title of the groups, on the Chapters, and as buttons when one is chosen */
+.mk-lots h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; } .mk-marks { display: inline-flex; align-items: center; gap: 7px; margin: -4px 0 -4px; } .mk-marks .v3-mark { --mw: 26px; }
+.b-marks { position: absolute; left: 3px; bottom: -11px; z-index: 2; display: flex; gap: 1px; } .b-marks .v3-mark { --mw: 23px; }
+.b-btns.marks { flex-direction: row !important; flex-wrap: wrap; justify-content: center; } .b-btns.marks button[data-btn] { width: auto !important; padding: 7px 9px 5px; line-height: 0; } .b-btns.marks .v3-mark { --mw: 44px; } .b-btns.marks button[data-act] { width: 100%; }
+.b-ch.can { outline: 4px solid #ffd76a; outline-offset: 2px; cursor: pointer; }
