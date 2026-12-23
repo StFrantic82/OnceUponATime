@@ -1,7 +1,7 @@
 /* Once Upon a Time — statistics page */
 .stats-body { min-height: 100vh; } #stats { max-width: 1180px; margin: 0 auto; padding: 0 18px 60px; }
 .st-top { display: flex; align-items: center; gap: 14px; padding: 14px 18px; } .st-top h1 { flex: 1; margin: 0; font: 800 30px/1.1 "Alegreya", serif; color: #ffe7a8; } .st-top .lang-switch { position: static; margin: 0; }
-.st-tabs { display: flex; gap: 8px; margin: 8px 0 22px; border-bottom: 2px solid #c9953f; } .st-tabs button { padding: 11px 22px; border: 0; border-radius: 12px 12px 0 0; background: rgba(255, 231, 168, .12); color: #ffe7a8; font: 700 18px "Alegreya Sans", sans-serif; cursor: pointer; } .st-tabs button[aria-selected="true"] { background: #fff3d6; color: #7a3a16; }
+.st-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 22px; border-bottom: 2px solid #c9953f; } .st-tabs button { padding: 11px 22px; border: 0; border-radius: 12px 12px 0 0; background: rgba(255, 231, 168, .12); color: #ffe7a8; font: 700 18px "Alegreya Sans", sans-serif; cursor: pointer; } .st-tabs button[aria-selected="true"] { background: #fff3d6; color: #7a3a16; }
 #stats h2 { margin: 26px 0 8px; padding: 0; border: 0; background: none; font: 800 23px/1.2 "Alegreya", serif; color: #ffe7a8; } #stats h2::after { display: none; } #stats h3 { margin: 18px 0 6px; font: 700 18px "Alegreya", serif; color: #ffe7a8; }
 .st-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; } .st-tile { padding: 13px 15px; border-radius: 14px; background: #fff3d6; color: #3a2412; } .st-tile b { display: block; font: 800 27px/1.1 "Alegreya", serif; font-variant-numeric: lining-nums; color: #7a3a16; } .st-tile b small { font-size: 14px; } .st-tile span { font-size: 15px; line-height: 1.2; }
 .st-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 22px; align-items: start; } .st-cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -18,3 +18,5 @@
 .st-pic .fcard, .st-pic article { margin: 0; box-shadow: none; text-align: left; } .st-chs { white-space: nowrap; } .st-chs .st-pic { margin-left: 4px; } .st-chs .st-pic > span { zoom: .3; } #stats summary { align-items: center; } #stats summary .st-pic > span { zoom: .17; }
 #stats td, #stats th { vertical-align: middle; }
 #stBig { position: fixed; z-index: 90; width: max-content; pointer-events: none; filter: drop-shadow(0 12px 26px rgba(0, 0, 0, .65)); } #stBig[hidden] { display: none; } #stBig > * { zoom: 1.5; margin: 0; } #stBig > .v3-preface { zoom: 1.15; }
+
+.st-erase { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px auto; } .st-tabs .st-erase button { padding: 8px 18px; border: 1.5px solid #ffb9a0; border-radius: 999px; background: none; color: #ffd9c9; font-size: 16px; } .st-tabs .st-erase button[data-a="yes"] { background: #a8323a; color: #fff; }

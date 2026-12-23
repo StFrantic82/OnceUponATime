@@ -1,13 +1,13 @@
 // Once Upon a Time — texts of the tutorial (a real 2-player game with a fixed deal, explained step by step by play.js).
-window.OUATTUTO = { seed: 847, players: 2, text: {
+window.OUATTUTO = { seed: 819, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",
-   "Vous écrivez un livre de contes. Pendant 6 manches, vous jouez des Chapitres et vous placez des tuiles autour. À la fin, vos tuiles et certains Chapitres rapportent des PV. Commençons : cliquez sur la Préface de votre choix. Elle donne vos pièces de départ et un pouvoir qui grandit avec l’XP."
+   "Vous écrivez un livre de contes. Pendant 6 manches, vous jouez des Chapitres et vous placez des tuiles autour. À la fin, vos tuiles et certains Chapitres rapportent des PV. Commençons : cliquez sur l’Écrivain de votre choix. Il donne vos pièces de départ et un pouvoir qui grandit avec l’XP."
   ],
   "chapter": [
    "Votre Chapitre",
-   "Cliquez sur un Chapitre pour le jouer. Un grand numéro choisit son lot en premier. Un petit numéro a de meilleurs effets. Les icônes sur les bords montrent les tuiles qu’il peut accueillir. Pour cette première manche, essayez le Chapitre 1 : son éclair vous donnera une Aventure."
+   "Cliquez sur un Chapitre pour le jouer. Un grand numéro choisit son lot en premier. Un petit numéro a de meilleurs effets. Les icônes sur les bords montrent les tuiles qu’il peut accueillir. Pour cette première manche, essayez le Chapitre 3 : son éclair vous donnera une Aventure."
   ],
   "lot": [
    "Choisissez un lot",
@@ -23,7 +23,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "xp": [
    "Votre XP",
-   "Vous avez de l’XP. Cliquez sur votre Préface pour la faire progresser, ou sur un Légendaire bloqué (en gris) pour le débloquer : son effet ne marche qu’une fois ses cases remplies. L’XP doit toujours être placé quand c’est possible."
+   "Vous avez de l’XP. Cliquez sur votre Écrivain pour le faire progresser, ou sur un Légendaire bloqué (en gris) pour le débloquer : son effet ne marche qu’une fois ses cases remplies. L’XP doit toujours être placé quand c’est possible."
   ],
   "item": [
    "Les Objets",
@@ -47,7 +47,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "final": [
    "Le décompte",
-   "On additionne les jetons PV, les points de chaque bloc et le niveau 3 de la Préface. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
+   "On additionne les jetons PV, les points de chaque bloc et le niveau 3 de l’Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
   ],
   "ok": "Compris",
   "quit": "Arrêter les explications"
@@ -55,11 +55,11 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
  "en": {
   "welcome": [
    "Welcome!",
-   "You are writing a book of tales. For 6 rounds, you play Chapters and place tiles around them. At the end, your tiles and some Chapters score VP. Let’s start: click the Preface you like. It gives your starting coins and a power that grows with XP."
+   "You are writing a book of tales. For 6 rounds, you play Chapters and place tiles around them. At the end, your tiles and some Chapters score VP. Let’s start: click the Writer you like. It gives your starting coins and a power that grows with XP."
   ],
   "chapter": [
    "Your Chapter",
-   "Click a Chapter to play it. A high number chooses its group first. A low number has better effects. The icons on the edges show which tiles it can hold. For this first round, try Chapter 1: its lightning bolt will give you an Adventure."
+   "Click a Chapter to play it. A high number chooses its group first. A low number has better effects. The icons on the edges show which tiles it can hold. For this first round, try Chapter 3: its lightning bolt will give you an Adventure."
   ],
   "lot": [
    "Choose a group",
@@ -75,7 +75,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "xp": [
    "Your XP",
-   "You have XP. Click your Preface to improve it, or a locked Legendary (greyed) to unlock it: its effect only works once its spaces are full. XP must always be placed when possible."
+   "You have XP. Click your Writer to improve it, or a locked Legendary (greyed) to unlock it: its effect only works once its spaces are full. XP must always be placed when possible."
   ],
   "item": [
    "Items",
@@ -99,7 +99,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "final": [
    "The score",
-   "We add the VP tokens, the points of each block and level 3 of the Preface. You know how to play! Start a real game whenever you like."
+   "We add the VP tokens, the points of each block and level 3 of the Writer. You know how to play! Start a real game whenever you like."
   ],
   "ok": "Got it",
   "quit": "Stop the explanations"
@@ -107,11 +107,11 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
  "it": {
   "welcome": [
    "Benvenuto!",
-   "Stai scrivendo un libro di fiabe. Per 6 round giochi Capitoli e piazzi tessere attorno a loro. Alla fine le tue tessere e alcuni Capitoli danno PV. Cominciamo: clicca la Prefazione che preferisci. Dà le monete iniziali e un potere che cresce con gli XP."
+   "Stai scrivendo un libro di fiabe. Per 6 round giochi Capitoli e piazzi tessere attorno a loro. Alla fine le tue tessere e alcuni Capitoli danno PV. Cominciamo: clicca lo Scrittore che preferisci. Dà le monete iniziali e un potere che cresce con gli XP."
   ],
   "chapter": [
    "Il tuo Capitolo",
-   "Clicca un Capitolo per giocarlo. Un numero alto sceglie per primo il gruppo. Un numero basso ha effetti migliori. Le icone sui bordi mostrano le tessere che può accogliere. Per questo primo round prova il Capitolo 1: il suo fulmine ti darà un’Avventura."
+   "Clicca un Capitolo per giocarlo. Un numero alto sceglie per primo il gruppo. Un numero basso ha effetti migliori. Le icone sui bordi mostrano le tessere che può accogliere. Per questo primo round prova il Capitolo 3: il suo fulmine ti darà un’Avventura."
   ],
   "lot": [
    "Scegli un gruppo",
@@ -127,7 +127,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "xp": [
    "I tuoi XP",
-   "Hai degli XP. Clicca la Prefazione per farla avanzare, o un Leggendario bloccato (in grigio) per sbloccarlo: il suo effetto funziona solo quando i suoi spazi sono pieni. Gli XP vanno sempre piazzati quando è possibile."
+   "Hai degli XP. Clicca lo Scrittore per farlo avanzare, o un Leggendario bloccato (in grigio) per sbloccarlo: il suo effetto funziona solo quando i suoi spazi sono pieni. Gli XP vanno sempre piazzati quando è possibile."
   ],
   "item": [
    "Gli Oggetti",
@@ -151,7 +151,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "final": [
    "Il punteggio",
-   "Si sommano i segnalini PV, i punti di ogni blocco e il livello 3 della Prefazione. Ora sai giocare! Inizia una vera partita quando vuoi."
+   "Si sommano i segnalini PV, i punti di ogni blocco e il livello 3 dello Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
   ],
   "ok": "Capito",
   "quit": "Ferma le spiegazioni"

@@ -34,7 +34,7 @@
     <h2>Mise en place</h2><ul>
       <li>Mélangez séparément les Communs, les Légendaires, les Objets et les Aventures.</li>
       <li>Révélez des Objets et des Aventures : <b>nombre de joueurs + 1</b> de chaque.</li>
-      <li>Chacun pioche 2 Préfaces, en garde 1 et prend les pièces indiquées.</li>
+      <li>Chacun pioche 2 Écrivains, en garde 1 et prend les pièces indiquées.</li>
       <li>Chacun mélange ses 10 Chapitres et en pioche 4.</li>
       <li>Désignez le premier joueur au hasard.</li></ul>
     <h2>Une manche</h2><ol>
@@ -44,14 +44,14 @@
       <li><b>Jouez les tours</b>, du plus grand Chapitre au plus petit. En cas d’égalité, le plus proche du premier joueur passe devant.</li>
       <li><b>Fin de manche</b> : défaussez les personnages restants, complétez les Objets et les Aventures, et piochez 1 Chapitre. Qui a joué le plus grand Chapitre devient premier joueur.</li></ol>
     <h2>Fin de partie</h2>
-    <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis les effets de fin de partie (${ico("endgame", "Fin")}) de vos Chapitres et de vos tuiles, et le niveau 3 de votre Préface. En cas d’égalité, la victoire est partagée.</p>
+    <p>Après 6 manches, additionnez vos jetons ${ico("vp", "PV")}, puis les effets de fin de partie (${ico("endgame", "Fin")}) de vos Chapitres et de vos tuiles, et le niveau 3 de votre Écrivain. En cas d’égalité, la victoire est partagée.</p>
     </div><div>
     <h2>Votre tour</h2><ol>
       <li><b>Posez votre Chapitre</b> devant vous. Son effet ${ico("instant", "Instant")} s’applique une fois, au moment de votre choix pendant ce tour.</li>
       <li><b>Prenez un lot</b> et placez ses tuiles dans des emplacements compatibles, autour de n’importe quel Chapitre. Si aucun n’est libre, défaussez la nouvelle tuile, ou une ancienne pour prendre sa place. Une tuile défaussée sans être placée ne donne rien.</li>
       <li><b>Achetez 1 Objet</b> si vous voulez. Il lui faut un emplacement libre.</li>
       <li><b>Prenez 1 Aventure</b> si l’effet immédiat de votre Chapitre, ou un autre effet, vous en donne une. Placez-la dans n’importe quel emplacement compatible libre.</li>
-      <li><b>Placez tout votre XP</b> (${ico("xp", "XP")}) sur votre Préface ou sur vos Légendaires bloqués. L’XP placé ne bouge plus. S’il ne reste aucune case, gardez-le : il ira sur la prochaine case XP libre.</li></ol>
+      <li><b>Placez tout votre XP</b> (${ico("xp", "XP")}) sur votre Écrivain ou sur vos Légendaires bloqués. L’XP placé ne bouge plus. S’il ne reste aucune case, gardez-le : il ira sur la prochaine case XP libre.</li></ol>
     <h2>À savoir</h2><ul>
       <li><b>Chapitre complet</b> : dès que toutes ses places sont prises, posez un marque-page dessus et gagnez son effet ${"« Quand complété »"}. Une seule fois par Chapitre.</li>
       <li><b>Tag Magie</b> ${skillIcon("Sorcery")} : c’est un joker. Pour chaque effet, il compte comme le tag de votre choix, sans être un 5<sup>e</sup> tag différent.</li>
@@ -68,9 +68,9 @@
     <h1>Avant de découper</h1>
     <p>Imprimez en couleur sur du papier A4 épais, à <b>100 %</b> (« taille réelle »). Cette barre doit mesurer 10 cm :</p><div class="ruler"></div>
     <ul><li>Pages <b>@F@</b> : le matériel à découper, en recto seul. Collez les tuiles sur du carton fin pour les manipuler plus facilement. De petits cubes remplacent bien les jetons XP.</li><li>Pages <b>@B@</b> : les dos, facultatifs. Imprimez chaque page au verso de la page du même type (recto verso, bord long). Sans les dos, utilisez des protège-cartes opaques.</li></ul>
-    <h2>Le matériel</h2><p>${D.common.length} Communs, ${D.legendary.length} Légendaires, ${D.items.length} Objets et 12 Aventures (tuiles de 46 × 46 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Préfaces (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 28 marque-pages, 1 jeton Premier joueur.</p>
+    <h2>Le matériel</h2><p>${D.common.length} Communs, ${D.legendary.length} Légendaires, ${D.items.length} Objets et 12 Aventures (tuiles de 46 × 46 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Écrivains (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 28 marque-pages, 1 jeton Premier joueur.</p>
     <h2>Un bloc sur la table</h2>
-    <div class="block-demo">${[["L", "top"], ["C", "left"], ["C", "right"], ["A", "bottom"]].map(([s, p]) => `<div class="bd bd-${p}">${S(s)}</div>`).join("")}<div class="bd bd-mid">Chapitre 1</div><p>Un bloc à 4 tuiles mesure <b>15,5 × 15,5 cm</b>. Les blocs sans tuile en haut ou en bas sont plus petits.</p></div>
+    <div class="block-demo">${[["L", "top"], ["C", "left"], ["C", "right"], ["O", "bottom"]].map(([s, p]) => `<div class="bd bd-${p}">${S(s)}</div>`).join("")}<div class="bd bd-mid">Chapitre 2</div><p>Un bloc à 4 tuiles mesure <b>15,5 × 15,5 cm</b>. Les blocs sans tuile en haut ou en bas sont plus petits.</p></div>
     <h2>À observer pendant la partie</h2>
     <table class="notes">${["Durée de la partie, et nombre de joueurs", "Place prise par un joueur (largeur × profondeur)", "Les 6 blocs restent-ils lisibles de l’autre côté de la table ?", "Combien de fois a-t-on défaussé une tuile faute de place ?", "Chapitres jamais joués, ou toujours joués", "Légendaires restés bloqués", "Le décompte final : durée, erreurs", "Moment le plus amusant, moment le plus long"].map((q) => `<tr><th>${q}</th><td></td></tr>`).join("")}</table>
   </div>`, "rules-sheet");
@@ -80,14 +80,14 @@
   const tokens = [
     sheet("Pièces et points de victoire", `<div class="toks">${tok("t18", ico("coins", "pièce"), 40)}${tok("t18", ico("vp", "PV"), 30)}${tok("t18 five", `${ico("vp", "PV")}<b>5</b>`, 10)}</div>`),
     sheet("XP, marque-pages et Premier joueur", `<div class="toks">${tok("t12", ico("xp", "XP"), 40)}</div><div class="toks">${tok("mark", mark, 28)}</div><div class="toks"><div class="tok first"><b>1</b>Premier joueur</div></div>
-      <table class="score"><tr><th>Partie de test</th>${"<td></td>".repeat(4)}</tr>${["Préface choisie", "Jetons PV", "Chapitre joué, manche 1", "Manche 2", "Manche 3", "Manche 4", "Manche 5", "Manche 6", "Préface : son niveau 3", "Total"].map((r) => `<tr><th>${r}</th>${"<td></td>".repeat(4)}</tr>`).join("")}</table><p class="tip">Pour chaque manche, notez le numéro du Chapitre et tous les PV de son bloc.</p>`),
+      <table class="score"><tr><th>Partie de test</th>${"<td></td>".repeat(4)}</tr>${["Écrivain choisi", "Jetons PV", "Chapitre joué, manche 1", "Manche 2", "Manche 3", "Manche 4", "Manche 5", "Manche 6", "Écrivain : son niveau 3", "Total"].map((r) => `<tr><th>${r}</th>${"<td></td>".repeat(4)}</tr>`).join("")}</table><p class="tip">Pour chaque manche, notez le numéro du Chapitre et tous les PV de son bloc.</p>`),
   ];
   // Commons, Legendaries, Items and Adventures follow each other, so that their 92 tiles fill 4 sheets; the backs follow the same order
   const tiles3 = [["C", D.common, V3.common], ["L", D.legendary, V3.legendary], ["O", D.items, V3.item], ["A", D.quests, V3.quest]].flatMap(([k, list, face]) => list.map((c) => [k, face(c)]));
   const chapters = SETS.map((c) => D.actions.map((a) => V3.chapter(a).replace('class="v3-chapter"', `class="v3-chapter" style="background:${c}"`)));
-  const fronts = [...pages("sq", tiles3.map((x) => x[1]), "Communs, Légendaires, Objets et Aventures"), ...chapters.flatMap((set, i) => pages("ch", set, `Chapitres du joueur ${i + 1}`)), ...pages("pr", D.writers.map(V3.preface), "Préfaces"), ...tokens];
+  const fronts = [...pages("sq", tiles3.map((x) => x[1]), "Communs, Légendaires, Objets et Aventures"), ...chapters.flatMap((set, i) => pages("ch", set, `Chapitres du joueur ${i + 1}`)), ...pages("pr", D.writers.map(V3.preface), "Écrivains"), ...tokens];
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-  const backs = [...pages("sq", tiles3.map((x) => back(x[0])), "Dos des Communs, Légendaires, Objets et Aventures", true), ...SETS.flatMap((c, i) => pages("ch", rep(10, () => back("H", c)), `Dos des Chapitres du joueur ${i + 1}`, true)), ...pages("pr", rep(4, () => back("F")), "Dos des Préfaces (à imprimer 2 fois)", true)];
+  const backs = [...pages("sq", tiles3.map((x) => back(x[0])), "Dos des Communs, Légendaires, Objets et Aventures", true), ...SETS.flatMap((c, i) => pages("ch", rep(10, () => back("H", c)), `Dos des Chapitres du joueur ${i + 1}`, true)), ...pages("pr", rep(4, () => back("F")), "Dos des Écrivains (à imprimer 2 fois)", true)];
   const f0 = 3, f1 = 2 + fronts.length;
   document.getElementById("sheets").innerHTML = [rules, guide.replace("@F@", `${f0} à ${f1}`).replace("@B@", `${f1 + 1} à ${f1 + backs.length}`), ...fronts, ...backs].join("");
 
