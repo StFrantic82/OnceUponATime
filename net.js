@@ -41,9 +41,7 @@
   const mem = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { /* not kept */ } } };
   let pid = mem.get("ouat3-pid"); if (!pid) { pid = `p${Math.random().toString(36).slice(2, 12)}`; mem.set("ouat3-pid", pid); }
   const letter = () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)];
-  // The code tells the version of the game: it starts with S for the simple version, and never with S for the normal one.
-  const isSimple = () => document.body.dataset.version === "simple";
-  const newCode = () => { let a = "S"; while (!isSimple() && a === "S") a = letter(); return a + letter() + letter() + letter() + letter(); };
+  const newCode = () => Array.from({ length: 5 }, letter).join("");
   const clean = (c) => String(c || "").toUpperCase().replace(/^OUAT3?-/, "").replace(/[^A-Z0-9]/g, "").slice(0, 5);
 
   window.OUATNET = function (on) {
@@ -64,7 +62,6 @@
       },
       async join(c, name) {
         code = clean(c); if (code.length < 5) { fail("errNoRoom"); return; }
-        if ((code[0] === "S") !== isSimple()) { mem.set("ouat-go", JSON.stringify({ online: { code, name } })); location.href = `${isSimple() ? "play" : "puzzle"}.html${LOCAL ? "?local" : ""}`; return; }
         if (!(await api.open())) return;
         try {
           const m = await DB.get(at("meta")); if (!m) { fail("errNoRoom"); return; }
@@ -109,7 +106,7 @@
     }
     return api;
   };
-  // Texts of the online play, for both versions of the game
+  // Texts of the online play, shown by play.js
   OUATNET.TXT = {
     en: { tuto: "Tutorial", connecting: "Connecting…", roomT: "Your room", roomShare: "Send this code or this link to your friends.", roomLink: "Link", copy: "Copy the link", copied: "Copied", hostTag: "host", freeSeat: "Bot, or a friend who joins", waitHost: "The host will start the game.", leave: "Leave", online: "Play online", name: "Your name", code: "Room code", join: "Join", openSite: "Play online on the website", bot: "bot", away: "Let a bot play for {n}", backin: "Give {n} the seat back", sureNet: "Leave this online game?", errNet: "Online play is not available here.", errNoRoom: "This room does not exist. Check the code.", errStarted: "This game has already started.", errFull: "This room is full (4 players).", errClosed: "The room was closed." },
     fr: { tuto: "Tutoriel", connecting: "Connexion…", roomT: "Votre salle", roomShare: "Envoyez ce code ou ce lien à vos amis.", roomLink: "Lien", copy: "Copier le lien", copied: "Copié", hostTag: "hôte", freeSeat: "Bot, ou un ami qui rejoint", waitHost: "L’hôte va lancer la partie.", leave: "Quitter", online: "Jouer en ligne", name: "Votre nom", code: "Code de la salle", join: "Rejoindre", openSite: "Jouer en ligne sur le site", bot: "bot", away: "Laisser un bot jouer pour {n}", backin: "Rendre sa place à {n}", sureNet: "Quitter cette partie en ligne ?", errNet: "Le jeu en ligne n’est pas disponible ici.", errNoRoom: "Cette salle n’existe pas. Vérifiez le code.", errStarted: "Cette partie a déjà commencé.", errFull: "Cette salle est pleine (4 joueurs).", errClosed: "La salle a été fermée." },

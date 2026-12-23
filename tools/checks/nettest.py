@@ -1,7 +1,6 @@
-# Online games between tabs (?local transport): random players, a reload in the middle, an absent player.  python3 tools/checks/nettest.py [outdir] [numbers of the tests, or 0123] [simple]
+# Online games between tabs (?local transport): random players, a reload in the middle, an absent player.  python3 tools/checks/nettest.py [outdir] [numbers of the tests, or 0123]
 import random, sys, threading, http.server, functools, json
 from playwright.sync_api import sync_playwright
-VER = "simple" if "simple" in sys.argv else "normal"
 out = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "-" else None
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -21,11 +20,11 @@ with sync_playwright() as p:
         random.seed(t); cx = b.new_context(viewport={"width": 1280, "height": 850}); cx.add_init_script("window.OUATFAST=1;localStorage.setItem('ouat-lang','fr')"); tabs, errs = [], []
         def tab():
             pg = cx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); tabs.append(pg); return pg
-        h = tab(); h.goto(U + "index.html?local#" + VER); h.fill("#hmName", "Anna"); h.click(f'[data-n="{n}"]'); h.click('[data-net="create"]'); h.wait_for_selector(".code"); code = h.inner_text(".code"); link = h.input_value("#shareLink")
+        h = tab(); h.goto(U + "index.html?local"); h.fill("#hmName", "Anna"); h.click(f'[data-n="{n}"]'); h.click('[data-net="create"]'); h.wait_for_selector(".code"); code = h.inner_text(".code"); link = h.input_value("#shareLink")
         for i in range(1, people):
             q = tab(); nm = ["", "Bruno", "Chloé", "Dora"][i]
             if i % 2: q.goto(link); q.fill("#nm", nm); q.click('[data-act="join"]')
-            else: q.goto(U + "index.html?local#" + VER); q.fill("#hmName", nm); q.fill("#hmCode", code.lower()); q.click('[data-net="join"]')
+            else: q.goto(U + "index.html?local"); q.fill("#hmName", nm); q.fill("#hmCode", code.lower()); q.click('[data-net="join"]')
             q.wait_for_selector(".members")
         h.wait_for_function(f"document.querySelectorAll('.members li:not(.free)').length=={people}")
         if out and t == 1: h.screenshot(path=f"{out}/net_lobby.png")
@@ -49,6 +48,6 @@ with sync_playwright() as p:
             if out and t == 2 and step == 60: tabs[1].screenshot(path=f"{out}/net_game.png")
             if idle > 160: errs.append("stuck " + json.dumps(st)); break
         sc = [q.evaluate("(OUATPLAY.state().over||[]).map(o=>o.total)") for q in tabs]
-        rec = tabs[0].evaluate("JSON.parse(localStorage.getItem(document.body.dataset.version==='simple'?'ouat-simple-stats':'ouat-v3-stats')||'[]').length")
+        rec = tabs[0].evaluate("JSON.parse(localStorage.getItem('ouat-simple-stats')||'[]').length")
         print("room", n, "seats", people, "people | same final scores:", all(x == sc[0] for x in sc) and len(sc[0]) == n, sc[0], "| reload", reloaded, "away", away, "back", back, "| recorded", rec, "| errors", sorted(set(errs))[:3], flush=True); cx.close()
     b.close()

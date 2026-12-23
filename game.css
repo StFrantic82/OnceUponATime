@@ -1,4 +1,4 @@
-/* Once Upon a Time — Puzzle version. --k: size of a full tile (1 = 209 px); --s: side of a Chapter or a Writer */
+/* Once Upon a Time — tiles, Chapters, Writers, and the table. --k: size of a full tile (1 = 209 px); --s: side of a Chapter or a Writer */
 .pzt { position: relative; display: block; width: calc(209px * var(--k)); height: calc(209px * var(--k)); text-align: left; line-height: normal; } .pzt > .fcard { zoom: var(--k); margin: 0; box-shadow: none; }
 .v3-body .pzt-L > .fcard { border-color: var(--k-L); border-width: 7px; } .v3-body .pzt-O > .fcard { border-color: var(--k-O); } .v3-body .pzt-O .fc-head, .v3-body .pzt-O .fc-head .fc-name { background: var(--k-O); } .pzt-O .fc-align-ico { display: none !important; }
 .v3-body .pzt .fc-text { min-height: 0; padding: 6px 6px 7px !important; font-size: 17px !important; font-weight: 700; text-align: center; line-height: 1.2; } .v3-body .pzt .fc-text p { margin: 0; font-size: 17px !important; white-space: nowrap; } .pzt .fc-text .game-icon, .pzt .fc-text .v3-slot { vertical-align: -4px; } .v3-body .pzt-L .fc-text { font: 800 25px/1.1 "Alegreya", serif !important; font-variant-numeric: lining-nums; } .v3-body .pzt-L .fc-text p { font-size: 25px !important; } .pzt-L .fc-text .game-icon { width: 25px !important; height: 25px !important; vertical-align: -5px !important; }
@@ -32,7 +32,7 @@
 .v3-body .pzt-L .fc-text > *, .v3-body .pzt-O .fc-text > * { width: 100%; justify-content: center; text-align: center; }
 @media (min-width: 800px) { .pz-home .coach { position: static; width: auto; max-width: none; margin: 0 0 14px; } }
 /* Statistics page */
-.stats-body[data-version="simple"] { --k: 1; } .stats-body .st-pic .pc, .stats-body #stBig .pc { --s: 170px; } .stats-body .st-pic .pw, .stats-body #stBig .pw { --s: 200px; } .stats-body .st-pic.p-V > span > *, .stats-body .st-pic.p-P > span > * { flex: none; }
+.stats-body { --k: 1; } .stats-body .st-pic .pc, .stats-body #stBig .pc { --s: 170px; } .stats-body .st-pic .pw, .stats-body #stBig .pw { --s: 200px; } .stats-body .st-pic.p-V > span > *, .stats-body .st-pic.p-P > span > * { flex: none; }
 /* Legendaries with two side icons, both sides, or none */
 .v3-body .pzt-L.mix .fc-head { background: linear-gradient(90deg, #2c5c8f 35%, #8a2b2b 65%); } .v3-body .pzt-L.mix .fc-head .fc-name { background: none; } .v3-body .pzt-L.nos .fc-head, .v3-body .pzt-L.nos .fc-head .fc-name { background: #6d5a3c; }
 .pz-freq { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 14px; } .pz-freq span { display: inline-flex; align-items: center; gap: 6px; } .pz-freq .skill-tag { width: 26px; height: 26px; margin: 0; }

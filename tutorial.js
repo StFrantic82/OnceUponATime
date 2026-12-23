@@ -1,53 +1,53 @@
 // Once Upon a Time — texts of the tutorial (a real 2-player game with a fixed deal, explained step by step by play.js).
-window.OUATTUTO = { seed: 816, players: 2, text: {
+window.OUATTUTO = { seed: 4064, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",
-   "Vous écrivez un livre de contes. Pendant 6 manches, vous jouez des Chapitres et vous placez des tuiles autour. À la fin, vos tuiles et certains Chapitres rapportent des PV. Commençons : cliquez sur l’Écrivain de votre choix. Il donne vos pièces de départ et un pouvoir qui grandit avec l’XP."
+   "Vous écrivez un livre de contes. Pendant 6 manches, vous jouez des Chapitres et vous placez des tuiles autour. À la fin, les tuiles rapportent des PV. Commençons : cliquez sur l’Écrivain de votre choix. Son objectif compte pour tout votre livre."
   ],
   "chapter": [
    "Votre Chapitre",
-   "Cliquez sur un Chapitre pour le jouer. Un grand numéro choisit son lot en premier. Un petit numéro a de meilleurs effets. Les icônes sur les bords montrent les tuiles qu’il peut accueillir. Pour cette première manche, essayez le Chapitre 5 : son éclair vous donnera une Aventure."
+   "Cliquez sur un Chapitre pour le jouer. Le plus grand numéro choisit son lot en premier. Les icônes sur les bords montrent les tuiles qu’il peut accueillir. Pour cette première manche, essayez le Chapitre 3 : il a de la place pour tout."
   ],
   "lot": [
    "Choisissez un lot",
-   "Les Chapitres sont dévoilés : c’est à vous. Cliquez sur un lot pour prendre toutes ses tuiles. Le cadre donne le type : gris pour un Commun, doré pour un Légendaire. Passez la souris sur une tuile pour la lire en grand."
+   "Cliquez sur un lot pour prendre toutes ses tuiles. Regardez surtout ce qui va bien ensemble : les tags en haut à gauche, les Gentils et les Méchants, et les points en bas."
   ],
   "place": [
    "Placez vos tuiles",
-   "Les emplacements possibles s’allument. Vous pouvez placer dans n’importe quel Chapitre. Regardez les tags en haut des tuiles : beaucoup d’effets les comptent. Magie est un joker. Une erreur ? Cliquez sur « Annuler »."
+   "Les emplacements possibles s’allument, dans n’importe lequel de vos Chapitres. Cliquez sur une autre tuile de votre lot pour changer l’ordre. Une erreur ? Cliquez sur « Recommencer mon tour »."
+  ],
+  "wait": [
+   "La place d’attente",
+   "Une tuile peut aussi attendre à côté de votre Écrivain, sur la place à l’horloge. Vous la placerez à un prochain tour. Tant qu’elle attend, elle ne rapporte rien. Vous pouvez aussi la défausser."
+  ],
+  "leg": [
+   "Un Légendaire",
+   "Il rapporte toujours ses PV, où qu’il soit. Moins il a d’icônes, plus il vaut cher. Ses icônes aident les Objets et les Aventures du même Chapitre."
+  ],
+  "item": [
+   "Un Objet",
+   "Il rapporte des PV pour chaque tuile qui convient dans son Chapitre. « Ici » veut toujours dire : dans ce Chapitre."
   ],
   "quest": [
    "Une Aventure",
-   "L’éclair de votre Chapitre vous donne une Aventure. C’est un objectif qui ne compte que pour le Chapitre où vous la placez. Cliquez sur celle qui va le mieux avec vos tuiles."
+   "C’est un défi pour son Chapitre : beaucoup de PV si vous le réussissez, rien sinon. Placez-la avec les tuiles qu’elle demande."
   ],
-  "xp": [
-   "Votre XP",
-   "Vous avez de l’XP. Cliquez sur votre Écrivain pour le faire progresser, ou sur un Légendaire bloqué (en gris) pour le débloquer : son effet ne marche qu’une fois ses cases remplies. L’XP doit toujours être placé quand c’est possible."
-  ],
-  "item": [
-   "Les Objets",
-   "Vous pouvez acheter 1 Objet par tour, s’il vous reste un emplacement pour lui. Le prix est en haut à gauche de l’image. Ce n’est pas obligatoire : garder ses pièces est parfois mieux."
-  ],
-  "end": [
-   "Fin du tour",
-   "Vous avez fait l’essentiel. Cliquez sur « Finir mon tour » : les autres joueront, puis une nouvelle manche commencera."
+  "back": [
+   "Une tuile attend",
+   "Cliquez sur une tuile en attente pour la placer maintenant, ou gardez-la pour plus tard et finissez votre tour."
   ],
   "round2": [
    "Nouvelle manche",
-   "Vous avez pioché un Chapitre. Votre livre reste en place : les tuiles de cette manche peuvent aller dans vos anciens Chapitres. On ne peut pas jouer un numéro déjà joué par un autre dans la manche."
-  ],
-  "done": [
-   "Chapitre complet !",
-   "Un ✓ vert signale un bloc complet. Certains Chapitres et certaines tuiles vous récompensent à ce moment-là. La petite plume montre les PV que chaque bloc rapporte pour l’instant."
+   "Vous avez pioché un Chapitre. Votre livre reste en place : les prochaines tuiles peuvent aussi aller dans vos anciens Chapitres. Le badge vert montre les PV de chaque tuile pour l’instant."
   ],
   "last": [
    "Dernière manche",
-   "Après cette manche, on compte les points. Cherchez à compléter vos blocs et à remplir vos Aventures. Les effets permanents ne servent presque plus."
+   "Après cette manche, on compte les points. Une tuile encore en attente ne comptera pas : trouvez-lui une place !"
   ],
   "final": [
    "Le décompte",
-   "On additionne les jetons PV, les points de chaque bloc et le niveau 3 de l’Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
+   "On additionne les points de chaque Chapitre, puis ceux de l’Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
   ],
   "ok": "Compris",
   "quit": "Arrêter les explications"
@@ -55,51 +55,51 @@ window.OUATTUTO = { seed: 816, players: 2, text: {
  "en": {
   "welcome": [
    "Welcome!",
-   "You are writing a book of tales. For 6 rounds, you play Chapters and place tiles around them. At the end, your tiles and some Chapters score VP. Let’s start: click the Writer you like. It gives your starting coins and a power that grows with XP."
+   "You are writing a book of tales. For 6 rounds, you play Chapters and place tiles around them. At the end, the tiles score VP. Let’s start: click the Writer you like. Its goal counts for your whole book."
   ],
   "chapter": [
    "Your Chapter",
-   "Click a Chapter to play it. A high number chooses its group first. A low number has better effects. The icons on the edges show which tiles it can hold. For this first round, try Chapter 5: its lightning bolt will give you an Adventure."
+   "Click a Chapter to play it. The highest number chooses its group first. The icons on the edges show which tiles it can hold. For this first round, try Chapter 3: it has room for everything."
   ],
   "lot": [
    "Choose a group",
-   "The Chapters are revealed and it is your turn. Click a group to take all its tiles. The frame shows the kind: grey for a Common, gold for a Legendary. Hover a tile to read it in large."
+   "Click a group to take all its tiles. Look for what goes well together: the tags at the top left, the Good and the Bad, and the points at the bottom."
   ],
   "place": [
    "Place your tiles",
-   "The possible slots light up. You may place in any Chapter. Look at the tags at the top of the tiles: many effects count them. Magic is wild. A mistake? Click “Undo”."
+   "The possible spaces light up, in any of your Chapters. Click another tile of your group to change the order. A mistake? Click “Start my turn again”."
+  ],
+  "wait": [
+   "The waiting space",
+   "A tile can also wait beside your Writer, on the space with a clock. You will place it on a later turn. While it waits, it scores nothing. You may also discard it."
+  ],
+  "leg": [
+   "A Legendary",
+   "It always scores its VP, wherever it is. The fewer icons it has, the more it is worth. Its icons help the Items and Adventures of the same Chapter."
+  ],
+  "item": [
+   "An Item",
+   "It scores VP for each matching tile in its Chapter. “Here” always means: in this Chapter."
   ],
   "quest": [
    "An Adventure",
-   "The lightning bolt of your Chapter gives you an Adventure. It is a goal that only counts for the Chapter where you place it. Click the one that best suits your tiles."
+   "It is a challenge for its Chapter: many VP if you meet it, nothing otherwise. Place it with the tiles it asks for."
   ],
-  "xp": [
-   "Your XP",
-   "You have XP. Click your Writer to improve it, or a locked Legendary (greyed) to unlock it: its effect only works once its spaces are full. XP must always be placed when possible."
-  ],
-  "item": [
-   "Items",
-   "You may buy 1 Item per turn, if you have a slot left for it. The price is at the top left of the picture. You don’t have to: keeping your coins is sometimes better."
-  ],
-  "end": [
-   "End of your turn",
-   "You have done the main part. Click “End my turn”: the others will play, then a new round begins."
+  "back": [
+   "A tile is waiting",
+   "Click a waiting tile to place it now, or keep it for later and end your turn."
   ],
   "round2": [
    "A new round",
-   "You drew a Chapter. Your book stays in place: this round’s tiles can go into your older Chapters. You cannot play a number someone else has already played this round."
-  ],
-  "done": [
-   "Chapter complete!",
-   "A green ✓ marks a complete block. Some Chapters and tiles reward you at that moment. The small feather shows the VP each block is worth for now."
+   "You drew a Chapter. Your book stays in place: the next tiles can also go into your older Chapters. The green badge shows the VP of each tile for now."
   ],
   "last": [
    "Last round",
-   "After this round, we count the points. Try to complete your blocks and fulfil your Adventures. Ongoing effects are of little use now."
+   "After this round, we count the points. A tile still waiting will not count: find it a space!"
   ],
   "final": [
    "The score",
-   "We add the VP tokens, the points of each block and level 3 of the Writer. You know how to play! Start a real game whenever you like."
+   "We add the points of each Chapter, then those of the Writer. You know how to play! Start a real game whenever you like."
   ],
   "ok": "Got it",
   "quit": "Stop the explanations"
@@ -107,51 +107,51 @@ window.OUATTUTO = { seed: 816, players: 2, text: {
  "it": {
   "welcome": [
    "Benvenuto!",
-   "Stai scrivendo un libro di fiabe. Per 6 round giochi Capitoli e piazzi tessere attorno a loro. Alla fine le tue tessere e alcuni Capitoli danno PV. Cominciamo: clicca lo Scrittore che preferisci. Dà le monete iniziali e un potere che cresce con gli XP."
+   "Stai scrivendo un libro di fiabe. Per 6 round giochi Capitoli e piazzi tessere attorno a loro. Alla fine le tessere danno PV. Cominciamo: clicca lo Scrittore che preferisci. Il suo obiettivo conta per tutto il libro."
   ],
   "chapter": [
    "Il tuo Capitolo",
-   "Clicca un Capitolo per giocarlo. Un numero alto sceglie per primo il gruppo. Un numero basso ha effetti migliori. Le icone sui bordi mostrano le tessere che può accogliere. Per questo primo round prova il Capitolo 5: il suo fulmine ti darà un’Avventura."
+   "Clicca un Capitolo per giocarlo. Il numero più alto sceglie per primo il gruppo. Le icone sui bordi mostrano le tessere che può accogliere. Per questo primo round prova il Capitolo 3: ha spazio per tutto."
   ],
   "lot": [
    "Scegli un gruppo",
-   "I Capitoli sono rivelati: tocca a te. Clicca un gruppo per prendere tutte le sue tessere. La cornice indica il tipo: grigia per un Comune, dorata per un Leggendario. Passa il mouse su una tessera per leggerla in grande."
+   "Clicca un gruppo per prendere tutte le sue tessere. Cerca ciò che sta bene insieme: i tag in alto a sinistra, i Buoni e i Cattivi, e i punti in basso."
   ],
   "place": [
    "Piazza le tessere",
-   "Gli spazi possibili si illuminano. Puoi piazzare in qualsiasi Capitolo. Guarda i tag in alto sulle tessere: molti effetti li contano. Magia è un jolly. Un errore? Clicca «Annulla»."
+   "Gli spazi possibili si illuminano, in qualsiasi tuo Capitolo. Clicca un’altra tessera del gruppo per cambiare l’ordine. Un errore? Clicca «Ricomincia il mio turno»."
+  ],
+  "wait": [
+   "Lo spazio d’attesa",
+   "Una tessera può anche aspettare accanto allo Scrittore, sullo spazio con l’orologio. La piazzerai in un prossimo turno. Finché aspetta, non dà niente. Puoi anche scartarla."
+  ],
+  "leg": [
+   "Un Leggendario",
+   "Dà sempre i suoi PV, ovunque sia. Meno icone ha, più vale. Le sue icone aiutano gli Oggetti e le Avventure dello stesso Capitolo."
+  ],
+  "item": [
+   "Un Oggetto",
+   "Dà PV per ogni tessera adatta nel suo Capitolo. «Qui» vuol dire sempre: in questo Capitolo."
   ],
   "quest": [
    "Un’Avventura",
-   "Il fulmine del tuo Capitolo ti dà un’Avventura. È un obiettivo che conta solo per il Capitolo in cui la piazzi. Clicca quella più adatta alle tue tessere."
+   "È una sfida per il suo Capitolo: molti PV se la superi, niente altrimenti. Piazzala con le tessere che chiede."
   ],
-  "xp": [
-   "I tuoi XP",
-   "Hai degli XP. Clicca lo Scrittore per farlo avanzare, o un Leggendario bloccato (in grigio) per sbloccarlo: il suo effetto funziona solo quando i suoi spazi sono pieni. Gli XP vanno sempre piazzati quando è possibile."
-  ],
-  "item": [
-   "Gli Oggetti",
-   "Puoi comprare 1 Oggetto per turno, se hai uno spazio per lui. Il prezzo è in alto a sinistra nell’immagine. Non sei obbligato: a volte è meglio tenere le monete."
-  ],
-  "end": [
-   "Fine del turno",
-   "Hai fatto l’essenziale. Clicca «Fine del turno»: giocheranno gli altri, poi inizierà un nuovo round."
+  "back": [
+   "Una tessera aspetta",
+   "Clicca una tessera in attesa per piazzarla ora, oppure tienila per dopo e finisci il turno."
   ],
   "round2": [
    "Un nuovo round",
-   "Hai pescato un Capitolo. Il tuo libro resta al suo posto: le tessere di questo round possono andare nei vecchi Capitoli. Non puoi giocare un numero già giocato da altri nel round."
-  ],
-  "done": [
-   "Capitolo completo!",
-   "Un ✓ verde segnala un blocco completo. Alcuni Capitoli e alcune tessere ti premiano in quel momento. La piccola piuma mostra i PV che ogni blocco vale per ora."
+   "Hai pescato un Capitolo. Il tuo libro resta al suo posto: le prossime tessere possono andare anche nei vecchi Capitoli. Il cerchio verde mostra i PV di ogni tessera per ora."
   ],
   "last": [
    "Ultimo round",
-   "Dopo questo round si contano i punti. Cerca di completare i blocchi e le Avventure. Gli effetti permanenti ormai servono a poco."
+   "Dopo questo round si contano i punti. Una tessera ancora in attesa non conterà: trovale uno spazio!"
   ],
   "final": [
    "Il punteggio",
-   "Si sommano i segnalini PV, i punti di ogni blocco e il livello 3 dello Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
+   "Si sommano i punti di ogni Capitolo, poi quelli dello Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
   ],
   "ok": "Capito",
   "quit": "Ferma le spiegazioni"

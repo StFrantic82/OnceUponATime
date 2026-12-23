@@ -1,7 +1,7 @@
-// Once Upon a Time — Puzzle version: the pictures of the tiles, Chapters and Writers, and their texts. Shared by puzzle.js and puzzle-print.js.
-// The tiles keep the layout of the normal version: a band with the tags, the name and the side, the picture with the type, the points below.
+// Once Upon a Time — the pictures of the tiles, Chapters and Writers, and their texts. Shared by play.js and print.js.
+// A tile: a band with the tags, the name and the side, the picture with the type, the points below.
 window.PZ = (function () {
-  const P = OUATPUZZLE, TAG = { C: "Charm", F: "Strength", R: "DexteritySq", I: "Intelligence", M: "Sorcery" }, COL = { C: "#8e3f97", F: "#d8321f", R: "#ee9a1a", I: "#2f5f9e", M: "#2fa58c" };
+  const P = OUATENGINE, TAG = { C: "Charm", F: "Strength", R: "DexteritySq", I: "Intelligence", M: "Sorcery" }, COL = { C: "#8e3f97", F: "#d8321f", R: "#ee9a1a", I: "#2f5f9e", M: "#2fa58c" };
   const TXT = {
     en: { C: "Common", L: "Legendary", O: "Item", A: "Adventure", X: "Item or Adventure", G: "Good", B: "Bad", tags: { C: "Charm", F: "Strength", R: "Cunning", I: "Intelligence", M: "Magic" }, here: "here", per: "{v} VP per {x} here.", kt: "different tag", step: "{a} {x} here: {v} VP. {b}: {w} VP.", all: "{a} {x} here: {v} VP.", pure: "{a} {x} and no {y} here: {v} VP.", pair: "1 Good and 1 Bad here: {v} VP.", ty: "kinds of tiles", dt: "different tags", leg: "{v} VP.", empty: "space", wait: "A tile can wait here",
       W: { O: "{v} VP per Item", A: "{v} VP per Adventure", L: "{v} VP per Legendary", G: "{v} VP per Good", M: "{v} VP per Magic", gb: "{v} VP per Chapter with a Good and a Bad", empty: "{v} VP per empty space", full: "{v} VP per complete Chapter", tags3: "{v} VP per Chapter with 3 different tags", com2: "{v} VP per Chapter with 2 Commons" } },

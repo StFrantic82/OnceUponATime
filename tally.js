@@ -8,7 +8,7 @@
     list.forEach((m) => { put("a", m, 1); if (m.vp === hi) put("w", m, 1 / V.filter((v) => v === hi).length); if (m.vp === lo) put("l", m, 1 / V.filter((v) => v === lo).length); });
   };
   root.OUATTALLY = function (E, into) {
-    const N = E.N, rows = into ? into.rows : {}, t = into ? into.t : { games: 0, seats: 0, score: 0, min: 1e9, max: -1e9, gap: 0, done: 0, tiles: 0, slots: 0, awake: 0, items: 0, quests: 0, coins: 0, level3: 0, prof: OUATPROF() };
+    const N = E.N, rows = into ? into.rows : {}, t = into ? into.t : { games: 0, seats: 0, score: 0, min: 1e9, max: -1e9, gap: 0, done: 0, tiles: 0, awake: 0, items: 0, quests: 0, prof: OUATPROF() };
     const row = (kind, name, d, w) => { const k = `${kind}:${name}`, r = (rows[k] ??= { kind, name, n: 0, d: 0, d2: 0, w: 0, e: 0 }); r.n += 1; r.d += d; r.d2 += d * d; r.w += w; r.e += 1 / N; };
     return {
       t, rows,
@@ -18,9 +18,7 @@
         g.P.forEach((p, i) => {
           const s = S[i], d = s.total - avg, w = (s.total === best ? 1 / tie : 0) - 1 / N, cs = E.all(p);
           t.score += s.total; t.min = Math.min(t.min, s.total); t.max = Math.max(t.max, s.total);
-          if (E.simple) { const m = E.profile(p); t.done += m.done; t.awake += m.nL; t.items += m.nO; t.quests += m.nA; } else {
-          t.done += p.ch.filter((c) => c.done).length; t.slots += p.ch.reduce((a, c) => a + c.sl.length, 0); t.tiles += cs.length; t.coins += p.coins; t.level3 += p.pxp >= E.c3(p) ? 1 : 0;
-          t.awake += cs.filter((c) => c.t === "L" && c.up).length; t.items += cs.filter((c) => c.t === "O").length; t.quests += cs.filter((c) => c.t === "A").length; }
+          const m = E.profile(p); t.done += m.done; t.awake += m.nL; t.items += m.nO; t.quests += m.nA;
           row("P", p.pre, d, w); p.ch.slice(1).forEach((c) => row("V", c.v, d, w)); new Set(cs.map((c) => `${c.t}:${c.n}`)).forEach((k) => row(k[0], k.slice(2), d, w));
         });
       },

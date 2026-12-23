@@ -111,3 +111,8 @@ Phrase de démarrage pour la nouvelle discussion :
 - État : les cartes sont visibles dans l'app en FR, EN et IT. On peut jouer en solo contre des bots (`play.html`), pas encore en ligne à plusieurs.
 - Détails et derniers chiffres : `CLAUDE.md`.
 - Formats : tuiles carrées de 44 mm autour de Chapitres carrés de 63 mm. Print & Play de test en français dans `pnp/`.
+
+
+## 23 décembre 2026, soir
+
+Après le retour de Simone, une version sans pièces, sans XP et sans effets immédiats est née (« Puzzle », puis « version simple »). Matthieu l’a retenue comme seule version. L’ancienne V3 complète reste sur la branche `archive-v3-normale`.
