@@ -6,7 +6,7 @@ The owner (Matthieu) writes in French: **always answer in French**.
 
 - Repo: `StFrantic82/OnceUponATime`, cloned at `/home/claude/OnceUponATime`
 - Live site: https://stfrantic82.github.io/OnceUponATime/
-- Claude artifact: slug `4f6794dc-7dd7-45c5-bee3-28b919e22270` (latest version `1798022603-5ec7`; re-read it with get_artifact before publishing)
+- Claude artifact: slug `4f6794dc-7dd7-45c5-bee3-28b919e22270` (latest version `1798022661-bac3`; re-read it with get_artifact before publishing)
 - Google Sheets (must stay **entirely in English**):
   - V1: "Once Upon a Time - Game content", `1-T5ociuEKVqO3t9nZMQV-LYTBJ7Qmrsi1pC6fGH-Mxs` — **source of truth for V1 cards** (since 2026-11-29), imported with `tools/v1/from_sheet.py`.
   - V2: "Once Upon a Time V2 - Game content", `1I0M8sJbO7hwBeb40rQc9wplDB-KVwD55MgUSQRxak4s` (Drive folder `1B9dbphjQRivOuOpu5R_Fvwc5KFg3XXjL`)
@@ -125,7 +125,7 @@ Scripts in `tools/` have absolute paths `/home/claude/OnceUponATime/...` — clo
 
 ## V3 (prototype, 2026-12-23)
 
-- Design decided with Matthieu: 6 rounds, 10 Chapters per player (table space), hand 4, no free XP per round (Matthieu: one rule too many; awakening costs were lowered to 1-3 instead), coins and XP as the only resources, **no Activation**, Commons very simple (1 tag + 1 Instant or Ongoing, or 2 tags), Legendaries with tags whose effect sleeps until paid in XP, scoring local to a Chapter ("here"), Prefaces = Writers with 2 slots and 3 levels (2 then 4 XP). Few cards: only the iconic ones (35 Commons, 24 Legendaries, 12 Items, 12 Adventures).
+- Design decided with Matthieu: 6 rounds, 10 Chapters per player (table space), hand 4, the word shown to players is always "Adventure" / Aventure / Avventura (never quest), no free XP per round (Matthieu: one rule too many; awakening costs were lowered to 1-3 instead), coins and XP as the only resources, **no Activation**, Commons very simple (1 tag + 1 Instant or Ongoing, or 2 tags), Legendaries with tags whose effect sleeps until paid in XP, scoring local to a Chapter ("here"), Prefaces = Writers with 2 slots and 3 levels (2 then 4 XP). Few cards: only the iconic ones (35 Commons, 24 Legendaries, 12 Items, 12 Adventures).
 - Turn: place the Chapter, choose a group, place its cards in matching slots of any Chapter (no free slot: discard the new card or an older one), buy 1 Item (free slot needed), take 1 Adventure (Chapters 1-3 or an effect, free slot needed), place XP. A "complete" bonus is gained once.
 - Files: `v3/game-data.js` (cards with EN/FR/IT together), `v3/cards.js` (Chapter/Preface faces + page), `v3/v3.css`; it loads V2's fonts, icons, `styles.css`, `i18n.js`, `art.js`, `cards.js` from `../v2/`. No Google Sheet yet.
 - `tools/v3/sim.js`: simulation (effects coded by hand, keep in step with game-data.js). `tools/checks/v3shot.py`: errors, overflow, screenshots.
