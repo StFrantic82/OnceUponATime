@@ -47,7 +47,7 @@ window.OUATPZTUTO = { seed: 4064, players: 2, text: {
   ],
   "final": [
    "Le décompte",
-   "On additionne les points des tuiles et l’objectif de l’Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
+   "On additionne les points de chaque Chapitre, puis ceux de l’Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
   ],
   "ok": "Compris",
   "quit": "Arrêter les explications"
@@ -99,7 +99,7 @@ window.OUATPZTUTO = { seed: 4064, players: 2, text: {
   ],
   "final": [
    "The score",
-   "We add the points of the tiles and the Writer’s goal. You know how to play! Start a real game whenever you like."
+   "We add the points of each Chapter, then those of the Writer. You know how to play! Start a real game whenever you like."
   ],
   "ok": "Got it",
   "quit": "Stop the explanations"
@@ -151,7 +151,7 @@ window.OUATPZTUTO = { seed: 4064, players: 2, text: {
   ],
   "final": [
    "Il punteggio",
-   "Si sommano i punti delle tessere e l’obiettivo dello Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
+   "Si sommano i punti di ogni Capitolo, poi quelli dello Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
   ],
   "ok": "Capito",
   "quit": "Ferma le spiegazioni"
