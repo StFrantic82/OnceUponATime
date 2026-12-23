@@ -18,6 +18,7 @@ The owner (Matthieu) writes in French: **always answer in French**.
 
 - **V1** (repo root): single-card offer, 12 rounds, 15 Chapter cards (1–15).
 - **V2** (`v2/`, the version under development): lots of 1–2 cards, 8 rounds, 12 chapters, families of Commons, Legendaries with signature effects.
+- **V3** (`v3/`, prototype since 2026-12-23, **cards page only, not playable yet**): the Chapters played stay on the table and the cards taken go into slots around them. See "V3" below.
 - The site's first page is a version chooser (`version-pick.js`); skipped with `?room`, `?local` or `?v1`.
 
 ## Standing instructions (always apply)
@@ -121,3 +122,11 @@ Scripts in `tools/` have absolute paths `/home/claude/OnceUponATime/...` — clo
 - V1 economy 2026-12-01 (Matthieu: too much money / Items too cheap): +1 coin on all Items that cost 1–3; Bottle "Drink Me" (5 coins, discard a Common to take the top Legendary, `offerDrinkMe`), Basket of Treats (5 coins, 1 VP per different Good Common), Horn of Sherwood (3 coins, coin sink: spend 2 → 1 VP per Merry Men +1 with Robin Hood). Dwarves kept as they are. Items per player 6.2 → 4.9, average score 58.2 → 53.5. 38 % of coins come from Chapter cards (2 coins on chapters 2, 4, 5, 6, 9, 10). Note: sims credit some Chapter coins to "The Talking Cricket" (vpSource left set in onPlayChapter).
 - V1 Adventures 2026-12-01: removed The House of Seven, Neverland, The Marquis of Carabas, The King's Trident (25 → 21; a 4-player game uses up to 15 + 5 on display, so 20 is the minimum). Their scoring code in app.js is now unused. Presentation/box illustrations switched to The Fairies’ Gift, Grandmother's Path, The Dwarves House, The Duel with Hook. 4.9 VP per Adventure, 3 % at 0. Extremes: The Final Wish 6.8, Rob the Rich 6.7; The Queen's Command 3.3.
 - Not done yet: rebalancing the outliers above, some app UI labels still show Good/Bad words, `test_rules_app` blocked by the version chooser.
+
+## V3 (prototype, 2026-12-23)
+
+- Design decided with Matthieu: 6 rounds, 10 Chapters per player (table space), hand 4, +1 XP per round, coins and XP as the only resources, **no Activation**, Commons very simple (1 tag + 1 Instant or Ongoing, or 2 tags), Legendaries with tags whose effect sleeps until paid in XP, scoring local to a Chapter ("here"), Prefaces = Writers with 2 slots and 3 levels (3 then 5 XP). Few cards: only the iconic ones (35 Commons, 24 Legendaries, 12 Items, 12 Adventures).
+- Turn: place the Chapter, choose a group, place its cards in matching slots of any Chapter (no free slot: discard the new card or an older one), buy 1 Item (free slot needed), take 1 Adventure (Chapters 1-3 or an effect, free slot needed), place XP. A "complete" bonus is gained once.
+- Files: `v3/game-data.js` (cards with EN/FR/IT together), `v3/cards.js` (Chapter/Preface faces + page), `v3/v3.css`; it loads V2's fonts, icons, `styles.css`, `i18n.js`, `art.js`, `cards.js` from `../v2/`. No Google Sheet yet.
+- `tools/v3/sim.js`: simulation (effects coded by hand, keep in step with game-data.js). `tools/checks/v3shot.py`: errors, overflow, screenshots.
+- Last results (1200 games each for 2/3/4 players): score about 40, 4.2-4.5 complete blocks out of 7, 15-16 cards for 21 slots, 2.5-3.2 awake Legendaries, 2.2 Items, 2.7-3 Adventures; Chapters within +/-0.6 VP. To watch: Chapter 7 played least at 2 and 3 players, Barrie strong (+0.2 to +1.8), Collodi weak at 3-4 players.
