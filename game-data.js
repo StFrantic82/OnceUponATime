@@ -17,9 +17,9 @@
   common(4, "Playing Card Soldier", "Bad", "Intelligence 1", T("Instant: draw 1 Chapter, then put 1 from your hand under your deck.", "Instant: piochez 1 Chapitre, puis remettez-en 1 de votre main sous votre pioche.", "Instant: pesca 1 Capitolo, poi rimettine 1 dalla mano sotto il mazzo."));
   common(4, "Pirate", "Bad", "Dexterity 1", T("Instant: steal 1 coin from each opponent.", "Instant: volez 1 coin à chaque adversaire.", "Instant: ruba 1 coin a ogni avversario."));
   const witch = T("Instant: place 1 XP on your Preface.", "Instant: placez 1 XP sur votre Préface.", "Instant: metti 1 XP sulla tua Prefazione.");
-  common(1, "Wicked Witch of the North", "Good", "Sorcery 1", witch);
+  common(1, "Good Witch of the North", "Good", "Sorcery 1", witch);
   common(1, "Wicked Witch of the West", "Bad", "Sorcery 1", witch);
-  common(1, "Wicked Witch of the South", "Good", "Sorcery 1", witch);
+  common(1, "Good Witch of the South", "Good", "Sorcery 1", witch);
   common(1, "Wicked Witch of the East", "Bad", "Sorcery 1", witch);
   common(1, "Scarecrow", "Good", "Charm 1, Intelligence 1", "");
   common(1, "The Tin Woodman", "Good", "Charm 1, Dexterity 1", "");
