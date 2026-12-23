@@ -1,5 +1,5 @@
 // Once Upon a Time, simple version — texts of the tutorial (a real 2-player game with a fixed deal, explained step by step by puzzle.js).
-window.OUATPZTUTO = { seed: 255936, players: 2, text: {
+window.OUATPZTUTO = { seed: 11201, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",
@@ -19,7 +19,7 @@ window.OUATPZTUTO = { seed: 255936, players: 2, text: {
   ],
   "wait": [
    "La place d’attente",
-   "Une tuile peut aussi attendre à côté de votre Écrivain, sur la place à l’horloge. Vous la placerez à un prochain tour. Tant qu’elle attend, elle ne rapporte rien."
+   "Une tuile peut aussi attendre à côté de votre Écrivain, sur la place à l’horloge. Vous la placerez à un prochain tour. Tant qu’elle attend, elle ne rapporte rien. Vous pouvez aussi la défausser."
   ],
   "leg": [
    "Un Légendaire",
@@ -71,7 +71,7 @@ window.OUATPZTUTO = { seed: 255936, players: 2, text: {
   ],
   "wait": [
    "The waiting space",
-   "A tile can also wait beside your Writer, on the space with a clock. You will place it on a later turn. While it waits, it scores nothing."
+   "A tile can also wait beside your Writer, on the space with a clock. You will place it on a later turn. While it waits, it scores nothing. You may also discard it."
   ],
   "leg": [
    "A Legendary",
@@ -123,7 +123,7 @@ window.OUATPZTUTO = { seed: 255936, players: 2, text: {
   ],
   "wait": [
    "Lo spazio d’attesa",
-   "Una tessera può anche aspettare accanto allo Scrittore, sullo spazio con l’orologio. La piazzerai in un prossimo turno. Finché aspetta, non dà niente."
+   "Una tessera può anche aspettare accanto allo Scrittore, sullo spazio con l’orologio. La piazzerai in un prossimo turno. Finché aspetta, non dà niente. Puoi anche scartarla."
   ],
   "leg": [
    "Un Leggendario",
