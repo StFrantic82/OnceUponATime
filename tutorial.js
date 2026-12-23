@@ -7,7 +7,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "chapter": [
    "Votre Chapitre",
-   "Cliquez sur un Chapitre pour le jouer. Le plus grand numéro choisit son lot en premier. Les flèches montrent ses places. Sous le numéro, son objectif : il rapporte une fois le Chapitre complet. Pour cette première manche, essayez le Chapitre 4 : il veut une tuile de chaque type."
+   "Cliquez sur un Chapitre pour le jouer. Le plus grand numéro choisit son lot en premier. Les flèches montrent ses places. Sous le numéro, son objectif : il rapporte dès que vous avez autour ce qu’il demande. Pour cette première manche, essayez le Chapitre 4 : il veut les 4 types de tuiles."
   ],
   "lot": [
    "Choisissez un lot",
@@ -23,11 +23,11 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "leg": [
    "Un Légendaire",
-   "Il rapporte toujours ses PV, où qu’il soit. Moins il a d’icônes et d’Objets liés, plus il vaut cher. Ses icônes aident votre Chapitre, vos Objets et vos Aventures."
+   "Il rapporte toujours ses PV, où qu’il soit. Moins il a d’icônes, plus il vaut cher. Ses icônes aident votre Chapitre et vos Aventures."
   ],
   "item": [
    "Un Objet",
-   "Il rapporte ses PV si au moins un des personnages montrés est dans votre livre, n’importe où. Cherchez-les dans les prochains lots."
+   "« −1 » : pour l’objectif de son Chapitre, il en faut un de moins. Avec un Objet, le Chapitre 3 ne demande plus que 3 Gentils. Son icône compte aussi."
   ],
   "quest": [
    "Une Aventure",
@@ -47,7 +47,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "final": [
    "Le décompte",
-   "On additionne cinq lignes : Personnages, Chapitres, Objets, Aventures et Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
+   "On additionne quatre lignes : Personnages et Objets, Chapitres, Aventures, Écrivain. Vous savez jouer ! Lancez une vraie partie quand vous voulez."
   ],
   "ok": "Compris",
   "quit": "Arrêter les explications"
@@ -59,7 +59,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "chapter": [
    "Your Chapter",
-   "Click a Chapter to play it. The highest number chooses its group first. The arrows show its spaces. Below the number is its objective, which scores once the Chapter is complete. For this first round, try Chapter 4: it wants one tile of each kind."
+   "Click a Chapter to play it. The highest number chooses its group first. The arrows show its spaces. Below the number is its objective, which scores as soon as you have what it asks for around it. For this first round, try Chapter 4: it wants the 4 kinds of tiles."
   ],
   "lot": [
    "Choose a group",
@@ -75,11 +75,11 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "leg": [
    "A Legendary",
-   "It always scores its VP, wherever it is. The fewer icons and linked Items it has, the more it is worth. Its icons help your Chapter, Items and Adventures."
+   "It always scores its VP, wherever it is. The fewer icons it has, the more it is worth. Its icons help your Chapter and your Adventures."
   ],
   "item": [
    "An Item",
-   "It scores its VP if at least one of the characters shown is in your book, anywhere. Look for them in the next groups."
+   "“−1”: for the objective of its Chapter, you need one less. With an Item, Chapter 3 only asks for 3 Good. Its icon counts too."
   ],
   "quest": [
    "An Adventure",
@@ -99,7 +99,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "final": [
    "The score",
-   "We add up five lines: Characters, Chapters, Items, Adventures and Writer. You know how to play! Start a real game whenever you like."
+   "We add up four lines: Characters and Items, Chapters, Adventures, Writer. You know how to play! Start a real game whenever you like."
   ],
   "ok": "Got it",
   "quit": "Stop the explanations"
@@ -111,7 +111,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "chapter": [
    "Il tuo Capitolo",
-   "Clicca un Capitolo per giocarlo. Il numero più alto sceglie per primo il gruppo. Le frecce mostrano i suoi spazi. Sotto il numero c’è il suo obiettivo, che dà punti quando il Capitolo è completo. Per questo primo round prova il Capitolo 4: vuole una tessera di ogni tipo."
+   "Clicca un Capitolo per giocarlo. Il numero più alto sceglie per primo il gruppo. Le frecce mostrano i suoi spazi. Sotto il numero c’è il suo obiettivo, che dà punti appena hai attorno ciò che chiede. Per questo primo round prova il Capitolo 4: vuole i 4 tipi di tessere."
   ],
   "lot": [
    "Scegli un gruppo",
@@ -127,11 +127,11 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "leg": [
    "Un Leggendario",
-   "Dà sempre i suoi PV, ovunque sia. Meno icone e Oggetti collegati ha, più vale. Le sue icone aiutano il Capitolo, gli Oggetti e le Avventure."
+   "Dà sempre i suoi PV, ovunque sia. Meno icone ha, più vale. Le sue icone aiutano il Capitolo e le Avventure."
   ],
   "item": [
    "Un Oggetto",
-   "Dà i suoi PV se almeno uno dei personaggi mostrati è nel tuo libro, ovunque. Cercali nei prossimi gruppi."
+   "«−1»: per l’obiettivo del suo Capitolo, ne serve uno in meno. Con un Oggetto, il Capitolo 3 chiede solo 3 Buoni. Conta anche la sua icona."
   ],
   "quest": [
    "Un’Avventura",
@@ -151,7 +151,7 @@ window.OUATTUTO = { seed: 4064, players: 2, text: {
   ],
   "final": [
    "Il punteggio",
-   "Si sommano cinque righe: Personaggi, Capitoli, Oggetti, Avventure e Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
+   "Si sommano quattro righe: Personaggi e Oggetti, Capitoli, Avventure, Scrittore. Ora sai giocare! Inizia una vera partita quando vuoi."
   ],
   "ok": "Capito",
   "quit": "Ferma le spiegazioni"
