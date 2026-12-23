@@ -108,7 +108,7 @@ function awaken(p,c,x){c.up=1;c.xp=c.cost;if(x.real){st('eveil');st('eveil_'+c.n
    case'Chaperon':{const h=p.ch.find(h=>h.sl.some(s=>s.c===c)),b=h.sl.some(s=>s.c&&s.c.s=='B');gain(p,'xp',2,x);if(b)gain(p,'coins',2,x);break}
    case'LapinBlanc':{const V=h=>({1:3,2:3,5:6,4:2+(h.sl.some(s=>s.c&&s.c.t=='L'&&!s.c.up)?3:0),8:2,6:1.2,9:1,3:3.4})[h.v];const l=agains(p).sort((a,b)=>V(b)-V(a));if(l.length)again(p,l[0],x);break}
    case'BelleBois':for(const k of all(p))if(k.t=='L'&&!k.up&&all(p).includes(k)){awaken(p,k,x);p.vp+=B.belle}break;case'Genie':{p.vp+=1;gain(p,'xp',2,x);break}
-   case'Loup':{const h=p.ch.find(h=>h.sl.some(s=>s.c===c));const s=h.sl.filter(s=>s.c&&s.c.t=='C'&&s.c.s=='G')[0];if(s){discard(p,s,x);p.vp+=5}break}
+   case'Loup':{const h=p.ch.find(h=>h.sl.some(s=>s.c===c));let b=null,bs=-1e9;for(const s of h.sl)if(s.c&&s.c.s=='G'){const k=s.c;s.c=null;const e=E(p,x.rl);s.c=k;if(e>bs){bs=e;b=s}}if(b){discard(p,b,x);p.vp+=5}break}
    case'Chasseur':{let b=null,bs=-1e9;for(const h of p.ch)for(const s of h.sl)if(s.c&&s.c.s=='B'){const k=s.c;s.c=null;const e=E(p,x.rl);s.c=k;if(e>bs){bs=e;b=s}}if(b){discard(p,b,x);p.vp+=6}break}
    case'Crochet':if(x.sim)p.vp+=1.5;else{let b=null,bs=E(p,x.rl);for(const q of opp(p,x))for(const h of q.ch)for(const s of h.sl)if(s.c&&s.c.t=='C')for(const h2 of p.ch)for(const s2 of h2.sl)if(s2.c&&s2.c.t=='C'&&s2.c.s==s.c.s&&s2.c.n!=s.c.n){const k=s2.c;s2.c=s.c;const e=E(p,x.rl);s2.c=k;if(e>bs+.01){bs=e;b=[s,s2]}}if(b){const k=b[0].c;b[0].c=b[1].c;b[1].c=k}}break;
    case'Cendrillon':buy(p,x,99,4);break;case'Robin':{const n=Math.min(3,p.coins);p.coins-=n;p.vp+=2*n;break}}}
