@@ -33,7 +33,7 @@ window.OUATTUTO = {
       held: ["La tuile en attente", "Votre défi est réussi, mais une tuile en attente ne compte pas. Cliquez sur l’Aventure pour la prendre."],
       adv: ["Défi réussi !", "Une Aventure regarde tout votre livre, donc sa place n’a pas d’importance. Placez-la ici : elle rapporte {adv} PV."],
       end3: ["Dernier clic", "Finissez votre tour. On va compter les points."],
-      final: ["Vous savez jouer !", "On additionne les tuiles, les Chapitres réussis, les Aventures et l’Écrivain. Une vraie partie dure 6 manches, et c’est vous qui choisissez tout."],
+      final: ["Vous savez jouer !", "On additionne les personnages, les Chapitres réussis, les Aventures et l’Écrivain. Une vraie partie dure 6 manches, et c’est vous qui choisissez tout."],
     },
     en: {
       ok: "Got it", quit: "Leave the tutorial",
@@ -59,7 +59,7 @@ window.OUATTUTO = {
       held: ["The waiting tile", "You meet your challenge, but a waiting tile does not count. Click the Adventure to take it."],
       adv: ["Challenge met!", "An Adventure looks at your whole book, so its place does not matter. Place it here: it scores {adv} VP."],
       end3: ["Last click", "End your turn. We will count the points."],
-      final: ["You know how to play!", "We add up the tiles, the successful Chapters, the Adventures and the Writer. A real game lasts 6 rounds, and you make all the choices."],
+      final: ["You know how to play!", "We add up the characters, the successful Chapters, the Adventures and the Writer. A real game lasts 6 rounds, and you make all the choices."],
     },
     it: {
       ok: "Capito", quit: "Esci dal tutorial",
@@ -85,7 +85,7 @@ window.OUATTUTO = {
       held: ["La tessera in attesa", "La tua sfida è riuscita, ma una tessera in attesa non conta. Clicca l’Avventura per prenderla."],
       adv: ["Sfida riuscita!", "Un’Avventura guarda tutto il libro, quindi il suo posto non importa. Piazzala qui: dà {adv} PV."],
       end3: ["Ultimo clic", "Finisci il turno. Contiamo i punti."],
-      final: ["Ora sai giocare!", "Si sommano le tessere, i Capitoli riusciti, le Avventure e lo Scrittore. Una vera partita dura 6 round, e scegli tutto tu."],
+      final: ["Ora sai giocare!", "Si sommano i personaggi, i Capitoli riusciti, le Avventure e lo Scrittore. Una vera partita dura 6 round, e scegli tutto tu."],
     },
   },
 };

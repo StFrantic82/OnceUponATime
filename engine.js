@@ -2,7 +2,7 @@
 // A Chapter is a number, 2 to 4 free spaces, and an objective of its own: a number of icons or tiles around it ("4 Good"). Each type of tile has its own logic, with as little information as possible:
 //   Common               two elements: a tag and a side for most; the single ones swap one for a second tag, a second side or 1 VP (COMVP less 1 per icon). No two names are alike
 //   Legendary            0 to 3 tags and 0 to 2 sides (Good, Bad, or one of each); 5 VP, less 1 per icon (legVP): nothing for those with 5 icons, so nothing to count
-//   Item                 the objective of its Chapter needs one less; and one small thing: a tag, a side or 1 VP (Matthieu: a family game, no text to read)
+//   Item                 the objective of its Chapter needs one less; and at most one small thing: a tag or a side (Matthieu: a family game, no text to read)
 //   Adventure            no tag: a challenge for the whole book, many VP or nothing: a bet
 // So: only the objective of a Chapter looks at the tiles around it; Adventures and the Writer look at the whole book.
 // Every tile comes out of the same bag. Each round: as many groups as players; a group is closed by a Legendary, or at 3 tiles. Used by play.js and tools/sim.js.
@@ -18,16 +18,16 @@ const CHARS=[
 [1,"Dorothy","L","G","FI"],[1,"BelleBois","L","G","CM"],[1,"Sirene","L","G","CCM"],[1,"Robin","L","G","FFR"],[1,"MechanteReine","L","BB","CIM"],[1,"Cheshire","L","GB","RIM"],[1,"Chapelier","L","GB","IIR"],[1,"ChatBotte","L","GB","IRR"],[1,"BonneFee","L","GG","CMM"]];
 const COMVP=2;
 const icons=c=>c.g.length+c.s.length;// 0 to 3 tags, 0 to 2 sides; "GB" = both, an ambivalent character
-// ---- Items: [copies, name, tag, side, VP]: the 8 most famous ones, all different, each with one small thing (Matthieu)
-const ITEMS=[[1,"Pantoufle","C","",0],[1,"Bottes","F","",0],[1,"Tapis","R","",0],[1,"Miroir","I","",0],[1,"Lampe","M","",0],[1,"Souliers","","G",0],[1,"Pomme","","B",0],[1,"Rose","","",1]];
-const LEG=5,legVP=c=>LEG-icons(c),itemVP=c=>(ITEMS.find(i=>i[1]==c.n)||[])[4]||0;
+// ---- Items: [copies, name, tag, side]: the 8 most famous ones, all different: a tag, a side, or nothing more than their -1. Never any VP (Matthieu)
+const ITEMS=[[1,"Pantoufle","C",""],[1,"Bottes","F",""],[1,"Tapis","R",""],[1,"Miroir","I",""],[1,"Lampe","M",""],[1,"Souliers","","G"],[1,"Pomme","","B"],[1,"Rose","",""]];
+const LEG=5,legVP=c=>LEG-icons(c);
 // ---- Adventures: a goal for the whole book (the tiles still waiting do not count): [name, condition, VP]
 // g: that many of a tag, two steps, the same for the five tags (each is 18 times in the bag); t, s: that many of a kind, of a side;
 // each: that many of each kind; more: more Bad than Good; even: as many Good as Bad (at least 1); tags: that many of each tag; full: that many Chapters with no empty space
 const ADV=[["Q_R",["g","R",3,5],[4,9]],["Q_C",["g","C",3,5],[4,9]],["Q_F",["g","F",3,5],[4,9]],["Q_I",["g","I",3,5],[4,9]],["Q_M",["g","M",3,5],[4,9]],["PaysImaginaire",["each",2],9],["Morsure",["more"],12],["MaisonSept",["s","G",7],7],["Briques",["t","C",6],7],["TridentRoi",["even"],12],["Pacte",["t","L",5],11],["DernierVoeu",["t","O",2],6],["Neverland",["t","A",3],6],["Ordre",["s","B",5],7],["Terrier",["tags",2],10],["Sentier",["full",4],6]];
 // ---- Chapters: [number of spaces, objective, VP, how many]. Any tile fits any space. The objective is met as soon as that many are around the Chapter, less 1 per Item:
 // full tiles; five different tags; pair: a Good and a Bad; G, B icons; kinds different kinds of tiles; A, C, L tiles of that kind; same: the most frequent tag
-const CH={1:[4,"full",8,4],2:[4,"five",13,5],3:[4,"G",11,4],4:[4,"kinds",9,4],5:[3,"A",8,2],6:[3,"C",9,3],7:[3,"same",8,3],8:[3,"L",10,3],9:[2,"B",4,2],10:[2,"pair",3,2]};
+const CH={1:[4,"full",4,4],2:[4,"five",8,5],3:[4,"G",6,4],4:[4,"kinds",5,4],5:[3,"A",5,2],6:[3,"C",5,3],7:[3,"same",5,3],8:[3,"L",7,3],9:[2,"B",3,2],10:[2,"pair",2,2]};
 const sum=(cs,k,x)=>cs.reduce((a,c)=>a+[...c[k]].filter(q=>q==x).length,0);
 // k: [how many there are, how many one tile can bring at most (an Item: 1 less, plus its icon), how easily a tile helps (bots)]
 const GOAL={full:[cs=>cs.length,2,.8],C:[cs=>cs.filter(c=>c.t=="C").length,1,.55],L:[cs=>cs.filter(c=>c.t=="L").length,1,.5],A:[cs=>cs.filter(c=>c.t=="A").length,1,.35],G:[cs=>sum(cs,"s","G"),2,.65],B:[cs=>sum(cs,"s","B"),2,.5],
@@ -54,7 +54,7 @@ const advV=(c,b)=>{const q=adv[c.n],[x,lo,hi]=need(q,b);return hi?x>=hi?q.v[1]:x
 const AVG={C:.47,F:.47,R:.47,I:.47,M:.47,tC:.8,tL:.67,tO:.2,tA:.3,tags:.3,full:.42,G:.95,B:.6,each:.3,more:0,even:0};
 const advE=(c,b,rl)=>{const q=adv[c.n],[x,lo,hi]=need(q,b),k=q.a[0],m=k=="t"?AVG["t"+q.a[1]]:k=="g"||k=="s"?AVG[q.a[1]]:AVG[k],P=y=>x>=y?.97:rl?1/(1+Math.exp(-1.6*(x+m*rl*1.15-y)/Math.sqrt(.4+rl*.35))):0;
   return hi?P(lo)*q.v[0]+P(hi)*(q.v[1]-q.v[0]):k=="even"?(rl?q.v*Math.max(.12,.45-.09*Math.abs(b.s.G-b.s.B)):advV(c,b)):q.v*P(lo)};
-const tileV=c=>c.t=="O"?itemVP(c):c.t=="A"?0:c.t=="L"?legVP(c):COMVP-icons(c);
+const tileV=c=>c.t=="O"||c.t=="A"?0:c.t=="L"?legVP(c):COMVP-icons(c);
 const chV=(v,cs)=>{const q=ch[v];return q&&q[1]&&cs.length&&miss(q,cs)<=0?q[2]:0};
 const hope=(h,cs,rl)=>{const q=ch[h.v],e=q[0]-cs.length;if(!e||!q[1]||rl<=0)return 0;const m=miss(q,cs),G=GOAL[q[1]];if(m<=0||m>e*G[1])return 0;const k=Math.min(m,e),p=1-Math.pow(1-G[2],Math.min(rl,4)*.7);return q[2]*Math.pow(p,k+Math.max(0,m-e)*1.3)*(e>m?1:.9)};
 function raw(cs,nsl,src,v){const n=count(cs,nsl);let s=v?chV(v,cs):0;if(src&&s)src("chap",s);for(const c of cs){const x=tileV(c,n);s+=x;if(src&&x)src(c.t=="O"?"items":c.t=="A"?"adv":c.t=="C"?"com":"leg",x,c)}return s}
@@ -116,6 +116,6 @@ function endRound(g){for(const l of g.lots)if(l){st("reste_"+l.length);g.dis.pus
 function autoGame(){const g=newGame();for(const p of g.P)setWriter(p,p.offer[R()*2|0]);for(let r=0;r<RN;r++){startRound(g);for(const p of order(g))play(g,p,botChapter(g,p));sortPlayed(g);g.played.forEach((_,k)=>botTurn(g,k));endRound(g)}return g}
 return{profile,N,RN,WAIT,ST,CH:ch,WR:wr,adv,newGame,setWriter,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,all,cont,slots,fits,put,raw,book,blockScore:(h,p)=>score(p).blocks[p.ch.indexOf(h)],chapterScore:h=>chV(h.v,cont(h)),goalState:h=>{const q=ch[h.v],cs=cont(h);if(!q[1]||!cs.length)return"";const m=miss(q,cs);return m<=0?"ok":m>(q[0]-cs.length)*GOAL[q[1]][1]?"ko":""},tileScore:(c,h,p)=>c.t=="A"?advV(c,book(p)):tileV(c),seed:()=>seed,setSeed:v=>{seed=v}};
 }
-root.OUATENGINE={makeEngine,icons,COMVP,CHARS,LEG,legVP,itemVP,ITEMS,ADV,CH,WR};
+root.OUATENGINE={makeEngine,icons,COMVP,CHARS,LEG,legVP,ITEMS,ADV,CH,WR};
 if(typeof module!=="undefined")module.exports=root.OUATENGINE;
 })(typeof window!=="undefined"?window:globalThis);

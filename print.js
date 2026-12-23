@@ -5,7 +5,7 @@
   const sheet = (title, html) => `<section class="sheet"><header>${title}</header>${html}</section>`;
   const grid = (cls, list, cols, mm) => `<div class="grid" style="grid-template-columns:repeat(${cols},${mm}mm)">${list.map((h) => `<div class="cut ${cls}">${h}</div>`).join("")}</div>`;
   const pages = (title, cls, list, cols, rows, mm) => Array.from({ length: Math.ceil(list.length / (cols * rows)) }, (_, i) => sheet(title, grid(cls, list.slice(i * cols * rows, (i + 1) * cols * rows), cols, mm)));
-  const lines = ["Personnages et Objets", "Chapitres", "Aventures"].map((n) => [n, ""]).concat([["Écrivain", "wr"], ["Total", "tot"]]);
+  const lines = ["Personnages", "Chapitres", "Aventures"].map((n) => [n, ""]).concat([["Écrivain", "wr"], ["Total", "tot"]]);
   const pad = `<div class="pad"><b class="pad-t">Once Upon a Time</b><table><tr class="nm"><th>Nom</th>${"<td></td>".repeat(4)}</tr>${lines.map(([n, c]) => `<tr class="${c}"><th>${n}</th>${"<td></td>".repeat(4)}</tr>`).join("")}</table></div>`;
   const tiles = PZ.list().flatMap((c) => Array(c.k).fill(PZ.tile(c)));
   // Backs: no words, one picture for each kind: a castle (tiles), an open book (Chapters), a quill (Writers)

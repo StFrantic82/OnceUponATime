@@ -18,11 +18,11 @@ window.PZ = (function () {
   const slot = (t) => V3.slotIcon(t);
   const sym = (a) => (a[0] === "g" ? `<i class="tg">${ico(TAG[a[1]])}</i>` : a[0] === "t" ? slot(a[1]) : a[0] === "s" ? `<i class="tg">${ico(a[1] === "G" ? "Good" : "Bad")}</i>` : a[0] === "ty" ? `<i class="ty">${["C", "L", "O", "A"].map((k) => `<u class="u-${k}"></u>`).join("")}</i>` : TAG_ICON);
   const word = (a) => (a[0] === "g" ? L().tags[a[1]] : a[0] === "t" || a[0] === "s" ? L()[a[1]] : L()[a[0]]);
-  // an Item: one less for the objective of its Chapter (the small card), and 1 VP for one of them
+  // an Item: one less for the objective of its Chapter (the small card)
   const LESS = `<span class="less">−1</span>`;
   function rule(c) {
     if (c.t === "L" || c.t === "C") return flat(c) ? `<b>${flat(c)}</b>${VP}` : "";
-    if (c.t === "O") return `${LESS}${P.itemVP(c) ? `<b>${P.itemVP(c)}</b>${VP}` : ""}`;
+    if (c.t === "O") return LESS;
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0], n = (x, s) => `<span><b class="n">${x}</b>${s}</span>`, eq = (x) => `<em>:</em><b>${x}</b>${VP}`, side = (x) => sym(["s", x]);
     if (k === "g") return `<span class="two">${n(a[2], sym(a))}${eq(v[0])}</span><span class="two">${n(a[3], sym(a))}${eq(v[1])}</span>`;
@@ -31,7 +31,7 @@ window.PZ = (function () {
   function text(c) { // the same rule in words
     const l = L();
     if (c.t === "L" || c.t === "C") return flat(c) ? fill(l.leg, { v: flat(c) }) : "";
-    if (c.t === "O") return `${l.less}${P.itemVP(c) ? ` ${fill(l.leg, { v: P.itemVP(c) })}` : ""}`;
+    if (c.t === "O") return l.less;
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0];
     if (k === "g") return fill(l.gA, { a: a[2], b: a[3], x: word(a), v: v[0], w: v[1] });
