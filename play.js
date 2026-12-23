@@ -3,23 +3,23 @@
 (function () {
   const D = GAME_DATA, $ = (id) => document.getElementById(id);
   const TXT = {
-    en: { back: "The cards", rules: "Rules", fresh: "New game", round: "Round {n} / {t}", you: "You", start: "Start", resume: "Resume my game", solo: "Play against bots", players: "Number of players", intro: "Your game is saved in this browser at the start of each round.",
+    en: { back: "Home", rules: "Rules", fresh: "New game", round: "Round {n} / {t}", you: "You", start: "Start", resume: "Resume my game", solo: "Play against bots", players: "Number of players", intro: "Your game is saved in this browser at the start of each round.",
       preface: "Choose your Preface.", chapter: "Choose the Chapter you play this round.", chapterHint: "The highest chooses its group first. Already played: {l}", none: "none", lot: "Choose a group.", place: "Place {c}.", replace: "No free slot for {c}. Click an older tile to replace it, or discard the new one.", discard: "Discard it",
-      menu: "Your turn: do what you want, then end it.", m_item: "Buy an Item", m_quest: "take an Adventure", m_xp: "place your XP ({n}) on your Preface or a sleeping Legendary", end: "End my turn", endXp: "End my turn ({n} XP kept)", move: "Move or swap", swap: "Swap 2 tiles", undo: "Restart my turn", skip: "Skip", cancel: "Back", ok: "OK",
+      menu: "Your turn: do what you want, then end it.", m_item: "Buy an Item", m_quest: "take an Adventure", m_xp: "place your XP ({n}) on your Preface or a sleeping Legendary", end: "End my turn", endXp: "End my turn ({n} XP kept)", move: "Move or swap", swap: "Swap 2 tiles", undo1: "Undo", play: "Play Chapter {n}", undo: "Restart my turn", skip: "Skip", cancel: "Back", ok: "OK",
       moveFrom: "Which tile do you want to move?", moveTo: "Where does {c} go? A tile already there takes its place.", free: "Which Legendary do you awaken?", quest: "Choose an Adventure.", buy: "Choose an Item.", common: "Choose the Common you place.", back1: "Choose a Chapter to put back under your deck.", genie: "Wish {n} of 3: what do you gain?",
       wolf: "The Wolf: discard 1 Good Common from his Chapter for 5 VP?", hunter: "The Hunter: discard 1 Bad character from your book for 6 VP?", hook: "Captain Hook: which of your Commons do you swap?", hook2: "Swap {c} with which tile?", robin: "Robin Hood: how many coins do you spend? 2 VP each.", ander: "Discard a tile for 2 coins and 2 XP?", nothing: "No possible choice: {w}.", 
       groups: "Groups", items: "Items", quests: "Adventures", book: "Your book", bookOf: "Book of {n}", hand: "Hand", thinks: "{n} is playing…", took: "takes {l}", bought: "buys {l}", adv: "takes the Adventure {l}", full: "completes {l}", woke: "awakens {l}", dropped: "discards {l}", prefaceW: "the Preface", level: "Level {n}", 
       final: "Final score", tokens: "VP tokens", blocks: "Chapters and Adventures", lvl3: "Preface level 3", other: "Other effects", total: "Total", win: "{n} wins!", youwin: "You win!", tie: "Shared victory!", again: "New game", see: "See the books", zoom: "Hover a tile to enlarge it. On a touch screen, press and hold.", coins: "coins", journal: "What happened", sure: "Leave this game and start a new one?", yes: "New game" },
-    fr: { back: "Les cartes", rules: "Règles", fresh: "Nouvelle partie", round: "Manche {n} / {t}", you: "Vous", start: "Commencer", resume: "Reprendre ma partie", solo: "Jouer contre des bots", players: "Nombre de joueurs", intro: "Votre partie est enregistrée dans ce navigateur au début de chaque manche.",
+    fr: { back: "Accueil", rules: "Règles", fresh: "Nouvelle partie", round: "Manche {n} / {t}", you: "Vous", start: "Commencer", resume: "Reprendre ma partie", solo: "Jouer contre des bots", players: "Nombre de joueurs", intro: "Votre partie est enregistrée dans ce navigateur au début de chaque manche.",
       preface: "Choisissez votre Préface.", chapter: "Choisissez le Chapitre que vous jouez cette manche.", chapterHint: "Le plus grand choisit son lot en premier. Déjà joués : {l}", none: "aucun", lot: "Choisissez un lot.", place: "Placez {c}.", replace: "Aucune place libre pour {c}. Cliquez sur une ancienne tuile pour la remplacer, ou défaussez la nouvelle.", discard: "La défausser",
-      menu: "Votre tour : faites ce que vous voulez, puis terminez-le.", m_item: "Achetez un Objet", m_quest: "prenez une Aventure", m_xp: "placez votre XP ({n}) sur votre Préface ou un Légendaire endormi", end: "Finir mon tour", endXp: "Finir mon tour ({n} XP en réserve)", move: "Déplacer ou échanger", swap: "Échanger 2 tuiles", undo: "Recommencer mon tour", skip: "Passer", cancel: "Retour", ok: "OK",
+      menu: "Votre tour : faites ce que vous voulez, puis terminez-le.", m_item: "Achetez un Objet", m_quest: "prenez une Aventure", m_xp: "placez votre XP ({n}) sur votre Préface ou un Légendaire endormi", end: "Finir mon tour", endXp: "Finir mon tour ({n} XP en réserve)", move: "Déplacer ou échanger", swap: "Échanger 2 tuiles", undo1: "Annuler", play: "Jouer le Chapitre {n}", undo: "Recommencer mon tour", skip: "Passer", cancel: "Retour", ok: "OK",
       moveFrom: "Quelle tuile voulez-vous déplacer ?", moveTo: "Où va {c} ? Une tuile déjà présente prend sa place.", free: "Quel Légendaire éveillez-vous ?", quest: "Choisissez une Aventure.", buy: "Choisissez un Objet.", common: "Choisissez le Commun que vous placez.", back1: "Choisissez un Chapitre à remettre sous votre pioche.", genie: "Vœu {n} sur 3 : que gagnez-vous ?",
       wolf: "Le Loup : défausser 1 Commun Gentil de son Chapitre pour 5 PV ?", hunter: "Le Chasseur : défausser 1 personnage Méchant de votre livre pour 6 PV ?", hook: "Capitaine Crochet : lequel de vos Communs échangez-vous ?", hook2: "Contre quelle tuile échangez-vous {c} ?", robin: "Robin des Bois : combien de pièces dépensez-vous ? 2 PV chacune.", ander: "Défausser une tuile pour 2 pièces et 2 XP ?", nothing: "Aucun choix possible : {w}.",
       groups: "Les lots", items: "Objets", quests: "Aventures", book: "Votre livre", bookOf: "Le livre de {n}", hand: "Main", thinks: "{n} joue…", took: "prend {l}", bought: "achète {l}", adv: "prend l’Aventure {l}", full: "complète {l}", woke: "éveille {l}", dropped: "défausse {l}", prefaceW: "la Préface", level: "Niveau {n}",
       final: "Décompte final", tokens: "Jetons PV", blocks: "Chapitres et Aventures", lvl3: "Préface niveau 3", other: "Autres effets", total: "Total", win: "{n} gagne !", youwin: "Vous gagnez !", tie: "Victoire partagée !", again: "Nouvelle partie", see: "Voir les livres", zoom: "Passez la souris sur une tuile pour l’agrandir. Sur un écran tactile, appuyez longuement.", coins: "pièces", journal: "Ce qui s’est passé", sure: "Quitter cette partie et en commencer une nouvelle ?", yes: "Nouvelle partie" },
-    it: { back: "Le carte", rules: "Regole", fresh: "Nuova partita", round: "Round {n} / {t}", you: "Tu", start: "Inizia", resume: "Riprendi la partita", solo: "Gioca contro i bot", players: "Numero di giocatori", intro: "La partita viene salvata in questo browser all’inizio di ogni round.",
+    it: { back: "Home", rules: "Regole", fresh: "Nuova partita", round: "Round {n} / {t}", you: "Tu", start: "Inizia", resume: "Riprendi la partita", solo: "Gioca contro i bot", players: "Numero di giocatori", intro: "La partita viene salvata in questo browser all’inizio di ogni round.",
       preface: "Scegli la tua Prefazione.", chapter: "Scegli il Capitolo che giochi in questo round.", chapterHint: "Il più alto sceglie per primo il gruppo. Già giocati: {l}", none: "nessuno", lot: "Scegli un gruppo.", place: "Piazza {c}.", replace: "Nessuno spazio libero per {c}. Clicca una vecchia tessera per sostituirla, o scarta la nuova.", discard: "Scartala",
-      menu: "Il tuo turno: fai quello che vuoi, poi terminalo.", m_item: "Compra un Oggetto", m_quest: "prendi un’Avventura", m_xp: "piazza i tuoi XP ({n}) sulla Prefazione o su un Leggendario addormentato", end: "Fine del turno", endXp: "Fine del turno ({n} XP in riserva)", move: "Sposta o scambia", swap: "Scambia 2 tessere", undo: "Ricomincia il turno", skip: "Salta", cancel: "Indietro", ok: "OK",
+      menu: "Il tuo turno: fai quello che vuoi, poi terminalo.", m_item: "Compra un Oggetto", m_quest: "prendi un’Avventura", m_xp: "piazza i tuoi XP ({n}) sulla Prefazione o su un Leggendario addormentato", end: "Fine del turno", endXp: "Fine del turno ({n} XP in riserva)", move: "Sposta o scambia", swap: "Scambia 2 tessere", undo1: "Annulla", play: "Gioca il Capitolo {n}", undo: "Ricomincia il turno", skip: "Salta", cancel: "Indietro", ok: "OK",
       moveFrom: "Quale tessera vuoi spostare?", moveTo: "Dove va {c}? Una tessera già presente prende il suo posto.", free: "Quale Leggendario risvegli?", quest: "Scegli un’Avventura.", buy: "Scegli un Oggetto.", common: "Scegli il Comune da piazzare.", back1: "Scegli un Capitolo da rimettere sotto il mazzo.", genie: "Desiderio {n} di 3: cosa ottieni?",
       wolf: "Il Lupo: scartare 1 Comune Buono dal suo Capitolo per 5 PV?", hunter: "Il Cacciatore: scartare 1 personaggio Cattivo dal tuo libro per 6 PV?", hook: "Capitan Uncino: quale dei tuoi Comuni scambi?", hook2: "Con quale tessera scambi {c}?", robin: "Robin Hood: quante monete spendi? 2 PV ciascuna.", ander: "Scartare una tessera per 2 monete e 2 XP?", nothing: "Nessuna scelta possibile: {w}.",
       groups: "I gruppi", items: "Oggetti", quests: "Avventure", book: "Il tuo libro", bookOf: "Il libro di {n}", hand: "Mano", thinks: "{n} gioca…", took: "prende {l}", bought: "compra {l}", adv: "prende l’Avventura {l}", full: "completa {l}", woke: "risveglia {l}", dropped: "scarta {l}", prefaceW: "la Prefazione", level: "Livello {n}",
@@ -44,22 +44,36 @@
   const SAVE = "ouat-v3-game";
   class Undo extends Error {}
 
-  let E = null, g = null, ask = null, view = 0, log = [], undo = false, busy = "", over = null, run = 0;
+  let E = null, g = null, ask = null, view = 0, log = [], busy = "", over = null, run = 0;
   const me = () => g.P[0];
   const ctx = (lines) => ({ g, rl: g.rl, real: 1, human: 1, log: lines });
   let x = null;
+  // Undo: the choices of the turn are recorded (done); undoing one replays the others from the start of the turn, with the
+  // same seed. A hidden draw sets the floor: nothing before it can be undone.
+  let turn = false, done = [], replay = [], floor = 0;
+  const canUndo = () => turn && done.length > floor;
+  function undoTo(n) {
+    if (!ask || !turn) return;
+    const a = ask; replay = done.slice(0, Math.max(floor, n)); ask = null; hide(); a.ko(new Undo());
+  }
+  function undoOne() { let n = done.length - 1; while (n > 0 && done[n].ok) n -= 1; if (canUndo()) undoTo(n); }
 
   // ---------- asking the person ----------
   // opts: {key: value} of the clickable elements (data-key); btns: [[value, label]]; tray: tiles shown in the bar.
   function pick(a) {
+    if (turn && replay.length) { const q = replay.shift(); done.push(q); return Promise.resolve(q.key != null ? a.opts[q.key] : a.btns[q.btn][0]); }
     view = 0; busy = "";
     return new Promise((ok, ko) => { ask = { opts: {}, btns: [], tray: [], ...a, ok, ko, run }; draw(); });
   }
-  function answer(v) { const a = ask; if (!a) return; ask = null; hide(); a.ok(v); }
+  function answer(v, q) {
+    const a = ask; if (!a) return;
+    if (turn) { if (v === "cancel") done.pop(); else done.push({ ...q, ok: a.isNote }); }
+    ask = null; hide(); a.ok(v);
+  }
   const key = (i, j) => `slot:${i}:${j}`;
   const tiles = (pred, p = me()) => p.ch.flatMap((h, i) => h.sl.map((s, j) => ({ i, j, s, c: s.c, k: key(i, j) }))).filter((o) => o.c && pred(o.c, o));
   const optsOf = (list) => Object.fromEntries(list.map((o) => [o.k, o]));
-  async function note(text) { await pick({ prompt: text, btns: [[1, T("ok")]] }); }
+  async function note(text) { await pick({ prompt: text, btns: [[1, T("ok")]], isNote: true }); }
 
   async function placeTile(c, others = [], cancel = false) {
     const p = me(), free = E.slots(p, c), opts = {};
@@ -90,8 +104,9 @@
       if (!M.length) return false;
       const from = o.only ? M[0][0] : await pick({ prompt: T("moveFrom"), opts: Object.fromEntries(M.map(([a]) => [a.k, a])), btns: [["skip", T("skip")]] });
       if (from === "skip") return false;
-      const to = await pick({ prompt: T("moveTo", { c: label(from.s.c) }), opts: Object.fromEntries(M.filter(([a]) => a.k === from.k).map(([, d]) => [d.k, d])), btns: [["skip", T(o.only ? "skip" : "cancel")]], tray: [from.s.c], sel: from.k });
-      if (to === "skip") { if (o.only) return false; continue; }
+      const to = await pick({ prompt: T("moveTo", { c: label(from.s.c) }), opts: Object.fromEntries(M.filter(([a]) => a.k === from.k).map(([, d]) => [d.k, d])), btns: [o.only ? ["skip", T("skip")] : ["cancel", T("cancel")]], tray: [from.s.c], sel: from.k });
+      if (to === "skip") return false;
+      if (to === "cancel") continue;
       [from.s.c, to.s.c] = [to.s.c, from.s.c];
       if (E.has(me(), "PeterPan")) me().vp += 1;
       E.complete(me(), x);
@@ -137,7 +152,7 @@
       }
     },
     async common(t) {
-      undo = false; const cs = [];
+      floor = done.length; const cs = [];
       for (let i = 0; i < t.n; i += 1) { const c = E.drawC(g); if (c) cs.push(c); }
       if (!cs.length) return;
       const c = await pick({ prompt: T("common"), opts: Object.fromEntries(cs.map((q, i) => [`tray:${i}`, q])), tray: cs });
@@ -145,7 +160,7 @@
       await placeTile(c);
     },
     async soldier(t) {
-      undo = false; const p = me(); let n = 0;
+      floor = done.length; const p = me(); let n = 0;
       while (n < t.n && p.deck.length) { p.hand.push(p.deck.pop()); n += 1; }
       while (n--) { const v = await pick({ prompt: T("back1"), opts: Object.fromEntries(p.hand.map((h) => [`hand:${h}`, h])), hand: true }); p.hand.splice(p.hand.indexOf(v), 1); p.deck.unshift(v); }
     },
@@ -182,10 +197,10 @@
   async function resolve() { while (g.todo.length) { const t = g.todo.shift(); await H[t.k](t); } }
 
   async function myTurn(k) {
-    const snap = JSON.stringify(g), seed = E.seed();
+    const snap = JSON.stringify(g), seed = E.seed(); replay = [];
     for (;;) {
-      try { undo = true; await myTurnOnce(k); undo = false; return; } catch (e) {
-        if (!(e instanceof Undo)) throw e;
+      try { turn = true; done = []; floor = 0; await myTurnOnce(k); turn = false; return; } catch (e) {
+        if (!(e instanceof Undo) || e.message === "stopped") throw e;
         g = JSON.parse(snap); E.setSeed(seed);
       }
     }
@@ -236,7 +251,7 @@
   async function start(n, old) {
     const mine = (run += 1), alive = () => { if (mine !== run) throw new Undo("stopped"); };
     try {
-      over = null; view = 0; busy = "";
+      over = null; view = 0; busy = ""; turn = false; replay = [];
       if (old) { E = OUAT.makeEngine(old.N, {}, old.seed); g = old.g; log = old.log; }
       else {
         E = OUAT.makeEngine(n, {}, (Math.random() * 2 ** 31) | 0); g = E.newGame(); log = [];
@@ -246,7 +261,14 @@
         if (!resumed) { E.startRound(g); g.now = -1; save(); }
         for (const p of E.order(g)) {
           if (p.id) { busy = T("thinks", { n: who(p.id) }); draw(); await wait(450); alive(); E.play(g, p, E.botChapter(g, p)); draw(); }
-          else { undo = false; const o = E.chapterOptions(g, p); E.play(g, p, await pick({ prompt: T("chapter"), hint: T("chapterHint", { l: g.played.map((z) => z.v).sort((a, b) => b - a).join(", ") || T("none") }), opts: Object.fromEntries(o.map((v) => [`hand:${v}`, v])), hand: true })); }
+          else {
+            const o = E.chapterOptions(g, p), l = g.played.map((z) => z.v).sort((a, b) => b - a).join(", "); let v = null;
+            for (;;) { // a first click selects, a second one (or the button) plays
+              const q = await pick({ prompt: T("chapter"), hint: T("chapterHint", { l: l || T("none") }), opts: Object.fromEntries(o.map((h) => [`hand:${h}`, h])), hand: true, chosen: v, btns: v ? [["go", T("play", { n: v }), 1]] : [] });
+              if (q === "go" || q === v) break; v = q;
+            }
+            E.play(g, p, v);
+          }
         }
         busy = ""; E.sortPlayed(g); draw(); await wait(500); alive();
         for (let k = 0; k < g.played.length; k += 1) {
@@ -296,7 +318,7 @@
   }
   function draw() {
     I18N.apply(); prev = {};
-    $("plBack").textContent = `← ${T("back")}`; $("plRules").textContent = T("rules"); $("plNew").textContent = T("fresh");
+    $("plBack").textContent = `⌂ ${T("back")}`; $("plRules").textContent = T("rules"); $("plNew").textContent = T("fresh");
     $("plNew").hidden = !g; $("plRound").textContent = g && g.round ? T("round", { n: g.round, t: E.RN }) : "";
     if (!g) return home();
     if (ask && ask.offer) {
@@ -321,11 +343,11 @@
     const el = $("bar"); el.hidden = false;
     if (over) { el.innerHTML = `<div class="b-txt"><p>${winText()}</p></div><div class="b-btns"><button type="button" data-act="score">${T("final")}</button><button type="button" class="main" data-act="new">${T("again")}</button></div>`; return; }
     if (!ask) { const e = log[0]; el.innerHTML = `<div class="b-txt"><p>${esc(busy || "…")}</p>${e ? logHtml(e) : ""}</div>`; return; }
-    const hand = ask.hand ? `<div class="b-hand">${me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${`hand:${v}` in ask.opts ? "can" : "off"}"${live(`hand:${v}`)} ${preview(V3.chapter(D.actions[v - 1]))}><span class="zoom">${V3.chapter(D.actions[v - 1])}</span></button>`).join("")}</div>` : "";
+    const hand = ask.hand ? `<div class="b-hand">${me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${ask.chosen === v ? "chosen" : ""} ${`hand:${v}` in ask.opts ? "can" : "off"}"${live(`hand:${v}`)} ${preview(V3.chapter(D.actions[v - 1]))}><span class="zoom">${V3.chapter(D.actions[v - 1])}</span></button>`).join("")}</div>` : "";
     const tray = ask.tray.length ? `<div class="b-tray">${ask.tray.map((c, i) => `<div class="${ask.lead && !i ? "lead" : ""}">${tile(c, `tray:${i}`)}${ask.names ? `<small>${esc(ask.names[i])}</small>` : ""}</div>`).join("")}</div>` : "";
     const chips = !ask.hand && !ask.offer ? `<span class="b-chips">${T("hand")} ${me().hand.slice().sort((a, b) => a - b).map((v) => `<span class="lg-ch" ${preview(V3.chapter(D.actions[v - 1]))}>${v}</span>`).join("")}</span>` : "";
     el.innerHTML = `${tray}<div class="b-txt"><p>${esc(ask.prompt)}</p>${ask.hint ? `<small>${esc(ask.hint)}</small>` : ""}${chips}</div>${hand}
-      <div class="b-btns">${ask.btns.map(([, l, main], i) => `<button type="button" data-btn="${i}" class="${main ? "main" : ""}">${l}</button>`).join("")}${undo ? `<button type="button" class="quiet" data-act="undo">↺ ${T("undo")}</button>` : ""}</div>`;
+      <div class="b-btns">${ask.btns.map(([, l, main], i) => `<button type="button" data-btn="${i}" class="${main ? "main" : ""}">${l}</button>`).join("")}${turn ? `<button type="button" data-act="undo1" ${canUndo() ? "" : "disabled"}>↶ ${T("undo1")}</button>${canUndo() && !floor && done.length > 1 ? `<button type="button" class="quiet" data-act="undo">${T("undo")}</button>` : ""}` : ""}</div>`;
   }
   const ranking = () => over.slice().sort((a, b) => b.total - a.total);
   function winText() { const r = ranking(), top = r.filter((o) => o.total === r[0].total); return top.length > 1 ? T("tie") : top[0].id ? T("win", { n: who(top[0].id) }) : T("youwin"); }
@@ -343,7 +365,7 @@
     const s = saved();
     $("play").innerHTML = `<section class="home"><h1>${T("solo")}</h1><p>${T("players")}</p><div class="seg">${[2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === players}">${n}</button>`).join("")}</div><div class="b-btns">${s && s.g ? `<button type="button" class="main" data-act="resume">${T("resume")}</button>` : ""}<button type="button" class="${s && s.g ? "" : "main"}" data-act="start">${T("start")}</button><button type="button" class="quiet" data-act="rules">${T("rules")}</button></div><p class="tip">${T("intro")}</p></section>`;
   }
-  function reset() { run += 1; ask = null; g = null; over = null; forget(); if ($("dlg").open) $("dlg").close(); draw(); }
+  function reset() { run += 1; turn = false; replay = []; ask = null; g = null; over = null; forget(); if ($("dlg").open) $("dlg").close(); draw(); }
 
   // ---------- events ----------
   let held = 0, skipClick = false;
@@ -355,7 +377,16 @@
     b.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, cx + 18 + w > innerWidth ? cx - w - 18 : cx + 18))}px`;
     b.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, cy - h / 2))}px`;
   }
-  document.addEventListener("pointerover", (e) => { if (e.pointerType !== "mouse") return; const el = e.target.closest("[data-prev]"); if (el) peek(el, e.clientX, e.clientY); else hide(); });
+  // Mouse: a tile is enlarged after a short rest on it, and only once the mouse has really moved (not when the table changes under it).
+  let over1 = null, mx = -1, my = -1;
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || (e.clientX === mx && e.clientY === my)) return;
+    mx = e.clientX; my = e.clientY;
+    const t = e.target.closest && e.target.closest("[data-prev]"), el = t && !t.classList.contains("hc") ? t : null;
+    if (el === over1) return;
+    over1 = el; clearTimeout(held); hide();
+    if (el) held = setTimeout(() => { if (el.isConnected) peek(el, mx, my); }, 350);
+  });
   document.addEventListener("pointerdown", (e) => { skipClick = false; if (e.pointerType === "mouse") return; hide(); const el = e.target.closest("[data-prev]"); clearTimeout(held); if (el) held = setTimeout(() => { skipClick = true; peek(el, e.clientX, e.clientY - 120); }, 380); });
   for (const t of ["pointerup", "pointercancel"]) document.addEventListener(t, (e) => { clearTimeout(held); if (e.pointerType !== "mouse" && skipClick) setTimeout(hide, 1400); });
   document.addEventListener("scroll", () => { clearTimeout(held); hide(); }, true);
@@ -363,15 +394,16 @@
   document.addEventListener("click", (e) => {
     if (skipClick) { skipClick = false; return; }
     const at = (s) => e.target.closest(s), k = at("[data-key]"), b = at("[data-btn]"), a = at("[data-act]"), v = at("[data-view]"), n = at("[data-n]");
-    if (k && ask) return answer(ask.opts[k.dataset.key]);
-    if (b && ask) return answer(ask.btns[+b.dataset.btn][0]);
+    if (k && ask) return answer(ask.opts[k.dataset.key], { key: k.dataset.key });
+    if (b && ask) return answer(ask.btns[+b.dataset.btn][0], { btn: +b.dataset.btn });
     if (v) { view = +v.dataset.view; draw(); return undefined; }
     if (n) { players = +n.dataset.n; return draw(); }
     if (e.target === $("plRules")) return rules();
     if (e.target === $("plNew")) return over ? reset() : show(`<h2>${T("sure")}</h2><div class="b-btns"><button type="button" data-act="close">${T("cancel")}</button><button type="button" class="main" data-act="new">${T("yes")}</button></div>`);
     if (!a) return undefined;
     const act = a.dataset.act;
-    if (act === "undo" && ask) { const q = ask; ask = null; hide(); q.ko(new Undo()); }
+    if (act === "undo") undoTo(0);
+    if (act === "undo1") undoOne();
     if (act === "close") $("dlg").close();
     if (act === "rules") rules();
     if (act === "score") finalScore();
@@ -381,6 +413,9 @@
     return undefined;
   });
   window.addEventListener("langchange", () => { hide(); draw(); });
-  window.OUATPLAY = { state: () => ({ g, ask, over, E, undo }) };
-  draw();
+  window.OUATPLAY = { state: () => ({ g, ask, over, E, undo: canUndo(), done: done.length, floor }) };
+  document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && canUndo() && !$("dlg").open) { e.preventDefault(); undoOne(); } });
+  let go = null; try { go = sessionStorage.getItem("ouat-go"); sessionStorage.removeItem("ouat-go"); } catch (e) { /* asked here instead */ }
+  const old = go === "resume" ? saved() : null;
+  if (old && old.g) start(old.N, old); else if (/^[234]$/.test(go || "")) start(players = Number(go)); else draw();
 })();

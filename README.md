@@ -4,7 +4,8 @@ Jeu de cartes de Simone Luciani et Matthieu Verdier, sur le thème des contes. P
 
 Les versions 1 et 2, jouables, sont conservées sur la branche `archive-v1-v2`.
 
-- `index.html`, `cards.js`, `v3.css` : la page des cartes ;
+- `index.html`, `home.js`, `home.css` : la page d'accueil ;
+- `cards.html`, `cards.js`, `v3.css` : la page des cartes ;
 - `game-data.js` : toutes les cartes, avec leurs traductions ;
 - `play.html`, `play.js`, `play.css`, `engine.js` : la partie en solo et les bots ;
 - `common/` : illustrations, mise en page et textes communs ;

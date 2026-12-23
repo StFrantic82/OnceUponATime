@@ -18,9 +18,9 @@
   common(1, "Wicked Witch of the West", "Bad", "Sorcery 1", witch);
   common(5, "Dwarf", "Good", "Strength 1", T("Ongoing: whenever you complete a Chapter, gain 1 coin.", "Ongoing: quand vous complétez un Chapitre, gagnez 1 coin.", "Ongoing: quando completi un Capitolo, ottieni 1 coin."));
   common(4, "The Fairies", "Good", "Sorcery 1", T("Ongoing: whenever you take a Legendary, gain 1 XP.", "Ongoing: quand vous prenez un Légendaire, gagnez 1 XP.", "Ongoing: quando prendi un Leggendario, ottieni 1 XP."));
-  common(2, "Scarecrow", "Good", "Intelligence 1, Sorcery 1", "");
-  common(2, "The Tin Woodman", "Good", "Charm 1, Dexterity 1", "");
-  common(2, "The Cowardly Lion", "Good", "Strength 1, Charm 1", "");
+  common(1, "Scarecrow", "Good", "Intelligence 1, Sorcery 1", "");
+  common(1, "The Tin Woodman", "Good", "Charm 1, Dexterity 1", "");
+  common(1, "The Cowardly Lion", "Good", "Strength 1, Charm 1", "");
 
   // ---- Legendaries: tags at once; the effect sleeps until its XP spaces are full ----
   const legend = (name, alignment, icons, cost, upgrade, base = "") =>

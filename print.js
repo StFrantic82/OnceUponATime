@@ -65,7 +65,7 @@
     <h1>Avant de découper</h1>
     <p>Imprimez en couleur sur du papier A4 épais, à <b>100 %</b> (« taille réelle »). Cette barre doit mesurer 10 cm :</p><div class="ruler"></div>
     <ul><li>Pages <b>@F@</b> : le matériel à découper, en recto seul. Collez les tuiles sur du carton fin pour les manipuler plus facilement. De petits cubes remplacent bien les jetons XP.</li><li>Pages <b>@B@</b> : les dos, facultatifs. Imprimez chaque page au verso de la page du même type (recto verso, bord long). Sans les dos, utilisez des protège-cartes opaques.</li></ul>
-    <h2>Le matériel</h2><p>35 Communs, 24 Légendaires, 12 Objets et 12 Aventures (tuiles de 44 × 44 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Préfaces (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 28 marque-pages, 1 jeton Premier joueur.</p>
+    <h2>Le matériel</h2><p>${D.common.length} Communs, 24 Légendaires, 12 Objets et 12 Aventures (tuiles de 44 × 44 mm) ; 40 Chapitres, 10 par joueur (63 × 63 mm) ; 8 Préfaces (70 × 105 mm) ; 40 pièces, 40 XP, 30 PV de valeur 1, 10 PV de valeur 5, 28 marque-pages, 1 jeton Premier joueur.</p>
     <h2>Un bloc sur la table</h2>
     <div class="block-demo">${[["L", "top"], ["C", "left"], ["C", "right"], ["A", "bottom"]].map(([s, p]) => `<div class="bd bd-${p}">${S(s)}</div>`).join("")}<div class="bd bd-mid">Chapitre 1</div><p>Un bloc à 4 cartes mesure <b>15,1 × 15,1 cm</b>. Les blocs sans carte en haut ou en bas sont plus petits.</p></div>
     <h2>À observer pendant la partie</h2>

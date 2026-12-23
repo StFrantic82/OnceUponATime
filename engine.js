@@ -9,7 +9,7 @@ const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const T='CFRIM';// Charme Force Ruse Intelligence Magie
 let uid=0;const mk=(t,n,s,tags,x={})=>({t,n,s,tags,...x});
-const COM=[[5,'Nain','G','F'],[5,'Souris','G','C'],[4,'GarconPerdu','G','R'],[4,'Pirate','B','R'],[5,'Soldat','B','I'],[4,'Fee','G','M'],[1,'SorciereG','G','M'],[1,'SorciereB','B','M'],[2,'Epouvantail','G','IM'],[2,'FerBlanc','G','CR'],[2,'Lion','G','FC']];
+const COM=[[5,'Nain','G','F'],[5,'Souris','G','C'],[4,'GarconPerdu','G','R'],[4,'Pirate','B','R'],[5,'Soldat','B','I'],[4,'Fee','G','M'],[1,'SorciereG','G','M'],[1,'SorciereB','B','M'],[1,'Epouvantail','G','IM'],[1,'FerBlanc','G','CR'],[1,'Lion','G','FC']];
 const RN=6,DK=[1,2,3,4,5,6,7,8,9,10];
 const LEG=[['Belle','G','I',1],['ReineCoeur','B','F',1],['Cheshire','B','RM',1],['PeterPan','G','R',1],['Sirene','G','C',1],['Chapelier','G','I',2],['Alice','G','I',1],['Genie','G','M',2],['Loup','B','FR',1],['Chasseur','G','F',1],['Crochet','B','R',2],['Cendrillon','G','C',1],['Robin','G','FR',1],['Clochette','G','M',1],['BlancheNeige','G','C',2],['MechanteReine','B','CM',2],['Bete','B','F',3],['Dorothy','G','C',3],['Pinocchio','G','I',3],['ChatBotte','G','R',2],['BonneFee','G','M',3],['Sherif','B','R',1],['MagicienOz','G','I',2],['SorciereMers','B','M',2]];
 const ITE=[['Livre',7,'CFRIM'],['Miroir',3,''],['Tapis',3,'R'],['Rose',4,'M'],['Horloge',3,'I'],['Bottes',3,'R'],['Lampe',5,'M'],['Carrosse',5,'C'],['Pomme',3,'M','B'],['Pantoufle',4,'C'],['Epee',4,'F'],['Trone',5,'I']];
