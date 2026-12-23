@@ -6,7 +6,7 @@
 //   Adventure            no tag: a challenge, many VP if its Chapter meets a condition, nothing otherwise: a bet
 // Every tile comes out of the same bag. Each round: as many groups as players; a group is closed by a Legendary, or at 3 tiles. Used by puzzle.js and tools/v3/puzzle-sim.js.
 (function (root) {
-const T="CFRI"; // Charm, Force (Strength), Ruse (Cunning), Intelligence; M = Magic, counts as the tag that suits best
+const T="CFRI"; // Charm, Force (Strength), Ruse (Cunning), Intelligence; M = Magic: five equal tags
 const RN=6,HAND=4;
 // ---- characters: [copies, name, type, side, tags]
 const CHARS=[
@@ -34,8 +34,8 @@ const person=c=>c.t=="C"||c.t=="L";
 const fits=(s,c)=>s=="*"||s==c.t||(s=="X"&&(c.t=="O"||c.t=="A"))||(person(c)&&(s=="P"||c.s.includes(s)));
 // ---- scoring of one Chapter
 function count(cs,nsl){const g={C:0,F:0,R:0,I:0,M:0},t={C:0,L:0,O:0,A:0},s={G:0,B:0};for(const c of cs){for(const x of c.g)g[x]++;t[c.t]++;for(const x of c.s)s[x]++}
-  let d=0;for(const x of T)if(g[x])d++;return{g,t,s,kt:Math.min(4,d+g.M),ty:(t.C>0)+(t.L>0)+(t.O>0)+(t.A>0),e:nsl-cs.length}}
-const tag=(n,x)=>x=="M"?n.g.M:n.g[x]+n.g.M;
+  let d=0;for(const x of T)if(g[x])d++;return{g,t,s,kt:d+(g.M>0),ty:(t.C>0)+(t.L>0)+(t.O>0)+(t.A>0),e:nsl-cs.length}}
+const tag=(n,x)=>n.g[x];
 const of=(n,a)=>a[0]=="g"?tag(n,a[1]):a[0]=="t"||a[0]=="s"?n[a[0]][a[1]]:a[0]=="bO"?0:n[a[0]];
 function advV(c,n){const q=adv[c.n],a=q.a,k=a[0],step=(x,lo)=>x>lo?q.v[1]:x>=lo?q.v[0]:0;
   return k=="g"?step(tag(n,a[1]),2):k=="m"?step(n.g.M,1):k=="pure"?(n.s[a[1]]>=a[3]&&!n.s[a[2]]?q.v:0):k=="pair"?(n.s.G&&n.s.B?q.v:0):of(n,a)>=a[2]?q.v:0}
@@ -56,7 +56,7 @@ const memo=new Map(),P={"*":.92,P:.85,C:.72,L:.6,G:.75,B:.5,O:.42,A:.36,X:.62};
 function est(h,rl){let key=rl+"|";const cs=[];for(const s of h.sl){key+=(s.c?s.c.n:s.t)+",";if(s.c)cs.push(s.c)}let m=memo.get(key);if(m!==undefined)return m;
   const n=h.sl.length,a=raw(cs,n);let r=a;const e=n-cs.length;if(e&&rl>0){const f=cs.slice();for(const s of h.sl)if(!s.c){let b=null,bs=-9;for(const x of pool)if(fits(s.t,x)){f.push(x);const y=raw(f,n);f.pop();if(y>bs){bs=y;b=x}}f.push(b)}
     let q=1;for(const s of h.sl)if(!s.c){q*=1-Math.pow(1-P[s.t]*.6,rl);r-=.4*P[s.t]*Math.min(rl,3)}/* a bot that keeps its spaces empty loses */r+=Math.pow(q,.8)*Math.max(0,raw(f,n)-a)*.8}
-  if(e&&rl>0){const c=count(cs,n);r+=.25*(c.g.C+c.g.F+c.g.R+c.g.I+1.5*c.g.M)}// tags still help later tiles
+  if(e&&rl>0){const c=count(cs,n);r+=.25*(c.g.C+c.g.F+c.g.R+c.g.I+c.g.M)}// tags still help later tiles
   if(memo.size>4e5)memo.clear();memo.set(key,r);return r}
 // what a waiting tile may still bring
 const HOLD=c=>c.t=="L"?.8*LEGV[icons(c)]+.6*c.g.length:c.t=="A"?3.2:c.t=="O"?2.6:.7;

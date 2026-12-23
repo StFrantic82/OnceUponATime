@@ -31,7 +31,7 @@ window.OUATPZTUTO = { seed: 11201, players: 2, text: {
   ],
   "quest": [
    "Une Aventure",
-   "C’est un défi pour son Chapitre : beaucoup de PV si vous le réussissez, rien sinon. Placez-la avec les tuiles qu’elle demande. Magie compte comme le tag de votre choix."
+   "C’est un défi pour son Chapitre : beaucoup de PV si vous le réussissez, rien sinon. Placez-la avec les tuiles qu’elle demande."
   ],
   "back": [
    "Une tuile attend",
@@ -83,7 +83,7 @@ window.OUATPZTUTO = { seed: 11201, players: 2, text: {
   ],
   "quest": [
    "An Adventure",
-   "It is a challenge for its Chapter: many VP if you meet it, nothing otherwise. Place it with the tiles it asks for. Magic counts as the tag of your choice."
+   "It is a challenge for its Chapter: many VP if you meet it, nothing otherwise. Place it with the tiles it asks for."
   ],
   "back": [
    "A tile is waiting",
@@ -135,7 +135,7 @@ window.OUATPZTUTO = { seed: 11201, players: 2, text: {
   ],
   "quest": [
    "Un’Avventura",
-   "È una sfida per il suo Capitolo: molti PV se la superi, niente altrimenti. Piazzala con le tessere che chiede. Magia conta come il tag che preferisci."
+   "È una sfida per il suo Capitolo: molti PV se la superi, niente altrimenti. Piazzala con le tessere che chiede."
   ],
   "back": [
    "Una tessera aspetta",
