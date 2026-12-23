@@ -63,8 +63,9 @@ const V3 = (function () {
   const glue = (html) => html.replace(/(\d+)\s*(<img[^>]*>)/g, '<span class="nb">$1$2</span>');
 
   const again = (c) => effect(c); // White Rabbit: the effect to gain once more
+  const isTiers = (c) => c.effect.startsWith("1 / 2"); // the small table of identical tags
   function effect(c) {
-    const tiers = c.number === 5 ? tc(c.effect).match(/^([\d /]+)(.*?)\s*:\s*([\d /]+)VP$/) : null;
+    const tiers = isTiers(c) ? tc(c.effect).match(/^([\d /]+)(.*?)\s*:\s*([\d /]+)VP$/) : null;
     const cells = (x) => x.split("/").map((n) => `<b>${n.trim()}</b>`).join("");
     const text = tiers ? `<span class="v3-tier-what">${whenIcon.end()} ${esc(tiers[2].trim())}</span><span class="v3-tiers" style="--n:${tiers[1].split("/").length}">${cells(tiers[1])}</span><span class="v3-tiers gain" style="--n:${tiers[1].split("/").length}">${cells(tiers[3])}${resourceIcon("vp", "VP")}</span>` : glue(formatGameText(tc(c.effect)));
     return `${c.when ? `<div class="v3-eff ${/^\d+ \w+$/.test(c.effect) ? "big" : ""}">${text}</div>` : ""}`;
@@ -74,7 +75,7 @@ const V3 = (function () {
     return `<article class="v3-chapter"><div class="v3-page">
       ${Object.entries(c.slots).map(([pos, s]) => `<span class="v3-at at-${pos}">${slotIcon(s)}</span>`).join("")}
       <span class="v3-num ${plus ? "plus" : ""}" aria-label="${esc(l("chapter"))} ${c.number + plus}">${c.number + plus}</span><div class="v3-mid">
-      ${c.when && c.when !== "end" ? `<span class="v3-when">${c.when === "full" ? `<em>${esc(l("full"))}</em>` : whenIcon[c.when]()}</span>` : ""}${c.when === "end" && c.number !== 5 ? effect(c).replace(/^(<div class="v3-eff[^>]*>)(<span class="nb[^>]*>.*?<\/span>)/, `$1<span class="v3-gain">${whenIcon.end()}$2</span>`) : effect(c)}</div>
+      ${c.when && c.when !== "end" ? `<span class="v3-when">${c.when === "full" ? `<em>${esc(l("full"))}</em>` : whenIcon[c.when]()}</span>` : ""}${c.when === "end" && !isTiers(c) ? effect(c).replace(/^(<div class="v3-eff[^>]*>)(<span class="nb[^>]*>.*?<\/span>)/, `$1<span class="v3-gain">${whenIcon.end()}$2</span>`) : effect(c)}</div>
     </div></article>`;
   }
   const preface = (w, o) => CardFace.writer(w, { ...(typeof o === "object" ? o : {}), cls: "v3-preface" });
@@ -107,7 +108,7 @@ const V3 = (function () {
       ${section("quests", l("h_quests"), `${n(D.quests.length)}. ${l("s_quests")}`, D.quests.map(quest).join(""), "g-qu")}
       ${section("backs", l("h_backs"), l("s_backs"), `${back("H", "#7a3a24")}${back("F")}${back("C")}${back("L")}${back("O")}${back("A")}`, "g-ba")}`;
   }
-  return { chapter, effect, again, whenIcon, preface, legendary, common, item, quest, back, slotIcon, label: l, render };
+  return { chapter, effect, isTiers, again, whenIcon, preface, legendary, common, item, quest, back, slotIcon, label: l, render };
 })();
 if (document.getElementById("v3Main")) {
   window.addEventListener("langchange", V3.render);

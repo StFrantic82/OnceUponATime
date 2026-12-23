@@ -40,7 +40,7 @@
   const who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]);
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms * SPEED));
   const SPEED = window.OUATFAST || new URLSearchParams(location.search).has("fast") ? 0 : 1;
-  const SAVE = "ouat-v3-game-3";
+  const SAVE = "ouat-v3-game-4";
   class Undo extends Error {}
 
   let E = null, g = null, ask = null, view = 0, log = [], busy = "", over = null, run = 0;
@@ -395,7 +395,7 @@
     let mid;
     if (h.v) {
       const a = D.actions[h.v - 1];
-      mid = `<button type="button" class="b-ch" style="--c:${COLORS[p.id]}" ${preview(V3.chapter(a))} aria-label="${esc(tc(a.name))}"><b>${h.v}</b>${a.when && a.number !== 5 ? V3.whenIcon[a.when]() : ""}${V3.effect(a)}</button>`;
+      mid = `<button type="button" class="b-ch" style="--c:${COLORS[p.id]}" ${preview(V3.chapter(a))} aria-label="${esc(tc(a.name))}"><b>${h.v}</b>${a.when && !V3.isTiers(a) ? V3.whenIcon[a.when]() : ""}${V3.effect(a)}</button>`;
     } else {
       const l = E.lvl(p), w = writer(p.pre), done = l === 1 ? p.pxp : p.pxp - E.C2, need = l === 1 ? E.C2 : E.C3 - E.C2, k = p.id !== ME ? "" : "pre";
       mid = `<button type="button" class="b-ch b-pre ${cls(k)}"${live(k)} style="--c:${COLORS[p.id]}" ${preview(V3.preface(w, { level: l, xpPlaced: l === 3 ? 0 : done }))} aria-label="${esc(tc(w.name))}">${CardFace.writerPortrait(w.name)}<em>${esc(tc(w.name).split(" ").pop())}</em><small>${T("level", { n: l })}</small>${l < 3 ? `<span class="mi-xp">${Array.from({ length: need }, (_, q) => `<i class="${q < done ? "on" : ""}"></i>`).join("")}</span>` : ""}</button>`;

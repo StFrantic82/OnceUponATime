@@ -1,5 +1,5 @@
 // Once Upon a Time — texts of the tutorial (a real 2-player game with a fixed deal, explained step by step by play.js).
-window.OUATTUTO = { seed: 819, players: 2, text: {
+window.OUATTUTO = { seed: 802, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",
@@ -7,7 +7,7 @@ window.OUATTUTO = { seed: 819, players: 2, text: {
   ],
   "chapter": [
    "Votre Chapitre",
-   "Cliquez sur un Chapitre pour le jouer. Un grand numéro choisit son lot en premier. Un petit numéro a de meilleurs effets. Les icônes sur les bords montrent les tuiles qu’il peut accueillir. Pour cette première manche, essayez le Chapitre 3 : son éclair vous donnera une Aventure."
+   "Cliquez sur un Chapitre pour le jouer. Un grand numéro choisit son lot en premier. Un petit numéro a de meilleurs effets. Les icônes sur les bords montrent les tuiles qu’il peut accueillir. Pour cette première manche, essayez le Chapitre 5 : son éclair vous donnera une Aventure."
   ],
   "lot": [
    "Choisissez un lot",
@@ -59,7 +59,7 @@ window.OUATTUTO = { seed: 819, players: 2, text: {
   ],
   "chapter": [
    "Your Chapter",
-   "Click a Chapter to play it. A high number chooses its group first. A low number has better effects. The icons on the edges show which tiles it can hold. For this first round, try Chapter 3: its lightning bolt will give you an Adventure."
+   "Click a Chapter to play it. A high number chooses its group first. A low number has better effects. The icons on the edges show which tiles it can hold. For this first round, try Chapter 5: its lightning bolt will give you an Adventure."
   ],
   "lot": [
    "Choose a group",
@@ -111,7 +111,7 @@ window.OUATTUTO = { seed: 819, players: 2, text: {
   ],
   "chapter": [
    "Il tuo Capitolo",
-   "Clicca un Capitolo per giocarlo. Un numero alto sceglie per primo il gruppo. Un numero basso ha effetti migliori. Le icone sui bordi mostrano le tessere che può accogliere. Per questo primo round prova il Capitolo 3: il suo fulmine ti darà un’Avventura."
+   "Clicca un Capitolo per giocarlo. Un numero alto sceglie per primo il gruppo. Un numero basso ha effetti migliori. Le icone sui bordi mostrano le tessere che può accogliere. Per questo primo round prova il Capitolo 5: il suo fulmine ti darà un’Avventura."
   ],
   "lot": [
    "Scegli un gruppo",
