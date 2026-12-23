@@ -25,7 +25,7 @@
   common(1, "The Tin Woodman", "Good", "Charm 1, Dexterity 1", "");
   common(1, "The Cowardly Lion", "Good", "Charm 1, Strength 1", "");
   common(1, "Geppetto", "Good", "Intelligence 1, Strength 1", "");
-  common(1, "The White Rabbit", "Good", "Intelligence 1, Dexterity 1", "");
+  common(1, "The Talking Cricket", "Good", "Intelligence 1, Dexterity 1", "");
   common(1, "Aladdin", "Good", "Strength 1, Dexterity 1", "");
 
   // ---- Legendaries: tags at once; the effect sleeps until its XP spaces are full ----
@@ -51,23 +51,27 @@
   legend("Dorothy Gale", "Good", "Charm 1", 3, T("Game End: 2 VP for each different tag in this Chapter.", "Game End: 2 VP par tag différent dans ce Chapitre.", "Game End: 2 VP per ogni tag diverso in questo Capitolo."));
   legend("Pinocchio", "Good", "Intelligence 1", 3, T("Game End: 7 VP if this Chapter is complete.", "Game End: 7 VP si ce Chapitre est complet.", "Game End: 7 VP se questo Capitolo è completo."));
   legend("Puss in Boots", "Good", "Dexterity 1", 2, T("Game End: 1 VP for every 2 coins.", "Game End: 1 VP pour 2 coins.", "Game End: 1 VP ogni 2 coins."), T("Instant: gain 3 coins.", "Instant: gagnez 3 coins.", "Instant: ottieni 3 coins."));
-  legend("Fairy Godmother", "Good", "Sorcery 1", 3, T("Game End: 1 VP for each of your awake Legendaries.", "Game End: 1 VP par Légendaire éveillé dans votre livre.", "Game End: 1 VP per ogni Leggendario risvegliato nel tuo libro."), T("Instant: awaken another Legendary.", "Instant: éveillez un autre Légendaire.", "Instant: risveglia un altro Leggendario."));
+  legend("Fairy Godmother", "Good", "Sorcery 1", 3, T("Game End: 1 VP for each of your unlocked Legendaries.", "Game End: 1 VP par Légendaire débloqué dans votre livre.", "Game End: 1 VP per ogni Leggendario sbloccato nel tuo libro."), T("Instant: unlock another Legendary.", "Instant: débloquez un autre Légendaire.", "Instant: sblocca un altro Leggendario."));
   legend("Sheriff of Nottingham", "Bad", "Dexterity 1", 1, T("Game End: 1 VP for each Bad character in this Chapter.", "Game End: 1 VP par personnage Méchant de ce Chapitre.", "Game End: 1 VP per personaggio Cattivo in questo Capitolo."), "Instant: steal 1 coin from each opponent.");
   legend("The Wizard of Oz", "Good", "Intelligence 1", 2, T("Game End: 2 VP for each Common in this Chapter.", "Game End: 2 VP par Commun de ce Chapitre.", "Game End: 2 VP per Comune in questo Capitolo."), T("Instant: draw 2 Commons, place 1 and discard the other.", "Instant: piochez 2 Communs, placez-en 1 et défaussez l’autre.", "Instant: pesca 2 Comuni, piazzane 1 e scarta l’altro."));
   legend("The Sea Witch", "Bad", "Sorcery 1", 2, T("Game End: you do not lose these 4 VP.", "Game End: vous ne perdez pas ces 4 VP.", "Game End: non perdi questi 4 VP."), T("Instant: gain 4 XP. Game End: lose 4 VP.", "Instant: gagnez 4 XP. Game End: perdez 4 VP.", "Instant: ottieni 4 XP. Game End: perdi 4 VP."));
+  legend("Little Red Riding Hood", "Good", "Charm 1", 1, T("Instant: gain 2 coins or 2 XP. Both if there is a Bad character here.", "Instant: gagnez 2 coins ou 2 XP. Les deux avec un Méchant ici.", "Instant: ottieni 2 coins o 2 XP. Entrambi con un Cattivo qui."));
+  legend("The White Rabbit", "Good", "Intelligence 1", 2, T("Instant: gain once more the effect of one of your Chapters.", "Instant: gagnez une nouvelle fois l’effet d’un de vos Chapitres.", "Instant: ottieni di nuovo l’effetto di un tuo Capitolo."));
+  legend("Sleeping Beauty", "Good", "Sorcery 1", 3, T("Instant: unlock all your other Legendaries. Gain 2 VP for each.", "Instant: débloquez tous vos autres Légendaires. Gagnez 2 VP pour chacun.", "Instant: sblocca tutti i tuoi altri Leggendari. Ottieni 2 VP per ognuno."));
+  legend("Rumpelstiltskin", "Bad", "Strength 1", 2, T("Game End: 2 VP for each XP you have left.", "Game End: 2 VP par XP qu’il vous reste.", "Game End: 2 VP per ogni XP che ti resta."));
 
   // ---- Items ----
   const item = (name, cost, icons, effect) => D.items.push({ id: `O${D.items.length + 1}`, deck: "item", name, cost, icons, effect });
   item("The Book of Tales", 7, "Sorcery 2", "");
   item("The Magic Mirror", 3, "", T("Ongoing: has the tags of the Legendary in this Chapter.", "Ongoing: possède les tags du Légendaire de ce Chapitre.", "Ongoing: ha i tag del Leggendario di questo Capitolo."));
   item("Magic Carpet", 3, "Dexterity 1", T("Instant: draw 3 Commons, place 1 and discard the others.", "Instant: piochez 3 Communs, placez-en 1 et défaussez les autres.", "Instant: pesca 3 Comuni, piazzane 1 e scarta gli altri."));
-  item("Enchanted Rose", 4, "Charm 1", T("Ongoing: whenever you awaken a Legendary, gain 2 VP.", "Ongoing: quand vous éveillez un Légendaire, gagnez 2 VP.", "Ongoing: quando risvegli un Leggendario, ottieni 2 VP."));
+  item("Enchanted Rose", 4, "Charm 1", T("Ongoing: whenever you unlock a Legendary, gain 2 VP.", "Ongoing: quand vous débloquez un Légendaire, gagnez 2 VP.", "Ongoing: quando sblocchi un Leggendario, ottieni 2 VP."));
   item("Rabbit's Clock", 3, "Intelligence 1", T("Ongoing: whenever you play a Chapter of 3 or lower, gain 2 VP.", "Ongoing: quand vous jouez un Chapitre de 3 ou moins, gagnez 2 VP.", "Ongoing: quando giochi un Capitolo di 3 o meno, ottieni 2 VP."));
   item("Seven-League Boots", 4, "Dexterity 1", T("Instant: move or swap cards up to 2 times.", "Instant: déplacez ou échangez des cartes jusqu’à 2 fois.", "Instant: sposta o scambia carte fino a 2 volte."));
-  item("Magic Lamp", 5, "Sorcery 1", T("Instant: awaken 1 Legendary.", "Instant: éveillez 1 Légendaire.", "Instant: risveglia 1 Leggendario."));
+  item("Magic Lamp", 5, "Sorcery 1", T("Instant: unlock 1 Legendary.", "Instant: débloquez 1 Légendaire.", "Instant: sblocca 1 Leggendario."));
   item("Pumpkin Carriage", 5, "Charm 1", "Instant: take 1 Adventure.");
   item("Poisoned Apple", 3, "Strength 1, Bad 1", T("Instant: steal 1 VP from each opponent.", "Instant: volez 1 VP à chaque adversaire.", "Instant: ruba 1 VP a ogni avversario."));
-  item("Glass Slipper", 4, "Charm 1", T("Game End: 4 VP if the Legendary in this Chapter is awake.", "Game End: 4 VP si le Légendaire de ce Chapitre est éveillé.", "Game End: 4 VP se il Leggendario di questo Capitolo è risvegliato."));
+  item("Glass Slipper", 4, "Charm 1", T("Game End: 4 VP if the Legendary in this Chapter is unlocked.", "Game End: 4 VP si le Légendaire de ce Chapitre est débloqué.", "Game End: 4 VP se il Leggendario di questo Capitolo è sbloccato."));
   item("Enchanted Sword", 4, "Strength 1", T("Game End: 2 VP for each Strength in this Chapter.", "Game End: 2 VP par Strength dans ce Chapitre.", "Game End: 2 VP per Strength in questo Capitolo."));
   item("Undersea Throne", 5, "Intelligence 1", T("Game End: 4 VP if this Chapter is complete with 4 cards.", "Game End: 4 VP si ce Chapitre est complet avec 4 cartes.", "Game End: 4 VP se questo Capitolo è completo con 4 carte."));
   item("Ruby Slippers", 4, "Charm 1", T("Game End: 1 VP for each complete Chapter in your book.", "Game End: 1 VP par Chapitre complet de votre livre.", "Game End: 1 VP per ogni Capitolo completo del tuo libro."));
@@ -88,7 +92,7 @@
   quest("A Real Boy", "Pinocchio", T("4 VP if there are at least 2 characters here, all Good.", "4 VP s’il y a au moins 2 personnages ici, tous Gentils.", "4 VP se qui ci sono almeno 2 personaggi, tutti Buoni."));
   quest("The House of Seven", "Snow White", T("5 VP if there are 2 identical Commons here (Witches are identical).", "5 VP s’il y a 2 Communs identiques ici (les Sorcières sont identiques).", "5 VP se qui ci sono 2 Comuni identici (le Streghe sono identiche)."));
   quest("The King's Trident", "The Little Mermaid", T("4 VP if there is an Item here.", "4 VP s’il y a un Objet ici.", "4 VP se qui c’è un Oggetto."));
-  quest("The Hundred-Year Sleep", "Sleeping Beauty", T("5 VP if there is an awake Legendary here.", "5 VP s’il y a un Légendaire éveillé ici.", "5 VP se qui c’è un Leggendario risvegliato."));
+  quest("The Hundred-Year Sleep", "Sleeping Beauty", T("5 VP if there is an unlocked Legendary here.", "5 VP s’il y a un Légendaire débloqué ici.", "5 VP se qui c’è un Leggendario sbloccato."));
   quest("The Final Wish", "Aladdin", T("4 VP if this Chapter is complete.", "4 VP si ce Chapitre est complet.", "4 VP se questo Capitolo è completo."));
 
   // ---- Chapters. Slots: C Common, L Legendary, O Item, A Adventure, P any character, G Good, B Bad, * free ----
@@ -96,7 +100,7 @@
   chapter(1, T("A Motley Crew", "Une drôle de troupe", "Una strana compagnia"), { top: "L", left: "C", right: "C", bottom: "A" }, "end", T("2 VP for each different tag", "2 VP par tag différent", "2 VP per tag diverso"));
   chapter(2, T("Birds of a Feather", "Qui se ressemble…", "Chi si somiglia…"), { top: "A", left: "P", right: "P", bottom: "O" }, "end", T("1 / 2 / 3 identical tags: 1 / 3 / 6 VP", "1 / 2 / 3 tags identiques : 1 / 3 / 6 VP", "1 / 2 / 3 tag identici: 1 / 3 / 6 VP"));
   chapter(3, T("The Traveller’s Purse", "La bourse du voyageur", "La borsa del viandante"), { left: "P", right: "*", bottom: "A" }, "play", T("1 coin", "1 coin", "1 coin"));
-  chapter(4, T("The Hero Awakens", "Le réveil du héros", "Il risveglio dell’eroe"), { top: "L", left: "*", right: "*" }, "full", T("Awaken this Legendary and gain 2 VP", "Éveillez ce Légendaire et gagnez 2 VP", "Risveglia questo Leggendario e ottieni 2 VP"));
+  chapter(4, T("The Hero Awakens", "Le réveil du héros", "Il risveglio dell’eroe"), { top: "L", left: "*", right: "*" }, "full", T("Unlock this Legendary and gain 2 VP", "Débloquez ce Légendaire et gagnez 2 VP", "Sblocca questo Leggendario e ottieni 2 VP"));
   chapter(5, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { left: "G", right: "B", bottom: "*" }, "full", T("3 XP and 3 VP", "3 XP et 3 VP", "3 XP e 3 VP"));
   chapter(6, T("Market Day", "Jour de marché", "Giorno di mercato"), { left: "C", right: "*", bottom: "O" }, "play", T("2 coins", "2 coins", "2 coins"));
   chapter(7, T("All for One", "Tous pour un", "Tutti per uno"), { top: "P", left: "P", right: "P" }, "end", T("5 VP if the 3 characters are on the same side", "5 VP si les 3 personnages sont du même camp", "5 VP se i 3 personaggi sono della stessa fazione"));
@@ -113,7 +117,7 @@
   preface("Lewis Carroll", { left: "P", right: "P" }, 4, T("Once per round, you may swap 2 cards of the same type.", "Une fois par manche, vous pouvez échanger 2 cartes de même type.", "Una volta per round, puoi scambiare 2 carte dello stesso tipo."), T("Draw 2 Chapters, then put 2 from your hand under your deck.", "Piochez 2 Chapitres, puis remettez-en 2 de votre main sous votre pioche.", "Pesca 2 Capitoli, poi rimettine 2 dalla mano sotto il mazzo."), T("3 VP for each Chapter with 3 different tags or more.", "3 VP par Chapitre ayant au moins 3 tags différents.", "3 VP per ogni Capitolo con almeno 3 tag diversi."));
   preface("J. M. Barrie", { left: "C", right: "*" }, 1, T("Whenever you play a Chapter of 3 or lower, gain 1 XP.", "Quand vous jouez un Chapitre de 3 ou moins, gagnez 1 XP.", "Quando giochi un Capitolo di 3 o meno, ottieni 1 XP."), T("Look at the top 3 Commons, place 1 and discard the others.", "Regardez les 3 premiers Communs, placez-en 1 et défaussez les autres.", "Guarda i primi 3 Comuni, piazzane 1 e scarta gli altri."), T("2 VP for each Chapter with 2 Commons or more.", "2 VP par Chapitre ayant au moins 2 Communs.", "2 VP per ogni Capitolo con almeno 2 Comuni."));
   preface("L. Frank Baum", { left: "P", right: "*" }, 1, T("Each round, gain 1 coin.", "À chaque manche, gagnez 1 coin.", "A ogni round, ottieni 1 coin."), T("Gain 1 XP for each different tag in your book.", "Gagnez 1 XP par tag différent dans votre livre.", "Ottieni 1 XP per ogni tag diverso nel tuo libro."), T("2 VP for each tag you have 4 times or more.", "2 VP par tag que vous avez au moins 4 fois.", "2 VP per ogni tag che hai almeno 4 volte."));
-  preface("Leprince de Beaumont", { left: "L", right: "C" }, 2, T("Whenever you awaken a Legendary, gain 1 coin.", "Quand vous éveillez un Légendaire, gagnez 1 coin.", "Quando risvegli un Leggendario, ottieni 1 coin."), T("Awaken 1 Legendary for free.", "Éveillez gratuitement 1 Légendaire.", "Risveglia gratis 1 Leggendario."), T("4 VP for each awake Legendary.", "4 VP par Légendaire éveillé.", "4 VP per ogni Leggendario risvegliato."));
+  preface("Leprince de Beaumont", { left: "L", right: "C" }, 2, T("Whenever you unlock a Legendary, gain 1 coin.", "Quand vous débloquez un Légendaire, gagnez 1 coin.", "Quando sblocchi un Leggendario, ottieni 1 coin."), T("Unlock 1 Legendary for free.", "Débloquez gratuitement 1 Légendaire.", "Sblocca gratis 1 Leggendario."), T("4 VP for each unlocked Legendary.", "4 VP par Légendaire débloqué.", "4 VP per ogni Leggendario sbloccato."));
 
   window.GAME_DATA = D;
 })();

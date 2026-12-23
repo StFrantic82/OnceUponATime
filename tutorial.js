@@ -23,7 +23,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "xp": [
    "Votre XP",
-   "Vous avez de l’XP. Cliquez sur votre Préface pour la faire progresser, ou sur un Légendaire endormi (en gris) pour l’éveiller : son effet ne marche qu’une fois ses cases remplies."
+   "Vous avez de l’XP. Cliquez sur votre Préface pour la faire progresser, ou sur un Légendaire bloqué (en gris) pour le débloquer : son effet ne marche qu’une fois ses cases remplies."
   ],
   "item": [
    "Les Objets",
@@ -75,7 +75,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "xp": [
    "Your XP",
-   "You have XP. Click your Preface to improve it, or a sleeping Legendary (greyed) to awaken it: its effect only works once its spaces are full."
+   "You have XP. Click your Preface to improve it, or a locked Legendary (greyed) to unlock it: its effect only works once its spaces are full."
   ],
   "item": [
    "Items",
@@ -127,7 +127,7 @@ window.OUATTUTO = { seed: 847, players: 2, text: {
   ],
   "xp": [
    "I tuoi XP",
-   "Hai degli XP. Clicca la Prefazione per farla avanzare, o un Leggendario addormentato (in grigio) per risvegliarlo: il suo effetto funziona solo quando i suoi spazi sono pieni."
+   "Hai degli XP. Clicca la Prefazione per farla avanzare, o un Leggendario bloccato (in grigio) per sbloccarlo: il suo effetto funziona solo quando i suoi spazi sono pieni."
   ],
   "item": [
    "Gli Oggetti",

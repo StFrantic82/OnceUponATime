@@ -269,7 +269,7 @@
     "Genie": { bg: "desert", m: [["lamp", 100, 124, 0.7, 0], ["smoke", 100, 92, 1, 0], ["figure", 112, 60, 0.6, 0, { style: "whitebeard", skin: "#c9a8e8", coat: "#8f5bb5" }], ["sparkles", 112, 60, 1, 0]] },
     "Belle": { bg: "study", m: [F({ style: "long", hair: "#6b3f1f", coat: "#e7b43a" }), ["book", 154, 116, 0.5, 0], ["rose", 48, 104, 0.6, 0, { dome: true }]] },
     "Beast": { bg: "castle", m: [["mane", 100, 78, 1.1, 0], ["horns", 100, 58, 0.9, 0], F({ style: "none", skin: "#a8692f", coat: "#3f6fa8", collar: "#e7b43a" }), ["rose", 156, 106, 0.5, 0, { dome: true }]] },
-    "Princess Briar Rose": { bg: "forest", m: [["rose", 44, 108, 0.6, -10], ["rose", 160, 104, 0.6, 10, { c: "#d9467a" }], F({ style: "long", hair: "#e7b43a", coat: "#d9a5c2", collar: "#fbf4e2" }), ["tiara", 100, 66, 1, 0], ["wheel", 168, 54, 0.3, 0]] },
+    "Sleeping Beauty": { bg: "forest", m: [["rose", 44, 108, 0.6, -10], ["rose", 160, 104, 0.6, 10, { c: "#d9467a" }], F({ style: "long", hair: "#e7b43a", coat: "#d9a5c2", collar: "#fbf4e2" }), ["tiara", 100, 66, 1, 0], ["wheel", 168, 54, 0.3, 0]] },
 
     // Items
     "Enchanted Sword": { bg: "castle", m: [["sword", 100, 74, 1.2, 0], ["sparkles", 100, 70, 1.2, 0]] },
