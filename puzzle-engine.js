@@ -20,11 +20,11 @@ const LEGVP=[7,6,5,4,3,2],icons=c=>c.g.length+c.s.length;// VP of a Legendary: 7
 const ITEMS=[["Miroir","C",["g","C"],2],["Epee","F",["g","F"],2],["Tapis","R",["g","R"],2],["Horloge","I",["g","I"],2],["Lampe","M",["g","M"],2],["Rose","C",["s","G"],2],["Couronne","I",["s","G"],2],["Pomme","R",["s","B"],3],["Contrat","I",["s","B"],3],["Rouet","I",["t","C"],2],["Pantoufle","C",["t","L"],3],["Bottes","R",["t","L"],3],["Carrosse","C",["t","A"],4],["Souliers","C",["t","O"],3],["Livre","F",["kt"],1],["Navire","R",["bO"],1]];
 // ---- Adventures: [name, condition, VP]. g / m: 2 / 3 tags (Magic 1 / 2); pure: n of one side and none of the other; t, kt, pair: all or nothing
 const ADV=[["Q_C",["g","C"],[5,9]],["Q_F",["g","F"],[5,9]],["Q_R",["g","R"],[5,9]],["Q_I",["g","I"],[5,9]],["Q_M",["m"],[5,9]],["PaysImaginaire",["ty",0,3],6],["Morsure",["pure","B","G",2],9],["MaisonSept",["pure","G","B",2],6],["Briques",["t","C",2],6],["TridentRoi",["pair"],6],["Pacte",["t","L",2],7],["DernierVoeu",["kt",0,4],9]];
-// ---- Chapters: the lower the number, the freer its spaces: 4 wild for the 1, 2 for the 10; in the order top, left, right, bottom ("" = none). C, L, O, A a type; P a character; G / B a Good / Bad one; X an Item or an Adventure; * any tile
-const CH={1:["*","*","*","*"],2:["*","*","*",""],3:["*","P","*",""],4:["*","","*","X"],5:["*","P","","X"],6:["*","G","P",""],7:["*","L","","X"],8:["*","B","","X"],9:["P","","","X"],10:["*","","","*"]};
+// ---- Chapters: 4 for the 1 to 4, 3 for the 5 to 8, 2 for the 9 and 10; few wild ones, except on the 1 and the 10; in the order top, left, right, bottom ("" = none). C, L, O, A a type; P a character; G / B a Good / Bad one; X an Item or an Adventure; * any tile
+const CH={1:["*","*","*","*"],2:["*","P","C","O"],3:["*","G","L","X"],4:["*","C","B","A"],5:["P","L","","O"],6:["*","C","","O"],7:["G","P","","A"],8:["B","L","","X"],9:["P","","","X"],10:["*","","","*"]};
 // ---- Writers: a goal for the whole book: [kind, VP]. Tiles may also wait on the Writer (WAIT spaces), to be placed on a later turn;
 // a waiting tile counts for nothing: no points, no tags, no goal
-const WR={Perrault:["O",2],Grimm:["gb",3],Andersen:["empty",2],Collodi:["full",2],Carroll:["tags3",3],Barrie:["com2",3],Baum:["A",3],Beaumont:["L",2],Galland:["M",3],Pyle:["G",1]};
+const WR={Perrault:["O",2],Grimm:["gb",3],Andersen:["empty",1],Collodi:["full",2],Carroll:["tags3",3],Barrie:["com2",3],Baum:["A",3],Beaumont:["L",2],Galland:["M",3],Pyle:["G",1]};
 function makeEngine(N,OPT={},seed=1){
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
