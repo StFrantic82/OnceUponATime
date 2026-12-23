@@ -12,7 +12,7 @@ const kinds=cs=>{const k=new Set(cs.flatMap(c=>[...c.tags]).filter(t=>t!='M'));r
 let uid=0;const mk=(t,n,s,tags,x={})=>({t,n,s,tags,...x});
 const COM=[[5,'Souris','G','C'],[4,'GarconPerdu','G','R'],[6,'Nain','G','F'],[3,'Fee','G','M'],[4,'Soldat','B','I'],[4,'Pirate','B','R'],[1,'SorciereG','G','M'],[1,'SorciereB','B','M'],[1,'SorciereS','G','M'],[1,'SorciereE','B','M'],[1,'Epouvantail','G','CI'],[1,'FerBlanc','G','CR'],[1,'Lion','G','CF'],[1,'Geppetto','G','IF'],[1,'Grillon','G','IR'],[1,'Aladin','G','FR']];
 const RN=6,HAND=OPT.hand||4,DK=[1,2,3,4,5,6,7,8,9,10];
-const B1=OPT.B||{};const LEG=[['Belle','G','I',1],['ReineCoeur','B','F',1],['Cheshire','B','RI',1],['PeterPan','G','R',1],['Sirene','G','C',1],['Chapelier','G','I',(OPT.B||{}).chap||1],['Alice','G','I',1],['Genie','G','M',2],['Loup','B','F',1],['Chasseur','G','F',1],['Crochet','B','R',2],['Cendrillon','G','C',1],['Robin','G','FR',1],['Clochette','G','M',1],['BlancheNeige','G','C',2],['MechanteReine','B','CI',2],['Bete','B','F',3],['Dorothy','G','C',3],['Pinocchio','G','I',3],['ChatBotte','G','R',2],['BonneFee','G','M',3],['Sherif','B','R',2],['MagicienOz','G','I',1],['SorciereMers','B','M',2],['Chaperon','G','C',1],['LapinBlanc','G','I',2],['BelleBois','G','M',3],['Tracassin','B','F',B1.trac||1]];
+const B1=OPT.B||{};const LEG=[['Belle','G','I',1],['ReineCoeur','B','F',1],['Cheshire','B','RI',1],['PeterPan','G','R',1],['Sirene','G','C',1],['Chapelier','G','I',(OPT.B||{}).chap||1],['Alice','G','I',1],['Genie','G','M',2],['Loup','B','F',1],['Chasseur','G','F',1],['Crochet','B','R',2],['Cendrillon','G','C',1],['Robin','G','FR',1],['Clochette','G','M',1],['BlancheNeige','G','C',2],['MechanteReine','B','CI',2],['Bete','B','F',3],['Dorothy','G','C',3],['Pinocchio','G','I',3],['ChatBotte','G','R',2],['BonneFee','G','M',3],['Sherif','B','R',B1.csh||2],['MagicienOz','G','I',B1.coz||1],['SorciereMers','B','M',2],['Chaperon','G','C',1],['LapinBlanc','G','I',2],['BelleBois','G','M',3],['Tracassin','B','F',B1.trac||1]];
 const B0={livre:(OPT.B||{}).livre||7};
 const ITE=[['Livre',B0.livre,'MM'],['Miroir',3,''],['Tapis',3,'R'],['Rose',4,'C'],['Horloge',3,'I'],['Bottes',4,'R'],['Lampe',5,'M'],['Carrosse',3,'C'],['Pomme',3,'F','B'],['Pantoufle',4,'C'],['Epee',4,'F'],['Couronne',2,''],['Souliers',4,'C'],['Contrat',3,'M'],['Rouet',3,'I'],['Navire',7,'R']].map(a=>(OPT.B||{})['p'+a[0]]?[a[0],OPT.B['p'+a[0]],...a.slice(2)]:a);
 const QUE=['Q_C','Q_F','Q_R','Q_I','Q_M','PaysImaginaire','Morsure','MaisonSept','Briques','TridentRoi','Pacte','DernierVoeu'];
@@ -40,8 +40,8 @@ function raw(v,cs,nslots,est,src){
       case'Briques':{const s2={};let ok=0;for(const x of cs)if(x.t=='C'&&x.n!='_'){const y=x.n.startsWith('Sorciere')?'S':x.n;if(s2[y])ok=1;s2[y]=1}add('quete',ok?B.briques:0);break}
       case'TridentRoi':add('quete',cs.some(x=>x.t=='O')?4:0);break;case'Pacte':if(L)add('quete',5*(L.up?1:est?.5:0));break;case'DernierVoeu':add('quete',full?4:0);break;
       case'BlancheNeige':add('legende',w(c)*2*g);break;case'MechanteReine':add('legende',w(c)*2*k.C);break;case'Bete':add('legende',b==1?6*w(c):0);break;
-      case'Clochette':add('legende',w(c)*2*k.M);break;case'Dorothy':add('legende',w(c)*2*d);break;case'Pinocchio':add('legende',full?7*w(c):0);break;case'Sherif':add('legende',w(c)*2*b);break;
-      case'MagicienOz':add('legende',w(c)*2*cs.filter(x=>x.t=='C').length);break;}}
+      case'Clochette':add('legende',w(c)*2*k.M);break;case'Dorothy':add('legende',w(c)*2*d);break;case'Pinocchio':add('legende',full?7*w(c):0);break;case'Sherif':add('legende',w(c)*2*k.R);break;
+      case'MagicienOz':add('legende',w(c)*2*k.I);break;}}
     return s};
   let ML=L,s=calc(false,L);if(cs.some(c=>c.n=='Miroir'))for(const c of cs)if(c.t=='L'&&c!==L){const q=calc(false,c);if(q>s){s=q;ML=c}}if(src)calc(true,ML);return s}
 const memo=new Map();

@@ -105,14 +105,14 @@ body.v3-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse
 .v3-body .fc-item .fc-head, .v3-body .fc-item .fc-head .fc-name { background: var(--k-O); }
 .v3-type { position: absolute; left: 3px; bottom: 3px; z-index: 2; line-height: 0; } .v3-type .v3-slot { width: 25px; height: 25px; border-width: 1.5px; border-radius: 7px; } .v3-type .v3-slot svg { width: 19px; height: 19px; }
 .v3-back { --c: #7a3a24; position: relative; width: 200px; height: 200px; padding: 9px 9px 9px 23px; border-radius: 5px 12px 12px 5px; background:
-  linear-gradient(90deg, rgba(0, 0, 0, .3), rgba(255, 255, 255, .1) 4px, transparent 9px 12px, rgba(0, 0, 0, .42) 14.5px, rgba(255, 255, 255, .2) 17px, transparent 20px),
-  linear-gradient(rgba(255, 255, 255, .16), transparent 5px calc(100% - 7px), rgba(0, 0, 0, .28)),
-  linear-gradient(270deg, rgba(0, 0, 0, .28), transparent 7px),
-  url(common/leather.png) 0 0 / 150px, var(--c); color: #fff3d0; box-shadow: 0 6px 14px rgba(20, 10, 4, .35); }
+  linear-gradient(90deg, rgba(0, 0, 0, .16), transparent 5px 12px, rgba(0, 0, 0, .26) 14.5px, rgba(255, 255, 255, .1) 17px, transparent 19px),
+  linear-gradient(rgba(255, 255, 255, .08), transparent 4px calc(100% - 5px), rgba(0, 0, 0, .14)),
+  linear-gradient(270deg, rgba(0, 0, 0, .14), transparent 5px),
+  url(common/leather.png?2) 0 0 / 150px, var(--c); color: #fff3d0; box-shadow: 0 6px 14px rgba(20, 10, 4, .35); }
 .v3-back > div { position: relative; height: 100%; display: grid; place-content: center; justify-items: center; gap: 3px; border: 2px solid currentColor; border-radius: 3px; }
 .v3-back > div::before { content: ""; position: absolute; inset: 4px; border: 1px solid currentColor; border-radius: 1px; }
 .v3-back svg.co { position: absolute; left: 5px; top: 5px; width: 25px; height: 25px; } .v3-back svg.co2 { left: auto; right: 5px; transform: scaleX(-1); } .v3-back svg.co3 { top: auto; bottom: 5px; transform: scaleY(-1); } .v3-back svg.co4 { left: auto; right: 5px; top: auto; bottom: 5px; transform: scale(-1); }
-.v3-back > div > svg:not(.co) { width: 92px; height: 92px; } .v3-back svg { fill: currentColor; } .v3-back b { font: 700 21px/1 "Caveat", cursive; } .v3-back small { font: 700 13px/1 "Alegreya Sans", sans-serif; opacity: .85; }
+.v3-back > div > svg:not(.co) { width: 92px; height: 92px; } .v3-back svg { fill: currentColor; } .v3-back b { font: 700 22px/1 "Caveat", cursive; } .v3-back small { font: 800 17px/1.1 "Alegreya Sans", sans-serif; }
 .bk-C { --c: var(--k-C); } .bk-L { --c: var(--k-L); } .bk-O { --c: var(--k-O); } .bk-A { --c: var(--k-A); } .bk-F { --c: #3f5a3a; width: 200px; height: 300px; } .bk-H { width: 236px; height: 236px; }
 .g-ba { align-items: center !important; }
 /* One-line titles, thinner name band: more room for the picture */

@@ -52,8 +52,8 @@
   legend("Pinocchio", "Good", "Intelligence 1", 3, T("Game End: 7 VP if this Chapter is complete.", "Game End: 7 VP si ce Chapitre est complet.", "Game End: 7 VP se questo Capitolo è completo."));
   legend("Puss in Boots", "Good", "Dexterity 1", 2, T("Game End: 1 VP for each coin you have left.", "Game End: 1 VP par coin qu’il vous reste.", "Game End: 1 VP per ogni coin che ti resta."));
   legend("Fairy Godmother", "Good", "Sorcery 1", 3, T("Game End: 2 VP for each unlocked Legendary.", "Game End: 2 VP par Légendaire débloqué.", "Game End: 2 VP per ogni Leggendario sbloccato."));
-  legend("Sheriff of Nottingham", "Bad", "Dexterity 1", 2, T("Game End: 2 VP for each Bad here.", "Game End: 2 VP par Méchant ici.", "Game End: 2 VP per Cattivo qui."));
-  legend("The Wizard of Oz", "Good", "Intelligence 1", 1, T("Game End: 2 VP for each Common here.", "Game End: 2 VP par Commun ici.", "Game End: 2 VP per Comune qui."));
+  legend("Sheriff of Nottingham", "Bad", "Dexterity 1", 2, T("Game End: 2 VP for each Dexterity here.", "Game End: 2 VP par Dexterity ici.", "Game End: 2 VP per Dexterity qui."));
+  legend("The Wizard of Oz", "Good", "Intelligence 1", 1, T("Game End: 2 VP for each Intelligence here.", "Game End: 2 VP par Intelligence ici.", "Game End: 2 VP per Intelligence qui."));
   legend("The Sea Witch", "Bad", "Sorcery 1", 2, T("Game End: 3 VP for each locked Legendary.", "Game End: 3 VP par Légendaire bloqué.", "Game End: 3 VP per Leggendario bloccato."));
   legend("Little Red Riding Hood", "Good", "Charm 1", 1, T("Instant: gain 2 coins or 2 XP. Both with a Bad here.", "Instant: gagnez 2 coins ou 2 XP. Les deux avec un Méchant ici.", "Instant: ottieni 2 coins o 2 XP. Entrambi con un Cattivo qui."));
   legend("The White Rabbit", "Good", "Intelligence 1", 2, T("Instant: gain once more the effect of one of your Chapters.", "Instant: gagnez une nouvelle fois l’effet d’un de vos Chapitres.", "Instant: ottieni di nuovo l’effetto di un tuo Capitolo."));
