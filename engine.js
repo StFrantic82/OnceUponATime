@@ -16,7 +16,7 @@ const B1=OPT.B||{};const LEG=[['Belle','G','I',1],['ReineCoeur','B','F',1],['Che
 const B0={livre:(OPT.B||{}).livre||7};
 const ITE=[['Livre',B0.livre,'MM'],['Miroir',3,''],['Tapis',3,'R'],['Rose',4,'C'],['Horloge',3,'I'],['Bottes',4,'R'],['Lampe',5,'M'],['Carrosse',3,'C'],['Pomme',3,'F','B'],['Pantoufle',4,'C'],['Epee',4,'F'],['Couronne',2,''],['Souliers',4,'C'],['Contrat',3,'M'],['Rouet',3,'I'],['Navire',7,'R']].map(a=>(OPT.B||{})['p'+a[0]]?[a[0],OPT.B['p'+a[0]],...a.slice(2)]:a);
 const QUE=['Q_C','Q_F','Q_R','Q_I','Q_M','PaysImaginaire','Morsure','MaisonSept','Briques','TridentRoi','Pacte','DernierVoeu'];
-const CH=Object.assign({1:'****',2:'LCCO',3:'A***',4:'L**',5:'PPPO',6:'GB*',7:'COO',8:'A**',9:'C',10:'**'},OPT.CH||{});const ADV=OPT.adv||[3,8];// the 2 Chapters that give an Adventure, and nothing else
+const CH=Object.assign({1:'****',2:'LCCO',3:'A***',4:'L**',5:'PPPO',6:'*GB',7:'COO',8:'A**',9:'C',10:'**'},OPT.CH||{});const ADV=OPT.adv||[3,8];// the 2 Chapters that give an Adventure, and nothing else
 const PRE={Perrault:4,Grimm:3,Andersen:1,Collodi:4,Carroll:4,Barrie:3,Baum:0,Beaumont:4};// starting coins; a Preface holds no tile (Matthieu)
 for(const k in OPT.pc||{})PRE[k]=OPT.pc[k];
 const LOTS={2:[[0,1],[2,0],[1,1]],3:[[0,1],[2,0],[1,1],[2,0]],4:[[0,1],[2,0],[1,1],[2,0],[0,1]]}[N];

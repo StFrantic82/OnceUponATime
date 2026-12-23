@@ -98,17 +98,18 @@
   // ---- Chapters. Slots: C Common, L Legendary, O Item, A Adventure, P any character, G Good, B Bad, * free ----
   const chapter = (number, name, slots, when, effect) => D.actions.push({ number, name, slots, when, effect });
   // Only two Chapters give an Adventure (engine: ADV), and nothing else: 2 x 4 players + Alice, the Carriage and the White Rabbit = 11, for 12 Adventures.
+  // Slots always fill in the same order: top; top and bottom; top, left and right; all four.
   // Every Chapter is useful in the first round. The difference comes from the slots first: from 4 free slots down to a single one.
   chapter(1, T("The Blank Page", "La page blanche", "La pagina bianca"), { top: "*", left: "*", right: "*", bottom: "*" }, "full", T("6 VP", "6 VP", "6 VP"));
   chapter(2, T("A Motley Crew", "Une drôle de troupe", "Una strana compagnia"), { top: "L", left: "C", right: "C", bottom: "O" }, "end", T("2 VP per different tag", "2 VP par tag différent", "2 VP per tag diverso"));
   chapter(3, T("The Call to Adventure", "L’appel de l’aventure", "La chiamata all’avventura"), { top: "A", left: "*", right: "*", bottom: "*" }, "play", T("1 Adventure", "1 Aventure", "1 Avventura"));
   chapter(4, T("The Hero Awakens", "Le réveil du héros", "Il risveglio dell’eroe"), { top: "L", left: "*", right: "*" }, "full", T("Unlock 1 Legendary here and gain 4 VP", "Débloquez 1 Légendaire ici et gagnez 4 VP", "Sblocca 1 Leggendario qui e ottieni 4 VP"));
   chapter(5, T("Birds of a Feather", "Qui se ressemble…", "Chi si somiglia…"), { top: "P", left: "P", right: "P", bottom: "O" }, "end", T("1 / 2 / 3 / 4 identical tags: 1 / 3 / 6 / 10 VP", "1 / 2 / 3 / 4 tags identiques : 1 / 3 / 6 / 10 VP", "1 / 2 / 3 / 4 tag identici: 1 / 3 / 6 / 10 VP"));
-  chapter(6, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { left: "G", right: "B", bottom: "*" }, "full", T("3 XP and 3 VP", "3 XP et 3 VP", "3 XP e 3 VP"));
+  chapter(6, T("Good and Evil", "Le bien et le mal", "Il bene e il male"), { top: "*", left: "G", right: "B" }, "full", T("3 XP and 3 VP", "3 XP et 3 VP", "3 XP e 3 VP"));
   chapter(7, T("Market Day", "Jour de marché", "Giorno di mercato"), { top: "C", left: "O", right: "O" }, "end", T("3 VP per Item", "3 VP par Objet", "3 VP per Oggetto"));
-  chapter(8, T("On the Road", "En chemin", "In cammino"), { bottom: "A", left: "*", right: "*" }, "play", T("1 Adventure", "1 Aventure", "1 Avventura"));
-  chapter(9, T("The Moral of the Story", "La morale de l’histoire", "La morale della favola"), { bottom: "C" }, "play", T("3 XP", "3 XP", "3 XP"));
-  chapter(10, T("Once Upon a Time", "Il était une fois", "C’era una volta"), { left: "*", right: "*" }, "", "");
+  chapter(8, T("On the Road", "En chemin", "In cammino"), { top: "A", left: "*", right: "*" }, "play", T("1 Adventure", "1 Aventure", "1 Avventura"));
+  chapter(9, T("The Moral of the Story", "La morale de l’histoire", "La morale della favola"), { top: "C" }, "play", T("3 XP", "3 XP", "3 XP"));
+  chapter(10, T("Once Upon a Time", "Il était une fois", "C’era una volta"), { top: "*", bottom: "*" }, "", "");
 
   // ---- Writers: starting coins and 3 levels, no slot ----
   const preface = (name, coins, level1, level2, level3) => D.writers.push({ name, coins, level1, level2, level3, cost2: 2, cost3: 4 });
