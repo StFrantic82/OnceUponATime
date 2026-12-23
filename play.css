@@ -78,7 +78,7 @@
   .row { flex-wrap: nowrap; overflow-x: auto; padding: 5px 5px 8px; } .row > * { flex: none; } .mk-two > div { width: 100%; }
   .blocks { --t: 50px; --m: 82px; gap: 10px 4px; justify-content: center; } .mi-tags .skill-tag { width: 16px !important; height: 16px !important; } .mi-side .game-icon { width: 13px; height: 13px; } .mi-name { font-size: 0; padding: 0; } .mini .mi-xp { bottom: 2px; } .mi-xp i { width: 10px; height: 10px; } .hole .v3-slot { width: 28px; height: 28px; } .hole .v3-slot svg { width: 21px; height: 21px; }
   .b-ch { padding: 3px; border-width: 4px; } .b-ch > b { font-size: 19px; } .b-ch .v3-eff { font-size: 9px; } .b-ch .v3-eff.big { font-size: 16px; } .b-pre .portrait { width: 30px; height: 30px; } .b-pre em { font-size: 11px; } .b-ch .v3-tiers { width: 54px; }
-  #bar { gap: 6px 10px; padding: 8px 10px; } .b-txt p { font-size: 16px; } .hc .zoom { zoom: .42; } .b-tray .lead .big .zoom { zoom: .52; }
+  #bar { gap: 6px 10px; padding: 8px 10px; } .b-txt p { font-size: 16px; } .hc .zoom { zoom: .365; } .b-tray .lead .big .zoom { zoom: .52; }
 }
 
 /* Online */
@@ -101,24 +101,15 @@
 
 .lg-ch.plus { background: #c9831a; }
 
-/* Choosing a Chapter: low labels, so that the lots and the book stay visible */
-.b-hand { gap: 7px; padding: 3px; } .hc { border-radius: 10px; } .hs { display: flex; align-items: center; gap: 7px; box-sizing: border-box; height: 56px; padding: 0 7px; border: 3px solid #7a3a24; border-radius: 10px; background: radial-gradient(ellipse at 50% 40%, #fffaf0, #f6e5bf); color: #3a2412; }
-.hs > b { font: 800 31px/1 "Alegreya", serif; font-variant-numeric: lining-nums; color: #8a2b1e; } .hs > b.plus { color: #c9831a; }
-.hs-fx { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 4px; max-width: 128px; text-align: center; } .hs-fx:empty { display: none; } .hs-fx em { font: 700 11px/1 "Alegreya Sans", sans-serif; color: #7a5d44; } .hs-fx > .game-icon { width: 21px; height: 21px; }
-.hs .v3-eff, .hs .v3-eff.big { margin: 0; font-size: 13px; line-height: 1.15; } .hs .v3-eff.big { font-size: 19px; } .hs .v3-eff .game-icon, .hs .v3-eff.big .game-icon { width: 17px; height: 17px; vertical-align: -4px; } .hs .v3-eff.big .game-icon { width: 21px; height: 21px; } .hs .v3-tier-what { font-size: 12px; line-height: 1; } .hs .v3-tier-what .game-icon { width: 14px; height: 14px; vertical-align: -3px; } .hs .v3-tiers { width: 84px; margin: 1px 12px 0 0; padding: 0; font-size: 11.5px; line-height: 14px; } .hs .v3-tiers.gain .game-icon { width: 14px; height: 14px; right: -16px; }
-.hs-sl { display: grid; grid-template-rows: repeat(2, 21px); grid-auto-flow: column; gap: 3px; align-content: center; } .hs-sl .v3-slot { width: 21px; height: 21px; border-width: 1px; border-radius: 6px; box-shadow: 0 0 0 1px #5a3a1c; } .hs-sl .v3-slot svg { width: 17px; height: 17px; } .hs-sl .v3-slot .game-icon { width: 18px; height: 18px; margin: 0; }
-@media (max-width: 640px) { .b-hand { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; } .hs { height: 50px; justify-content: space-between; padding: 0 5px; gap: 4px; } .hs > b { font-size: 26px; } }
-
 /* Computer: one column at the top left with what to do, the hand and the players; the table on its right */
 @media (min-width: 1000px) {
   #table { max-width: 1800px; margin: 0 auto; } .tabled #table { display: grid; grid-template-columns: 306px minmax(0, 1fr); align-items: start; }
   .tabled #side { position: sticky; top: 0; box-sizing: border-box; max-height: 100vh; overflow-y: auto; padding: 12px 0 12px 14px; scrollbar-width: thin; } .tabled #play { box-sizing: border-box; width: 100%; max-width: none; margin: 0; }
   #bar { position: static; z-index: auto; max-height: none; box-sizing: border-box; width: fit-content; max-width: 900px; margin: 12px auto 0; padding: 10px 14px; border: 2px solid #c9953f; border-radius: 14px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
   .tabled #bar { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; width: auto; margin: 0 0 10px; padding: 10px; } .tabled .b-txt { flex: none; }
-  .tabled .b-hand { display: grid; gap: 7px; overflow: visible; } .tabled .hs { height: auto; min-height: 48px; padding: 3px 7px; justify-content: space-between; } .tabled .hs > b { min-width: 34px; } .tabled .hs-fx { max-width: 160px; }
+  .tabled .b-hand { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 9px; overflow: visible; } .tabled .hc .zoom { zoom: .53; }
   .tabled .b-tray { flex-wrap: wrap; justify-content: center; overflow: visible; } .tabled .b-btns { flex-direction: column; } .tabled .b-btns button { width: 100%; }
   .tabled #chips { flex-direction: column; gap: 6px; } .tabled .chip { width: 100%; box-sizing: border-box; padding: 4px 8px 5px 10px; gap: 5px 9px; } .tabled .holds { gap: 3px 10px; padding-top: 4px; font-size: 13px; } .tabled .holds > span { gap: 6px; } .tabled .holds .game-icon, .tabled .holds .v3-slot { width: 16px; height: 16px; } .tabled .b-btns:empty { display: none; } .tabled .b-txt p { font-size: 16px; } .tabled #bar .coach { display: block; flex: none; padding: 10px 12px; } .tabled .coach .b-btns { margin-top: 8px; } .tabled .coach p { font-size: 15px; }
 }
 @media (max-width: 999px) { .play-body { padding-bottom: 210px; } #side { display: contents; } #chips { padding: 12px 16px 0; } }
-@media (max-width: 640px) { #chips { padding: 10px 8px 0; } .hs-fx { max-width: 88px; } .hs-sl { grid-template-rows: repeat(2, 19px); gap: 2px; } .hs-sl .v3-slot { width: 19px; height: 19px; } .hs .v3-eff { font-size: 11.5px; } .hs-fx > .game-icon { width: 17px; height: 17px; } .hs-fx em { font-size: 10px; } .hs .v3-tiers { width: 70px; } }
-@media (max-width: 640px) { .hs .v3-tier-what { white-space: nowrap; font-size: 11px; } .hs .v3-tier-what .game-icon { display: none; } }
+@media (max-width: 640px) { #chips { padding: 10px 8px 0; } .b-hand { gap: 6px; } }

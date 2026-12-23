@@ -409,11 +409,6 @@
     const tags = COUNTS.map(([k, t], i) => one(ICO(k), n((c) => [...c.tags].filter((q) => q === t).length), V3.label("tags")[i])), sides = [["Good", "G"], ["Bad", "B"]].map(([k, s]) => one(ICO(k), n((c) => (c.s === s ? 1 : 0)), V3.label(s)));
     return `<span class="holds"><span>${tags.join("")}</span><span>${sides.join("")}</span><span>${["L", "C", "O", "A"].map((t) => one(V3.slotIcon(t), n((c) => (c.t === t ? 1 : 0)), V3.label(t))).join("")}</span></span>`;
   }
-  // A Chapter of the hand as a low label: number, effect, slots. The whole card shows on hover or on a long press.
-  function strip(v) {
-    const c = D.actions[v - 1], q = queen();
-    return `<span class="hs"><b class="${q ? "plus" : ""}">${v + q}</b><span class="hs-fx">${c.when && c.number !== 5 ? (c.when === "full" ? `<em>${esc(V3.label("full"))}</em>` : V3.whenIcon[c.when]()) : ""}${c.when ? V3.effect(c) : ""}</span><span class="hs-sl">${Object.values(c.slots).map(V3.slotIcon).join("")}</span></span>`;
-  }
   const queen = () => (E.has(me(), "ReineCoeur") ? 1 : 0); // Queen of Hearts: my Chapters count as +1
   function chip(p) {
     const z = g.played.find((q) => q.id === p.id), now = g.now >= 0 && g.played[g.now] && g.played[g.now].id === p.id;
@@ -457,7 +452,7 @@
     if (!ask) { const e = log[0]; 
       const id = NET && NET.host && !over ? actor() : -1, away = id >= 0 && id !== ME && !isBot(id);
       el.innerHTML = `<div class="b-txt"><p>${esc(busy || "…")}</p>${e ? logHtml(e) : ""}</div>${away ? `<div class="b-btns"><button type="button" data-act="away">${T("away", { n: esc(who(id)) })}</button></div>` : ""}`; return; }
-    const hand = ask.hand ? `<div class="b-hand">${me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${`hand:${v}` in ask.opts ? "can" : "off"}"${live(`hand:${v}`)} ${preview(V3.chapter(D.actions[v - 1], queen()))}>${strip(v)}</button>`).join("")}</div>` : "";
+    const hand = ask.hand ? `<div class="b-hand">${me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${`hand:${v}` in ask.opts ? "can" : "off"}"${live(`hand:${v}`)} ${preview(V3.chapter(D.actions[v - 1], queen()))}><span class="zoom">${V3.chapter(D.actions[v - 1], queen())}</span></button>`).join("")}</div>` : "";
     const tray = ask.tray.length ? `<div class="b-tray">${ask.tray.map((c, i) => `<div class="${ask.lead && !i ? "lead" : ""}">${tile(c, `tray:${i}`)}${ask.names ? `<small>${esc(ask.names[i])}</small>` : ""}</div>`).join("")}</div>` : "";
     const chips = !ask.hand && !ask.offer ? `<span class="b-chips">${T("hand")} ${me().hand.slice().sort((a, b) => a - b).map((v) => `<span class="lg-ch ${queen() ? "plus" : ""}" ${preview(V3.chapter(D.actions[v - 1], queen()))}>${v + queen()}</span>`).join("")}</span>` : "";
     el.innerHTML = `${tray}<div class="b-txt"><p>${esc(ask.prompt)}</p>${ask.hint ? `<small>${esc(ask.hint)}</small>` : ""}${chips}</div>${hand}
