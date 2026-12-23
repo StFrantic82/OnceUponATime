@@ -108,6 +108,6 @@ Phrase de démarrage pour la nouvelle discussion :
 
 - **La V1 et la V2 ont été retirées de l'app.** Elles sont conservées en entier sur la branche GitHub `archive-v1-v2` ; leurs Google Sheets ne bougent pas. Les sections 2 à 8 ci-dessus décrivent ces anciennes versions.
 - Principe de la V3 : les Chapitres joués restent devant soi et les cartes prises se placent dans leurs emplacements. 6 manches, 10 Chapitres par joueur, plus d'effets Activation, Préfaces à la place des Écrivains.
-- État : les cartes sont visibles dans l'app en FR, EN et IT. Le jeu n'est pas encore jouable dans l'app.
+- État : les cartes sont visibles dans l'app en FR, EN et IT. On peut jouer en solo contre des bots (`play.html`), pas encore en ligne à plusieurs.
 - Détails et derniers chiffres : `CLAUDE.md`.
 - Formats : tuiles carrées de 44 mm autour de Chapitres carrés de 63 mm. Print & Play de test en français dans `pnp/`.

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Once Upon a Time · V3</title>
+    <meta name="claude:search" content="Playable prototype of Once Upon a Time V3, a fairy-tale tile-laying card game, solo against one to three bots, in English, French or Italian. Over six rounds the player keeps Chapter cards on the table and places characters, Items and Adventures around them, then sees the final score." />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="common/styles.css?v=400" />
+    <link rel="stylesheet" href="v3.css?v=405" />
+    <link rel="stylesheet" href="play.css?v=405" />
+  </head>
+  <body class="v3-body play-body">
+    <header class="pl-top">
+      <a href="index.html" id="plBack"></a>
+      <strong class="pl-logo">Once Upon a Time <span id="plRound"></span></strong>
+      <button type="button" id="plRules"></button>
+      <button type="button" id="plNew"></button>
+      <div class="lang-switch" role="group" aria-label="Language"></div>
+    </header>
+    <main id="play"></main>
+    <aside id="bar" aria-live="polite"></aside>
+    <div id="preview" hidden></div>
+    <dialog id="dlg"></dialog>
+    <script src="common/i18n-cards.js?v=400"></script>
+    <script src="game-data.js?v=405"></script>
+    <script src="common/i18n.js?v=400"></script>
+    <script src="common/art.js?v=400"></script>
+    <script src="common/card-faces.js?v=400"></script>
+    <script src="cards.js?v=405"></script>
+    <script src="engine.js?v=405"></script>
+    <script src="play.js?v=405"></script>
+  </body>
+</html>

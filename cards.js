@@ -14,19 +14,19 @@ function iconAmount(card, icon) { const m = String(card.icons || "").match(new R
 const V3 = (function () {
   const L = {
     en: { chapter: "Chapter", preface: "Preface", C: "Common", L: "Legendary", O: "Item", A: "Adventure", P: "Any character", G: "Good character", B: "Bad character", "*": "Any card", play: "When you play it", full: "When it is complete", end: "Game End",
-      title: "The V3 cards", pdf: "Print & Play (PDF, in French)", proto: "Prototype: the cards are here to read and discuss. The game cannot be played in the app yet.",
+      title: "The V3 cards", play_btn: "Play a game", pdf: "Print & Play (PDF, in French)", proto: "Prototype: the cards are here to read and discuss. You can play a solo game against bots.",
       h_book: "Your book grows around your Chapters", p_book: "Each Chapter you play stays in front of you. The cards you take go into its slots. Here, Chapter 1 is complete.",
       h_turn: "Your turn", turn: ["Place the Chapter you played, then choose a group. The highest Chapter chooses first.", "Place its cards in matching slots, in any Chapter. If none is free, discard the new card, or an older one to take its place.", "You may buy 1 Item, if a matching slot is free.", "Take 1 Adventure if you played Chapter 1, 2 or 3, or if an effect allows it.", "Place your XP on your Preface or your sleeping Legendaries."],
       note: "6 rounds. Each player has the same 10 Chapters, starts with 4 in hand and draws 1 per round. The effect of a complete Chapter is gained only once.",
       key: "The slots", h_chapters: "Chapters", s_chapters: "10 per player", h_prefaces: "Prefaces", s_prefaces: "8 cards, one per player. They replace the Writer cards.", h_commons: "Commons", h_legends: "Legendaries", s_legends: "Their tags count at once. Their effect sleeps until its XP spaces are full.", h_items: "Items", h_quests: "Adventures", s_quests: "Each one scores only for the Chapter where it is placed.", cards: "{n} cards", none: "No effect" },
     fr: { chapter: "Chapitre", preface: "Préface", C: "Commun", L: "Légendaire", O: "Objet", A: "Aventure", P: "Personnage au choix", G: "Personnage gentil", B: "Personnage méchant", "*": "Carte au choix", play: "Quand vous le jouez", full: "Quand il est complet", end: "Fin de partie",
-      title: "Les cartes de la V3", pdf: "Print & Play (PDF)", proto: "Prototype : les cartes sont là pour être lues et discutées. Le jeu ne se joue pas encore dans l’app.",
+      title: "Les cartes de la V3", play_btn: "Jouer une partie", pdf: "Print & Play (PDF)", proto: "Prototype : les cartes sont là pour être lues et discutées. Vous pouvez jouer une partie en solo contre des bots.",
       h_book: "Votre livre grandit autour de vos Chapitres", p_book: "Chaque Chapitre joué reste devant vous. Les cartes prises vont dans ses emplacements. Ici, le Chapitre 1 est complet.",
       h_turn: "Votre tour", turn: ["Posez le Chapitre joué, puis choisissez un lot. Le plus grand Chapitre choisit en premier.", "Placez ses cartes dans des emplacements compatibles, dans n’importe quel Chapitre. Si aucun n’est libre, défaussez la nouvelle carte, ou une ancienne pour prendre sa place.", "Vous pouvez acheter 1 Objet, si un emplacement compatible est libre.", "Prenez 1 Aventure si vous avez joué le Chapitre 1, 2 ou 3, ou si un effet le permet.", "Placez votre XP sur votre Préface ou vos Légendaires endormis."],
       note: "6 manches. Chaque joueur a les 10 mêmes Chapitres, commence avec 4 en main et en pioche 1 par manche. L’effet d’un Chapitre complet ne se gagne qu’une fois.",
       key: "Les emplacements", h_chapters: "Chapitres", s_chapters: "10 par joueur", h_prefaces: "Préfaces", s_prefaces: "8 cartes, une par joueur. Elles remplacent les Écrivains.", h_commons: "Communs", h_legends: "Légendaires", s_legends: "Leurs tags comptent tout de suite. Leur effet dort tant que ses cases XP ne sont pas remplies.", h_items: "Objets", h_quests: "Aventures", s_quests: "Chacune ne marque que pour le Chapitre où elle est placée.", cards: "{n} cartes", none: "Aucun effet" },
     it: { chapter: "Capitolo", preface: "Prefazione", C: "Comune", L: "Leggendario", O: "Oggetto", A: "Avventura", P: "Personaggio a scelta", G: "Personaggio buono", B: "Personaggio cattivo", "*": "Carta a scelta", play: "Quando lo giochi", full: "Quando è completo", end: "Fine partita",
-      title: "Le carte della V3", pdf: "Print & Play (PDF, in francese)", proto: "Prototipo: le carte sono qui per essere lette e discusse. Il gioco non si gioca ancora nell’app.",
+      title: "Le carte della V3", play_btn: "Gioca una partita", pdf: "Print & Play (PDF, in francese)", proto: "Prototipo: le carte sono qui per essere lette e discusse. Puoi giocare una partita da solo contro i bot.",
       h_book: "Il tuo libro cresce attorno ai Capitoli", p_book: "Ogni Capitolo giocato resta davanti a te. Le carte prese vanno nei suoi spazi. Qui il Capitolo 1 è completo.",
       h_turn: "Il tuo turno", turn: ["Metti in gioco il Capitolo giocato, poi scegli un gruppo. Il Capitolo più alto sceglie per primo.", "Piazza le sue carte in spazi compatibili, in qualsiasi Capitolo. Se nessuno è libero, scarta la nuova carta, oppure una vecchia per prenderne il posto.", "Puoi comprare 1 Oggetto, se c’è uno spazio compatibile libero.", "Prendi 1 Avventura se hai giocato il Capitolo 1, 2 o 3, o se un effetto lo permette.", "Piazza i tuoi XP sulla Prefazione o sui Leggendari addormentati."],
       note: "6 round. Ogni giocatore ha gli stessi 10 Capitoli, inizia con 4 in mano e ne pesca 1 per round. L’effetto di un Capitolo completo si ottiene una sola volta.",
@@ -47,17 +47,20 @@ const V3 = (function () {
   const whenIcon = { play: () => resourceIcon("instant", l("play")), full: () => book, end: () => resourceIcon("endgame", l("end")) };
   const glue = (html) => html.replace(/(\d+)\s*(<img[^>]*>)/g, '<span class="nb">$1$2</span>');
 
-  function chapter(c) {
+  function effect(c) {
     const tiers = c.number === 2 ? tc(c.effect).match(/^([\d /]+)(.*?)\s*:\s*([\d /]+)VP$/) : null;
     const cells = (x) => x.split("/").map((n) => `<b>${n.trim()}</b>`).join("");
     const text = tiers ? `<span class="v3-tier-what">${esc(tiers[2].trim())}</span><span class="v3-tiers">${cells(tiers[1])}</span><span class="v3-tiers gain">${cells(tiers[3])}${resourceIcon("vp", "VP")}</span>` : glue(formatGameText(tc(c.effect)));
+    return `<div class="v3-eff ${/^\d+ \w+$/.test(c.effect) ? "big" : ""} ${c.when ? "" : "none"}">${c.when ? text : esc(l("none"))}</div>`;
+  }
+  function chapter(c) {
     return `<article class="v3-chapter"><div class="v3-page">
       ${Object.entries(c.slots).map(([pos, s]) => `<span class="v3-at at-${pos}">${slotIcon(s)}</span>`).join("")}
       <span class="v3-num" aria-label="${esc(l("chapter"))} ${c.number}">${c.number}</span><div class="v3-mid"><h3 class="v3-ctitle">${esc(tc(c.name))}</h3>
-      ${c.when ? `<span class="v3-when">${whenIcon[c.when]()}<em>${esc(l(c.when))}</em></span><div class="v3-eff ${/^\d+ \w+$/.test(c.effect) ? "big" : ""}">${text}</div>` : `<div class="v3-eff none">${esc(l("none"))}</div>`}</div>
+      ${c.when ? `<span class="v3-when">${whenIcon[c.when]()}<em>${esc(l(c.when))}</em></span>` : ""}${effect(c)}</div>
     </div></article>`;
   }
-  const preface = (w) => CardFace.writer(w, { cls: "v3-preface", extra: `<div class="v3-pslots"><span>${esc(l("preface"))}</span>${slotIcon(w.slots.left)}${slotIcon(w.slots.right)}</div>` });
+  const preface = (w, o) => CardFace.writer(w, { ...(typeof o === "object" ? o : {}), cls: "v3-preface", extra: `<div class="v3-pslots"><span>${esc(l("preface"))}</span>${slotIcon(w.slots.left)}${slotIcon(w.slots.right)}</div>` });
   const legendary = (c, up) => CardFace.legendary({ ...c, upgraded: up }, { cost: c.cost, cls: c.base ? "" : "v3-asleep" });
   const uniq = (list) => list.filter((c, i) => list.findIndex((x) => x.name === c.name) === i);
   const find = (list, name) => list.find((c) => c.name === name);
@@ -68,7 +71,7 @@ const V3 = (function () {
     const section = (id, title, sub, html, cls) => `<section id="${id}"><h2>${esc(title)}</h2><p class="v3-sub">${esc(sub)}</p><div class="v3-grid ${cls}">${html}</div></section>`;
     document.title = `Once Upon a Time · ${l("title")}`;
     document.getElementById("v3Title").textContent = l("title");
-    document.getElementById("v3Nav").innerHTML = ["chapters", "prefaces", "commons", "legends", "items", "quests"].map((k) => `<a href="#${k}">${esc(l(`h_${k}`))}</a>`).join("") + `<a class="v3-pdf" href="https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-v3-print-and-play-fr.pdf" target="_blank" rel="noopener">${esc(l("pdf"))}</a>`;
+    document.getElementById("v3Nav").innerHTML = `<a class="v3-play" href="play.html">${esc(l("play_btn"))}</a>` + ["chapters", "prefaces", "commons", "legends", "items", "quests"].map((k) => `<a href="#${k}">${esc(l(`h_${k}`))}</a>`).join("") + `<a class="v3-pdf" href="https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-v3-print-and-play-fr.pdf" target="_blank" rel="noopener">${esc(l("pdf"))}</a>`;
     document.getElementById("v3Main").innerHTML = `
       <p class="v3-proto">${esc(l("proto"))}</p>
       <section class="v3-intro"><div class="v3-spread">
@@ -84,7 +87,7 @@ const V3 = (function () {
       ${section("items", l("h_items"), n(D.items.length), D.items.map((c) => CardFace.item(c)).join(""), "g-it")}
       ${section("quests", l("h_quests"), `${n(D.quests.length)}. ${l("s_quests")}`, D.quests.map((c) => CardFace.quest(c)).join(""), "g-qu")}`;
   }
-  return { chapter, preface, legendary, slotIcon, render };
+  return { chapter, effect, whenIcon, preface, legendary, slotIcon, label: l, render };
 })();
 if (document.getElementById("v3Main")) {
   window.addEventListener("langchange", V3.render);
