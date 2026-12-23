@@ -58,7 +58,7 @@
       <li><b>Légendaire</b> : ses tags comptent tout de suite. Son effet se débloque quand ses cases XP sont pleines. S’il est défaussé, son XP est perdu.</li>
       <li><b>Piocher 3 Communs</b> : placez-en 1, défaussez les autres.</li>
       <li><b>« Ici »</b> : dans le Chapitre où se trouve la tuile. Sinon, l’effet compte tout votre livre.</li>
-      <li><b>Sorcières</b> : ce sont des Communs identiques.</li>
+      <li><b>Types de tuiles</b> : il y en a 4 : Commun, Légendaire, Objet et Aventure.</li>
       <li><b>Échanger ou déplacer</b> : la tuile doit convenir à son nouvel emplacement.</li></ul>
     </div></div>
     <h2>Les emplacements</h2><div class="keys">${[["C", "Commun"], ["L", "Légendaire"], ["P", "Commun ou Légendaire"], ["G", "Personnage Gentil"], ["B", "Personnage Méchant"], ["O", "Objet"], ["A", "Aventure"], ["*", "N’importe quelle tuile"]].map(([s, n]) => `<span>${S(s)}${n}</span>`).join("")}</div>

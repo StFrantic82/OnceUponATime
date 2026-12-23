@@ -40,7 +40,7 @@
   const who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]);
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms * SPEED));
   const SPEED = window.OUATFAST || new URLSearchParams(location.search).has("fast") ? 0 : 1;
-  const SAVE = "ouat-v3-game-5";
+  const SAVE = "ouat-v3-game-6";
   class Undo extends Error {}
 
   let E = null, g = null, ask = null, view = 0, log = [], busy = "", over = null, run = 0;
@@ -125,7 +125,6 @@
     const p = me(); g.quests[i] = null;
     const r = await placeTile(o, [], true);
     if (r === "cancel") { g.quests[i] = o; return false; }
-    if (E.has(p, "Sirene")) { E.gain(p, "coins", 1, x); E.gain(p, "xp", 1, x); }
     return true;
   }
   const ALWAYS = 99;

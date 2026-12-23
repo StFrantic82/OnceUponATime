@@ -55,7 +55,7 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - **Légendaires : jamais d'effet à la prise** (Matthieu, 2026-12-23) ; l'effet ne marche qu'une fois débloqué, `base` reste vide. Les effets immédiats amusants vont sur les Objets : Contrat magique (+4 XP, −3 PV). La Couronne d'Angleterre = 2 pièces, sans tag, puis jusqu'à 3 pièces dépensées à 2 PV chacune. Ils remplacent l'Arc long et le Trône sous-marin.
 - Plusieurs Légendaires peuvent entourer un Chapitre : ne pas écrire « le Légendaire de ce Chapitre » (Miroir : un au choix ; Pantoufle : 3 PV par Légendaire débloqué ; Chapitre 4 : 1 au choix, `unlockHere`).
 - Formulation (Matthieu, 2026-12-23) : effet limité au Chapitre = « ici » ; sinon rien (tout le livre). Jamais « de votre livre » ni « dans ce Chapitre ». Le Navire pirate se compte lui-même (2 PV par Objet, 7 pièces).
-- Sorcière des mers (2026-12-23) : 3 PV par Légendaire bloqué (tout le livre), miroir de la Marraine fée. Les 4 Sorcières restent des Communs identiques, dit seulement dans les règles, plus sur la Maison des Sept. Dos = reliure de cuir (`common/leather.png`), plus de rayures.
+- Sorcière des mers (2026-12-23) : 3 PV par Légendaire bloqué (tout le livre), miroir de la Marraine fée. La règle des Sorcières identiques n'existe plus (Maison des Sept = 3 PV par Commun ici). Dos = reliure de cuir (`common/leather.png`), plus de rayures.
 - Valeur d'un tag (sim, 3-4 j.) : Magie +0,8 à +1 PV, Force +0,1/+0,2, Ruse 0, Charme et Intelligence −0,2.
 - « 2 PV par ce tag ici » existe pour les 5 tags (2026-12-23) : Méchante Reine (Charme), Épée (Force), Shérif (Ruse, 2 XP), Magicien d'Oz (Intelligence, 1 XP), Fée Clochette (Magie). Dos : texture de cuir très légère, la lisibilité d'abord (Matthieu).
 - Magie et « tag différent » : elle peut remplacer un tag manquant, jamais compter comme un 5e (max 4, donc 8 PV au Chapitre 1). Sablier à gauche du texte sur les Chapitres. Dos : seulement le type de carte, en Caveat.
@@ -70,7 +70,7 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Tous les Chapitres doivent être utiles au tour 1. « Déplacer / échanger » n'est plus sur un Chapitre : Peter Pan (2 fois, une fois débloqué), Bottes (2 fois), Cheshire, Préfaces Collodi et Carroll.
 - Reine de cœur débloquée : la main et le numéro joué affichent +1, en doré (`played[].q`).
 - Tutoriel : Chapitre 5 conseillé (graine choisie pour l'avoir en main). `FX` (engine.js) relie chaque numéro à son effet.
-- « Préface » s'appelle « Écrivain » partout (Writer / Scrittore) depuis le 2026-12-23 ; les noms internes du code (`preface`, `pre`, `PRE`) restent. Clé de sauvegarde `ouat-v3-game-5`.
+- « Préface » s'appelle « Écrivain » partout (Writer / Scrittore) depuis le 2026-12-23 ; les noms internes du code (`preface`, `pre`, `PRE`) restent. Clé de sauvegarde `ouat-v3-game-6`.
 - Reine de cœur : son propriétaire peut jouer un numéro égal à un numéro déjà joué, et gagne l'égalité ; pour les autres, c'est le numéro +1 qui bloque.
 - Statistiques : 3 000 parties gardées, colonnes triables, simulation « 2 à 4 » joueurs (une partie de chaque à tour de rôle), bouton Effacer en haut. Bandeau du bas réduit (cartes en main à 47 %).
 - Force des Communs (régression, 7 500 parties, PV par exemplaire de plus) : Sorcières 1,9, Fées 1,9, Aladin 1,3, Geppetto/Fer-blanc/Grillon 1,2, Pirate et Soldat 1,1, Souris 1,05, Nain 1,0, Lion 0,9, Garçons perdus et Épouvantail 0,9.
@@ -80,3 +80,4 @@ Board game by **Simone Luciani & Matthieu Verdier**. The owner (Matthieu) writes
 - Soldats de cartes : piochent 1 Chapitre et en défaussent 1 sous la pioche (Matthieu y tient). Déplacer / échanger = Peter Pan et Bottes.
 - Offres d'Objets et d'Aventures = nombre de joueurs + 1 chacune, complétées en fin de manche.
 - Pièces de départ des Écrivains (2026-12-23) : Perrault 4, Grimm 3, Andersen 0, Collodi 2, Carroll 5, Barrie 5, Baum 1, Beaumont 3. Les bots sous-estiment Carroll (échange à chaque manche).
+- **PV selon les types de tuiles du Chapitre** (Matthieu, 2026-12-23 : « créer son petit chapitre ») : Blanche-Neige et Rouet 2 PV par Commun ici, Maison des Sept 3 PV par Commun ici, Petite Sirène 4 PV par Objet ici, Chapelier fou 4 PV par Aventure ici, Dorothy 2 PV par type de tuile ici, Route de brique jaune 3 / 4 types ici : 5 / 8, Souliers de rubis 5 PV si 2 Objets ici, Dernier Vœu 8 PV si 2 Aventures ici (la tuile elle-même compte). Les anciens effets de ces tuiles, décrits plus haut, sont périmés.

@@ -1,5 +1,5 @@
 // Once Upon a Time — texts of the tutorial (a real 2-player game with a fixed deal, explained step by step by play.js).
-window.OUATTUTO = { seed: 802, players: 2, text: {
+window.OUATTUTO = { seed: 803, players: 2, text: {
  "fr": {
   "welcome": [
    "Bienvenue !",
