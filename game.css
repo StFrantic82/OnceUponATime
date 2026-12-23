@@ -46,3 +46,5 @@
 /* A low band for the points */
 .v3-body .pzt-C .fc-text, .v3-body .pzt-L .fc-text, .v3-body .pzt-O .fc-text, .v3-body .pzt-A .fc-text { padding: 1px 6px 2px !important; line-height: 1.1; } .v3-body .pzt-A .fc-text:has(table) { padding: 4px 6px 5px !important; }
 .v3-body .pzt-C .fc-text p .game-icon { width: 22px !important; height: 22px !important; margin: 0 !important; vertical-align: -4px !important; }
+/* The groups on a light sheet of paper: easy to see on a dark screen */
+.pz .lots { gap: 16px; } .pz .lots .lot { padding: 10px; border: 3px solid #fff3d6; border-radius: 14px; background: #e9d3a0; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); } .pz .lots .lot.can { outline: 4px solid #ffc83d; outline-offset: 2px; } .pz .lots .lot.can:hover { background: #fff3d6; outline-color: #fff; }
