@@ -40,7 +40,7 @@ const V3 = (function () {
     C: svg(who(11)), L: svg(`${who(14)}${crown}`), P: svg(`<g transform="translate(-4 1) scale(.86)">${who(11)}</g><g transform="translate(9 3) scale(.8)" opacity=".75">${who(12)}</g>`),
     O: svg(`<path d="M5 13q0-6 6-6h10q6 0 6 6v2H5z"/><path d="M5 17h22v8H5z"/><rect x="14" y="13.5" width="4" height="6" rx="1" fill="#ffe08a"/>`),
     A: svg(`<path d="M9 28V4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M10 5h15l-4 5 4 5H10z"/>`),
-    "*": svg(`<path d="M16 4l3.6 7.6 8.4 1-6.2 5.7 1.7 8.2L16 22.4l-7.5 4.1 1.7-8.2L4 12.6l8.4-1z"/>`),
+    "*": svg(`<text x="16" y="26.5" text-anchor="middle" font-family="Alegreya, Georgia, serif" font-weight="800" font-size="31">?</text>`),
   };
   const slotIcon = (s) => `<span class="v3-slot s-${s === "*" ? "any" : s}" title="${esc(l(s))}" role="img" aria-label="${esc(l(s))}">${s === "G" ? resourceIcon("Good", l(s)) : s === "B" ? resourceIcon("Bad", l(s)) : SLOT[s]}</span>`;
   const book = `<svg class="when-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5q4-2 8 .8 4-2.8 8-.8v14q-4-1.8-8 1-4-2.8-8-1z" fill="#fff8e6" stroke="#8a5a2b" stroke-width="1.6"/><path d="M7.5 11.5l3.2 3.2 6-6.5" fill="none" stroke="#3f8f4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
