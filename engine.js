@@ -18,13 +18,13 @@ const CHARS=[
 [1,"Dorothy","L","G","FI"],[1,"BelleBois","L","G","CM"],[1,"Sirene","L","G","CCM"],[1,"Robin","L","G","FFR"],[1,"MechanteReine","L","BB","CIM"],[1,"Cheshire","L","GB","RIM"],[1,"Chapelier","L","GB","IIR"],[1,"ChatBotte","L","GB","IRR"],[1,"BonneFee","L","GG","CMM"]];
 const COMVP=2;
 const icons=c=>c.g.length+c.s.length;// 0 to 3 tags, 0 to 2 sides; "GB" = both, an ambivalent character
-// ---- Items: [copies, name, tag, side, VP]: each has a single one of these three. 16 different Items, two by two alike (Matthieu)
-const ITEMS=[[1,"Pantoufle","C","",0],[1,"Rose","C","",0],[1,"Epee","F","",0],[1,"Bottes","F","",0],[1,"Tapis","R","",0],[1,"Navire","R","",0],[1,"Livre","I","",0],[1,"Horloge","I","",0],[1,"Lampe","M","",0],[1,"Miroir","M","",0],[1,"Souliers","","G",0],[1,"Carrosse","","G",0],[1,"Pomme","","B",0],[1,"Contrat","","B",0],[1,"Couronne","","",1],[1,"Rouet","","",1]];
-const LEG=5,legVP=c=>LEG-icons(c),itemVP=c=>c.g||c.s?0:1;
+// ---- Items: [copies, name, tag, side, VP]: 12, all different, each with one small thing (Matthieu)
+const ITEMS=[[1,"Pantoufle","C","",0],[1,"Epee","F","",0],[1,"Tapis","R","",0],[1,"Livre","I","",0],[1,"Lampe","M","",0],[1,"Souliers","","G",0],[1,"Pomme","","B",0],[1,"Rouet","","",1],[1,"Carrosse","","GG",0],[1,"Contrat","","BB",0],[1,"Miroir","","GB",0],[1,"Couronne","","",2]];
+const LEG=5,legVP=c=>LEG-icons(c),itemVP=c=>(ITEMS.find(i=>i[1]==c.n)||[])[4]||0;
 // ---- Adventures: a goal for the whole book (the tiles still waiting do not count): [name, condition, VP]
-// g: that many of a tag, two steps, the same for the five tags (each is 19 times in the bag); t, s: that many of a kind, of a side;
+// g: that many of a tag, two steps, the same for the five tags (each is 18 times in the bag); t, s: that many of a kind, of a side;
 // each: that many of each kind; more: more Bad than Good; even: as many Good as Bad (at least 1); tags: that many of each tag; full: that many Chapters with no empty space
-const ADV=[["Q_R",["g","R",3,5],[4,9]],["Q_C",["g","C",3,5],[4,9]],["Q_F",["g","F",3,5],[4,9]],["Q_I",["g","I",3,5],[4,9]],["Q_M",["g","M",3,5],[4,9]],["PaysImaginaire",["each",2],5],["Morsure",["more"],12],["MaisonSept",["s","G",7],7],["Briques",["t","C",6],7],["TridentRoi",["even"],12],["Pacte",["t","L",5],11],["DernierVoeu",["t","O",3],5],["Neverland",["t","A",3],6],["Ordre",["s","B",5],8],["Terrier",["tags",2],10],["Sentier",["full",4],7]];
+const ADV=[["Q_R",["g","R",3,5],[4,9]],["Q_C",["g","C",3,5],[4,9]],["Q_F",["g","F",3,5],[4,9]],["Q_I",["g","I",3,5],[4,9]],["Q_M",["g","M",3,5],[4,9]],["PaysImaginaire",["each",2],7],["Morsure",["more"],12],["MaisonSept",["s","G",7],7],["Briques",["t","C",6],7],["TridentRoi",["even"],12],["Pacte",["t","L",5],11],["DernierVoeu",["t","O",3],7],["Neverland",["t","A",3],6],["Ordre",["s","B",5],7],["Terrier",["tags",2],10],["Sentier",["full",4],6]];
 // ---- Chapters: [number of spaces, objective, VP, how many]. Any tile fits any space. The objective is met as soon as that many are around the Chapter, less 1 per Item:
 // full tiles; five different tags; pair: a Good and a Bad; G, B icons; kinds different kinds of tiles; A, C, L tiles of that kind; same: the most frequent tag
 const CH={1:[4,"full",8,4],2:[4,"five",13,5],3:[4,"G",11,4],4:[4,"kinds",9,4],5:[3,"A",8,2],6:[3,"C",9,3],7:[3,"same",8,3],8:[3,"L",10,3],9:[2,"B",4,2],10:[2,"pair",3,2]};
@@ -51,7 +51,7 @@ const book=p=>{const n=count(all(p),0);n.full=p.ch.filter(h=>h.v&&h.sl.every(s=>
 const need=(q,b)=>{const a=q.a,k=a[0];return k=="g"?[b.g[a[1]],a[2],a[3]]:k=="t"||k=="s"?[b[k][a[1]],a[2]]:k=="each"?[Math.min(b.t.C,b.t.L,b.t.O,b.t.A),a[1]]:k=="tags"?[Math.min(...Object.values(b.g)),a[1]]:k=="full"?[b.full,a[1]]:k=="more"?[b.s.B-b.s.G,1]:[b.s.G&&b.s.B&&b.s.G==b.s.B?1:0,1]};
 const advV=(c,b)=>{const q=adv[c.n],[x,lo,hi]=need(q,b);return hi?x>=hi?q.v[1]:x>=lo?q.v[0]:0:x>=lo?q.v:0};
 // what an Adventure may bring in rl rounds (bots)
-const AVG={C:.47,F:.47,R:.47,I:.47,M:.47,tC:.8,tL:.67,tO:.38,tA:.3,tags:.3,full:.42,G:.95,B:.6,each:.3,more:0,even:0};
+const AVG={C:.47,F:.47,R:.47,I:.47,M:.47,tC:.8,tL:.67,tO:.29,tA:.3,tags:.3,full:.42,G:.95,B:.6,each:.3,more:0,even:0};
 const advE=(c,b,rl)=>{const q=adv[c.n],[x,lo,hi]=need(q,b),k=q.a[0],m=k=="t"?AVG["t"+q.a[1]]:k=="g"||k=="s"?AVG[q.a[1]]:AVG[k],P=y=>x>=y?.97:rl?1/(1+Math.exp(-1.6*(x+m*rl*1.15-y)/Math.sqrt(.4+rl*.35))):0;
   return hi?P(lo)*q.v[0]+P(hi)*(q.v[1]-q.v[0]):k=="even"?(rl?q.v*Math.max(.12,.45-.09*Math.abs(b.s.G-b.s.B)):advV(c,b)):q.v*P(lo)};
 const tileV=c=>c.t=="O"?itemVP(c):c.t=="A"?0:c.t=="L"?legVP(c):COMVP-icons(c);

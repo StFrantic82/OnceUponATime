@@ -22,7 +22,7 @@ window.PZ = (function () {
   const LESS = `<span class="less">−1</span>`;
   function rule(c) {
     if (c.t === "L" || c.t === "C") return flat(c) ? `<b>${flat(c)}</b>${VP}` : "";
-    if (c.t === "O") return `${LESS}${P.itemVP(c) ? `<b>1</b>${VP}` : ""}`;
+    if (c.t === "O") return `${LESS}${P.itemVP(c) ? `<b>${P.itemVP(c)}</b>${VP}` : ""}`;
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0], n = (x, s) => `<span><b class="n">${x}</b>${s}</span>`, eq = (x) => `<em>:</em><b>${x}</b>${VP}`, side = (x) => sym(["s", x]);
     if (k === "g") return `<span class="two">${n(a[2], sym(a))}${eq(v[0])}</span><span class="two">${n(a[3], sym(a))}${eq(v[1])}</span>`;
@@ -31,7 +31,7 @@ window.PZ = (function () {
   function text(c) { // the same rule in words
     const l = L();
     if (c.t === "L" || c.t === "C") return flat(c) ? fill(l.leg, { v: flat(c) }) : "";
-    if (c.t === "O") return `${l.less}${P.itemVP(c) ? ` ${fill(l.leg, { v: 1 })}` : ""}`;
+    if (c.t === "O") return `${l.less}${P.itemVP(c) ? ` ${fill(l.leg, { v: P.itemVP(c) })}` : ""}`;
     if (c.t !== "A") return "";
     const { a, v } = adv[c.n], k = a[0];
     if (k === "g") return fill(l.gA, { a: a[2], b: a[3], x: word(a), v: v[0], w: v[1] });
