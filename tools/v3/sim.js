@@ -2,14 +2,14 @@
 // The card effects are coded here by hand: change them here AND in v3/game-data.js.
 // Internal Chapter ids -> printed numbers: 1 2 3 5 6 7 8 9 10 12 -> 1 2 3 4 5 6 7 8 9 10 (4 and 11 were dropped).
 // Output: averages per player, completion per Chapter, then "score edge / win edge" by pick order, Chapter, Preface, Legendary, Item, Adventure, Common.
-const N=+process.argv[2]||3,G=+process.argv[3]||300;let seed=+process.argv[4]||1;const OPT=Object.assign({rounds:6,deck:[1,2,3,5,6,7,8,9,10,12],com:[5,5,4,4,5,4,1,1,2,2,2],xpRound:1,CH:{7:'CO*',5:'L**'},c3:5,B:{six:3}},JSON.parse(process.argv[5]||'{}'));
+const N=+process.argv[2]||3,G=+process.argv[3]||300;let seed=+process.argv[4]||1;const OPT=Object.assign({rounds:6,deck:[1,2,3,5,6,7,8,9,10,12],com:[5,5,4,4,5,4,1,1,2,2,2],xpRound:0,c2:2,CH:{7:'CO*',5:'L**'},c3:4,B:{six:3}},JSON.parse(process.argv[5]||'{}'));
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const T='CFRIM';// Charme Force Ruse Intelligence Magie
 let uid=0;const mk=(t,n,s,tags,x={})=>({t,n,s,tags,...x});
 const COM=[[7,'Nain','G','F'],[6,'Souris','G','C'],[5,'GarconPerdu','G','R'],[5,'Pirate','B','R'],[6,'Soldat','B','I'],[5,'Fee','G','M'],[2,'SorciereG','G','M'],[2,'SorciereB','B','M'],[2,'Epouvantail','G','IM'],[2,'FerBlanc','G','CR'],[2,'Lion','G','FC']];
 if(OPT.com)COM.forEach((c,i)=>c[0]=OPT.com[i]);const RN=OPT.rounds||8,DK=OPT.deck||[1,2,3,4,5,6,7,8,9,10,11,12];
-const LEG=[['Belle','G','I',2],['ReineCoeur','B','F',2],['Cheshire','B','RM',2],['PeterPan','G','R',2],['Sirene','G','C',2],['Chapelier','G','I',3],['Alice','G','I',2],['Genie','G','M',3],['Loup','B','FR',2],['Chasseur','G','F',2],['Crochet','B','R',3],['Cendrillon','G','C',2],['Robin','G','FR',2],['Clochette','G','M',1],['BlancheNeige','G','C',3],['MechanteReine','B','CM',3],['Bete','B','F',4],['Dorothy','G','C',4],['Pinocchio','G','I',4],['ChatBotte','G','R',3],['BonneFee','G','M',4],['Sherif','B','R',2],['MagicienOz','G','I',3],['SorciereMers','B','M',3]];
+const LEG=[['Belle','G','I',1],['ReineCoeur','B','F',1],['Cheshire','B','RM',1],['PeterPan','G','R',1],['Sirene','G','C',1],['Chapelier','G','I',2],['Alice','G','I',1],['Genie','G','M',2],['Loup','B','FR',1],['Chasseur','G','F',1],['Crochet','B','R',2],['Cendrillon','G','C',1],['Robin','G','FR',1],['Clochette','G','M',1],['BlancheNeige','G','C',2],['MechanteReine','B','CM',2],['Bete','B','F',3],['Dorothy','G','C',3],['Pinocchio','G','I',3],['ChatBotte','G','R',2],['BonneFee','G','M',3],['Sherif','B','R',1],['MagicienOz','G','I',2],['SorciereMers','B','M',2]];
 const ITE=[['Livre',7,'CFRIM'],['Miroir',3,''],['Tapis',3,'R'],['Rose',4,'M'],['Horloge',3,'I'],['Bottes',3,'R'],['Lampe',5,'M'],['Carrosse',5,'C'],['Pomme',3,'M','B'],['Pantoufle',4,'C'],['Epee',4,'F'],['Trone',5,'I']];
 const QUE=['Q_C','Q_F','Q_R','Q_I','Q_M','PaysImaginaire','Morsure','MaisonSept','Briques','TridentRoi','Pacte','DernierVoeu'];
 const CH=Object.assign({1:'ALCC',2:'APPO',3:'AP*',4:'LCCO',5:'LC*',6:'GB*',7:'CCO',8:'PPP',9:'CC*',10:'L*',11:'PO',12:'**'},OPT.CH||{});
@@ -56,7 +56,7 @@ const lvl=p=>p.pxp>=C3?3:p.pxp>=C2?2:1;
 function book(p){const real=p.ch.slice(1),A=all(p);const f=(c,g)=>{const cs=c.sl.filter(s=>s.c).map(s=>s.c);return g(cs,c)?1:0},cn=g=>p.ch.reduce((a,c)=>a+f(c,g),0);
   switch(p.pre){case'Perrault':return 2*A.filter(c=>c.t=='O').length;case'Grimm':return B.Grimm*cn(cs=>cs.some(c=>c.t!='O'&&c.s=='G')&&cs.some(c=>c.t!='O'&&c.s=='B'));case'Andersen':return 2*A.filter(c=>c.t=='L').length;
   case'Collodi':return B.Collodi*cn((cs,c)=>c.sl.length==2&&cs.length==2);case'Carroll':return B.Carroll*cn(cs=>new Set(cs.flatMap(c=>[...c.tags])).size>2);case'Barrie':return 3*cn(cs=>cs.filter(c=>c.t=='C').length>1);
-  case'Baum':{const k={};for(const c of A)for(const t of c.tags)k[t]=(k[t]||0)+1;return 3*T.split('').filter(t=>k[t]>3).length}case'Beaumont':return 3*A.filter(c=>c.t=='L'&&c.up).length}}
+  case'Baum':{const k={};for(const c of A)for(const t of c.tags)k[t]=(k[t]||0)+1;return 3*T.split('').filter(t=>k[t]>3).length}case'Beaumont':return 4*A.filter(c=>c.t=='L'&&c.up).length}}
 const coinV=(x,rl)=>rl<=0?0.02*x:.55*Math.min(x,7)+.2*Math.max(0,x-7);
 const PV={Belle:.35,ReineCoeur:.45,Cheshire:.3,PeterPan:.1,Sirene:.45,Chapelier:.45*(N-1)};
 function E(p,rl){let s=p.vp+coinV(p.coins,rl)+p.xp*(rl>0?.95:.5);for(const c of p.ch)s+=chEst(c,rl);
@@ -93,7 +93,7 @@ function addP(p,n,x){for(let i=0;i<n&&p.pxp<C3;i++){p.pxp++;if(p.pxp==C2)lv2(p,x
 function lv2(p,x){if(x.real)st('pref2');switch(p.pre){case'Perrault':buy(p,x,2);break;case'Grimm':gain(p,'xp',book(p)/B.Grimm,x);break;case'Andersen':break;case'Collodi':move(p,x);move(p,x);break;
   case'Carroll':if(x.sim)p.vp+=.6;break;case'Barrie':takeCommon(p,3,x);break;case'Baum':gain(p,'xp',new Set(all(p).flatMap(c=>[...c.tags])).size,x);break;case'Beaumont':freeUp(p,x)}}
 function freeUp(p,x,not){let b=null,bs=-1;for(const c of all(p))if(c.t=='L'&&!c.up&&c!==not){const v=c.cost-c.xp;if(v>bs){bs=v;b=c}}if(b)awaken(p,b,x)}
-function awaken(p,c,x){c.up=1;c.xp=c.cost;if(x.real){st('eveil');st('eveil_'+c.n)}if(has(p,'Rose'))p.vp+=2;
+function awaken(p,c,x){c.up=1;c.xp=c.cost;if(x.real){st('eveil');st('eveil_'+c.n)}if(has(p,'Rose'))p.vp+=2;if(p.pre=='Beaumont')gain(p,'coins',1,x);
   switch(c.n){case'Alice':quest(p,x);break;case'Genie':{p.vp+=1;gain(p,'xp',2,x);break}
    case'Loup':{const h=p.ch.find(h=>h.sl.some(s=>s.c===c));const s=h.sl.filter(s=>s.c&&s.c.t=='C'&&s.c.s=='G')[0];if(s){discard(p,s,x);p.vp+=5}break}
    case'Chasseur':{let b=null,bs=-1e9;for(const h of p.ch)for(const s of h.sl)if(s.c&&s.c.s=='B'&&s.c.t!='O'){const k=s.c;s.c=null;const e=E(p,x.rl);s.c=k;if(e>bs){bs=e;b=s}}if(b){discard(p,b,x);p.vp+=6}break}
@@ -110,7 +110,7 @@ function buy(p,x,red=0,maxp=99){if(x.sim&&x.depth>1)return;const x2={...simx(p,x
   if(b){p.coins-=b[2];if(x.real){x.g.items[x.g.items.indexOf(b[0])]=null;st('objets');p.fo=1}put(p,b[0],b[1],x)}}
 function quest(p,x){if(x.sim&&x.depth>1){p.vp+=2.5;return}let bs=-1e9,b=null;const x2={...simx(p,x),depth:2};for(const o of x.g.quests){if(!o)continue;for(const a of slots(p,o)){const q=clone(p);put(q,o,a,x2);const e=E(q,x.rl);if(e>bs){bs=e;b=[o,a]}}}
   if(b){if(x.real){x.g.quests[x.g.quests.indexOf(b[0])]=null;st('quetes')}if(has(p,'Sirene')){gain(p,'coins',1,x);gain(p,'xp',1,x)}put(p,b[0],b[1],x)}}
-function placeXP(p,x){let guard=0;while(p.xp>0&&guard++<30){let bs=-1e9,b=null;const x2={...simx(p,x),depth:2};const cost=c=>Math.max(0,c.cost-c.xp-(p.pre=='Beaumont'?1:0));
+function placeXP(p,x){let guard=0;while(p.xp>0&&guard++<30){let bs=-1e9,b=null;const x2={...simx(p,x),depth:2};const cost=c=>c.cost-c.xp;
     const Ls=all(p).filter(c=>c.t=='L'&&!c.up);for(let i=-1;i<Ls.length;i++){if(i<0&&p.pxp>=C3)continue;const q=clone(p);let u;if(i<0){u=Math.min(p.xp,p.pxp<C2?C2-p.pxp:C3-p.pxp);q.xp-=u;addP(q,u,x2)}else{const c=all(q).filter(c=>c.t=='L'&&!c.up)[i];u=Math.min(p.xp,cost(c));q.xp-=u;c.xp+=u;if(cost(c)<=0)awaken(q,c,x2)}
       const e=(E(q,x.rl)-E(p,x.rl))/Math.max(1,u);if(e>bs){bs=e;b=[i,u]}}
     if(!b)break;if(b[0]<0){p.xp-=b[1];addP(p,b[1],x)}else{const c=Ls[b[0]];p.xp-=b[1];c.xp+=b[1];if(cost(c)<=0)awaken(p,c,x)}}}
@@ -120,7 +120,7 @@ function bestLot(p,lot,x){let bs=-1e9,b=null;const rec=(q,i,act)=>{if(i==lot.len
     for(const a of o){const k=a[0]+q.ch[a[0]].sl[a[1]].t+(q.ch[a[0]].sl[a[1]].c?a[1]:'');if(seen.has(k))continue;seen.add(k);const r=clone(q);put(r,cpCard(c),a,x);rec(r,i+1,[...act,a])}};
   rec(p,0,[]);return[bs,b]}
 const newCh=v=>({v,done:false,sl:[...CH[v]].map(t=>({t,c:null}))});
-function pose(p,v,x){p.ch.push(newCh(v));if(p.pre=='Barrie'&&v<8)gain(p,'xp',1,x);if(v==3)gain(p,'coins',2,x);if(v==7)gain(p,'coins',B.six,x);if(v==9)gain(p,'xp',2,x);if(v<5&&has(p,'Horloge'))p.vp+=2}
+function pose(p,v,x){p.ch.push(newCh(v));if(p.pre=='Barrie'&&v<4)gain(p,'xp',1,x);if(v==3)gain(p,'coins',2,x);if(v==7)gain(p,'coins',B.six,x);if(v==9)gain(p,'xp',2,x);if(v<5&&has(p,'Horloge'))p.vp+=2}
 function game(){const g={P:[],items:[],quests:[],cd:[],cdis:[]};
   for(const[k,n,s,t]of COM)for(let i=0;i<k;i++)g.cd.push(mk('C',n,s,t));shuf(g.cd);g.ld=shuf(LEG.map(([n,s,t,c])=>mk('L',n,s,t,{cost:c,xp:0,up:0})));
   g.id=shuf(ITE.map(([n,c,t,s])=>mk('O',n,s||null,t,{price:c})));g.qd=shuf(QUE.map(n=>mk('A',n,null,'')));
