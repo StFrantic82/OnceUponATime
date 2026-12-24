@@ -309,6 +309,7 @@
     "Crocodile's Clock": { bg: "sea", m: [["croc", 100, 106, 1, 0], ["watch", 100, 52, 0.8, 0]] },
 
     // Quests (landscape art)
+    "Adventure": { bg: "meadow", m: [["castle", 132, 58, 0.62, 0], ["road", 104, 104, 1.05, 0], ["flag", 46, 88, 0.72, 0, { c: "#6b4a8a" }]] },
     "The Midnight Ball": { bg: "night", m: [["castle", 100, 82, 1, 0], ["watch", 160, 40, 0.5, 0]] },
     "The Duel with Hook": { bg: "sea", m: [["ship", 100, 90, 1.1, 0], ["sword", 54, 70, 0.6, -30], ["hook", 150, 74, 0.6, 20]] },
     "Down the Rabbit Hole": { bg: "wonder", m: [["watch", 70, 70, 0.6, -20], ["bottle", 120, 64, 0.5, 18], ["cathead", 160, 44, 0.4, 0], ["hearthcard", 46, 110, 0.5, -12]] },

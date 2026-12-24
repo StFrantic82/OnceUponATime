@@ -27,7 +27,7 @@
   const avg = (l, f) => (l.length ? l.reduce((a, x) => a + f(x), 0) / l.length : 0);
   // A card is shown by its picture; the mouse, the keyboard or a tap enlarges it. k = the kind (V Chapter, P Writer, or a tile), n = the short name of the engine.
   const faces = {};
-  const nameOf = (k, n) => (k === "V" ? T("chapter", { n }) : PZ.name(n)), faceOf = (k, n) => (k === "V" ? PZ.chapter(n) : k === "P" ? PZ.writer(n) : PZ.tile(PZ.list().find((c) => c.n === n)));
+  const nameOf = (k, n) => (k === "V" ? T("chapter", { n }) : k === "A" ? PZ.text({ n, t: "A" }) : PZ.name(n)), faceOf = (k, n) => (k === "V" ? PZ.chapter(n) : k === "P" ? PZ.writer(n) : PZ.tile(PZ.list().find((c) => c.n === n)));
   const pic = (k, n) => { const id = `${k}:${n}`; faces[id] = faces[id] || faceOf(k, n); return `<span class="st-pic p-${k}" data-pic="${esc(id)}" tabindex="0" role="img" aria-label="${esc(nameOf(k, n))}"><span aria-hidden="true">${faces[id]}</span></span>`; };
   let tab = location.hash === "#sims" ? "sims" : "mine", ask = false, copied = false, simN = 3, simG = 100, sim = null, running = false;
   const tile = (label, value) => `<div class="st-tile"><b>${value}</b><span>${esc(label)}</span></div>`;
