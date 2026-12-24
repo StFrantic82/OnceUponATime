@@ -21,3 +21,5 @@
 .ru-its td { font-size: 8.5pt; padding-top: .6mm; padding-bottom: .6mm; line-height: 1.2; }
 .ru-p .ru-wr td { padding-top: .7mm; padding-bottom: .7mm; line-height: 1.2; }
 .ru-its td:first-child { white-space: nowrap; width: 1%; padding-right: 2mm; } .ru-its td { font-size: 8pt; }
+.ru-mat { grid-template-columns: 1.4fr 1fr 1fr .85fr; gap: 4mm; } .ru-mat .p1 { width: 24mm; height: 24mm; }
+.ru-fan { margin-bottom: 4mm; } .ru-fan .pzt { --k: .56; }

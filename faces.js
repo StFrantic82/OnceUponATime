@@ -75,7 +75,9 @@ window.PZ = (function () {
   const goalText = (n) => fill(L().W[P.WR[n][0]], { v: P.WR[n][1] });
   const CLOCK = `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.500" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 9v7.500l5 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
   const waits = () => `<span class="v3-slot s-W" title="${esc(L().wait)}" role="img" aria-label="${esc(L().wait)}">${CLOCK}</span>`;
+  // First player token (no words): an inkwell and its quill, on gold
+  const first = () => `<svg class="p1" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30.5" fill="#f2b632" stroke="#7a3a16" stroke-width="3"/><circle cx="32" cy="32" r="24.5" fill="#ffe7a8" stroke="#c98a14" stroke-width="1.5"/><path d="M34 33C35 22 41 13 51 9c1 10-3 19-13 24z" fill="#fff" stroke="#2a170c" stroke-width="2" stroke-linejoin="round"/><path d="M31 41C36 29 42 19 50 10" fill="none" stroke="#2a170c" stroke-width="2" stroke-linecap="round"/><path d="M22 33h17v5c5 2 7 5 7 9v3q0 3-3 3H18q-3 0-3-3v-3c0-4 2-7 7-9z" fill="#2f4d8a" stroke="#2a170c" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 44c1-2 2-3 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".75"/></svg>`;
   const writer = (n) => `<span class="pw"><i class="at-right">${waits()}</i>${CardFace.writerPortrait(OUATNAMES[n])}<strong>${esc(name(n))}</strong>${goalSym(n)}<small>${esc(goalText(n))}</small></span>`;
   const list = () => [...P.CHARS.map(([k, n, t, s, g]) => ({ n, t, s, g, k })), ...P.ITEMS.map((i) => ({ n: i[1], t: "O", s: i[3], g: i[2], k: i[0] })), ...P.ADV.map((a) => ({ n: a[0], t: "A", s: "", g: "", k: 1 }))];
-  return { L, tagIcon: (t) => skillIcon(WORD[t]), tagCount, tagKey, tile, mini, waits, legv, chapter, chapterText, writer, goalSym, goalText, slot, rule, text, about, name, list, spaces, COL, POS };
+  return { first, L, tagIcon: (t) => skillIcon(WORD[t]), tagCount, tagKey, tile, mini, waits, legv, chapter, chapterText, writer, goalSym, goalText, slot, rule, text, about, name, list, spaces, COL, POS };
 })();

@@ -13,10 +13,10 @@
     return {
       t, rows,
       add(g) {
-        const S = g.P.map((p) => E.score(p)), T = S.map((s) => s.total), best = Math.max(...T), tie = T.filter((x) => x === best).length, avg = T.reduce((a, b) => a + b, 0) / N, o = T.slice().sort((a, b) => b - a);
+        const S = g.P.map((p) => E.score(p)), T = S.map((s) => s.total), R = g.P.map((p, i) => T[i] * 1000 - E.sumCh(p)), best = Math.max(...R), tie = R.filter((x) => x === best).length, avg = T.reduce((a, b) => a + b, 0) / N, o = T.slice().sort((a, b) => b - a);
         t.games += 1; t.seats += N; t.gap += o[0] - o[1]; root.OUATPROFADD(t.prof, g.P.map((p) => E.profile(p)));
         g.P.forEach((p, i) => {
-          const s = S[i], d = s.total - avg, w = (s.total === best ? 1 / tie : 0) - 1 / N, cs = E.all(p);
+          const s = S[i], d = s.total - avg, w = (R[i] === best ? 1 / tie : 0) - 1 / N, cs = E.all(p);
           t.score += s.total; t.min = Math.min(t.min, s.total); t.max = Math.max(t.max, s.total);
           const m = E.profile(p); t.done += m.done; t.awake += m.nL; t.items += m.nO; t.quests += m.nA;
           row("P", p.pre, d, w); p.ch.slice(1).forEach((c) => row("V", c.v, d, w)); new Set(cs.map((c) => `${c.t}:${c.n}`)).forEach((k) => row(k[0], k.slice(2), d, w));

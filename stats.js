@@ -31,7 +31,7 @@
   const pic = (k, n) => { const id = `${k}:${n}`; faces[id] = faces[id] || faceOf(k, n); return `<span class="st-pic p-${k}" data-pic="${esc(id)}" tabindex="0" role="img" aria-label="${esc(nameOf(k, n))}"><span aria-hidden="true">${faces[id]}</span></span>`; };
   let tab = location.hash === "#sims" ? "sims" : "mine", ask = false, copied = false, simN = 3, simG = 100, sim = null, running = false;
   const tile = (label, value) => `<div class="st-tile"><b>${value}</b><span>${esc(label)}</span></div>`;
-  const placeOf = (g) => 1 + g.players.filter((p) => p.total > g.players[g.me].total).length, share = (g) => (placeOf(g) === 1 ? 1 / g.players.filter((p) => p.total === g.players[g.me].total).length : 0);
+  const rk = (p) => p.total * 1000 - (p.ch || []).reduce((a, v) => a + v, 0), /* a tie: the lowest sum of Chapters */ placeOf = (g) => 1 + g.players.filter((p) => rk(p) > rk(g.players[g.me])).length, share = (g) => (placeOf(g) === 1 ? 1 / g.players.filter((p) => rk(p) === rk(g.players[g.me])).length : 0);
   // Tables with sortable columns: sorts[id] = [column, direction]; a row = [cells of html, values to compare]
   const sorts = {};
   function sortable(id, heads, rows, start, cls = "") {
