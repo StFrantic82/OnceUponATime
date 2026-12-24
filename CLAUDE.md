@@ -19,7 +19,7 @@ Jeu de **Simone Luciani & Matthieu Verdier**. Matthieu écrit en français : **t
 
 ## Le jeu
 
-6 manches, 10 Chapitres par joueur (4 en main), 90 tuiles (36 Communs, 24 Légendaires, 14 Objets, 16 Aventures). Né du retour de Simone : Chapitres et puzzle, enchère au cœur, tuiles très simples.
+2 à 5 joueurs (5 : demande de Matthieu, 24/12), 6 manches, 10 Chapitres par joueur (4 en main), 90 tuiles (36 Communs, 24 Légendaires, 14 Objets, 16 Aventures). Né du retour de Simone : Chapitres et puzzle, enchère au cœur, tuiles très simples.
 - Ni pièces, ni XP, ni effets immédiats.
 - **Tout ne regarde pas la même chose** (Matthieu, 23/12 au soir) : seul l’objectif d’un Chapitre (et donc les Objets) regarde les tuiles **autour de lui** ; Aventures et Écrivain regardent **tout le livre**. Le mot « ici » n’est plus sur les tuiles.
 - **Chapitres** (`CH` dans engine.js : places, objectif, PV, combien) : 2 à 4 places **libres** et un objectif générique, qui ne ressemble à rien d’autre dans le jeu. Il est **réussi** dès que le compte y est (**le Chapitre n’a pas besoin d’être complet** ; on compte les icônes, donc Blanche-Neige = 2 Gentils). 1 : 4 tuiles 4 PV ; 2 : les 5 tags 8 ; 3 : 3 Méchants 6 ; 4 : les 4 types 5 ; 5 : 2 Aventures 5 ; 6 : 3 Communs 5 ; 7 : 3 fois le même tag 5 ; 8 : 3 Légendaires 8 ; 9 : 2 Gentils 3 ; 10 : un Gentil et un Méchant 2 (Matthieu voulait un objectif sur chaque Chapitre ; les grands numéros choisissent en premier, donc rapportent peu). PV presque divisés par deux le 24/12 : les Objets étaient trop forts et les Légendaires trop faibles (Matthieu). 4 places pour 1 à 4, 3 pour 5 à 8, 2 pour 9 et 10.

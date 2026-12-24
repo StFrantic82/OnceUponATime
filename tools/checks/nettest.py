@@ -1,4 +1,4 @@
-# Online games between tabs (?local transport): random players, a reload in the middle, an absent player.  python3 tools/checks/nettest.py [outdir] [numbers of the tests, or 0123]
+# Online games between tabs (?local transport): random players, a reload in the middle, an absent player.  python3 tools/checks/nettest.py [outdir] [numbers of the tests, or 01234]
 import random, sys, threading, http.server, functools, json
 from playwright.sync_api import sync_playwright
 out = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "-" else None
@@ -15,14 +15,14 @@ def act(pg):
     k = random.choice(c); pg.evaluate("s=>{const e=document.querySelector(s);if(e)e.click()}", f'[data-btn="{k[1:]}"]' if k[0] == "#" else f'[data-key="{k}"]'); return True
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for t, (n, people) in enumerate([(2, 2), (3, 2), (4, 3), (4, 4)]):
+    for t, (n, people) in enumerate([(2, 2), (3, 2), (4, 3), (4, 4), (5, 5)]):
         if len(sys.argv) > 2 and str(t) not in sys.argv[2]: continue
         random.seed(t); cx = b.new_context(viewport={"width": 1280, "height": 850}); cx.add_init_script("window.OUATFAST=1;localStorage.setItem('ouat-lang','fr')"); tabs, errs = [], []
         def tab():
             pg = cx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); tabs.append(pg); return pg
         h = tab(); h.goto(U + "index.html?local"); h.fill("#hmName", "Anna"); h.click(f'[data-n="{n}"]'); h.click('[data-net="create"]'); h.wait_for_selector(".code"); code = h.inner_text(".code"); link = h.input_value("#shareLink")
         for i in range(1, people):
-            q = tab(); nm = ["", "Bruno", "Chloé", "Dora"][i]
+            q = tab(); nm = ["", "Bruno", "Chloé", "Dora", "Emil"][i]
             if i % 2: q.goto(link); q.fill("#nm", nm); q.click('[data-act="join"]')
             else: q.goto(U + "index.html?local"); q.fill("#hmName", nm); q.fill("#hmCode", code.lower()); q.click('[data-net="join"]')
             q.wait_for_selector(".members")

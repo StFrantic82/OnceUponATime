@@ -1,5 +1,5 @@
 // Once Upon a Time — counts over many finished games, used by the simulations page. add(g) takes a finished game of engine.js.
-// With "into" (another tally), the counts are shared: games with 2, 3 and 4 players can be mixed.
+// With "into" (another tally), the counts are shared: games with 2 to 5 players can be mixed.
 (function (root) {
   // Three profiles side by side: the winners, everybody, the last players. Ties share their game.
   root.OUATPROF = () => ({ w: {}, a: {}, l: {}, nw: 0, na: 0, nl: 0 });

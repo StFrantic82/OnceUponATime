@@ -70,3 +70,6 @@
 .mini.mi-3 .mi-side { top: 31px !important; }
 .v3-body .pzt .fc-text.long p { font-size: 14px !important; letter-spacing: -.2px; }
 .ru .bx .num { color: #7a3a24; }
+/* list of the tiles: one block for each type (Matthieu) */
+.pz-kind { --kc: #667078; margin: 0 0 18px; padding: 12px 14px 16px; border-left: 8px solid var(--kc); border-radius: 14px; background: color-mix(in srgb, var(--kc) 24%, transparent); } .pz-kind.k-L { --kc: #d09a12; } .pz-kind.k-O { --kc: #c2602f; } .pz-kind.k-A { --kc: #8a62ae; }
+.pz-kind h3 { margin: 0 0 12px; font: 800 24px/1.1 "Alegreya", serif; color: #fff3d6; } .pz-kind h3 small { margin-left: 6px; padding: 1px 10px; border-radius: 99px; background: var(--kc); color: #fff; font: 800 16px "Alegreya Sans", sans-serif; }
