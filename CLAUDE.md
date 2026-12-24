@@ -36,7 +36,7 @@ Jeu de **Simone Luciani & Matthieu Verdier**. Matthieu écrit en français : **t
 
 - `index.html` + `home.js/css` : accueil (tient sur un écran sans défiler). Le choix passe à `play.html` par sessionStorage `ouat-go`.
 - `engine.js` : règles et bots (`OUATENGINE`). `faces.js` : dessins et textes des tuiles, Chapitres, Écrivains (`PZ`). `game.css` : leur style et la table. `play.html/js/css` : partie seul, en ligne, reprise (`ouat-simple-game-N` : changer N si la forme de la partie change). `cards.html` : cartes et règles, même `play.js` (`data-page="cards"`). `tutorial.js` : partie de 3 manches entièrement écrite (mains, lots, coups de Léa), **un seul clic possible à chaque étape** (Matthieu : guider, pas de choix) ; la vérifier avec `python3 tools/checks/tutorial.py` après tout changement de tuile ou de Chapitre.
-- Case du Chapitre dans la partie (Matthieu) : numéro, PV du moment, tags et camps présents autour (`recap()` dans play.js). Lots sur fond clair (Matthieu : écran sombre).
+- Case du Chapitre dans la partie (Matthieu) : numéro, PV du moment, tags et camps présents autour (`recap()` dans play.js). Sous le nom du joueur dont on voit le livre : nombre de chaque tag, camp et type de tuile dans tout le livre (`totals()`, Matthieu). Lots sur fond clair (Matthieu : écran sombre).
 - `net.js` : salles en ligne (Firebase de Minikin City ; `?local` = onglets d'un même navigateur, pour les tests).
 - `stats.html/js/css`, `tally.js` : mes parties (`ouat-simple-stats`) et simulations entre bots.
 - `rules.html/js/css` + `python3 tools/make_rules.py` : règles illustrées, 4 pages, FR / EN / IT (`pnp/once-upon-a-time-rules-xx.pdf`). **À relire à chaque changement de règle** ; l’exemple est compté par le moteur.
