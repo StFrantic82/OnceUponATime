@@ -15,7 +15,7 @@
       ch: "Scegli il Capitolo che giochi in questo round.", chH: "Il numero più alto prende per primo. Già giocati: {l}", none: "nessuno", lot: "Scegli un gruppo.", last: "Resta un solo gruppo: è tuo.", place: "Piazza {c}.", lost: "{c} non ha spazio: la tessera è scartata.", ok: "OK", undo: "Annulla l’ultima mossa", think: "{n} gioca…", groups: "I gruppi", book: "Il tuo libro", bookOf: "Il libro di {n}", left: "{n} tessere nel sacchetto", took: "prende {l}", log: "Che cosa è successo", zoom: "Passa il mouse su una tessera per ingrandirla.", final: "Punteggio finale", blocks: "Tessere", sc: ["Personaggi", "Capitoli", "Capitoli completi", "Avventure"], each: "{n} PV ciascuno", writer: "Scrittore", total: "Totale", win: "Vince {n}!", me: "Hai vinto!", tie: "Vittoria condivisa!", again: "Nuova partita", see: "Vedi i libri", sure: "Lasciare questa partita e iniziarne una nuova?", yes: "Nuova partita", no: "Continua" },
   };
   const T = (k, v = {}) => { const s = (TXT[I18N.lang] || TXT.en)[k]; return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (_, q) => v[q]) : s; };
-  const $ = (id) => document.getElementById(id), BOTS = ["", "Léa", "Hugo", "Nina"], COLORS = ["#a8323a", "#2f5d8a", "#3f7a32", "#6b4a8a"], CARDS = document.body.dataset.page === "cards", SAVE = "ouat-simple-game-20", FAST = window.OUATFAST || /[?&]fast\b/.test(location.search), PDF = "https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-print-and-play-fr.pdf";
+  const $ = (id) => document.getElementById(id), BOTS = ["", "Léa", "Hugo", "Nina"], COLORS = ["#a8323a", "#2f5d8a", "#3f7a32", "#6b4a8a"], CARDS = document.body.dataset.page === "cards", SAVE = "ouat-simple-game-21", FAST = window.OUATFAST || /[?&]fast\b/.test(location.search), PDF = "https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-print-and-play-fr.pdf";
   let E, g = null, ask = null, view = 0, busy = "", log = [], over = null, run = 0, players = 2, prev = {}, pn = 0;
   let ME = 0, SEATS = null, NET = null, stepN = 0, base = "", incoming = null, wake = null, shownLive = false, turn = false, tuto = null;
   const me = () => g.P[ME], who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]), wait = (ms) => new Promise((ok) => setTimeout(ok, FAST ? 0 : ms));
@@ -156,7 +156,7 @@
   }
   function coach() {
     const [n, key] = tutoStep(); if (!n || !ask) return "";
-    const v = { full: E.FULL, e3: E.CH[3][2], e7: E.CH[7][2], adv1: E.adv.Q_C.v[0], adv: E.adv.Q_C.v[1], leg: OUATENGINE.legVP(ex("BelleBois")) }, [h, p] = TT()[n];
+    const v = { full: E.FULL, e5: E.CH[5][2], e7: E.CH[7][2], adv1: E.adv.Q_C.v[0], adv: E.adv.Q_C.v[1], leg: OUATENGINE.legVP(ex("BelleBois")) }, [h, p] = TT()[n];
     return `<div class="coach" role="status"><div><b>${esc(h)}</b><p>${esc(p.replace(/\{(\w+)\}/g, (_, q) => v[q]))}</p></div><div class="b-btns">${key ? "" : `<button type="button" class="main" data-coach="next">${TT().ok}</button>`}<button type="button" class="quiet" data-coach="quit">${TT().quit}</button></div></div>`;
   }
 

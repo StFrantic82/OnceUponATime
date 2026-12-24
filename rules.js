@@ -33,7 +33,7 @@
   const lots = `<div class="ru-lots">${[["Nain", "Lampe", "Fee"], ["Souris", "Loup"], ["Alice"]].map((l) => `<div>${l.map(tile).join("")}</div>`).join("")}</div><p style="text-align:center">${T.lotsC}</p>`;
   const chs = `<div class="ru-chs"><em>${T.chC[0]}</em>${[9, 5, 2].map((v, i) => PZ.chapter(v, ["#2f5d8a", "#a8323a", "#3f7a32"][i])).join("")}<em>${T.chC[1]}</em></div><p style="text-align:center;margin-top:2mm">${T.low}</p>`;
   // the example is scored by the engine
-  const h = { v: 5, sl: [...E.CH[5][0]].map((t) => ({ t, c: null })) }; ["Cendrillon", "Pantoufle", "Geppetto"].forEach((x, i) => { h.sl[i].c = ex(x); });
+  const h = { v: 5, sl: [...E.CH[5][0]].map((t) => ({ t, c: null })) }; ["Souris", "Pantoufle", "Cendrillon"].forEach((x, i) => { h.sl[i].c = ex(x); });
   const me = { ch: [h], pre: "Pyle" }, pts = (x) => E.tileScore(ex(x), h, me), rows = [["", 0], ["Cendrillon", 1]].map(([x, i]) => `<tr><td><b>${x ? esc(PZ.name(x)) : T.c7}</b><br>${T.x[i]}</td><td>${x ? pts(x) : E.chapterScore(h)}</td></tr>`).join("");
   const wr = Object.keys(OUATENGINE.WR), half = (l) => `<table class="ru-wr">${l.map((w) => `<tr><td>${esc(PZ.name(w))}</td><td>${esc(PZ.goalText(w))}</td></tr>`).join("")}</table>`;
   document.getElementById("sheets").innerHTML = [
@@ -45,7 +45,7 @@
     page(`<h2>${T.place}</h2><ul>${T.p.map((x) => `<li>${x}</li>`).join("")}</ul>
       <h2>${T.slots}</h2><p>${T.slT}</p><div class="ru-sl">${[["*", T.kj[0]], ["C", L.C], ["L", L.L], ["O", L.O], ["A", L.A], ["G", T.kj[1]], ["B", T.kj[2]]].map(([k, x]) => `<span>${PZ.slot(k)}${x}</span>`).join("")}</div><div class="ru-ten">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((v) => `<div>${PZ.chapter(v, "#a8323a")}<small>${PZ.chapterText(v).replace(/\.$/, "")}</small></div>`).join("")}</div>
       <h2>${T.types}</h2><div class="ru-tl">${[["C", "Epouvantail"], ["L", "Bete"], ["O", "Miroir"], ["A", "Q_F"]].map(([k, x]) => `<div>${tile(x)}<div><h3>${L[k]}</h3><p>${T.t[k]}</p></div></div>`).join("")}</div><p style="margin:3mm 0 0">${T.here}</p>`),
-    page(`<h2>${T.end}</h2><p>${T.e}</p><h2>${T.ex}</h2><div class="ru-ex"><div class="ru-x"><div class="at-t">${tile("Cendrillon")}</div><div class="at-l">${tile("Pantoufle")}</div><div class="at-m">${PZ.chapter(5, "#a8323a")}</div><div class="at-r">${tile("Geppetto")}</div></div><table>${rows}<tr class="tot"><td>${T.xt}</td><td>${E.blockScore(h, me)}</td></tr></table></div>
+    page(`<h2>${T.end}</h2><p>${T.e}</p><h2>${T.ex}</h2><div class="ru-ex"><div class="ru-x"><div class="at-t">${tile("Souris")}</div><div class="at-l">${tile("Pantoufle")}</div><div class="at-m">${PZ.chapter(5, "#a8323a")}</div><div class="at-r">${tile("Cendrillon")}</div></div><table>${rows}<tr class="tot"><td>${T.xt}</td><td>${E.blockScore(h, me)}</td></tr></table></div>
       <p style="margin:3mm 0 0">${T.amb}</p>
       <h2>${T.adI}</h2><div class="ru-ad">${OUATENGINE.ADV.filter((x) => L.ad[x[1][0]]).map((x) => `<span><i>${PZ.counted(x[1])}</i>${esc(PZ.what(x[1]))}</span>`).join("")}</div>
       <h2>${T.wr}</h2><div class="ru-two">${half(wr.slice(0, 8))}${half(wr.slice(8))}</div>`),

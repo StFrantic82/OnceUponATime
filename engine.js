@@ -26,11 +26,11 @@ const LEG=5,legVP=c=>LEG-icons(c);
 // g: icons of a tag (each is 18 times in the bag); t, s: tiles of a kind, icons of a side;
 // each: sets of the 4 kinds; tags: sets of the 5 tags; full: Chapters with no empty space; gb, lc, oa: pairs Good + Bad, Legendary + Common, Item + Adventure; same: the most frequent tag; more: Bad beyond the Good; all: tiles
 const ADV=[["Q_R",["g","R",3,5],[4,9]],["Q_C",["g","C",3,5],[4,9]],["Q_F",["g","F",3,5],[4,9]],["Q_I",["g","I",3,5],[4,9]],["Q_M",["g","M",3,5],[4,9]],
-  ["MaisonSept",["s","G",5,8],[4,9]],["Ordre",["s","B",3,5],[3,7]],["Briques",["t","C",5,7],[3,7]],["Pacte",["t","L",3,5],[5,11]],["DernierVoeu",["t","O",2,3],[3,6]],["Neverland",["t","A",3,5],[3,6]],
-  ["PaysImaginaire",["each","",1,2],[2,6]],["Terrier",["tags","",1,2],[3,9]],["Sentier",["full","",3,5],[3,6]],["TridentRoi",["gb","",3,5],[4,9]],["PairesLC",["lc","",2,4],[3,7]],["PairesOA",["oa","",2,3],[3,6]],["MemeTag",["same","",4,6],[4,8]],["Morsure",["more","",1,3],[6,11]],["Tuiles",["all","",13,16],[3,7]]];
+  ["MaisonSept",["s","G",6,9],[4,9]],["Ordre",["s","B",3,5],[3,6]],["Briques",["t","C",6,8],[3,7]],["Pacte",["t","L",3,5],[5,11]],["DernierVoeu",["t","O",2,3],[3,5]],["Neverland",["t","A",3,5],[3,6]],
+  ["PaysImaginaire",["each","",2,3],[4,8]],["Terrier",["tags","",1,2],[3,9]],["Sentier",["full","",3,5],[2,6]],["TridentRoi",["gb","",3,5],[3,8]],["PairesLC",["lc","",2,4],[3,7]],["PairesOA",["oa","",2,3],[3,6]],["MemeTag",["same","",4,6],[4,7]],["Morsure",["more","",1,3],[7,12]],["Tuiles",["all","",13,16],[2,5]]];
 // ---- Chapters (Matthieu, 24/12): [spaces, element, VP for each one]. A tile must fit its space: C, L, O, A: that type; G, B: that icon; *: any tile.
 // The element is counted around this Chapter only, complete or not: g tag, s side (icons), t type. Each Chapter counts another one of the ten elements
-const CH={1:["CLO*","gM",4],2:["GBA*","gI",4],3:["BCO*","sB",2],4:["CCA*","tC",1],5:["GO*","gC",3],6:["LC*","sG",1],7:["CA*","gF",2],8:["L**","tL",1],9:["A*","gR",1],10:["O*","tO",1]},FULL=3;// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
+const CH={1:["CLO*","gM",4],2:["GBA*","gI",4],3:["BC**","sB",2],4:["CC**","tC",1],5:["CO*","gC",3],6:["G**","sG",1],7:["CA*","gF",2],8:["LO*","tL",2],9:["AL","gR",1],10:["O*","tO",1]},FULL=3;// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
 const sum=(cs,k,x)=>cs.reduce((a,c)=>a+[...c[k]].filter(q=>q==x).length,0);
 const elem=(k,cs)=>k[0]=="t"?cs.filter(c=>c.t==k[1]).length:sum(cs,k[0],k[1]);
 const fits=(t,c)=>t=="*"||(t=="G"||t=="B"?c.s.includes(t):c.t==t);
