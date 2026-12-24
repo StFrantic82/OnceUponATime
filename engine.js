@@ -1,5 +1,5 @@
 // Once Upon a Time — rules and bots (December 2026, after Simone's feedback): no coins, no XP, no immediate effect.
-// A Chapter is a number, 2 to 4 free spaces, and an objective of its own: a number of icons or tiles around it ("4 Good"). Each type of tile has its own logic, with as little information as possible:
+// A Chapter is a number, 2 to 4 free spaces, and an objective of its own: a number of icons or tiles around it ("3 Bad"). Each type of tile has its own logic, with as little information as possible:
 //   Common               two elements: a tag and a side for most; the single ones swap one for a second tag, a second side or 1 VP (COMVP less 1 per icon). No two names are alike
 //   Legendary            0 to 3 tags and 0 to 2 sides (Good, Bad, or one of each); 5 VP, less 1 per icon (legVP): nothing for those with 5 icons, so nothing to count
 //   Item                 the objective of its Chapter needs one less; and at most one small thing: a tag or a side (Matthieu: a family game, no text to read)
@@ -12,22 +12,22 @@ const RN=6,HAND=4;
 // ---- characters: [copies, name, type, side, tags]
 const CHARS=[
 [4,"Souris","C","G","C"],[4,"GarconPerdu","C","G","R"],[6,"Nain","C","G","F"],[4,"Fee","C","","M"],[4,"Soldat","C","B","F"],[4,"Pirate","C","B","R"],[1,"SorciereG","C","G","M"],[1,"SorciereB","C","B","M"],[1,"SorciereS","C","G",""],[1,"SorciereE","C","B",""],[1,"Epouvantail","C","","II"],[1,"FerBlanc","C","","C"],[1,"Lion","C","","F"],[1,"Geppetto","C","","CI"],[1,"Grillon","C","GG",""],[1,"Aladin","C","","CR"],
-[1,"Genie","L","",""],[1,"ReineCoeur","L","B",""],[1,"Chasseur","L","G",""],[1,"Loup","L","BB",""],[1,"Pinocchio","L","GB","R"],
-[1,"LapinBlanc","L","","II"],[1,"Crochet","L","B","R"],[1,"Alice","L","G","I"],[1,"Tracassin","L","B","M"],[1,"Cendrillon","L","GG","C"],[1,"Bete","L","GB","F"],[1,"Clochette","L","GB","M"],
-[1,"MagicienOz","L","","IIM"],[1,"PeterPan","L","G","FM"],[1,"Sherif","L","B","FI"],[1,"Chaperon","L","G","CI"],[1,"Belle","L","GG","CI"],[1,"BlancheNeige","L","GG","CC"],[1,"SorciereMers","L","BB","RM"],
-[1,"Dorothy","L","G","FI"],[1,"BelleBois","L","G","CM"],[1,"Sirene","L","G","CCM"],[1,"Robin","L","G","FFR"],[1,"MechanteReine","L","BB","CIM"],[1,"Cheshire","L","GB","RIM"],[1,"Chapelier","L","GB","IIR"],[1,"ChatBotte","L","GB","IRR"],[1,"BonneFee","L","GG","CMM"]];
+[1,"Genie","L","",""],[1,"ReineCoeur","L","B",""],[1,"Loup","L","BB",""],[1,"Pinocchio","L","GB","R"],
+[1,"LapinBlanc","L","","II"],[1,"Crochet","L","B","R"],[1,"Alice","L","G","I"],[1,"Cendrillon","L","GG","C"],[1,"Bete","L","GB","F"],[1,"Clochette","L","GB","M"],
+[1,"MagicienOz","L","","IIM"],[1,"PeterPan","L","G","FM"],[1,"Chaperon","L","G","CI"],[1,"Belle","L","GG","CI"],[1,"BlancheNeige","L","GG","CC"],
+[1,"Dorothy","L","G","FI"],[1,"BelleBois","L","G","CM"],[1,"Sirene","L","G","CMM"],[1,"Robin","L","G","FFR"],[1,"MechanteReine","L","BB","CIM"],[1,"Cheshire","L","GB","RIM"],[1,"Chapelier","L","GB","IIR"],[1,"ChatBotte","L","GB","IRR"],[1,"BonneFee","L","GG","CMM"]];
 const COMVP=2;
 const icons=c=>c.g.length+c.s.length;// 0 to 3 tags, 0 to 2 sides; "GB" = both, an ambivalent character
-// ---- Items: [copies, name, tag, side]: the 8 most famous ones, all different: a tag, a side, or nothing more than their -1. Never any VP (Matthieu)
-const ITEMS=[[1,"Pantoufle","C",""],[1,"Bottes","F",""],[1,"Tapis","R",""],[1,"Miroir","I",""],[1,"Lampe","M",""],[1,"Souliers","","G"],[1,"Pomme","","B"],[1,"Rose","",""]];
+// ---- Items: [copies, name, tag, side]: 14 famous ones, two for each tag and each side. Never any VP (Matthieu)
+const ITEMS=[[1,"Pantoufle","C",""],[1,"Rose","C",""],[1,"Bottes","F",""],[1,"Epee","F",""],[1,"Tapis","R",""],[1,"Navire","R",""],[1,"Miroir","I",""],[1,"Horloge","I",""],[1,"Lampe","M",""],[1,"Livre","M",""],[1,"Souliers","","G"],[1,"Carrosse","","G"],[1,"Pomme","","B"],[1,"Rouet","","B"]];
 const LEG=5,legVP=c=>LEG-icons(c);
 // ---- Adventures: a goal for the whole book (the tiles still waiting do not count): [name, condition, VP]
 // g: that many of a tag, two steps, the same for the five tags (each is 18 times in the bag); t, s: that many of a kind, of a side;
 // each: that many of each kind; more: more Bad than Good; even: as many Good as Bad (at least 1); tags: that many of each tag; full: that many Chapters with no empty space
-const ADV=[["Q_R",["g","R",3,5],[4,9]],["Q_C",["g","C",3,5],[4,9]],["Q_F",["g","F",3,5],[4,9]],["Q_I",["g","I",3,5],[4,9]],["Q_M",["g","M",3,5],[4,9]],["PaysImaginaire",["each",2],9],["Morsure",["more"],12],["MaisonSept",["s","G",7],7],["Briques",["t","C",6],7],["TridentRoi",["even"],12],["Pacte",["t","L",5],11],["DernierVoeu",["t","O",2],6],["Neverland",["t","A",3],6],["Ordre",["s","B",5],7],["Terrier",["tags",2],10],["Sentier",["full",4],6]];
+const ADV=[["Q_R",["g","R",3,5],[4,9]],["Q_C",["g","C",3,5],[4,9]],["Q_F",["g","F",3,5],[4,9]],["Q_I",["g","I",3,5],[4,9]],["Q_M",["g","M",3,5],[4,9]],["PaysImaginaire",["each",2],8],["Morsure",["more"],12],["MaisonSept",["s","G",7],7],["Briques",["t","C",6],7],["TridentRoi",["even"],12],["Pacte",["t","L",4],9],["DernierVoeu",["t","O",2],6],["Neverland",["t","A",3],5],["Ordre",["s","B",5],7],["Terrier",["tags",2],10],["Sentier",["full",4],6]];
 // ---- Chapters: [number of spaces, objective, VP, how many]. Any tile fits any space. The objective is met as soon as that many are around the Chapter, less 1 per Item:
 // full tiles; five different tags; pair: a Good and a Bad; G, B icons; kinds different kinds of tiles; A, C, L tiles of that kind; same: the most frequent tag
-const CH={1:[4,"full",4,4],2:[4,"five",8,5],3:[4,"G",6,4],4:[4,"kinds",5,4],5:[3,"A",5,2],6:[3,"C",5,3],7:[3,"same",5,3],8:[3,"L",7,3],9:[2,"B",3,2],10:[2,"pair",2,2]};
+const CH={1:[4,"full",4,4],2:[4,"five",8,5],3:[4,"B",6,3],4:[4,"kinds",5,4],5:[3,"A",5,2],6:[3,"C",5,3],7:[3,"same",5,3],8:[3,"L",8,3],9:[2,"G",3,2],10:[2,"pair",2,2]};
 const sum=(cs,k,x)=>cs.reduce((a,c)=>a+[...c[k]].filter(q=>q==x).length,0);
 // k: [how many there are, how many one tile can bring at most (an Item: 1 less, plus its icon), how easily a tile helps (bots)]
 const GOAL={full:[cs=>cs.length,2,.8],C:[cs=>cs.filter(c=>c.t=="C").length,1,.55],L:[cs=>cs.filter(c=>c.t=="L").length,1,.5],A:[cs=>cs.filter(c=>c.t=="A").length,1,.35],G:[cs=>sum(cs,"s","G"),2,.65],B:[cs=>sum(cs,"s","B"),2,.5],
@@ -36,7 +36,7 @@ const GOAL={full:[cs=>cs.length,2,.8],C:[cs=>cs.filter(c=>c.t=="C").length,1,.55
 const miss=(q,cs)=>q[3]-cs.filter(c=>c.t=="O").length-GOAL[q[1]][0](cs);
 // ---- Writers: a goal for the whole book: [kind, VP]. Tiles may also wait on the Writer (WAIT spaces), to be placed on a later turn;
 // a waiting tile counts for nothing: no points, no tags, no goal
-const WR={Perrault:["O",3],Grimm:["gb",3],Andersen:["C",2],Collodi:["full",2],Carroll:["tags3",3],Barrie:["com2",3],Baum:["A",2],Beaumont:["L",2],Galland:["M",2],Pyle:["F",2],LaFontaine:["R",2],Aulnoy:["I",2],Hoffmann:["bad1",2],Lang:["ty3",4],Basile:["low",2],Segur:["high",2]};
+const WR={Perrault:["O",2],Grimm:["gb",3],Andersen:["C",2],Collodi:["full",2],Carroll:["tags3",3],Barrie:["com2",3],Baum:["A",2],Beaumont:["L",2],Galland:["M",2],Pyle:["F",2],LaFontaine:["R",2],Aulnoy:["I",2],Hoffmann:["bad1",2],Lang:["ty3",4],Basile:["low",2],Segur:["high",2]};
 function makeEngine(N,OPT={},seed=1){
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
