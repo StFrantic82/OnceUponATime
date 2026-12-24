@@ -6,11 +6,11 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory="/home/claude/OnceUponATime")); threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = f"http://127.0.0.1:{srv.server_port}/"
-ST = "()=>{const s=OUATPLAY.state();return {g:!!s.g,over:!!s.over,o:s.ask?Object.keys(s.ask.opts):[],b:s.ask?s.ask.btns.map(x=>String(x[0])):[],ask:!!s.ask,n:s.stepN,me:s.ME,u:s.undo}}"
+ST = "()=>{const s=OUATPLAY.state();return {g:!!s.g,over:!!s.over,o:s.ask?Object.keys(s.ask.opts):[],b:s.ask?s.ask.btns.map(x=>String(x[0])):[],ask:!!s.ask,n:s.stepN,me:s.ME,u:!!(s.ask&&s.ask.undo)}}"
 def act(pg):
     s = pg.evaluate(ST)
     if not s["ask"]: return False
-    if s["u"] and random.random() < .1: pg.evaluate("document.querySelector('[data-act=undo1]').click()"); return True
+    if s["u"] and random.random() < .1: pg.evaluate("document.querySelector('[data-act=undo]').click()"); return True
     c = s["o"] + ([f"#{j}" for j in range(len(s["b"]))] if (not s["o"] or random.random() < .3) else [])
     k = random.choice(c); pg.evaluate("s=>{const e=document.querySelector(s);if(e)e.click()}", f'[data-btn="{k[1:]}"]' if k[0] == "#" else f'[data-key="{k}"]'); return True
 with sync_playwright() as p:
