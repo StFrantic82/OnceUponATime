@@ -95,7 +95,7 @@ function bestLot(p,lot,rl,w=14){const c0=lot.slice().sort((a,b)=>(a.t=="C")-(b.t
   return[S[0].e,lot.map(c=>S[0].act[c0.indexOf(c)])]}
 function newGame(){const g={N,round:0,first:R()*N|0,P:[],bag:[],dis:[],lots:[],played:[]};
   for(const[k,n,t,s,q]of CHARS)for(let i=0;i<k;i++)g.bag.push(mk(t,n,q,s));for(const i of ITEMS)for(let k=0;k<i[0];k++)g.bag.push(mk("O",i[1],i[2],i[3]));for(const a of ADV)g.bag.push(mk("A",a[0],""));shuf(g.bag);
-  const W=shuf(Object.keys(wr));for(let i=0;i<N;i++){const h=shuf([1,2,3,4,5,6,7,8,9,10]);g.P.push({id:i,offer:[W[2*i],W[2*i+1]],hand:h.slice(0,HAND),deck:h.slice(HAND),ch:[]});setWriter(g.P[i],W[2*i])}return g}
+  const W=shuf(Object.keys(wr));for(let i=0;i<N;i++){const h=shuf([1,2,3,4,5,6,7,8,9,10]);g.P.push({id:i,hand:h.slice(0,HAND),deck:h.slice(HAND),ch:[]});setWriter(g.P[i],W[i])/* one Writer each, at random: nothing yet to choose by (Matthieu) */}return g}
 function setWriter(p,n){p.pre=n;p.ch=[{v:0,sl:Array.from({length:WAIT},()=>({t:"*",c:null}))}]}
 // a group: draw tiles until a Legendary comes out, or 3 tiles
 const SIZE=OPT.size||3,LOTS=N+(OPT.more||0);
@@ -113,7 +113,7 @@ function botTurn(g,k,log){const z=g.played[k],p=g.P[z.id];startTurn(g,k);
   if(k==0){st("choix");const v=L.map(l=>l[1]).sort((a,c)=>c-a);st("ecart_lots",v[0]-v[v.length-1]);st("pris1_"+g.lots[b[0]].length);g.lots.forEach(l=>st("vu_"+l.length))}
   const lot=g.lots[b[0]];g.lots[b[0]]=null;st("prises",lot.length);for(const s of p.ch[0].sl)s.c=null;lot.concat(w).forEach((c,i)=>{const a=b[2][i];if(a){put(p,c,a,i<lot.length||!a[0]?(i<lot.length?log:null):log);if(!a[0])st("attente");else if(i>=lot.length)st("sortie")}else{st("perdue");if(g.round==1)st("perdue1");if(log)log.push(["lost",c]);g.dis.push(c)}})}
 function endRound(g){for(const l of g.lots)if(l){st("reste_"+l.length);g.dis.push(...l)}g.lots=[];g.first=g.played[0].id;for(const p of g.P)if(p.deck.length)p.hand.push(p.deck.pop())}
-function autoGame(){const g=newGame();for(const p of g.P)setWriter(p,p.offer[R()*2|0]);for(let r=0;r<RN;r++){startRound(g);for(const p of order(g))play(g,p,botChapter(g,p));sortPlayed(g);g.played.forEach((_,k)=>botTurn(g,k));endRound(g)}return g}
+function autoGame(){const g=newGame();for(let r=0;r<RN;r++){startRound(g);for(const p of order(g))play(g,p,botChapter(g,p));sortPlayed(g);g.played.forEach((_,k)=>botTurn(g,k));endRound(g)}return g}
 return{profile,N,RN,WAIT,ST,CH:ch,WR:wr,adv,newGame,setWriter,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,all,cont,slots,fits,put,raw,book,blockScore:(h,p)=>score(p).blocks[p.ch.indexOf(h)],chapterScore:h=>chV(h.v,cont(h)),goalState:h=>{const q=ch[h.v],cs=cont(h);if(!q[1]||!cs.length)return"";const m=miss(q,cs);return m<=0?"ok":m>(q[0]-cs.length)*GOAL[q[1]][1]?"ko":""},tileScore:(c,h,p)=>c.t=="A"?advV(c,book(p)):tileV(c),seed:()=>seed,setSeed:v=>{seed=v}};
 }
 root.OUATENGINE={makeEngine,icons,COMVP,CHARS,LEG,legVP,ITEMS,ADV,CH,WR};
