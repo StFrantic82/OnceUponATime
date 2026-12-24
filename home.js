@@ -11,7 +11,7 @@
     I18N.apply();
     const T = TXT[I18N.lang] || TXT.en;
     const link = (href, k, more = "") => `<a href="${href}"${more}><b>${T[k]}</b><span>${T[`${k}D`]}</span></a>`;
-    const seg = `<span class="hm-seg" role="group" aria-label="${T.n}">${[2, 3, 4, 5].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === players}">${n}</button>`).join("")}<i>${T.pl}</i></span>`;
+    const seg = `<span class="hm-seg" role="group" aria-label="${T.n}">${[2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === players}">${n}</button>`).join("")}<i>${T.pl}</i></span>`;
     const fan = ["Loup", "Pirate", "Belle", "Q_C", "Pantoufle"].map((n) => `<div>${PZ.tile(PZ.list().find((c) => c.n === n))}</div>`).join("");
     document.getElementById("home").innerHTML = `<div class="hm-fan" aria-hidden="true">${fan}</div>
       <h1 class="biglogo">Once Upon a Time</h1><p class="authors">Simone Luciani &amp; Matthieu Verdier</p><p class="hm-tag">${T.tag}</p>

@@ -15,7 +15,7 @@
       ch: "Scegli il Capitolo che giochi in questo round.", chH: "Il numero più alto prende per primo. Già giocati: {l}", none: "nessuno", lot: "Scegli un gruppo.", last: "Resta un solo gruppo: è tuo.", place: "Piazza {c}.", lost: "{c} non ha spazio: la tessera è scartata.", ok: "OK", undo: "Annulla l’ultima mossa", think: "{n} gioca…", groups: "I gruppi", book: "Il tuo libro", bookOf: "Il libro di {n}", left: "{n} tessere nel sacchetto", took: "prende {l}", log: "Che cosa è successo", zoom: "Passa il mouse su una tessera per ingrandirla.", final: "Punteggio finale", blocks: "Tessere", sc: ["Personaggi", "Capitoli", "Avventure"], writer: "Scrittore", total: "Totale", win: "Vince {n}!", me: "Hai vinto!", tie: "Vittoria condivisa!", again: "Nuova partita", see: "Vedi i libri", sure: "Lasciare questa partita e iniziarne una nuova?", yes: "Nuova partita", no: "Continua" },
   };
   const T = (k, v = {}) => { const s = (TXT[I18N.lang] || TXT.en)[k]; return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (_, q) => v[q]) : s; };
-  const $ = (id) => document.getElementById(id), BOTS = ["", "Léa", "Hugo", "Nina", "Tom"], COLORS = ["#a8323a", "#2f5d8a", "#3f7a32", "#6b4a8a", "#b5701c"], CARDS = document.body.dataset.page === "cards", SAVE = "ouat-simple-game-19", FAST = window.OUATFAST || /[?&]fast\b/.test(location.search), PDF = "https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-print-and-play-fr.pdf";
+  const $ = (id) => document.getElementById(id), BOTS = ["", "Léa", "Hugo", "Nina"], COLORS = ["#a8323a", "#2f5d8a", "#3f7a32", "#6b4a8a"], CARDS = document.body.dataset.page === "cards", SAVE = "ouat-simple-game-19", FAST = window.OUATFAST || /[?&]fast\b/.test(location.search), PDF = "https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-print-and-play-fr.pdf";
   let E, g = null, ask = null, view = 0, busy = "", log = [], over = null, run = 0, players = 2, prev = {}, pn = 0;
   let ME = 0, SEATS = null, NET = null, stepN = 0, base = "", incoming = null, wake = null, shownLive = false, turn = false, tuto = null;
   const me = () => g.P[ME], who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]), wait = (ms) => new Promise((ok) => setTimeout(ok, FAST ? 0 : ms));
@@ -37,7 +37,7 @@
     if (g.phase === "turn") E.endRound(g);
     g.now = -1; if (g.round >= rounds()) g.phase = "over"; else { E.startRound(g); if (tuto) tutoLots(); g.phase = "chapter"; }
   }
-  const saved = () => { try { return JSON.parse(localStorage.getItem(SAVE)); } catch (e) { return null; } }, forget = () => { try { localStorage.removeItem(SAVE); } catch (e) { /* nothing kept */ } };
+  const saved = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.g.N > 4 ? null : s; } catch (e) { return null; } }, forget = () => { try { localStorage.removeItem(SAVE); } catch (e) { /* nothing kept */ } };
   const pack = () => JSON.stringify({ n: stepN, seed: E.seed(), g, log: log.slice(0, 16) });
   function commit() { stepN += 1; base = pack(); shownLive = false; if (NET) NET.publish(base); else if (!tuto) try { localStorage.setItem(SAVE, base); } catch (e) { /* not kept */ } }
   function take(raw) { const t = JSON.parse(raw); base = raw; stepN = t.n; g = t.g; log = t.log || []; shownLive = false; if (!E || E.N !== g.N) E = OUATENGINE.makeEngine(g.N, {}, t.seed); E.setSeed(t.seed); }
@@ -236,7 +236,7 @@
     const s = saved(), code = urlRoom(), err = netMsg ? `<p class="err" role="alert">${esc(netMsg)} ${location.href.startsWith(SITE) ? "" : `<a href="${SITE}" target="_blank" rel="noopener">${T("openSite")}</a>`}</p>` : "";
     if (code || err) return `<section class="home"><h1>${T("online")}</h1>${err}<label>${T("name")}<input id="nm" maxlength="16" value="${esc(myName())}"></label><label>${T("code")}<input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off" value="${esc(code.toUpperCase())}"></label><div class="b-btns"><button type="button" class="main" data-act="join">${T("join")}</button></div></section>`;
     const old = s && s.g;
-    return `<section class="home"><h1>${T("solo")}</h1><p>${T("players")}</p><div class="seg">${[2, 3, 4, 5].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === players}">${n}</button>`).join("")}</div><div class="b-btns">${old ? `<button type="button" class="main" data-act="resume">${T("resume")}</button>` : ""}<button type="button" class="${old ? "" : "main"}" data-act="start">${T("start")}</button><button type="button" class="quiet" data-act="tuto">${T("tuto")}</button><button type="button" class="quiet" data-act="rules">${T("rules")}</button></div></section>`;
+    return `<section class="home"><h1>${T("solo")}</h1><p>${T("players")}</p><div class="seg">${[2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === players}">${n}</button>`).join("")}</div><div class="b-btns">${old ? `<button type="button" class="main" data-act="resume">${T("resume")}</button>` : ""}<button type="button" class="${old ? "" : "main"}" data-act="start">${T("start")}</button><button type="button" class="quiet" data-act="tuto">${T("tuto")}</button><button type="button" class="quiet" data-act="rules">${T("rules")}</button></div></section>`;
   }
   function reset() {
     const was = NET, t = tuto; run += 1; turn = false; ask = null; over = null; if ($("dlg").open) $("dlg").close();

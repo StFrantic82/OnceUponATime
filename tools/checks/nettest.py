@@ -15,7 +15,7 @@ def act(pg):
     k = random.choice(c); pg.evaluate("s=>{const e=document.querySelector(s);if(e)e.click()}", f'[data-btn="{k[1:]}"]' if k[0] == "#" else f'[data-key="{k}"]'); return True
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for t, (n, people) in enumerate([(2, 2), (3, 2), (4, 3), (4, 4), (5, 5)]):
+    for t, (n, people) in enumerate([(2, 2), (3, 2), (4, 3), (4, 4)]):
         if len(sys.argv) > 2 and str(t) not in sys.argv[2]: continue
         random.seed(t); cx = b.new_context(viewport={"width": 1280, "height": 850}); cx.add_init_script("window.OUATFAST=1;localStorage.setItem('ouat-lang','fr')"); tabs, errs = [], []
         def tab():

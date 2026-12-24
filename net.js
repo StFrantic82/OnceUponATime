@@ -50,7 +50,7 @@
     const stop = () => { gone = true; subs.forEach((u) => u()); subs = []; };
     const fail = (k, e) => { if (e) console.warn("online:", e.message || e); if (gone) return; stop(); mem.set("ouat3-room", null); on.error(k); };
     const link = () => `${location.origin === "null" || location.protocol === "file:" ? location.href.split(/[?#]/)[0] : location.origin + location.pathname}?room=${code}${LOCAL ? "&local" : ""}`;
-    const list = () => Object.entries(members).sort((a, b) => a[1].joined - b[1].joined).slice(0, 5);
+    const list = () => Object.entries(members).sort((a, b) => a[1].joined - b[1].joined).slice(0, 4);
     const api = {
       host: false,
       async open() { try { await DB.init(); return true; } catch (e) { fail("errNet", e); return false; } },
@@ -68,7 +68,7 @@
           const all = (await DB.get(at("members"))) || {}; api.host = m.host === pid;
           if (!all[pid]) {
             if (m.started) { fail("errStarted"); return; }
-            if (Object.keys(all).length >= 5) { fail("errFull"); return; }
+            if (Object.keys(all).length >= 4) { fail("errFull"); return; }
             await DB.set(at(`members/${pid}`), { name, joined: Date.now() });
           }
         } catch (e) { fail("errNet", e); return; }
@@ -76,7 +76,7 @@
       },
       async launch() { // host only
         if (!api.host || playing) return; playing = true;
-        const people = list(), n = Math.min(5, Math.max(people.length, meta.settings.players)), bots = ["Léa", "Hugo", "Nina", "Tom"];
+        const people = list(), n = Math.min(4, Math.max(people.length, meta.settings.players)), bots = ["Léa", "Hugo", "Nina"];
         const seats = people.map(([id, m]) => ({ name: m.name, uid: id, kind: "human" }));
         while (seats.length < n) seats.push({ name: bots[seats.length - people.length], kind: "bot" });
         meta = { ...meta, started: true, seats };
@@ -108,9 +108,9 @@
   };
   // Texts of the online play, shown by play.js
   OUATNET.TXT = {
-    en: { tuto: "Tutorial", connecting: "Connecting…", roomT: "Your room", roomShare: "Send this code or this link to your friends.", roomLink: "Link", copy: "Copy the link", copied: "Copied", hostTag: "host", freeSeat: "Bot, or a friend who joins", waitHost: "The host will start the game.", leave: "Leave", online: "Play online", name: "Your name", code: "Room code", join: "Join", openSite: "Play online on the website", bot: "bot", away: "Let a bot play for {n}", backin: "Give {n} the seat back", sureNet: "Leave this online game?", errNet: "Online play is not available here.", errNoRoom: "This room does not exist. Check the code.", errStarted: "This game has already started.", errFull: "This room is full (5 players).", errClosed: "The room was closed." },
-    fr: { tuto: "Tutoriel", connecting: "Connexion…", roomT: "Votre salle", roomShare: "Envoyez ce code ou ce lien à vos amis.", roomLink: "Lien", copy: "Copier le lien", copied: "Copié", hostTag: "hôte", freeSeat: "Bot, ou un ami qui rejoint", waitHost: "L’hôte va lancer la partie.", leave: "Quitter", online: "Jouer en ligne", name: "Votre nom", code: "Code de la salle", join: "Rejoindre", openSite: "Jouer en ligne sur le site", bot: "bot", away: "Laisser un bot jouer pour {n}", backin: "Rendre sa place à {n}", sureNet: "Quitter cette partie en ligne ?", errNet: "Le jeu en ligne n’est pas disponible ici.", errNoRoom: "Cette salle n’existe pas. Vérifiez le code.", errStarted: "Cette partie a déjà commencé.", errFull: "Cette salle est pleine (5 joueurs).", errClosed: "La salle a été fermée." },
-    it: { tuto: "Tutorial", connecting: "Connessione…", roomT: "La tua stanza", roomShare: "Invia questo codice o questo link ai tuoi amici.", roomLink: "Link", copy: "Copia il link", copied: "Copiato", hostTag: "host", freeSeat: "Bot, o un amico che si unisce", waitHost: "L’host avvierà la partita.", leave: "Esci", online: "Gioca online", name: "Il tuo nome", code: "Codice della stanza", join: "Entra", openSite: "Gioca online sul sito", bot: "bot", away: "Lascia giocare un bot per {n}", backin: "Restituisci il posto a {n}", sureNet: "Lasciare questa partita online?", errNet: "Il gioco online non è disponibile qui.", errNoRoom: "Questa stanza non esiste. Controlla il codice.", errStarted: "Questa partita è già iniziata.", errFull: "Questa stanza è piena (5 giocatori).", errClosed: "La stanza è stata chiusa." },
+    en: { tuto: "Tutorial", connecting: "Connecting…", roomT: "Your room", roomShare: "Send this code or this link to your friends.", roomLink: "Link", copy: "Copy the link", copied: "Copied", hostTag: "host", freeSeat: "Bot, or a friend who joins", waitHost: "The host will start the game.", leave: "Leave", online: "Play online", name: "Your name", code: "Room code", join: "Join", openSite: "Play online on the website", bot: "bot", away: "Let a bot play for {n}", backin: "Give {n} the seat back", sureNet: "Leave this online game?", errNet: "Online play is not available here.", errNoRoom: "This room does not exist. Check the code.", errStarted: "This game has already started.", errFull: "This room is full (4 players).", errClosed: "The room was closed." },
+    fr: { tuto: "Tutoriel", connecting: "Connexion…", roomT: "Votre salle", roomShare: "Envoyez ce code ou ce lien à vos amis.", roomLink: "Lien", copy: "Copier le lien", copied: "Copié", hostTag: "hôte", freeSeat: "Bot, ou un ami qui rejoint", waitHost: "L’hôte va lancer la partie.", leave: "Quitter", online: "Jouer en ligne", name: "Votre nom", code: "Code de la salle", join: "Rejoindre", openSite: "Jouer en ligne sur le site", bot: "bot", away: "Laisser un bot jouer pour {n}", backin: "Rendre sa place à {n}", sureNet: "Quitter cette partie en ligne ?", errNet: "Le jeu en ligne n’est pas disponible ici.", errNoRoom: "Cette salle n’existe pas. Vérifiez le code.", errStarted: "Cette partie a déjà commencé.", errFull: "Cette salle est pleine (4 joueurs).", errClosed: "La salle a été fermée." },
+    it: { tuto: "Tutorial", connecting: "Connessione…", roomT: "La tua stanza", roomShare: "Invia questo codice o questo link ai tuoi amici.", roomLink: "Link", copy: "Copia il link", copied: "Copiato", hostTag: "host", freeSeat: "Bot, o un amico che si unisce", waitHost: "L’host avvierà la partita.", leave: "Esci", online: "Gioca online", name: "Il tuo nome", code: "Codice della stanza", join: "Entra", openSite: "Gioca online sul sito", bot: "bot", away: "Lascia giocare un bot per {n}", backin: "Restituisci il posto a {n}", sureNet: "Lasciare questa partita online?", errNet: "Il gioco online non è disponibile qui.", errNoRoom: "Questa stanza non esiste. Controlla il codice.", errStarted: "Questa partita è già iniziata.", errFull: "Questa stanza è piena (4 giocatori).", errClosed: "La stanza è stata chiusa." },
   };
   // After a reload of the tab, the player goes straight back to the room.
   OUATNET.rejoin = (room) => (room && mem.get("ouat3-room") === clean(room) ? { code: room, name: "" } : null);
