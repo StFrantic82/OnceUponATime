@@ -164,13 +164,8 @@
   const live = (k) => (ask && k in ask.opts ? ` data-key="${k}"` : ""), can = (k) => (ask && k in ask.opts ? "can" : "");
   const pv = (html, text) => { const id = `p${(pn += 1)}`; prev[id] = html + esc(text); return ` data-prev="${id}"`; };
   const tl = (c, k = "", pts = "", cls = "") => `<button type="button" class="tl ${can(k)} ${cls}"${live(k)}${pv(PZ.tile(c), PZ.about(c))} aria-label="${esc(PZ.about(c))}">${PZ.tile(c)}${pts}</button>`;
-  // in the cell of a Chapter: its points for now, and how many of each tag and side are around it
-  function recap(h, p) {
-    const cs = h.sl.map((q) => q.c).filter(Boolean); if (!cs.length) return "";
-    const n = (k, x) => cs.reduce((t, c) => t + [...c[k]].filter((q) => q === x).length, 0), L = PZ.L();
-    const list = [...["R", "C", "F", "I", "M"].map((x) => [PZ.tagIcon(x), n("g", x), L.tags[x]]), ["G", "B"].map((x) => [resourceIcon(x === "G" ? "Good" : "Bad", ""), n("s", x), L[x]])].flatMap((x) => (Array.isArray(x[0]) ? x : [x])).filter((x) => x[1]);
-    return `<span class="rcp" title="${esc(list.map((x) => `${x[1]} ${x[2]}`).join(", "))}"><span class="rcp-v">${E.blockScore(h, p)}${resourceIcon("vp", "VP")}</span><span class="rcp-t">${list.map((x) => `<span>${x[1] > 1 ? x[1] : ""}${x[0]}</span>`).join("")}</span></span>`;
-  }
+  // in the cell of a Chapter: its points for now (no list of the icons around it: Matthieu, since each Chapter counts a single element)
+  const recap = (h, p) => (h.sl.some((q) => q.c) ? `<span class="rcp"><span class="rcp-v">${E.blockScore(h, p)}${resourceIcon("vp", "VP")}</span></span>` : "");
   function block(p, h, i) {
     const pos = h.v ? PZ.spaces(h.v) : ["right"];
     const cells = h.sl.map((s, j) => { const k = p.id !== ME ? "" : s.c ? `w:${j}` : `s:${i}:${j}`, v = s.c && h.v ? E.tileScore(s.c, h, p) : 0, on = !h.v && s.c && ask && ask.sel === `r${j}`; return `<div class="b-${pos[j]}">${s.c ? `<button type="button" class="tl ${h.v ? "" : `held ${can(k)} ${on ? "sel" : ""}`}"${h.v ? "" : live(k)}${pv(PZ.tile(s.c), PZ.about(s.c))} aria-label="${esc(PZ.about(s.c))}">${PZ.mini(s.c)}${h.v && (s.c.t === "A" || v) ? `<span class="pts">${v}</span>` : ""}</button>` : `<button type="button" class="hole ${can(k)}"${live(k)}>${h.v ? PZ.slot(s.t) : PZ.waits()}</button>`}</div>`; }).join("");
