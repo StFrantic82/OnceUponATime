@@ -89,3 +89,6 @@
 .pc > b, .pz .block .pc > b, .pz .block .has-r .pc > b { position: absolute; left: .16em; top: .06em; margin: 0; font-size: 2.7em; } .pc > i .v3-slot { width: 1.9em; height: 1.9em; border-width: .12em; } .pc > i .v3-slot svg, .pc > i .v3-slot .game-icon { width: 1.55em; height: 1.55em; }
 .pc .go { gap: .28em; font-size: 1.55em; } .pc:has(.at-top):not(:has(.at-bottom)) .go { margin-top: 1em; } .pz .block .pc .go { margin-top: 0; font-size: 1.7em; } .pz .block .has-r .pc .go { font-size: 1.3em; gap: .7em; }
 .pc .go > span { gap: 0; white-space: nowrap; } .pc .go .when-book { margin-right: .15em; } .pc .go .vp .game-icon { width: .8em; height: .8em; } .pc .go .v3-slot, .pc .go .tg .game-icon { width: .95em; height: .95em; margin: 0; } .pc > .go { font-size: 1.45em; }
+.pc > .go { font-size: 2em; } .pc:has(.at-top):not(:has(.at-bottom)) .go { margin-top: 0; } .pz .block .pc .go { font-size: 2.2em; } .pz .block .has-r .pc .go { font-size: 1.6em; top: 1.75em; }
+.pc > .go { gap: .1em; } .pc:has(.at-top):not(:has(.at-bottom)) .go { margin-top: .9em; } .pz .block .pc .go { margin-top: 0; } .pz .block .has-r .pc .go { gap: 0; }
+.pc > .go { font-size: 1.7em; gap: .06em; }
