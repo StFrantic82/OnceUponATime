@@ -26,11 +26,12 @@ const LEG=5,legVP=c=>LEG-icons(c);
 // g: icons of a tag (each is 18 times in the bag); t, s: tiles of a kind, icons of a side;
 // each: sets of the 4 kinds; tags: sets of the 5 tags; full: Chapters with no empty space; gb, lc, oa: pairs Good + Bad, Legendary + Common, Item + Adventure; same: the most frequent tag; more: Bad beyond the Good; all: tiles
 const ADV=[["Q_R",["g","R",3,5],[4,9]],["Q_C",["g","C",3,5],[4,9]],["Q_F",["g","F",3,5],[4,9]],["Q_I",["g","I",3,5],[4,9]],["Q_M",["g","M",3,5],[4,9]],
-  ["MaisonSept",["s","G",6,9],[4,9]],["Ordre",["s","B",3,5],[3,6]],["Briques",["t","C",6,8],[3,7]],["Pacte",["t","L",3,5],[5,11]],["DernierVoeu",["t","O",2,3],[3,5]],["Neverland",["t","A",3,5],[3,6]],
-  ["PaysImaginaire",["each","",2,3],[4,8]],["Terrier",["tags","",1,2],[3,9]],["Sentier",["full","",3,5],[2,6]],["TridentRoi",["gb","",3,5],[3,8]],["PairesLC",["lc","",2,4],[3,7]],["PairesOA",["oa","",2,3],[3,6]],["MemeTag",["same","",4,6],[4,7]],["Morsure",["more","",1,3],[7,12]],["Tuiles",["all","",13,16],[2,5]]];
+  ["MaisonSept",["s","G",6,9],[4,9]],["Ordre",["s","B",3,5],[3,6]],["Briques",["t","C",6,8],[3,7]],["Pacte",["t","L",3,5],[4,9]],["DernierVoeu",["t","O",2,3],[3,6]],["Neverland",["t","A",3,5],[3,6]],
+  ["PaysImaginaire",["each","",2,3],[4,8]],["Terrier",["tags","",1,2],[3,9]],["Sentier",["full","",3,5],[2,6]],["TridentRoi",["gb","",3,5],[3,8]],["PairesLC",["lc","",2,4],[3,7]],["PairesOA",["oa","",2,3],[3,6]],["MemeTag",["same","",4,6],[4,7]],["Morsure",["more","",1,2],[8,12]],["Tuiles",["all","",14,17],[2,6]]];
 // ---- Chapters (Matthieu, 24/12): [spaces, element, VP for each one]. A tile must fit its space: C, L, O, A: that type; G, B: that icon; *: any tile.
 // The element is counted around this Chapter only, complete or not: g tag, s side (icons), t type. Each Chapter counts another one of the ten elements
-const CH={1:["CLO*","gM",4],2:["GBA*","gI",4],3:["BC**","sB",2],4:["CC**","tC",1],5:["CO*","gC",3],6:["G**","sG",1],7:["CA*","gF",2],8:["LO*","tL",2],9:["AL","gR",1],10:["O*","tO",1]},FULL=3;// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
+// 4th value: the space with the draw symbol (Matthieu, 25/12: on 3 Chapters only): a tile placed there makes the player draw 1 tile from the bag, dealt with like the others. On those that score little, and on a demanding space
+const CH={1:["CLO*","gM",5],2:["GBA*","gI",5],3:["BC**","sB",3],4:["CC**","tC",1,1],5:["CO*","gC",4],6:["G**","sG",1,0],7:["CA*","gF",2],8:["LO*","tL",2,1],9:["AL","gR",1],10:["O*","tO",1]},FULL=3;// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
 const sum=(cs,k,x)=>cs.reduce((a,c)=>a+[...c[k]].filter(q=>q==x).length,0);
 const elem=(k,cs)=>k[0]=="t"?cs.filter(c=>c.t==k[1]).length:sum(cs,k[0],k[1]);
 const fits=(t,c)=>t=="*"||(t=="G"||t=="B"?c.s.includes(t):c.t==t);
@@ -40,6 +41,7 @@ const WR={Perrault:["O",3],Grimm:["gb",3],Andersen:["C",2],Collodi:["full",2],Ca
 function makeEngine(N,OPT={},seed=1){
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const DV=OPT.dv??3.5,PR=1.1;// bots: what a drawn tile is worth, and how many more tiles come thanks to it
 const WAIT=OPT.wait??1,V=OPT.v||{},adv={};for(const a of ADV)adv[a[0]]={a:a[1],v:V[a[0]]??a[2]};
 const full=OPT.full??FULL,BOT=OPT.bot||[.6,1.5,.6,.8],ch={...CH,...OPT.ch},wr={...WR,...OPT.wr};
 // ---- scoring of one Chapter
@@ -51,7 +53,7 @@ const need=(q,b)=>{const[k,x,lo,hi]=q.a,m=Math.min,v=Object.values(b.g);return[k
 const advV=(c,b)=>{const q=adv[c.n],[x,lo,hi]=need(q,b);return x>=hi?q.v[1]:x>=lo?q.v[0]:0};
 // what an Adventure may bring in rl rounds (bots)
 const AVG={C:.47,F:.47,R:.47,I:.47,M:.47,tC:.8,tL:.67,tO:.2,tA:.3,tags:.3,full:.42,G:.95,B:.6,each:.3,more:.05,gb:.5,lc:.6,oa:.2,same:.75,all:2.1};
-const advE=(c,b,rl)=>{const q=adv[c.n],[x,lo,hi]=need(q,b),k=q.a[0],m=k=="t"?AVG["t"+q.a[1]]:k=="g"||k=="s"?AVG[q.a[1]]:AVG[k],P=y=>x>=y?.97:rl?1/(1+Math.exp(-1.6*(x+m*rl*1.15-y)/Math.sqrt(.4+rl*.35))):0;
+const advE=(c,b,rl)=>{const q=adv[c.n],[x,lo,hi]=need(q,b),k=q.a[0],m=k=="t"?AVG["t"+q.a[1]]:k=="g"||k=="s"?AVG[q.a[1]]:AVG[k],P=y=>x>=y?.97:rl?1/(1+Math.exp(-1.6*(x+m*rl*1.15*PR-y)/Math.sqrt(.4+rl*.35))):0;
   return P(lo)*q.v[0]+P(hi)*(q.v[1]-q.v[0])};
 const tileV=c=>c.t=="O"||c.t=="A"?0:c.t=="L"?legVP(c):COMVP-icons(c);
 const chV=(v,cs)=>{const q=ch[v];return q?q[2]*elem(q[1],cs)+(cs.length==q[0].length?full:0):0};
@@ -69,25 +71,27 @@ const mk=(t,n,g,s="")=>({t,n,g,s});
 const BAG=[...CHARS.flatMap(([k,n,t,s,q])=>Array(k).fill(mk(t,n,q,s))),...ITEMS.map(i=>mk("O",i[1],i[2],i[3])),...ADV.map(a=>mk("A",a[0],""))],SH={},EL={};
 for(const t of "*CLOAGB"){const l=BAG.filter(c=>fits(t,c));SH[t]=l.length/BAG.length;EL[t]={};for(const q of Object.values(ch))EL[t][q[1]]=elem(q[1],l)/l.length}
 const memo=new Map();
-function est(h,rl){let key=rl+"|"+h.v+"|";const cs=[],op=[];for(const s of h.sl){key+=(s.c?s.c.n:s.t)+",";if(s.c)cs.push(s.c);else op.push(s.t)}let m=memo.get(key);if(m!==undefined)return m;
-  const q=ch[h.v];let r=raw(cs,h.sl.length,null,h.v);if(op.length&&rl>0){let all=1;for(const t of op){const p=1-Math.pow(1-Math.min(.9,SH[t]*2.2*BOT[0]),rl);all*=p;r+=p*(Math.min(1.6,EL[t][q[1]]*BOT[1])*q[2]+BOT[2])}r+=Math.pow(all,BOT[3])*full}
+function est(h,rl){let key=rl+"|"+h.v+"|";const cs=[],op=[];let dr="";for(const s of h.sl){key+=(s.c?s.c.n:s.t)+",";if(s.c)cs.push(s.c);else{op.push(s.t);if(s.d)dr=s.t}}let m=memo.get(key);if(m!==undefined)return m;
+  const q=ch[h.v];let r=raw(cs,h.sl.length,null,h.v);if(op.length&&rl>0){let all=1;for(const t of op){const p=1-Math.pow(1-Math.min(.9,SH[t]*2.2*PR*BOT[0]),rl);all*=p;r+=p*(Math.min(1.6,EL[t][q[1]]*BOT[1])*q[2]+BOT[2])}r+=Math.pow(all,BOT[3])*full;if(dr)r+=DV*.85*(1-Math.pow(1-Math.min(.9,SH[dr]*2.2*PR*BOT[0]),rl))}
   if(memo.size>4e5)memo.clear();memo.set(key,r);return r}
 // what a waiting tile may still bring
 const HOLD=c=>c.t=="L"?.8*legVP(c)+.6*c.g.length:c.t=="A"?3.2:c.t=="O"?2.6:.7+.8*(COMVP-icons(c));
 function held(h,rl){let s=0;for(const q of h.sl)s+=q.c?HOLD(q.c)*(rl>1?.85:rl?.6:0):.3*Math.min(rl,2);return s}
 function E(p,rl){const bk=book(p);let s=0;for(const c of all(p))s+=c.t=="A"?advE(c,bk,rl):0;s+=goal(p);for(const h of p.ch)s+=h.v?est(h,rl):held(h,rl);return s}
-const clone=p=>({...p,ch:p.ch.map(h=>({v:h.v,sl:h.sl.map(s=>({t:s.t,c:s.c}))}))});
+const clone=p=>({...p,ch:p.ch.map(h=>({v:h.v,sl:h.sl.map(s=>({...s}))}))});
 const ST={},st=(k,x=1)=>{ST[k]=(ST[k]||0)+x};
 // ---- actions
 const slots=(p,c)=>{const o=[];p.ch.forEach((h,i)=>h.sl.forEach((s,j)=>{if(!s.c&&fits(s.t,c))o.push([i,j])}));return o};
 // a tile must be placed when a space accepts it; otherwise it is discarded
 function put(p,c,a,log){p.ch[a[0]].sl[a[1]].c=c;if(log)log.push(["put",c])}
+// the space a has the draw symbol: the tile drawn from the bag, or null
+const drawFor=(g,p,a)=>a[0]&&p.ch[a[0]].sl[a[1]].d?draw1(g)||null:null;
 const draw1=g=>{if(!g.bag.length){g.bag=shuf(g.dis);g.dis=[]}return g.bag.pop()};
-const newCh=v=>({v,sl:[...ch[v][0]].map(t=>({t,c:null}))});
+const newCh=v=>({v,sl:[...ch[v][0]].map((t,i)=>i===ch[v][3]?{t,c:null,d:1}:{t,c:null})});
 // the best way to place a group (bots): tile after tile, keeping the best w books at each step
-function bestLot(p,lot,rl,w=14){const c0=lot.slice().sort((a,b)=>(a.t=="C")-(b.t=="C"));let S=[{q:p,act:[],e:0}];
-  for(const c of c0){const nx=[];for(const z of S){const o=slots(z.q,c),seen=new Set();if(!o.length)nx.push({q:z.q,act:[...z.act,null],e:E(z.q,rl)});
-    for(const a of o){const k=a[0]+z.q.ch[a[0]].sl[a[1]].t;if(seen.has(k))continue;seen.add(k);const r=clone(z.q);put(r,c,a);nx.push({q:r,act:[...z.act,a],e:E(r,rl)})}}
+function bestLot(p,lot,rl,w=14){const c0=lot.slice().sort((a,b)=>(a.t=="C")-(b.t=="C"));let S=[{q:p,act:[],e:0,b:0}];
+  for(const c of c0){const nx=[];for(const z of S){const o=slots(z.q,c),seen=new Set();if(!o.length)nx.push({q:z.q,b:z.b,act:[...z.act,null],e:E(z.q,rl)+z.b});
+    for(const a of o){const s=z.q.ch[a[0]].sl[a[1]],k=a[0]+s.t+(s.d||"");if(seen.has(k))continue;seen.add(k);const r=clone(z.q);put(r,c,a);const b=z.b+(s.d?DV:0);nx.push({q:r,b,act:[...z.act,a],e:E(r,rl)+b})}}
     nx.sort((a,b)=>b.e-a.e);S=nx.slice(0,w)}
   return[S[0].e,lot.map(c=>S[0].act[c0.indexOf(c)])]}
 function newGame(){const g={N,round:0,first:R()*N|0,P:[],bag:[],dis:[],lots:[],played:[]};
@@ -108,12 +112,14 @@ function botTurn(g,k,log){const z=g.played[k],p=g.P[z.id];startTurn(g,k);
   // the waiting tiles are placed again together with the group
   const w=cont(p.ch[0]),q0=clone(p);for(const s of q0.ch[0].sl)s.c=null;const L=g.lots.map((l,i)=>l&&[i,...bestLot(q0,l.concat(w),g.rl)]).filter(Boolean);let b=L[0];for(const l of L)if(l[1]>b[1])b=l;
   if(k==0){st("choix");const v=L.map(l=>l[1]).sort((a,c)=>c-a);st("ecart_lots",v[0]-v[v.length-1]);st("pris1_"+g.lots[b[0]].length);g.lots.forEach(l=>st("vu_"+l.length))}
-  const lot=g.lots[b[0]];g.lots[b[0]]=null;st("prises",lot.length);for(const s of p.ch[0].sl)s.c=null;lot.concat(w).forEach((c,i)=>{const a=b[2][i];if(a){put(p,c,a,i<lot.length||!a[0]?(i<lot.length?log:null):log);if(!a[0])st("attente");else if(i>=lot.length)st("sortie")}else{st("perdue");if(g.round==1)st("perdue1");if(log)log.push(["lost",c]);g.dis.push(c)}})}
+  const lot=g.lots[b[0]];g.lots[b[0]]=null;st("prises",lot.length);let todo=0;const lay=(ts,acts,n)=>ts.forEach((c,i)=>{const a=acts[i];if(a){put(p,c,a,i<n||a[0]?log:null);if(!a[0])st("attente");else if(p.ch[a[0]].sl[a[1]].d)todo++}else{st("perdue");if(log)log.push(["lost",c]);g.dis.push(c)}});
+  for(const s of p.ch[0].sl)s.c=null;lay(lot.concat(w),b[2],lot.length);
+  for(;todo>0;todo--){const c=draw1(g);if(!c)break;st("pioche");const ts=[c,...cont(p.ch[0])];for(const s of p.ch[0].sl)s.c=null;lay(ts,bestLot(p,ts,g.rl)[1],1)}}
 function endRound(g){for(const l of g.lots)if(l){st("reste_"+l.length);g.dis.push(...l)}g.lots=[];g.first=g.played[0].id;for(const p of g.P)if(p.deck.length)p.hand.push(p.deck.pop())}
 function autoGame(){const g=newGame();for(let r=0;r<RN;r++){startRound(g);for(const p of order(g))play(g,p,botChapter(g,p));sortPlayed(g);g.played.forEach((_,k)=>botTurn(g,k));endRound(g)}return g}
 // a tie: the lowest sum of the numbers of the Chapters wins (Matthieu)
 const sumCh=p=>p.ch.reduce((a,h)=>a+h.v,0);
-return{FULL:full,advV,sumCh,profile,N,RN,WAIT,ST,CH:ch,WR:wr,adv,newGame,setWriter,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,all,cont,slots,fits,put,raw,book,blockScore:(h,p)=>score(p).blocks[p.ch.indexOf(h)],chapterScore:h=>chV(h.v,cont(h)),goalState:h=>h.sl.every(s=>s.c)?"ok":"",tileScore:(c,h,p)=>c.t=="A"?advV(c,book(p)):tileV(c),seed:()=>seed,setSeed:v=>{seed=v}};
+return{FULL:full,advV,sumCh,profile,N,RN,WAIT,ST,CH:ch,WR:wr,adv,newGame,setWriter,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,all,cont,slots,fits,put,drawFor,raw,book,blockScore:(h,p)=>score(p).blocks[p.ch.indexOf(h)],chapterScore:h=>chV(h.v,cont(h)),goalState:h=>h.sl.every(s=>s.c)?"ok":"",tileScore:(c,h,p)=>c.t=="A"?advV(c,book(p)):tileV(c),seed:()=>seed,setSeed:v=>{seed=v}};
 }
 root.OUATENGINE={makeEngine,fits,elem,icons,COMVP,CHARS,LEG,legVP,ITEMS,ADV,CH,WR,FULL};
 if(typeof module!=="undefined")module.exports=root.OUATENGINE;
