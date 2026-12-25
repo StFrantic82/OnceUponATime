@@ -15,7 +15,7 @@ Jeu de **Simone Luciani & Matthieu Verdier**. Matthieu écrit en français : **t
 - Le moins d'informations possible : une ligne par tuile, des icônes plutôt que des mots. Enlever une règle plutôt qu'en ajouter une.
 - Un personnage nommé n'existe qu'en un exemplaire ; seuls les groupes (Souris, Nains, Fées, Pirates, Soldats, Garçons perdus) sont multiples.
 - Places d’un Chapitre : toujours une en haut. 2 = haut et bas ; 3 = haut, gauche, droite ; 4 = toutes.
-- Un type = une couleur et une icône partout (`--k-C/L/O/A` dans `v3.css`) : Commun gris, Légendaire doré, Objet cuivre, Aventure violet ; Gentil / Méchant = bandeau du nom + icône ronde.
+- Un type = une couleur et une icône partout (`--k-C/L/O/A` dans `v3.css`) : Commun gris, Légendaire doré, Objet cuivre, Aventure violet ; le bandeau du nom et le cadre ont la couleur du type, jamais bleu / rouge (Matthieu, 25/12) ; Gentil / Méchant = icône ronde seulement.
 
 ## Le jeu
 
