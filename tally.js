@@ -7,6 +7,8 @@
     const V = list.map((m) => m.vp), hi = Math.max(...V), lo = Math.min(...V), put = (k, m, x) => { P[`n${k}`] += x; Object.entries(m).forEach(([q, v]) => { P[k][q] = (P[k][q] || 0) + v * x; }); };
     list.forEach((m) => { put("a", m, 1); if (m.vp === hi) put("w", m, 1 / V.filter((v) => v === hi).length); if (m.vp === lo) put("l", m, 1 / V.filter((v) => v === lo).length); });
   };
+  // A mark of the rules, to know when the measures of global-data.js are out of date
+  root.OUATSIG = (X) => { let h = 7; for (const c of JSON.stringify([X.CHARS, X.ITEMS, X.ADV, X.CH, X.WR, X.FULL, X.LEG, X.COMVP])) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
   // The groups by composition: how often each one was there when a player had a choice, how often it was taken, and how often it would be at random. picks: see pick() in engine.js
   root.OUATLOTS = (L, picks) => (picks || []).forEach(([, a, o]) => [a, ...o].forEach((k, i) => { const r = (L[k] ??= { seen: 0, taken: 0, rand: 0 }); r.seen += 1; r.taken += i ? 0 : 1; r.rand += 1 / (o.length + 1); }));
   root.OUATTALLY = function (E, into) {
