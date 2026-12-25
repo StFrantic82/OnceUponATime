@@ -7,14 +7,16 @@
     const V = list.map((m) => m.vp), hi = Math.max(...V), lo = Math.min(...V), put = (k, m, x) => { P[`n${k}`] += x; Object.entries(m).forEach(([q, v]) => { P[k][q] = (P[k][q] || 0) + v * x; }); };
     list.forEach((m) => { put("a", m, 1); if (m.vp === hi) put("w", m, 1 / V.filter((v) => v === hi).length); if (m.vp === lo) put("l", m, 1 / V.filter((v) => v === lo).length); });
   };
+  // The groups by composition: how often each one was there when a player had a choice, how often it was taken, and how often it would be at random. picks: see pick() in engine.js
+  root.OUATLOTS = (L, picks) => (picks || []).forEach(([, a, o]) => [a, ...o].forEach((k, i) => { const r = (L[k] ??= { seen: 0, taken: 0, rand: 0 }); r.seen += 1; r.taken += i ? 0 : 1; r.rand += 1 / (o.length + 1); }));
   root.OUATTALLY = function (E, into) {
-    const N = E.N, rows = into ? into.rows : {}, t = into ? into.t : { games: 0, seats: 0, score: 0, min: 1e9, max: -1e9, gap: 0, done: 0, tiles: 0, awake: 0, items: 0, quests: 0, prof: OUATPROF() };
+    const N = E.N, rows = into ? into.rows : {}, t = into ? into.t : { games: 0, seats: 0, score: 0, min: 1e9, max: -1e9, gap: 0, done: 0, tiles: 0, awake: 0, items: 0, quests: 0, prof: OUATPROF(), lots: {} };
     const row = (kind, name, d, w) => { const k = `${kind}:${name}`, r = (rows[k] ??= { kind, name, n: 0, d: 0, d2: 0, w: 0, e: 0 }); r.n += 1; r.d += d; r.d2 += d * d; r.w += w; r.e += 1 / N; };
     return {
       t, rows,
       add(g) {
         const S = g.P.map((p) => E.score(p)), T = S.map((s) => s.total), R = g.P.map((p, i) => T[i] * 1000 - E.sumCh(p)), best = Math.max(...R), tie = R.filter((x) => x === best).length, avg = T.reduce((a, b) => a + b, 0) / N, o = T.slice().sort((a, b) => b - a);
-        t.games += 1; t.seats += N; t.gap += o[0] - o[1]; root.OUATPROFADD(t.prof, g.P.map((p) => E.profile(p)));
+        root.OUATLOTS(t.lots, g.picks); t.games += 1; t.seats += N; t.gap += o[0] - o[1]; root.OUATPROFADD(t.prof, g.P.map((p) => E.profile(p)));
         g.P.forEach((p, i) => {
           const s = S[i], d = s.total - avg, w = (R[i] === best ? 1 / tie : 0) - 1 / N, cs = E.all(p);
           t.score += s.total; t.min = Math.min(t.min, s.total); t.max = Math.max(t.max, s.total);

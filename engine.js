@@ -1,7 +1,7 @@
 // Once Upon a Time — rules and bots (December 2026, after Simone's feedback): no coins, no XP, no immediate effect.
 // A Chapter is a number, 2 to 4 free spaces, and an objective of its own: a number of icons or tiles around it ("3 Bad"). Each type of tile has its own logic, with as little information as possible:
 //   Common               two elements: a tag and a side for most; the single ones swap one for a second tag, a second side or 1 VP (COMVP less 1 per icon). No two names are alike
-//   Legendary            0 to 3 tags and 0 to 2 sides (Good, Bad, or one of each); 5 VP, less 1 per icon (legVP): nothing for those with 5 icons, so nothing to count
+//   Legendary            0 to 3 tags and 0 to 2 sides (Good, Bad, or one of each); 6 VP, less 1 per icon (legVP; Matthieu, 25/12: 1 more than before, since it stops the group)
 //   Item                 the objective of its Chapter needs one less; and at most one small thing: a tag or a side (Matthieu: a family game, no text to read)
 //   Adventure            no tag: a challenge for the whole book, many VP or nothing: a bet
 // So: only the objective of a Chapter looks at the tiles around it; Adventures and the Writer look at the whole book.
@@ -20,7 +20,7 @@ const COMVP=2;
 const icons=c=>c.g.length+c.s.length;// 0 to 3 tags, 0 to 2 sides; "GB" = both, an ambivalent character
 // ---- Items: [copies, name, tag, side]: 14 famous ones, two for each tag and each side. Never any VP (Matthieu)
 const ITEMS=[[1,"Pantoufle","C",""],[1,"Rose","C",""],[1,"Bottes","F",""],[1,"Epee","F",""],[1,"Tapis","R",""],[1,"Navire","R",""],[1,"Miroir","I",""],[1,"Horloge","I",""],[1,"Lampe","M",""],[1,"Livre","M",""],[1,"Souliers","","G"],[1,"Carrosse","","G"],[1,"Pomme","","B"],[1,"Rouet","","B"]];
-const LEG=5,legVP=c=>LEG-icons(c);
+const LEG=6,legVP=c=>LEG-icons(c);
 // ---- Adventures: a goal for the whole book (the tiles still waiting do not count): [name, condition, VP]
 // All 20 have the same picture and name, and score in two steps (Matthieu): [what is counted in the book, "", low, high], [VP low, VP high]
 // g: icons of a tag (each is 18 times in the bag); t, s: tiles of a kind, icons of a side;
@@ -31,7 +31,7 @@ const ADV=[["Q_R",["g","R",3,5],[4,9]],["Q_C",["g","C",3,5],[4,9]],["Q_F",["g","
 // ---- Chapters (Matthieu, 24/12): [spaces, element, VP for each one]. A tile must fit its space: C, L, O, A: that type; G, B: that icon; *: any tile.
 // The element is counted around this Chapter only, complete or not: g tag, s side (icons), t type. Each Chapter counts another one of the ten elements
 // 4th value: the space with the draw symbol (Matthieu, 25/12: on 3 Chapters only): a tile placed there makes the player draw 1 tile from the bag, dealt with like the others. On those that score little, and on a demanding space
-const CH={1:["CLO*","gM",5],2:["GBA*","gI",5],3:["BC**","sB",3],4:["CC**","tC",1,1],5:["CO*","gC",4],6:["G**","sG",1,0],7:["CA*","gF",2],8:["LO*","tL",2,1],9:["AL","gR",1],10:["O*","tO",1]},FULL=3;// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
+const CH={1:["CLO*","gM",5],2:["GBA*","gI",5],3:["BC**","sB",3],4:["CC**","tC",1,1],5:["CO*","gC",5],6:["GC*","sG",2,0],7:["CA*","gF",3],8:["LO*","tL",2,1],9:["AL","gR",2],10:["O*","tO",1]},FULL=3;// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
 const sum=(cs,k,x)=>cs.reduce((a,c)=>a+[...c[k]].filter(q=>q==x).length,0);
 const elem=(k,cs)=>k[0]=="t"?cs.filter(c=>c.t==k[1]).length:sum(cs,k[0],k[1]);
 const fits=(t,c)=>t=="*"||(t=="G"||t=="B"?c.s.includes(t):c.t==t);
@@ -108,18 +108,21 @@ function botChapter(g,p){let bs=-1e9,bv;for(const v of chapterOptions(g,p)){cons
 function play(g,p,v){p.hand.splice(p.hand.indexOf(v),1);g.played.push({id:p.id,v,ord:g.played.length})}
 const sortPlayed=g=>g.played.sort((a,b)=>b.v-a.v||a.ord-b.ord);
 function startTurn(g,k){const z=g.played[k];g.P[z.id].ch.push(newCh(z.v))}
+// remembers each choice between groups, for the statistics: [player, the group taken, the groups left], each as its types ("CCL"); nothing when only one group is left
+const comp=l=>l.map(c=>c.t).sort((a,b)=>"COAL".indexOf(a)-"COAL".indexOf(b)).join("");
+function pick(g,id,i){const o=g.lots.filter((l,j)=>l&&j!=i);if(o.length)(g.picks??=[]).push([id,comp(g.lots[i]),o.map(comp)])}
 function botTurn(g,k,log){const z=g.played[k],p=g.P[z.id];startTurn(g,k);
   // the waiting tiles are placed again together with the group
   const w=cont(p.ch[0]),q0=clone(p);for(const s of q0.ch[0].sl)s.c=null;const L=g.lots.map((l,i)=>l&&[i,...bestLot(q0,l.concat(w),g.rl)]).filter(Boolean);let b=L[0];for(const l of L)if(l[1]>b[1])b=l;
   if(k==0){st("choix");const v=L.map(l=>l[1]).sort((a,c)=>c-a);st("ecart_lots",v[0]-v[v.length-1]);st("pris1_"+g.lots[b[0]].length);g.lots.forEach(l=>st("vu_"+l.length))}
-  const lot=g.lots[b[0]];g.lots[b[0]]=null;st("prises",lot.length);let todo=0;const lay=(ts,acts,n)=>ts.forEach((c,i)=>{const a=acts[i];if(a){put(p,c,a,i<n||a[0]?log:null);if(!a[0])st("attente");else if(p.ch[a[0]].sl[a[1]].d)todo++}else{st("perdue");if(log)log.push(["lost",c]);g.dis.push(c)}});
+  pick(g,p.id,b[0]);const lot=g.lots[b[0]];g.lots[b[0]]=null;st("prises",lot.length);let todo=0;const lay=(ts,acts,n)=>ts.forEach((c,i)=>{const a=acts[i];if(a){put(p,c,a,i<n||a[0]?log:null);if(!a[0])st("attente");else if(p.ch[a[0]].sl[a[1]].d)todo++}else{st("perdue");if(log)log.push(["lost",c]);g.dis.push(c)}});
   for(const s of p.ch[0].sl)s.c=null;lay(lot.concat(w),b[2],lot.length);
   for(;todo>0;todo--){const c=draw1(g);if(!c)break;st("pioche");const ts=[c,...cont(p.ch[0])];for(const s of p.ch[0].sl)s.c=null;lay(ts,bestLot(p,ts,g.rl)[1],1)}}
 function endRound(g){for(const l of g.lots)if(l){st("reste_"+l.length);g.dis.push(...l)}g.lots=[];g.first=g.played[0].id;for(const p of g.P)if(p.deck.length)p.hand.push(p.deck.pop())}
 function autoGame(){const g=newGame();for(let r=0;r<RN;r++){startRound(g);for(const p of order(g))play(g,p,botChapter(g,p));sortPlayed(g);g.played.forEach((_,k)=>botTurn(g,k));endRound(g)}return g}
 // a tie: the lowest sum of the numbers of the Chapters wins (Matthieu)
 const sumCh=p=>p.ch.reduce((a,h)=>a+h.v,0);
-return{FULL:full,advV,sumCh,profile,N,RN,WAIT,ST,CH:ch,WR:wr,adv,newGame,setWriter,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,all,cont,slots,fits,put,drawFor,raw,book,blockScore:(h,p)=>score(p).blocks[p.ch.indexOf(h)],chapterScore:h=>chV(h.v,cont(h)),goalState:h=>h.sl.every(s=>s.c)?"ok":"",tileScore:(c,h,p)=>c.t=="A"?advV(c,book(p)):tileV(c),seed:()=>seed,setSeed:v=>{seed=v}};
+return{FULL:full,advV,sumCh,profile,N,RN,WAIT,ST,CH:ch,WR:wr,adv,newGame,setWriter,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,all,cont,slots,fits,put,pick,drawFor,raw,book,blockScore:(h,p)=>score(p).blocks[p.ch.indexOf(h)],chapterScore:h=>chV(h.v,cont(h)),goalState:h=>h.sl.every(s=>s.c)?"ok":"",tileScore:(c,h,p)=>c.t=="A"?advV(c,book(p)):tileV(c),seed:()=>seed,setSeed:v=>{seed=v}};
 }
 root.OUATENGINE={makeEngine,fits,elem,icons,COMVP,CHARS,LEG,legVP,ITEMS,ADV,CH,WR,FULL};
 if(typeof module!=="undefined")module.exports=root.OUATENGINE;

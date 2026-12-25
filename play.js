@@ -15,7 +15,7 @@
       ch: "Scegli il Capitolo che giochi in questo round.", chH: "Il numero più alto prende per primo. Già giocati: {l}", none: "nessuno", lot: "Scegli un gruppo.", last: "Resta un solo gruppo: è tuo.", place: "Piazza {c}.", lost: "{c} non ha spazio: la tessera è scartata.", ok: "OK", drew: "Hai pescato: {c}.", undo: "Annulla l’ultima mossa", think: "{n} gioca…", groups: "I gruppi", book: "Il tuo libro", bookOf: "Il libro di {n}", left: "{n} tessere nel sacchetto", took: "prende {l}", log: "Che cosa è successo", zoom: "Passa il mouse su una tessera per ingrandirla.", final: "Punteggio finale", blocks: "Tessere", sc: ["Personaggi", "Capitoli", "Capitoli completi", "Avventure"], each: "{n} PV ciascuno", writer: "Scrittore", total: "Totale", win: "Vince {n}!", me: "Hai vinto!", tie: "Vittoria condivisa!", again: "Nuova partita", see: "Vedi i libri", sure: "Lasciare questa partita e iniziarne una nuova?", yes: "Nuova partita", no: "Continua" },
   };
   const T = (k, v = {}) => { const s = (TXT[I18N.lang] || TXT.en)[k]; return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (_, q) => v[q]) : s; };
-  const $ = (id) => document.getElementById(id), BOTS = ["", "Léa", "Hugo", "Nina"], COLORS = PZ.PLAYERS.map((c) => c[0]), DARK = PZ.PLAYERS.map((c) => c[1]), CARDS = document.body.dataset.page === "cards", SAVE = "ouat-simple-game-22", FAST = window.OUATFAST || /[?&]fast\b/.test(location.search), PDF = "https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-print-and-play-fr.pdf";
+  const $ = (id) => document.getElementById(id), BOTS = ["", "Léa", "Hugo", "Nina"], COLORS = PZ.PLAYERS.map((c) => c[0]), DARK = PZ.PLAYERS.map((c) => c[1]), CARDS = document.body.dataset.page === "cards", SAVE = "ouat-simple-game-23", FAST = window.OUATFAST || /[?&]fast\b/.test(location.search), PDF = "https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-print-and-play-fr.pdf";
   let E, g = null, ask = null, view = 0, busy = "", log = [], over = null, run = 0, players = 2, prev = {}, pn = 0;
   let ME = 0, SEATS = null, NET = null, stepN = 0, base = "", incoming = null, wake = null, shownLive = false, turn = false, tuto = null;
   const me = () => g.P[ME], who = (id) => (id === ME ? T("you") : SEATS ? SEATS[id].name : BOTS[id]), wait = (ms) => new Promise((ok) => setTimeout(ok, FAST ? 0 : ms));
@@ -83,7 +83,7 @@
         if (!lot) {
           const L = g.lots.map((l, i) => [i, l]).filter((x) => x[1]); let i = L[0][0]; only = L.length < 2 ? T("last") : "";
           if (L.length > 1) { i = await pick({ prompt: T("lot"), opts: Object.fromEntries(L.map(([q]) => [`lot:${q}`, q])) }); move(); }
-          lot = g.lots[i]; g.lots[i] = null; sel = 0;
+          E.pick(g, ME, i); lot = g.lots[i]; g.lots[i] = null; sel = 0;
         }
         const undo = past.length > 0;
         const spots = (c, held) => E.slots(me(), c).filter(([a]) => a || !held), W = me().ch[0].sl, out = W.map((s, j) => [j, s.c]).filter(([, c]) => c && spots(c, true).length);
