@@ -40,7 +40,8 @@ window.PZ = (function () {
   const about = (c) => [c.t === "A" ? L().A : `${name(c.n)} · ${L()[c.t]}`, [...c.g].map((t) => L().tags[t]).join(" + "), [...c.s].map((s) => L()[s]).join(" + "), text(c)].filter(Boolean).join(" · ");
   // ---- faces. The sentences use the words that the card faces turn into icons (VP, Strength, Good...)
   const WORD = { C: "Charm", F: "Strength", R: "Dexterity", I: "Intelligence", M: "Sorcery" };
-  const icons = (c) => [...c.g].map((t) => skillIcon(WORD[t])).concat([...c.s].map((x) => `<span class="al">${ico(x === "G" ? "Good" : "Bad")}</span>`)).join("");
+  // the icons hang on small unrolled scrolls (Matthieu): one for the tags, a second one for Good / Bad
+  const scroll = (l) => (l.length ? `<span class="rb">${l.join("")}</span>` : ""), icons = (c) => scroll([...c.g].map((t) => skillIcon(WORD[t]))) + scroll([...c.s].map((x) => `<span class="al">${ico(x === "G" ? "Good" : "Bad")}</span>`));
   // One layout for all the tiles, so that nothing ever moves (Matthieu, 25/12): the tags then Good / Bad at the top left, the VP at the top right, the name at the bottom, the type at the bottom right. An Adventure has its table above its name
   const face = (c) => { const n = name(c.n), r = rule(c); return `${CardArt.art(OUATNAMES[c.n])}${c.g || c.s ? `<span class="ti">${icons(c)}</span>` : ""}${r ? `<span class="${c.t === "A" ? "ta" : "tv"}">${r}</span>` : ""}<span class="tb"><span class="tn ${n.length > 18 ? "long" : ""}">${esc(n)}</span>${slot(c.t)}</span>`; };
   const tile = (c) => `<span class="pzt pzt-${c.t}"><span class="tf">${face(c)}</span></span>`;
