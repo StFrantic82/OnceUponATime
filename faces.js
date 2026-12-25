@@ -40,23 +40,12 @@ window.PZ = (function () {
   const about = (c) => [c.t === "A" ? L().A : `${name(c.n)} · ${L()[c.t]}`, [...c.g].map((t) => L().tags[t]).join(" + "), [...c.s].map((s) => L()[s]).join(" + "), text(c)].filter(Boolean).join(" · ");
   // ---- faces. The sentences use the words that the card faces turn into icons (VP, Strength, Good...)
   const WORD = { C: "Charm", F: "Strength", R: "Dexterity", I: "Intelligence", M: "Sorcery" };
-  function phrase(c) {
-    if (c.t === "L" || c.t === "C") return flat(c) ? `${flat(c)} VP` : "";
-    if (c.t !== "A") return "";
-    const { a, v } = adv[c.n];
-    return `${a[2]} / ${a[3]} Charm: ${v.join(" / ")} VP.`; // "Charm" is then replaced by the icons of what is counted
-  }
-  const tagRow = (g) => [...g].map((t) => skillIcon(WORD[t])).join("");
-  function tile(c) {
-    // beyond three icons beside the name, the tags go on the picture
-    const two = c.s.length > 1, many = c.g.length > 2 || c.g.length + c.s.length > 3, card = { name: OUATNAMES[c.n], alignment: c.s[0] === "G" ? "Good" : c.s ? "Bad" : "", icons: many ? "" : Object.entries([...c.g].reduce((o, t) => ({ ...o, [WORD[t]]: (o[WORD[t]] || 0) + 1 }), {})).map(([k, n]) => `${k} ${n}`).join(", "), effect: phrase(c), scoring: phrase(c), theme: "", number: "" };
-    let html = c.t === "A" ? V3.quest(card) : V3.common(card).replace(/<span class="v3-type">.*?<\/span><\/?|<span class="v3-type">[\s\S]*?<\/svg><\/span><\/span>/, `<span class="v3-type">${V3.slotIcon(c.t)}</span>`);
-    if (c.t === "A") html = html.replace(/(<header class="fc-name"[^>]*>)[^<]*/, `$1${L().A}`).replace(/(<span class="q-label q-what">)[\s\S]*?(<\/span><span class="q-spacer">)/, (_, x, y) => x + counted(adv[c.n].a) + y);
-    if (two) html = html.replace("</header>", `<span class="fc-align-ico">${ico(c.s[1] === "G" ? "Good" : "Bad")}</span></header>`);
-    return `<span class="pzt pzt-${c.t} ${c.s ? "" : "nos"} ${two ? "two-s" : ""} ${c.s === "GB" ? "mix" : ""}">${many ? html.replace('<div class="fc-art">', `<div class="fc-art"><span class="pz-tags">${tagRow(c.g)}</span>`) : html}</span>`;
-  }
-  // small tile in a book: the tags, the side, and the points or the name
-  const mini = (c) => `<span class="mini mi-${c.t}${c.g.length > 2 ? " mi-3" : ""}">${CardArt.art(OUATNAMES[c.n])}<span class="mi-tags">${tagRow(c.g)}</span>${c.s ? `<span class="mi-side">${[...c.s].map((s) => ico(s === "G" ? "Good" : "Bad")).join("")}</span>` : ""}${c.t === "C" ? `<span class="mi-name">${esc(name(c.n))}</span>` : ""}${rule(c) ? `<span class="ru">${rule(c)}</span>` : ""}</span>`;
+  const icons = (c) => [...c.g].map((t) => skillIcon(WORD[t])).concat([...c.s].map((x) => `<span class="al">${ico(x === "G" ? "Good" : "Bad")}</span>`)).join("");
+  // One layout for all the tiles, so that nothing ever moves (Matthieu, 25/12): the tags then Good / Bad at the top left, the VP at the top right, the name at the bottom, the type at the bottom right. An Adventure has its table above its name
+  const face = (c) => { const n = name(c.n), r = rule(c); return `${CardArt.art(OUATNAMES[c.n])}${c.g || c.s ? `<span class="ti">${icons(c)}</span>` : ""}${r ? `<span class="${c.t === "A" ? "ta" : "tv"}">${r}</span>` : ""}<span class="tb ${c.s === "GB" ? "mix" : c.s ? `al-${c.s[0]}` : ""}"><span class="tn ${n.length > 18 ? "long" : ""}">${esc(n)}</span>${slot(c.t)}</span>`; };
+  const tile = (c) => `<span class="pzt pzt-${c.t}"><span class="tf">${face(c)}</span></span>`;
+  // small tile in a book: the same
+  const mini = (c) => `<span class="mini mi-${c.t}">${face(c)}</span>`;
   // how many of each tag are in the bag, the most frequent first
   const tagCount = () => { const n = {}; list().forEach((c) => [...c.g].forEach((t) => { n[t] = (n[t] || 0) + c.k; })); return Object.entries(n).sort((a, b) => b[1] - a[1]); };
   const tagKey = () => `<div class="pz-freq">${tagCount().map(([t, n]) => `<span>${skillIcon(WORD[t])}<b>${esc(L().tags[t])}</b></span>`).join("")}</div>`;
@@ -65,10 +54,11 @@ window.PZ = (function () {
   const spaces = (v) => ({ 2: ["top", "bottom"], 3: ["top", "left", "right"], 4: POS })[P.CH[v][0].length];
   const chapterText = (v) => { const [, k, n] = P.CH[v]; return fill(L().chT, { w: n, x: word([...k]) }); };
   const drawText = (v) => (P.CH[v][3] === undefined ? "" : ` ${L().dr}`);
-  // the number of a Chapter is set in an ornament, like the head of a chapter in an old book: no text on the card (Matthieu)
-  const HALF = `<path d="M45 33C36 35 33 23 22 22C12 21 6 28 9 35C11 40 19 40 19 34C19 31 15 30 14 33"/><path d="M40 35C36 43 28 45 23 41"/><path d="M50 13C46 7 38 7 37 12C36.500 15 40 16.500 41 14"/><path d="M50 53C44 49 36 49 30 53"/><path class="f" d="M31 25C31 18 26 14 19 14C20 20 24 25 31 25Z"/><path class="f" d="M33 39C35 45 32 49 27 51C25 46 27 41 33 39Z"/><circle class="f" cx="5" cy="24" r="1.800"/><circle class="f" cx="26" cy="54.500" r="1.500"/>`.replace(/\.(\d)00/g, ".$1");
-  const FLEURON = `<svg viewBox="0 0 140 60" aria-hidden="true"><g>${HALF}</g><g transform="matrix(-1 0 0 1 140 0)">${HALF}</g><path class="f" d="M70 3L74.500 9L70 15L65.500 9Z"/><path class="f" d="M70 50.500L73 54L70 57.500L67 54Z"/><path d="M53 9.500H62M78 9.500H87M54 54H64M76 54H86"/></svg>`.replace(/\.500/g, ".5");
-  const chapter = (v, color = "#7a3a24", now = "") => { const [sl, k, n, d] = P.CH[v]; return `<span class="pc" style="--c:${color}" role="img" aria-label="${L().chN} ${v}">${spaces(v).map((p, i) => `<i class="at-${p}">${slot(sl[i])}${i === d ? drawIcon : ""}</i>`).join("")}<span class="ct">${FLEURON}<b>${v}</b></span><span class="go"><b>${n}</b>${VP}<em>×</em>${sym([...k])}</span>${now}</span>`; };
+  // the number of a Chapter is an ornate initial, as at the head of a chapter in an old book, then a rule like in a novel: no text on the card (Matthieu)
+  const VINE = `<path d="M8 27C7 15 14 8 27 8"/><path d="M27 8C32 8 32 14 28 14C25.7 14 25.4 11.3 27.3 11"/><path d="M8 27C8 32 14 32 14 28C14 25.7 11.3 25.4 11 27.3"/><path d="M11.500 14.500C14 14 17 16 17 19.500"/><path class="f" d="M12 12C15.500 11.500 18.500 13.500 19 18C14.500 18 12 15.500 12 12Z"/><circle class="f" cx="9.300" cy="9.300" r="1.300"/>`.replace(/\.(\d)00/g, ".$1");
+  const INITIAL = `<svg viewBox="0 0 60 60" aria-hidden="true"><rect class="bg" width="60" height="60" rx="3"/><rect class="in" x="3.5" y="3.5" width="53" height="53" rx="1.5"/><g class="vn">${["", "matrix(-1 0 0 1 60 0)", "matrix(1 0 0 -1 0 60)", "matrix(-1 0 0 -1 60 60)"].map((m) => `<g${m ? ` transform="${m}"` : ""}>${VINE}</g>`).join("")}</g></svg>`;
+  const RULE = `<svg class="rl" viewBox="0 0 120 12" aria-hidden="true"><path class="f" d="M4 6L46 5V7ZM116 6L74 5V7ZM60 1.2L64.500 6L60 10.8L55.500 6Z"/><path d="M52 6C52 3 48 2.6 47.500 5M68 6C68 3 72 2.600 72.500 5M52 6C52 9 48 9.400 47.500 7M68 6C68 9 72 9.400 72.500 7"/><circle class="f" cx="4" cy="6" r="1.2"/><circle class="f" cx="116" cy="6" r="1.2"/></svg>`.replace(/\.(\d)00/g, ".$1");
+  const chapter = (v, color = "#7a3a24", now = "") => { const [sl, k, n, d] = P.CH[v]; return `<span class="pc" style="--c:${color}" role="img" aria-label="${L().chN} ${v}">${spaces(v).map((p, i) => `<i class="at-${p}">${slot(sl[i])}${i === d ? drawIcon : ""}</i>`).join("")}<span class="ct">${INITIAL}<b>${v}</b></span>${RULE}<span class="go"><b>${n}</b>${VP}<em>×</em>${sym([...k])}</span>${now}</span>`; };
   const goalSym = (n) => { const [k, v] = P.WR[n], one = { O: slot("O"), L: slot("L"), F: sym(["g", "F"]), R: sym(["g", "R"]), I: sym(["g", "I"]), M: sym(["g", "M"]), C: sym(["g", "C"]), full: V3.whenIcon.full() }[k], box = (s) => `<i class="bx">${s}</i>`; return `<span class="ru"><b>${v}</b>${VP}<em>×</em>${one || box(k === "gb" ? sym(["s", "G"]) + sym(["s", "B"]) : k === "tags2" ? `<b class="n">2</b>${TAG_ICON}` : k === "adv1" ? slot("A") : k === "bad2" ? `<b class="n">2</b>${sym(["s", "B"])}` : k === "ty3" ? `<b class="n">3</b>${sym(["ty"])}` : k === "low" ? `<b class="n num">1-5</b>` : k === "high" ? `<b class="n num">6-10</b>`: `<b class="n">2</b>${slot("C")}`)}</span>`; };
   const goalText = (n) => fill(L().W[P.WR[n][0]], { v: P.WR[n][1] });
   const CLOCK = `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.500" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 9v7.500l5 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
