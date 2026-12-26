@@ -25,10 +25,10 @@ const LEG=6,legVP=c=>LEG-icons(c);
 // ---- Adventures: a goal for the whole book (the tiles still waiting do not count): [name, condition, VP]
 // All 16 have the same picture and name, and score in two steps (Matthieu): [what is counted in the book, "", low, high], [VP low, VP high]
 // g: icons of a tag (each is 19 times in the bag); t, s: tiles of a kind, icons of a side;
-// each: sets of the 4 kinds; tags: sets of the 4 tags; full: Chapters with no empty space; gb, lc, oa: pairs Good + Bad, Legendary + Common, Item + Adventure; same: the most frequent tag; more: Bad beyond the Good; all: tiles
+// each: sets of the 4 kinds; tags: sets of the 4 tags; full: Chapters with no empty space; gb, lc, oa: pairs Good + Bad, Legendary + Common, Item + Adventure; same: the most frequent tag; all: tiles
 const ADV=[["Q_C",["g","C",4,6],[4,9]],["Q_F",["g","F",4,6],[4,9]],["Q_R",["g","R",4,6],[4,9]],["Q_M",["g","M",4,6],[4,9]],
-  ["MaisonSept",["s","G",6,9],[4,9]],["Ordre",["s","B",3,5],[3,6]],["Briques",["t","C",6,8],[3,7]],["Pacte",["t","L",3,5],[4,9]],["DernierVoeu",["t","O",2,3],[3,6]],
-  ["PaysImaginaire",["each","",2,3],[4,8]],["Terrier",["tags","",2,3],[3,9]],["Sentier",["full","",3,5],[2,6]],["TridentRoi",["gb","",3,5],[3,8]],["MemeTag",["same","",5,7],[4,7]],["Morsure",["more","",1,2],[8,12]],["Tuiles",["all","",14,17],[2,6]]];
+  ["MaisonSept",["s","G",6,9],[4,9]],["Ordre",["s","B",3,5],[3,6]],["Briques",["t","C",6,8],[3,7]],["Pacte",["t","L",3,5],[4,9]],["DernierVoeu",["t","O",2,3],[3,6]],["Neverland",["t","A",3,5],[3,6]],
+  ["PaysImaginaire",["each","",2,3],[4,8]],["Terrier",["tags","",2,3],[3,9]],["Sentier",["full","",3,5],[2,6]],["TridentRoi",["gb","",3,5],[3,8]],["MemeTag",["same","",5,7],[4,7]],["Tuiles",["all","",14,17],[2,6]]];
 // ---- Chapters (Matthieu, 24/12): [spaces, element, VP for each one]. A tile must fit its space: C, L, O, A: that type; G, B: that icon; *: any tile.
 // The element is counted around this Chapter only, complete or not: g tag, s side (icons), t type. Each Chapter counts another one of the ten elements
 // 5th value "V" (Matthieu, 26/12: on a single Chapter): the symbol draws 1 Chapter instead, added to the hand; still one Chapter played per round. A player sees 9 of the 10 Chapters in 6 rounds: this one is the 10th
@@ -52,10 +52,10 @@ function count(cs,nsl){const g={C:0,F:0,R:0,M:0},t={C:0,L:0,O:0,A:0},s={G:0,B:0}
   let d=0;for(const x of T)if(g[x])d++;return{g,t,s,kt:d+(g.M>0),ty:(t.C>0)+(t.L>0)+(t.O>0)+(t.A>0),e:nsl-cs.length}}
 // the counts of a whole book, for the Adventures
 const book=p=>{const n=count(all(p),0);n.full=p.ch.filter(h=>h.v&&h.sl.every(s=>s.c)).length;return n};
-const need=(q,b)=>{const[k,x,lo,hi]=q.a,m=Math.min,v=Object.values(b.g);return[k=="g"||k=="t"||k=="s"?b[k][x]:k=="each"?m(b.t.C,b.t.L,b.t.O,b.t.A):k=="tags"?m(...v):k=="same"?Math.max(...v):k=="full"?b.full:k=="gb"?m(b.s.G,b.s.B):k=="lc"?m(b.t.L,b.t.C):k=="oa"?m(b.t.O,b.t.A):k=="more"?b.s.B-b.s.G:b.t.C+b.t.L+b.t.O+b.t.A,lo,hi]};
+const need=(q,b)=>{const[k,x,lo,hi]=q.a,m=Math.min,v=Object.values(b.g);return[k=="g"||k=="t"||k=="s"?b[k][x]:k=="each"?m(b.t.C,b.t.L,b.t.O,b.t.A):k=="tags"?m(...v):k=="same"?Math.max(...v):k=="full"?b.full:k=="gb"?m(b.s.G,b.s.B):k=="lc"?m(b.t.L,b.t.C):k=="oa"?m(b.t.O,b.t.A):b.t.C+b.t.L+b.t.O+b.t.A,lo,hi]};
 const advV=(c,b)=>{const q=adv[c.n],[x,lo,hi]=need(q,b);return x>=hi?q.v[1]:x>=lo?q.v[0]:0};
 // what an Adventure may bring in rl rounds (bots)
-const AVG={C:.47,F:.47,R:.47,I:.47,M:.47,tC:.8,tL:.67,tO:.2,tA:.3,tags:.3,full:.42,G:.95,B:.6,each:.3,more:.05,gb:.5,lc:.6,oa:.2,same:.75,all:2.1};
+const AVG={C:.47,F:.47,R:.47,I:.47,M:.47,tC:.8,tL:.67,tO:.2,tA:.3,tags:.3,full:.42,G:.95,B:.6,each:.3,gb:.5,lc:.6,oa:.2,same:.75,all:2.1};
 const advE=(c,b,rl)=>{const q=adv[c.n],[x,lo,hi]=need(q,b),k=q.a[0],m=k=="t"?AVG["t"+q.a[1]]:k=="g"||k=="s"?AVG[q.a[1]]:AVG[k],P=y=>x>=y?.97:rl?1/(1+Math.exp(-1.6*(x+m*rl*1.15*PR-y)/Math.sqrt(.4+rl*.35))):0;
   return P(lo)*q.v[0]+P(hi)*(q.v[1]-q.v[0])};
 const tileV=c=>c.t=="O"||c.t=="A"?0:c.t=="L"?legVP(c):COMVP-icons(c);

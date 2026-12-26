@@ -44,6 +44,7 @@ Jeu de **Simone Luciani & Matthieu Verdier**. Matthieu écrit en français : **t
 - Communs : Sorcières du Sud et de l’Est double Gentil et double Méchant. **Le moins de doublons possible**, sauf même nom et Objets par 2 (Matthieu).
 - Chapitres : 1 CLO* 5 × Magie ; 2 GL** 4 × Cœur ; 3 BC** 3 × Méchant ; 4 CC** 3 × Courage ; 5 CA* 3 × Commun ; 6 GC* 2 × Gentil ; 7 CO* 4 × Ruse ; 8 LO* 1 × Légendaire ; 9 A* 1 × Aventure ; 10 O* 1 × Objet. D’Aulnoy : 1 PV par Commun.
 - **Pas d’icône sur une place qui accepte toute tuile** (Matthieu, 26/12 : moins d’info ; plus de « ? ») : dire « place sans icône ». `PZ.need()`.
+- **Aventure « 1 Méchant de plus que de Gentils » retirée** (Matthieu, 26/12 : peu lisible, trop complexe pour un jeu familial), remplacée par « 3 / 5 Aventures : 3 / 6 PV ». Une Aventure compte une seule chose, lisible en une icône.
 - Score moyen 75 ; il n’a pas à rester à 70 (Matthieu), mais les PV doivent rester simples à calculer.
 - Tableau et document du Drive à jour avec cette version (Heart rose, Courage rouge ; Légendaires avec Tag 4 et Side 3).
 
