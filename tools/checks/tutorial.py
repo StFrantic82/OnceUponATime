@@ -4,7 +4,7 @@ import sys
 with sync_playwright() as p:
     b=p.chromium.launch()
     for w,h,l in((1366,768,"fr"),(390,844,"it"),(1366,768,"en")):
-        c=b.new_context(viewport={"width":w,"height":h});c.add_init_script(f"window.OUATFAST=1;localStorage.setItem('ouat-lang','{l}')");g=c.new_page();er=[];g.on("pageerror",lambda e:er.append(str(e)));g.on("console",lambda m:m.type=="error" and er.append(m.text));g.goto("file:///home/claude/OnceUponATime/"+("4tags/" if "4tags" in sys.argv else "")+"index.html");g.click(".hm-tuto");n=0;bad=[];un=[]
+        c=b.new_context(viewport={"width":w,"height":h});c.add_init_script(f"window.OUATFAST=1;localStorage.setItem('ouat-lang','{l}')");g=c.new_page();er=[];g.on("pageerror",lambda e:er.append(str(e)));g.on("console",lambda m:m.type=="error" and er.append(m.text));g.goto("file:///home/claude/OnceUponATime/index.html");g.click(".hm-tuto");n=0;bad=[];un=[]
         while n<40:
             g.wait_for_function("window.OUATPLAY&&(OUATPLAY.state().ask||OUATPLAY.state().over)")
             if g.evaluate("!!OUATPLAY.state().over"):break

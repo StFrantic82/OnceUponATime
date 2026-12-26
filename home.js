@@ -5,8 +5,6 @@
     fr: { tag: "Réunissez les héros et les méchants des contes autour de vos Chapitres, et écrivez la plus belle histoire.", online: "Jouer en ligne avec des amis", name: "Votre nom", create: "Créer une salle", code: "Code de la salle", join: "Rejoindre", stats: "Statistiques", statsD: "Le jeu, mes parties et simulations IA", play: "Jouer contre des bots", n: "Nombre de joueurs", pl: "joueurs", start: "Nouvelle partie", tuto: "Tutoriel", tutoD: "Première partie ? Apprenez en jouant, pas à pas.", cards: "Cartes et tuiles", cardsD: "Tous les Chapitres, Écrivains et tuiles", rpdf: "Règles à télécharger", rpdfD: "PDF illustré, 4 pages", rules: "Règles", rulesD: "Une manche, les Chapitres, les tuiles", pdf: "Print & Play", pdfD: "Le PDF à imprimer" },
     it: { tag: "Riunisci gli eroi e i cattivi delle fiabe attorno ai tuoi Capitoli e scrivi la storia più bella.", online: "Gioca online con gli amici", name: "Il tuo nome", create: "Crea una stanza", code: "Codice della stanza", join: "Entra", stats: "Statistiche", statsD: "Il gioco, le mie partite e simulazioni IA", play: "Gioca contro i bot", n: "Numero di giocatori", pl: "giocatori", start: "Nuova partita", tuto: "Tutorial", tutoD: "Prima partita? Impara giocando, passo passo.", cards: "Carte e tessere", cardsD: "Tutti i Capitoli, gli Scrittori e le tessere", rpdf: "Regole da scaricare", rpdfD: "PDF illustrato, 4 pagine", rules: "Regole", rulesD: "Un round, i Capitoli, le tessere", pdf: "Print & Play", pdfD: "PDF da stampare, in francese" },
   };
-  const V4 = OUATENGINE.V4, F4 = V4 ? "-4tags" : ""; // the two versions of the game link to each other
-  const OTHER = { en: V4 ? ["5 tags version", "94 tiles: the main version"] : ["4 tags version", "Test: 80 tiles, Heart, Courage, Cunning, Magic"], fr: V4 ? ["Version 5 tags", "94 tuiles : la version principale"] : ["Version 4 tags", "À l’essai : 80 tuiles, Cœur, Courage, Ruse, Magie"], it: V4 ? ["Versione 5 tag", "94 tessere: la versione principale"] : ["Versione 4 tag", "In prova: 80 tessere, Cuore, Coraggio, Astuzia, Magia"] };
   let players = 2, name = "", code = "";
   try { name = localStorage.getItem("ouat-name") || ""; } catch (e) { /* asked again */ }
   function draw() {
@@ -16,14 +14,14 @@
     const seg = `<span class="hm-seg" role="group" aria-label="${T.n}">${[2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === players}">${n}</button>`).join("")}<i>${T.pl}</i></span>`;
     const fan = ["Loup", "Pirate", "Belle", "Q_C", "Pantoufle"].map((n) => `<div>${PZ.tile(PZ.list().find((c) => c.n === n))}</div>`).join("");
     document.getElementById("home").innerHTML = `<div class="hm-fan" aria-hidden="true">${fan}</div>
-      <h1 class="biglogo">Once Upon a Time</h1><p class="authors">Simone Luciani &amp; Matthieu Verdier${V4 ? ` · <b>${{ en: "4 tags version", fr: "Version 4 tags", it: "Versione 4 tag" }[I18N.lang] || "4 tags version"}</b>` : ""}</p><p class="hm-tag">${T.tag}</p>
+      <h1 class="biglogo">Once Upon a Time</h1><p class="authors">Simone Luciani &amp; Matthieu Verdier</p><p class="hm-tag">${T.tag}</p>
       <div class="hm-two"><section class="hm-play"><h2>${T.play}</h2><div class="hm-row">${seg}<a class="hm-main" href="play.html" data-go="start">${T.start}</a></div>
           <a class="hm-tuto" href="play.html" data-go="tuto"><b>${T.tuto}</b><span>${T.tutoD}</span></a></section>
         <section class="hm-play"><h2>${T.online}</h2><input id="hmName" maxlength="16" aria-label="${T.name}" placeholder="${T.name}" value="${esc(name)}">
           <div class="hm-row">${seg}<button type="button" class="hm-main" data-net="create">${T.create}</button></div>
           <div class="hm-row"><input id="hmCode" maxlength="5" autocapitalize="characters" autocomplete="off" aria-label="${T.code}" placeholder="${T.code}" value="${esc(code)}"><button type="button" data-net="join">${T.join}</button></div></section>
       </div>
-      <nav class="hm-links">${link("cards.html", "cards")}${link("cards.html#rules", "rules")}${link("stats.html", "stats")}${link(`https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time${F4}-rules-${TXT[I18N.lang] ? I18N.lang : "en"}.pdf`, "rpdf", ' target="_blank" rel="noopener"')}${link(`https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time${F4}-print-and-play-fr.pdf`, "pdf", ' target="_blank" rel="noopener"')}<a href="${V4 ? "../index.html" : "4tags/index.html"}"><b>${(OTHER[I18N.lang] || OTHER.en)[0]}</b><span>${(OTHER[I18N.lang] || OTHER.en)[1]}</span></a></nav>`;
+      <nav class="hm-links">${link("cards.html", "cards")}${link("cards.html#rules", "rules")}${link("stats.html", "stats")}${link(`https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-rules-${TXT[I18N.lang] ? I18N.lang : "en"}.pdf`, "rpdf", ' target="_blank" rel="noopener"')}${link(`https://stfrantic82.github.io/OnceUponATime/pnp/once-upon-a-time-print-and-play-fr.pdf`, "pdf", ' target="_blank" rel="noopener"')}</nav>`;
   }
   document.addEventListener("click", (e) => {
     const n = e.target.closest("[data-n]"), go = e.target.closest("[data-go]");

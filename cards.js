@@ -1,8 +1,7 @@
 // Once Upon a Time V3 — helpers for the card faces shared with V2 (common/card-faces.js), Chapter and Writer faces, and the cards page.
-const ICON_FILES = { Charm: "tag-charm", Strength: "tag-strength", Dexterity: "tag-ruse", DexteritySq: "tag-ruse-square", Intelligence: "tag-intelligence", Sorcery: "tag-magic", coins: "coin", xp: "xp", vp: "vp", Good: "good", Bad: "evil", ongoing: "effect-type-ongoing", instant: "effect-type-instant", activation: "effect-type-activation", endgame: "effect-type-endgame" };
-if (window.OUAT4) { Object.assign(ICON_FILES, { Charm: "tag4-heart", Strength: "tag4-courage", Dexterity: "tag4-cunning", DexteritySq: "tag4-cunning", Sorcery: "tag4-magic" }); } // the 4 tags version: the icons drawn by Matthieu
+const ICON_FILES = { Charm: "tag4-heart", Strength: "tag4-courage", Dexterity: "tag4-cunning", DexteritySq: "tag4-cunning", Sorcery: "tag4-magic", coins: "coin", xp: "xp", vp: "vp", Good: "good", Bad: "evil", ongoing: "effect-type-ongoing", instant: "effect-type-instant", activation: "effect-type-activation", endgame: "effect-type-endgame" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-function resourceIcon(kind, label) { return `<img class="game-icon" src="${window.OUATROOT || ""}assets/icons/print/${ICON_FILES[kind]}.png" alt="${esc(label)}">`; }
+function resourceIcon(kind, label) { return `<img class="game-icon" src="assets/icons/print/${ICON_FILES[kind]}.png" alt="${esc(label)}">`; }
 function skillIcon(icon) { return `<span class="skill-tag txt-tag sk-${icon.toLowerCase()}">${resourceIcon(icon === "Dexterity" ? "DexteritySq" : icon, icon)}</span>`; }
 function formatGameText(text) {
   let s = window.tagTokens(text);

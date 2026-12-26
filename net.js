@@ -4,7 +4,7 @@
 // browser's own storage (several tabs, for testing).
 (function () {
   const FIREBASE = { apiKey: "AIzaSyBOxIm5M9ZCkU3ga4Lz-ngIstK58XorSXw", authDomain: "minikin-city.firebaseapp.com", databaseURL: "https://minikin-city-default-rtdb.europe-west1.firebasedatabase.app", projectId: "minikin-city", storageBucket: "minikin-city.firebasestorage.app", messagingSenderId: "174577196758", appId: "1:174577196758:web:4acdbe134c70a03b2db377" };
-  const PREFIX = window.OUAT4 ? "OUAT3-4T" : "OUAT3-", FB = "10.12.2", LOCAL = /[?&]local\b/.test(location.search), KEY = "ouat3:", ROOM = window.OUAT4 ? "ouat3-room-4t" : "ouat3-room";
+  const PREFIX = "OUAT3-4T", FB = "10.12.2", LOCAL = /[?&]local\b/.test(location.search), KEY = "ouat3:", ROOM = "ouat3-room-4t";
   const loadScript = (src) => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(`cannot load ${src}`)); document.head.appendChild(s); });
   const Fire = {
     async init() {

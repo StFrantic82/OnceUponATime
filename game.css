@@ -29,7 +29,7 @@
 .pz .final th, .pz .final td { padding-top: 5px; padding-bottom: 5px; } .fin-ch { display: inline-block; min-width: 24px; margin-right: 9px; border: 2px solid var(--c); border-radius: 6px; background: #fff8e6; color: var(--c); font: 800 15px/22px "Alegreya", serif; font-variant-numeric: lining-nums; } @media (max-width: 640px) { .fin-ch { min-width: 19px; margin-right: 4px; border-width: 1px; font-size: 13px; line-height: 18px; } }
 /* Commons without a side, with two, or with 1 VP */
 /* A low band for the points */
-html.tags4 .tagtok-ico { background: conic-gradient(#6fa8dc 0 25%, #e23b2b 25% 50%, #f7b548 50% 75%, #a77cc0 75% 100%); }
+.tagtok-ico { background: conic-gradient(#6fa8dc 0 25%, #e23b2b 25% 50%, #f7b548 50% 75%, #a77cc0 75% 100%); }
 /* The groups on a light sheet of paper: easy to see on a dark screen */
 .pz .lots { gap: 16px; } .pz .lots .lot { padding: 10px; border: 3px solid #fff3d6; border-radius: 14px; background: #e9d3a0; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); } .pz .lots .lot.can { outline: 4px solid #ffc83d; outline-offset: 2px; } .pz .lots .lot.can:hover { background: #fff3d6; outline-color: #fff; }
 /* Recap in the cell of a Chapter: number, points for now, tags and sides around it */

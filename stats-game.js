@@ -73,7 +73,7 @@ window.OUATGAMESTATS = function (H) {
   function bag() {
     const R = (k) => resourceIcon(k, ""), l = PZ.L(), n = (t, f, x) => sum((t === "O" ? X.ITEMS.map((i) => [i[0], i[2], i[3]]) : X.CHARS.filter((c) => c[2] === t).map((c) => [c[0], c[4], c[3]])).map(([k, g, s]) => k * [...(f === "g" ? g : s)].filter((q) => q === x).length));
     const row = (ic, name, f, x) => { const v = ["C", "L", "O"].map((t) => n(t, f, x)); return [`<span class="st-ic">${ic}</span>${esc(name)}`, ...v, "–", `<b>${sum(v)}</b>`]; }, W = { C: "Charm", F: "Strength", R: "Dexterity", I: "Intelligence", M: "Sorcery" };
-    return sec("bag", T("bagI"), plain([T("icon"), ...["C", "L", "O", "A"].map((t) => l[t]), T("total")], [...["R", "C", "F", "I", "M"].filter((x) => l.tags[x]).map((x) => row(R(W[x]), l.tags[x], "g", x)), row(R("Good"), l.G, "s", "G"), row(R("Bad"), l.B, "s", "B"), [`<span class="st-ic">${V3.slotIcon("*")}</span>${T("tiles")}`, count("C"), count("L"), count("O"), count("A"), `<b>${sum(["C", "L", "O", "A"].map(count))}</b>`]]));
+    return sec("bag", T("bagI"), plain([T("icon"), ...["C", "L", "O", "A"].map((t) => l[t]), T("total")], [...["R", "C", "F", "M"].map((x) => row(R(W[x]), l.tags[x], "g", x)), row(R("Good"), l.G, "s", "G"), row(R("Bad"), l.B, "s", "B"), [`<span class="st-ic">${V3.slotIcon("*")}</span>${T("tiles")}`, count("C"), count("L"), count("O"), count("A"), `<b>${sum(["C", "L", "O", "A"].map(count))}</b>`]]));
   }
   function sources() {
     const v = (k) => mean((d) => d.t.prof.a[k] / d.t.prof.na), tot = v("vp"), S = (k) => V3.slotIcon(k);

@@ -1,7 +1,7 @@
 // Once Upon a Time — statistics. OUATSTATS keeps the finished games of this browser (called by play.js); on stats.html this file
 // also draws the page (stats.html): my games, and simulations of bots against bots.
 (function () {
-  const KEY = `ouat-simple-stats${OUATENGINE.V4 ? "-4tags" : ""}`, read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }, KEEP = 3000;
+  const KEY = "ouat-simple-stats-4tags", read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }, KEEP = 3000;
   // The browser may run out of room before KEEP games: then the oldest ones go.
   const write = (l) => { for (let k = l.slice(-KEEP); ; k = k.slice(Math.ceil(k.length / 10))) { try { localStorage.setItem(KEY, JSON.stringify(k)); return; } catch (e) { if (k.length < 2) return; } } };
   window.OUATSTATS = {
@@ -47,7 +47,7 @@
     const R = (k) => resourceIcon(k, ""), S = (k) => V3.slotIcon(k), tags = PZ.L().tags;
     const groups = [["gVP", [["vp", R("vp"), T("m_vp")], ["vV", `<span class="st-n3">1</span>`, T("V")], ["vC", S("C"), T("C")], ["vL", S("L"), T("L")], ["vA", S("A"), T("A")], ["vP", S("P"), T("goal")]]],
       ["gTiles", [["tiles", S("*"), T("m_tiles")], ["nC", S("C"), T("C")], ["nL", S("L"), T("L")], ["nO", S("O"), T("O")], ["nA", S("A"), T("A")], ["done", V3.whenIcon.full(), T("m_done")]]],
-      ["gTags", [["tC", R("Charm"), tags.C], ["tF", R("Strength"), tags.F], ["tR", R("Dexterity"), tags.R], ...(tags.I ? [["tI", R("Intelligence"), tags.I]] : []), ["tM", R("Sorcery"), PZ.L().tags.M], ["good", R("Good"), V3.label("G")], ["bad", R("Bad"), V3.label("B")]]]];
+      ["gTags", [["tC", R("Charm"), tags.C], ["tF", R("Strength"), tags.F], ["tR", R("Dexterity"), tags.R], ["tM", R("Sorcery"), PZ.L().tags.M], ["good", R("Good"), V3.label("G")], ["bad", R("Bad"), V3.label("B")]]]];
     const cols = [["colW", (k) => P.w[k] / P.nw], ["colA", (k) => P.a[k] / P.na], ["colL", (k) => P.l[k] / P.nl], ...(me ? [["colY", (k) => avg(me, (m) => m[k])]] : [])];
     const row = ([k, icon, name]) => { const v = cols.map((c) => c[1](k)), top = Math.max(...v), d = v[0] - v[2]; return `<tr><th><span class="st-ic">${icon}</span>${esc(name)}</th>${v.map((x) => `<td class="${num(x) === num(top) && num(top) !== num(Math.min(...v)) ? "top" : ""}">${num(x)}</td>`).join("")}<td class="${d > 0.049 ? "up" : d < -0.049 ? "down" : ""}">${sign(d)}</td></tr>`; };
     return `<h2>${T("cmp")}</h2><p class="st-lead">${T("cmpI")}</p><div class="st-cols two st-cmp">${groups.map(([g, rows]) => `<section><h3>${T(g)}</h3><div class="st-scroll"><table><tr><th></th>${cols.map((c) => `<th>${T(c[0])}</th>`).join("")}<th>${T("colD")}</th></tr>${rows.map(row).join("")}</table></div></section>`).join("")}</div>`;

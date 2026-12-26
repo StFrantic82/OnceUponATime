@@ -1,8 +1,8 @@
 // The measures of the "The game" tab of the statistics: node tools/global.js [games for each number of players, 8000]
 // Bots play as many games with 2, 3 and 4 players; the counts go to global-data.js. To run again after each change of the rules (the page says when it is out of date).
 const fs = require("fs"), path = require("path"), vm = require("vm"), { spawn } = require("child_process"), dir = path.join(__dirname, "..");
-const V4 = process.env.OUAT4 ? 1 : 0, OUT = V4 ? "global-data-4tags.js" : "global-data.js"; // OUAT4=1 node tools/global.js 8000: the 4 tags version
-const ctx = {}; ctx.window = ctx; if (V4) ctx.OUAT4 = 1; vm.createContext(ctx); for (const f of ["engine.js", "tally.js"]) vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), ctx);
+const OUT = "global-data.js";
+const ctx = {}; ctx.window = ctx; vm.createContext(ctx); for (const f of ["engine.js", "tally.js"]) vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), ctx);
 const X = ctx.OUATENGINE, G = +process.argv[2] || 8000, N = +process.argv[3];
 function measure() {
   const E = X.makeEngine(N, {}, N * 1009), tl = ctx.OUATTALLY(E), RN = E.RN, zero = (n) => Array(n).fill(0);
