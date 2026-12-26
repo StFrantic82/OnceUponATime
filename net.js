@@ -4,7 +4,7 @@
 // browser's own storage (several tabs, for testing).
 (function () {
   const FIREBASE = { apiKey: "AIzaSyBOxIm5M9ZCkU3ga4Lz-ngIstK58XorSXw", authDomain: "minikin-city.firebaseapp.com", databaseURL: "https://minikin-city-default-rtdb.europe-west1.firebasedatabase.app", projectId: "minikin-city", storageBucket: "minikin-city.firebasestorage.app", messagingSenderId: "174577196758", appId: "1:174577196758:web:4acdbe134c70a03b2db377" };
-  const PREFIX = "OUAT3-", FB = "10.12.2", LOCAL = /[?&]local\b/.test(location.search), KEY = "ouat3:";
+  const PREFIX = window.OUAT4 ? "OUAT3-4T" : "OUAT3-", FB = "10.12.2", LOCAL = /[?&]local\b/.test(location.search), KEY = "ouat3:", ROOM = window.OUAT4 ? "ouat3-room-4t" : "ouat3-room";
   const loadScript = (src) => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(`cannot load ${src}`)); document.head.appendChild(s); });
   const Fire = {
     async init() {
@@ -48,7 +48,7 @@
     let code = "", meta = null, members = {}, subs = [], playing = false, gone = false;
     const at = (sub) => `rooms/${PREFIX + code}/${sub}`;
     const stop = () => { gone = true; subs.forEach((u) => u()); subs = []; };
-    const fail = (k, e) => { if (e) console.warn("online:", e.message || e); if (gone) return; stop(); mem.set("ouat3-room", null); on.error(k); };
+    const fail = (k, e) => { if (e) console.warn("online:", e.message || e); if (gone) return; stop(); mem.set(ROOM, null); on.error(k); };
     const link = () => `${location.origin === "null" || location.protocol === "file:" ? location.href.split(/[?#]/)[0] : location.origin + location.pathname}?room=${code}${LOCAL ? "&local" : ""}`;
     const list = () => Object.entries(members).sort((a, b) => a[1].joined - b[1].joined).slice(0, 4);
     const api = {
@@ -87,7 +87,7 @@
       publish(raw) { DB.set(at("state"), raw).catch((e) => console.warn("online:", e.message)); },
       live(raw) { DB.set(at("moves/live"), raw).catch(() => {}); },
       setSeats(seats) { meta = { ...meta, seats }; DB.set(at("meta"), meta).catch((e) => console.warn("online:", e.message)); },
-      leave() { const c = code; mem.set("ouat3-room", null); if (c && !playing) DB.set(api.host ? `rooms/${PREFIX + c}` : at(`members/${pid}`), null).catch(() => {}); stop(); },
+      leave() { const c = code; mem.set(ROOM, null); if (c && !playing) DB.set(api.host ? `rooms/${PREFIX + c}` : at(`members/${pid}`), null).catch(() => {}); stop(); },
     };
     const mySeat = () => (meta.seats || []).findIndex((s) => s.uid === pid);
     function tell() { if (!playing && meta) on.lobby({ code, link: link(), host: api.host, n: meta.settings.players, members: list().map(([id, m]) => ({ name: m.name, me: id === pid, host: id === meta.host })) }); }
@@ -96,7 +96,7 @@
       subs.push(DB.on(at("state"), (raw) => { if (raw && !gone) on.state(raw); }), DB.on(at("moves/live"), (raw) => { if (raw && !gone) on.live(raw); }));
     }
     function enter() {
-      mem.set("ouat3-room", code); try { history.replaceState(null, "", link()); } catch (e) { /* the address stays as it is */ }
+      mem.set(ROOM, code); try { history.replaceState(null, "", link()); } catch (e) { /* the address stays as it is */ }
       subs.push(DB.on(at("meta"), (m) => {
         if (gone) return;
         if (!m) { fail("errClosed"); return; }
@@ -113,5 +113,5 @@
     it: { tuto: "Tutorial", connecting: "Connessione…", roomT: "La tua stanza", roomShare: "Invia questo codice o questo link ai tuoi amici.", roomLink: "Link", copy: "Copia il link", copied: "Copiato", hostTag: "host", freeSeat: "Bot, o un amico che si unisce", waitHost: "L’host avvierà la partita.", leave: "Esci", online: "Gioca online", name: "Il tuo nome", code: "Codice della stanza", join: "Entra", openSite: "Gioca online sul sito", bot: "bot", away: "Lascia giocare un bot per {n}", backin: "Restituisci il posto a {n}", sureNet: "Lasciare questa partita online?", errNet: "Il gioco online non è disponibile qui.", errNoRoom: "Questa stanza non esiste. Controlla il codice.", errStarted: "Questa partita è già iniziata.", errFull: "Questa stanza è piena (4 giocatori).", errClosed: "La stanza è stata chiusa." },
   };
   // After a reload of the tab, the player goes straight back to the room.
-  OUATNET.rejoin = (room) => (room && mem.get("ouat3-room") === clean(room) ? { code: room, name: "" } : null);
+  OUATNET.rejoin = (room) => (room && mem.get(ROOM) === clean(room) ? { code: room, name: "" } : null);
 })();

@@ -2,7 +2,7 @@
 // (Matthieu), which shows a part of the game. key: the thing to click (data-key of play.js, or btn:end / btn:drop); without a key, the step is only read.
 // {full}, {e8}, {e5}, {adv1}, {adv}, {leg}: VP taken from the engine. After each change of the tiles or Chapters: python3 tools/checks/tutorial.py
 window.OUATTUTO = {
-  players: 2, rounds: 3, writers: ["Andersen", "Collodi"],
+  players: 2, rounds: 3, main: 5, leg: "BelleBois", writers: ["Andersen", "Collodi"],
   hands: [[8, 5, 10, 4], [1, 9, 3, 2]], bot: [1, 9, 3], botLot: [1, 0, 1], // the Chapters of Léa, and the group that she takes
   lots: [[["Lampe", "BelleBois"], ["Souris", "Alice"]], [["Q_F", "Chaperon"], ["Pantoufle", "BlancheNeige"]], [["Q_C", "FerBlanc", "Cendrillon"], ["GarconPerdu", "Crochet"]]],
   draws: { 1: ["Souris"] }, // the tile drawn in this round, thanks to the draw symbol
@@ -87,3 +87,188 @@ window.OUATTUTO = {
     },
   },
 };
+// The 4 tags version: the same lesson with its own tiles (Chapter 2 and Heart instead of Chapter 5 and Charm)
+if (OUATENGINE.V4) {
+  Object.assign(OUATTUTO, { main: 2, leg: "Cendrillon", hands: [[8, 2, 10, 4], [1, 9, 3, 5]],
+    lots: [[["Pantoufle", "Cendrillon"], ["Souris", "Alice"]], [["Q_F", "Chaperon"], ["Bottes", "Belle"]], [["Q_C", "FerBlanc", "BlancheNeige"], ["GarconPerdu", "Crochet"]]],
+    steps: [["hello"], ["writer"], ["play8", "hand:8"], ["lot", "lot:0"], ["item", "s:1:1"], ["leg", "s:1:0"], ["common", "s:1:2"], ["done"], ["end1", "btn:end"],
+    ["play5", "hand:2"], ["wait", "s:0:0"], ["double", "s:2:1"], ["end2", "btn:end"],
+    ["play10", "hand:10"], ["lot2", "lot:0"], ["adv", "s:2:2"], ["fifth", "s:2:3"], ["good", "s:2:0"], ["held", "w:0"], ["item2", "s:3:0"], ["end3", "btn:end"]] });
+  const T4 = {
+    "fr": {
+      "writer": [
+        "Votre Écrivain",
+        "Andersen rapporte 2 PV par Cœur, dans tout votre livre. Cœur est un des 4 tags. À chaque partie, vous recevez un Écrivain au hasard."
+      ],
+      "item": [
+        "Un Objet, et une pioche",
+        "Seul un Objet va sur une place Objet (le coffre). Et cette place a le symbole + : en y plaçant la Pantoufle, vous piochez 1 tuile du sac."
+      ],
+      "leg": [
+        "Un Légendaire",
+        "Vous avez pioché les Souris : vous les placerez juste après. Cendrillon vaut {leg} PV à elle seule, et {e8} de plus ici. Mettez-la sur la place Légendaire."
+      ],
+      "common": [
+        "Un Commun",
+        "Les Souris ont un tag Cœur (en haut à gauche), et elles sont Gentilles (juste à côté). Mettez-les sur la place « ? »."
+      ],
+      "play5": [
+        "Nouvelle manche",
+        "Chacun joue un nouveau Chapitre. Le 2 rapporte {e5} PV par Cœur autour de lui, et Andersen aime aussi les Cœurs. Jouez-le."
+      ],
+      "wait": [
+        "Une tuile en attente",
+        "Léa a joué 9 : elle a choisi en premier, et vous avez le lot qui reste. Vous n’avez plus de place Objet : faites attendre les Bottes à côté de votre Écrivain, pour un prochain Chapitre. Tant qu’elles attendent, elles ne comptent pas."
+      ],
+      "double": [
+        "Des icônes en double",
+        "Belle a 2 tags Cœur : ils comptent tous les deux, pour le Chapitre 2 comme pour Andersen. Mettez-la sur sa place Légendaire."
+      ],
+      "end2": [
+        "À compléter",
+        "Le Chapitre 2 a encore 3 places libres. Vous pourrez les remplir plus tard. Finissez votre tour."
+      ],
+      "lot2": [
+        "Le bon lot",
+        "Une Aventure, un Commun et Blanche-Neige : exactement ce qu’il vous faut. Prenez-le."
+      ],
+      "adv": [
+        "Une Aventure",
+        "C’est un défi pour tout votre livre, en 2 paliers : ici, {adv1} PV si vous avez 4 Cœurs, ou {adv} PV si vous en avez 6. Vous en avez déjà 5. Placez-la sur une place « ? » du Chapitre 2."
+      ],
+      "fifth": [
+        "Le 6e Cœur",
+        "Le Bûcheron a 1 Cœur, il rapporte {e5} PV ici, et votre Aventure passe à {adv} PV ! Mettez-le sur l’autre place « ? » du Chapitre 2."
+      ],
+      "good": [
+        "Une place Gentil",
+        "Cette place demande une icône Gentil, et Blanche-Neige en a 3. Mettez-la ici : le Chapitre 2 est complet."
+      ],
+      "held": [
+        "La tuile en attente",
+        "C’est le moment de placer les Bottes. Cliquez dessus."
+      ],
+      "item2": [
+        "Le dernier Objet",
+        "Mettez-les sur la place Objet du Chapitre 10."
+      ]
+    },
+    "en": {
+      "writer": [
+        "Your Writer",
+        "Andersen gives 2 VP per Heart, in your whole book. Heart is one of the 4 tags. You get a random Writer in each game."
+      ],
+      "item": [
+        "An Item, and a draw",
+        "Only an Item fits an Item space (the chest). And this space has the + symbol: when you place the Slipper there, you draw 1 tile from the bag."
+      ],
+      "leg": [
+        "A Legendary",
+        "You drew the Mice: you will place them right after. Cinderella is worth {leg} VP by herself, and {e8} more here. Put her on the Legendary space."
+      ],
+      "common": [
+        "A Common",
+        "The Mice have a Heart tag (top left), and they are Good (right next to it). Put them on the “?” space."
+      ],
+      "play5": [
+        "A new round",
+        "Everyone plays a new Chapter. The 2 scores {e5} VP per Heart around it, and Andersen likes Heart too. Play it."
+      ],
+      "wait": [
+        "A waiting tile",
+        "Léa played 9: she chose first, and you get the group that is left. You have no Item space left: let the Boots wait beside your Writer, for a later Chapter. While they wait, they do not count."
+      ],
+      "double": [
+        "Double icons",
+        "Belle has 2 Heart tags: both count, for Chapter 2 and for Andersen. Put her on its Legendary space."
+      ],
+      "end2": [
+        "To be completed",
+        "Chapter 2 still has 3 free spaces. You can fill them later. End your turn."
+      ],
+      "lot2": [
+        "The right group",
+        "An Adventure, a Common and Snow White: just what you need. Take it."
+      ],
+      "adv": [
+        "An Adventure",
+        "It is a challenge for your whole book, in 2 steps: here, {adv1} VP if you have 4 Heart, or {adv} VP if you have 6. You already have 5. Place it on a “?” space of Chapter 2."
+      ],
+      "fifth": [
+        "The 6th Heart",
+        "The Tin Woodman has 1 Heart: he scores {e5} VP here, and your Adventure goes up to {adv} VP! Put him on the other “?” space of Chapter 2."
+      ],
+      "good": [
+        "A Good space",
+        "This space asks for a Good icon, and Snow White has 3. Put her here: Chapter 2 is complete."
+      ],
+      "held": [
+        "The waiting tile",
+        "Now is the time to place the Boots. Click them."
+      ],
+      "item2": [
+        "The last Item",
+        "Put them on the Item space of Chapter 10."
+      ]
+    },
+    "it": {
+      "writer": [
+        "Il tuo Scrittore",
+        "Andersen dà 2 PV per Cuore, in tutto il libro. Cuore è uno dei 4 tag. A ogni partita ricevi uno Scrittore a caso."
+      ],
+      "item": [
+        "Un Oggetto, e una pesca",
+        "Solo un Oggetto va su uno spazio Oggetto (il baule). E questo spazio ha il simbolo +: piazzando lì la Scarpetta, peschi 1 tessera dal sacchetto."
+      ],
+      "leg": [
+        "Un Leggendario",
+        "Hai pescato i Topi: li piazzerai subito dopo. Cenerentola vale {leg} PV da sola, e altri {e8} qui. Mettila sullo spazio Leggendario."
+      ],
+      "common": [
+        "Un Comune",
+        "I Topi hanno un tag Cuore (in alto a sinistra), e sono Buoni (proprio accanto). Mettili sullo spazio «?»."
+      ],
+      "play5": [
+        "Un nuovo round",
+        "Ognuno gioca un nuovo Capitolo. Il 2 dà {e5} PV per Cuore attorno a lui, e anche Andersen ama il Cuore. Giocalo."
+      ],
+      "wait": [
+        "Una tessera in attesa",
+        "Léa ha giocato 9: ha scelto per prima, e tu hai il gruppo rimasto. Non hai più spazi Oggetto: fai aspettare gli Stivali accanto allo Scrittore, per un prossimo Capitolo. Finché aspettano, non contano."
+      ],
+      "double": [
+        "Icone doppie",
+        "Belle ha 2 tag Cuore: contano entrambi, per il Capitolo 2 e per Andersen. Mettila sul suo spazio Leggendario."
+      ],
+      "end2": [
+        "Da completare",
+        "Il Capitolo 2 ha ancora 3 spazi liberi. Potrai riempirli più tardi. Finisci il turno."
+      ],
+      "lot2": [
+        "Il gruppo giusto",
+        "Un’Avventura, un Comune e Biancaneve: proprio ciò che ti serve. Prendilo."
+      ],
+      "adv": [
+        "Un’Avventura",
+        "È una sfida per tutto il libro, con 2 soglie: qui, {adv1} PV se hai 4 Cuore, o {adv} PV se ne hai 6. Ne hai già 5. Piazzala su uno spazio «?» del Capitolo 2."
+      ],
+      "fifth": [
+        "Il 6º Cuore",
+        "Il Boscaiolo ha 1 Cuore: qui dà {e5} PV, e la tua Avventura sale a {adv} PV! Mettilo sull’altro spazio «?» del Capitolo 2."
+      ],
+      "good": [
+        "Uno spazio Buono",
+        "Questo spazio chiede un’icona Buono, e Biancaneve ne ha 3. Mettila qui: il Capitolo 2 è completo."
+      ],
+      "held": [
+        "La tessera in attesa",
+        "È il momento di piazzare gli Stivali. Cliccali."
+      ],
+      "item2": [
+        "L’ultimo Oggetto",
+        "Mettili sullo spazio Oggetto del Capitolo 10."
+      ]
+    }
+  };
+  Object.keys(T4).forEach((l) => Object.assign(OUATTUTO.text[l], T4[l]));
+}
