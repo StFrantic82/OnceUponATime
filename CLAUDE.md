@@ -14,6 +14,7 @@ Jeu de **Simone Luciani & Matthieu Verdier**. Matthieu écrit en français : **t
 
 - Après chaque changement : l'appli en FR / EN / IT, les règles, le tutoriel, le PDF, les simulations, ces notes ; puis commit + push, attendre la mise en ligne du site, mettre à jour l'artefact.
 - Dire « mis à jour » pour l'artefact, jamais « publié ».
+- **Les règles sont un document technique** (Matthieu, 28/12) : seulement ce qu’il faut pour jouer, le plus fluide possible. Pas de conseil, pas de remarque sur l’équilibre ou la logique des valeurs (« moins il a d’icônes, plus il vaut cher », « il aide les autres tuiles », « un petit numéro choisit tard, mais… »), rien que la tuile montre déjà, pas deux fois la même règle. Seules exceptions : l’introduction, la phrase de thème des lots et celle des tags.
 - Vocabulaire : seuls les Chapitres sont des **cartes** ; Communs, Légendaires, Objets, Aventures sont des **tuiles** ; Écrivain / Writer / Scrittore ; Aventure, jamais quête. « ici » = dans le même Chapitre. Jamais « Aucun effet ».
 - Le moins d'informations possible : une ligne par tuile, des icônes plutôt que des mots. Enlever une règle plutôt qu'en ajouter une.
 - Un personnage nommé n'existe qu'en un exemplaire ; seuls les groupes (Souris, Nains, Fées, Pirates, Soldats, Garçons perdus) sont multiples.
