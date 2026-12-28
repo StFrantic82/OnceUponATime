@@ -32,7 +32,7 @@ window.OUATTUTO = {
       adv: ["Une Aventure", "C’est un défi pour tout votre livre, en 2 paliers : ici, {adv1} PV si vous avez 4 Cœurs, ou {adv} PV si vous en avez 6. Vous en avez déjà 5. Placez-la sur une place sans icône du Chapitre 2."],
       end3: ["Dernier clic", "Finissez votre tour. On va compter les points."],
       fifth: ["Le 6e Cœur", "Le Bûcheron a 1 Cœur, il rapporte {e5} PV ici, et votre Aventure passe à {adv} PV ! Mettez-le sur l’autre place sans icône du Chapitre 2."],
-      final: ["Vous savez jouer !", "On compte les Chapitres un par un, avec tout ce qui est autour, puis l’Écrivain. Une vraie partie dure 6 manches. Le Chapitre 3 a un autre symbole : il fait piocher 1 Chapitre de plus. Et c’est vous qui choisissez tout."],
+      final: ["Vous savez jouer !", "On compte les Chapitres un par un, avec tout ce qui est autour, puis les Chapitres complets et l’Écrivain. Une vraie partie dure 6 manches. Le Chapitre 3 a un autre symbole : il fait piocher 1 Chapitre de plus. Et c’est vous qui choisissez tout."],
     },
     en: {
       ok: "Got it",
@@ -58,7 +58,7 @@ window.OUATTUTO = {
       adv: ["An Adventure", "It is a challenge for your whole book, in 2 steps: here, {adv1} VP if you have 4 Heart, or {adv} VP if you have 6. You already have 5. Place it on a space with no icon of Chapter 2."],
       end3: ["Last click", "End your turn. We will count the points."],
       fifth: ["The 6th Heart", "The Tin Woodman has 1 Heart: he scores {e5} VP here, and your Adventure goes up to {adv} VP! Put him on the other space with no icon of Chapter 2."],
-      final: ["You know how to play!", "We score the Chapters one by one, with all that is around them, then the Writer. A real game lasts 6 rounds. Chapter 3 has another symbol: it lets you draw 1 more Chapter. And you make all the choices."],
+      final: ["You know how to play!", "We score the Chapters one by one, with all that is around them, then the complete Chapters and the Writer. A real game lasts 6 rounds. Chapter 3 has another symbol: it lets you draw 1 more Chapter. And you make all the choices."],
     },
     it: {
       ok: "Capito",
@@ -84,7 +84,7 @@ window.OUATTUTO = {
       adv: ["Un’Avventura", "È una sfida per tutto il libro, con 2 soglie: qui, {adv1} PV se hai 4 Cuore, o {adv} PV se ne hai 6. Ne hai già 5. Piazzala su uno spazio senza icona del Capitolo 2."],
       end3: ["Ultimo clic", "Finisci il turno. Contiamo i punti."],
       fifth: ["Il 6º Cuore", "Il Boscaiolo ha 1 Cuore: qui dà {e5} PV, e la tua Avventura sale a {adv} PV! Mettilo sull’altro spazio senza icona del Capitolo 2."],
-      final: ["Ora sai giocare!", "Si contano i Capitoli uno per uno, con tutto ciò che hanno attorno, poi lo Scrittore. Una vera partita dura 6 round. Il Capitolo 3 ha un altro simbolo: fa pescare 1 Capitolo in più. E scegli tutto tu."],
+      final: ["Ora sai giocare!", "Si contano i Capitoli uno per uno, con tutto ciò che hanno attorno, poi i Capitoli completi e lo Scrittore. Una vera partita dura 6 round. Il Capitolo 3 ha un altro simbolo: fa pescare 1 Capitolo in più. E scegli tutto tu."],
     },
   },
 };
