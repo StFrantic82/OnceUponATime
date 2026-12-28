@@ -1,7 +1,7 @@
 // Once Upon a Time — rules and bots (December 2026, after Simone's feedback): no coins, no XP, no immediate effect.
 // A Chapter is a number, 2 to 4 free spaces, and an objective of its own: a number of icons or tiles around it ("3 Bad"). Each type of tile has its own logic, with as little information as possible:
 //   Common               two elements: a tag and a side for most; the single ones swap one for a second tag, a second side or 1 VP (COMVP less 1 per icon). No two names are alike
-//   Legendary            0 to 4 tags and 0 to 3 sides (Good, Bad, or one of each); 6 VP, less 1 per icon (legVP; Matthieu, 25/12: 1 more than before, since it stops the group)
+//   Legendary            0 to 4 tags and 0 to 3 sides (Good, Bad, or one of each); 6 VP, less 1 per icon (legVP; Matthieu, 25/12: 1 more than before, since it stops the group), and 1 more for Genie and Crochet (LEGX)
 //   Item                 the objective of its Chapter needs one less; and at most one small thing: a tag or a side (Matthieu: a family game, no text to read)
 //   Adventure            no tag: a challenge for the whole book, many VP or nothing: a bet
 // So: only the objective of a Chapter looks at the tiles around it; Adventures and the Writer look at the whole book.
@@ -21,7 +21,7 @@ const COMVP=2;
 const icons=c=>c.g.length+c.s.length;// 0 to 4 tags, 0 to 3 sides; "GB" = both, an ambivalent character
 // ---- Items: [copies, name, tag, side]: 12 famous ones, two for each tag and each side. Never any VP (Matthieu)
 const ITEMS=[[1,"Pantoufle","C",""],[1,"Rose","C",""],[1,"Bottes","F",""],[1,"Epee","F",""],[1,"Tapis","R",""],[1,"Navire","R",""],[1,"Lampe","M",""],[1,"Miroir","M",""],[1,"Souliers","","G"],[1,"Carrosse","","G"],[1,"Pomme","","B"],[1,"Rouet","","B"]];
-const LEG=6,legVP=c=>LEG-icons(c);
+const LEG=6,LEGX={Genie:1,Crochet:1},legVP=c=>LEG-icons(c)+(LEGX[c.n]||0);// LEGX (Matthieu, 28/12): 1 VP more than the rule for the two weakest ones, each of the 20 measured in the same games
 // ---- Adventures: a goal for the whole book (the tiles still waiting do not count): [name, condition, VP]
 // All 16 have the same picture and name, and score in two steps (Matthieu): [what is counted in the book, "", low, high], [VP low, VP high]
 // g: icons of a tag (each is 19 times in the bag); t, s: tiles of a kind, icons of a side;
@@ -129,6 +129,6 @@ function autoGame(){const g=newGame();for(let r=0;r<RN;r++){startRound(g);for(co
 const sumCh=p=>p.ch.reduce((a,h)=>a+h.v,0);
 return{FULL:full,advV,sumCh,profile,N,RN,WAIT,ST,CH:ch,WR:wr,adv,newGame,setWriter,startRound,order,chapterOptions,botChapter,play,sortPlayed,startTurn,botTurn,endRound,autoGame,score,all,cont,slots,fits,put,pick,drawFor,drawCh,raw,book,blockScore:(h,p)=>score(p).blocks[p.ch.indexOf(h)],chapterScore:h=>chV(h.v,cont(h)),goalState:h=>h.sl.every(s=>s.c)?"ok":"",tileScore:(c,h,p)=>c.t=="A"?advV(c,book(p)):tileV(c),seed:()=>seed,setSeed:v=>{seed=v}};
 }
-root.OUATENGINE={TAGS,makeEngine,fits,elem,icons,COMVP,CHARS,LEG,legVP,ITEMS,ADV,CH,WR,FULL};
+root.OUATENGINE={TAGS,makeEngine,fits,elem,icons,COMVP,CHARS,LEG,LEGX,legVP,ITEMS,ADV,CH,WR,FULL};
 if(typeof module!=="undefined")module.exports=root.OUATENGINE;
 })(typeof window!=="undefined"?window:globalThis);
