@@ -96,3 +96,7 @@
 .pw { --w: 6.984em; --d: 1.27em; --l: .07em; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .34em; box-sizing: border-box; width: var(--s); height: var(--s); padding: .35em .4em 1.6em; overflow: hidden; border-radius: .7em; font-size: calc(var(--s) / 10); background: #faf2de url("assets/parchment.jpg") center / cover; box-shadow: 0 0 0 .05em #c9ab78; color: #3a2412; text-align: center; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .pw .portrait { flex: none; width: 3.2em; height: 3.2em; } .pw strong { font: 800 .84em/1.08 "Alegreya", serif; } .pw .ru { font-size: 1.14em; }
 .pz .block .pw { gap: .28em; } .pz .block .pw .portrait { width: 2.8em; height: 2.8em; } .pz .block .pw .ru { font-size: 1.5em; } .pz .block .pw > i > * { display: none; }
+
+/* the hand, always shown in the bar, smaller than when a Chapter is chosen */
+.pz .b-mine, #bar .b-mine { text-align: center; } #bar .b-mine small { display: block; margin-bottom: 4px; font: 700 14px/1.2 "Alegreya Sans", sans-serif; } #bar .b-mine > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; } #bar .b-mine .hc .pc { --s: 76px; }
+@media (max-width: 799px) { #bar > .b-btns { flex: 1 0 100%; gap: 6px; } #bar > .b-btns button { padding: 6px 9px; font-size: 14.5px; } #bar .b-mine small { display: none; } #bar .b-mine .hc .pc { --s: 62px; } }
