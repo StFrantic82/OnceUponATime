@@ -1,7 +1,7 @@
 // Once Upon a Time — rules and bots (December 2026, after Simone's feedback): no coins, no XP, no immediate effect.
 // A Chapter is a number, 2 to 4 free spaces, and an objective of its own: a number of icons or tiles around it ("3 Bad"). Each type of tile has its own logic, with as little information as possible:
 //   Common               two elements: a tag and a side for most; the single ones swap one for a second tag, a second side or 1 VP (COMVP less 1 per icon). No two names are alike
-//   Legendary            0 to 4 tags and 0 to 3 sides (Good, Bad, or one of each); 6 VP, less 1 per icon (legVP; Matthieu, 25/12: 1 more than before, since it stops the group), and 1 more for Genie and Crochet (LEGX)
+//   Legendary            0 to 4 tags and 0 to 3 sides (Good, Bad, or one of each); 6 VP, less 1 per icon (legVP; Matthieu, 25/12: 1 more than before, since it stops the group), and 1 more for Genie and BlancheNeige (LEGX)
 //   Item                 the objective of its Chapter needs one less; and at most one small thing: a tag or a side (Matthieu: a family game, no text to read)
 //   Adventure            no tag: a challenge for the whole book, many VP or nothing: a bet
 // So: only the objective of a Chapter looks at the tiles around it; Adventures and the Writer look at the whole book.
@@ -21,7 +21,7 @@ const COMVP=2;
 const icons=c=>c.g.length+c.s.length;// 0 to 4 tags, 0 to 3 sides; "GB" = both, an ambivalent character
 // ---- Items: [copies, name, tag, side]: 12 famous ones, two for each tag and each side. Never any VP (Matthieu)
 const ITEMS=[[1,"Pantoufle","C",""],[1,"Rose","C",""],[1,"Bottes","F",""],[1,"Epee","F",""],[1,"Tapis","R",""],[1,"Navire","R",""],[1,"Lampe","M",""],[1,"Miroir","M",""],[1,"Souliers","","G"],[1,"Carrosse","","G"],[1,"Pomme","","B"],[1,"Rouet","","B"]];
-const LEG=6,LEGX={Genie:1,Crochet:1},legVP=c=>LEG-icons(c)+(LEGX[c.n]||0);// LEGX (Matthieu, 28/12): 1 VP more than the rule for the two weakest ones, each of the 20 measured in the same games
+const LEG=6,LEGX={Genie:1,BlancheNeige:1},legVP=c=>LEG-icons(c)+(LEGX[c.n]||0);// LEGX (Matthieu, 28/12): 1 VP more than the rule for the two weakest ones, each of the 20 measured in the same games
 // ---- Adventures: a goal for the whole book (the tiles still waiting do not count): [name, condition, VP]
 // All 16 have the same picture and name, and score in two steps (Matthieu): [what is counted in the book, "", low, high], [VP low, VP high]
 // g: icons of a tag (each is 19 times in the bag); t, s: tiles of a kind, icons of a side;
@@ -34,14 +34,14 @@ const ADV=[["Q_C",["g","C",4,6],[4,9]],["Q_F",["g","F",4,6],[4,9]],["Q_R",["g","
 // 5th value "V" (Matthieu, 26/12: on a single Chapter): the symbol draws 1 Chapter instead, added to the hand; still one Chapter played per round. A player sees 9 of the 10 Chapters in 6 rounds: this one is the 10th
 // Matthieu, 26/12: the Commons and Items with Strength or Cunning must have their Chapter too (4 and 7), and the scores stay low, easy to add up
 // 4th value: the space with the draw symbol (Matthieu, 25/12: on 3 Chapters only): a tile placed there makes the player draw 1 tile from the bag, dealt with like the others. On those that score little, and on a demanding space
-// Matthieu, 29/12: the number of spaces is free (not 4 on the small ones and 2 on the big ones), and the higher the number, the less it scores (about 14 to 5 VP): it chooses first. The 3 tile draws go to 8, 9 and 10, too often kept for the last round before
-const FULL=3,CH={1:["CL**","gM",5],2:["G**","gC",5],3:["BC**","sB",3,1,"V"],4:["CC**","gF",4],5:["CA*","tC",4],6:["GC","sG",3],7:["CO**","gR",4],8:["L*","tL",3,0],9:["A**","tA",2,0],10:["O**","tO",2,0]};// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
+// Matthieu, 29/12: the number of spaces is free (not 4 on the small ones and 2 on the big ones), and the higher the number, the less it scores (about 8 to 3 VP): it chooses first. Smaller VP the same day: the total was too long to add up (84 -> 63). The 3 tile draws go to 8, 9 and 10, too often kept for the last round before
+const FULL=2,CH={1:["CL**","gM",3],2:["G**","gC",3],3:["BC**","sB",2,1,"V"],4:["CC**","gF",2],5:["CA*","tC",2],6:["GC","sG",2],7:["CO**","gR",2],8:["L*","tL",1,0],9:["A**","tA",1,0],10:["O**","tO",1,0]};// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
 const sum=(cs,k,x)=>cs.reduce((a,c)=>a+[...c[k]].filter(q=>q==x).length,0);
 const elem=(k,cs)=>k[0]=="t"?cs.filter(c=>c.t==k[1]).length:sum(cs,k[0],k[1]);
 const fits=(t,c)=>t=="*"||(t=="G"||t=="B"?c.s.includes(t):c.t==t);
 // ---- Writers: a goal for the whole book: [kind, VP]. Tiles may also wait on the Writer (WAIT spaces), to be placed on a later turn;
 // a waiting tile counts for nothing: no points, no tags, no goal
-const WR={Perrault:["O",3],Grimm:["gb",3],Andersen:["C",2],Collodi:["full",2],Carroll:["tags4",7],Barrie:["com2",4],Baum:["adv1",2],Beaumont:["L",2],Galland:["M",2],Pyle:["F",2],LaFontaine:["R",2],Aulnoy:["tC",1],Hoffmann:["bad2",5],Lang:["ty3",3],Basile:["low",2],Segur:["high",2]};
+const WR={Perrault:["O",3],Grimm:["gb",3],Andersen:["C",2],Collodi:["full",2],Carroll:["tags4",7],Barrie:["com2",4],Baum:["adv1",2],Beaumont:["L",2],Galland:["M",2],Pyle:["F",2],LaFontaine:["R",2],Aulnoy:["tC",1],Hoffmann:["bad2",5],Lang:["ty3",4],Basile:["low",2],Segur:["high",2]};
 function makeEngine(N,OPT={},seed=1){
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
