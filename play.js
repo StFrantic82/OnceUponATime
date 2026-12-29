@@ -166,7 +166,7 @@
   }
   function coach() {
     const [n, key] = tutoStep(); if (!n || !ask) return "";
-    const v = { full: E.FULL, e8: E.CH[8][2], e5: E.CH[OUATTUTO.main][2], adv1: E.adv.Q_C.v[0], adv: E.adv.Q_C.v[1], leg: OUATENGINE.legVP(ex(OUATTUTO.leg)) }, [h, p] = TT()[n];
+    const v = { full: E.FULL, e8: E.CH[8][2], e10: E.CH[10][2], e5: E.CH[OUATTUTO.main][2], adv1: E.adv.Q_C.v[0], adv: E.adv.Q_C.v[1], leg: OUATENGINE.legVP(ex(OUATTUTO.leg)) }, [h, p] = TT()[n];
     return `<div class="coach" role="status"><div><b>${esc(h)}</b><p>${esc(p.replace(/\{(\w+)\}/g, (_, q) => v[q]))}</p></div><div class="b-btns">${key ? "" : `<button type="button" class="main" data-coach="next">${TT().ok}</button>`}<button type="button" class="quiet" data-coach="quit">${TT().quit}</button></div></div>`;
   }
 

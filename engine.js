@@ -34,7 +34,8 @@ const ADV=[["Q_C",["g","C",4,6],[4,9]],["Q_F",["g","F",4,6],[4,9]],["Q_R",["g","
 // 5th value "V" (Matthieu, 26/12: on a single Chapter): the symbol draws 1 Chapter instead, added to the hand; still one Chapter played per round. A player sees 9 of the 10 Chapters in 6 rounds: this one is the 10th
 // Matthieu, 26/12: the Commons and Items with Strength or Cunning must have their Chapter too (4 and 7), and the scores stay low, easy to add up
 // 4th value: the space with the draw symbol (Matthieu, 25/12: on 3 Chapters only): a tile placed there makes the player draw 1 tile from the bag, dealt with like the others. On those that score little, and on a demanding space
-const FULL=3,CH={1:["CLO*","gM",5],2:["GL**","gC",4],3:["BC**","sB",3,1,"V"],4:["CC**","gF",3,1],5:["CA*","tC",3],6:["GC*","sG",2,0],7:["CO*","gR",4],8:["LO*","tL",1,1],9:["A*","tA",1],10:["O*","tO",1]};// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
+// Matthieu, 29/12: the number of spaces is free (not 4 on the small ones and 2 on the big ones), and the higher the number, the less it scores (about 14 to 5 VP): it chooses first. The 3 tile draws go to 8, 9 and 10, too often kept for the last round before
+const FULL=3,CH={1:["CL**","gM",5],2:["G**","gC",5],3:["BC**","sB",3,1,"V"],4:["CC**","gF",4],5:["CA*","tC",4],6:["GC","sG",3],7:["CO**","gR",4],8:["L*","tL",3,0],9:["A**","tA",2,0],10:["O**","tO",2,0]};// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
 const sum=(cs,k,x)=>cs.reduce((a,c)=>a+[...c[k]].filter(q=>q==x).length,0);
 const elem=(k,cs)=>k[0]=="t"?cs.filter(c=>c.t==k[1]).length:sum(cs,k[0],k[1]);
 const fits=(t,c)=>t=="*"||(t=="G"||t=="B"?c.s.includes(t):c.t==t);
