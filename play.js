@@ -182,13 +182,16 @@
   // ---------- drawing ----------
   const live = (k) => (ask && k in ask.opts ? ` data-key="${k}"` : ""), can = (k) => (ask && k in ask.opts ? "can" : "");
   const pv = (html, text) => { const id = `p${(pn += 1)}`; prev[id] = html + esc(text); return ` data-prev="${id}"`; };
+  // a Chapter or a Writer enlarged: what it scores, then its bonus once complete (Matthieu, 30/12), or the other side of the Writer
+  const pvC = (v, color) => { const d = PZ.drawText(v).trim(); return pv(`${PZ.chapter(v, color)}<p>${esc(PZ.chapterText(v))}</p>${d ? `<p class="pv-b">${esc(d)}</p>` : V2 ? `<p class="pv-b">${esc(PZ.L2().no)}</p>` : ""}`, ""); };
+  const pvW = (n, flip) => pv(`${PZ.writer(n, flip)}<p>${esc(PZ.goalText(n, flip))}.</p>${V2 && !flip ? `<p class="pv-b">${esc(PZ.L2().turn)} ${esc(PZ.goalText(n, true))}.</p>` : ""}`, "");
   const tl = (c, k = "", pts = "", cls = "") => `<button type="button" class="tl ${can(k)} ${cls}"${live(k)}${pv(PZ.tile(c), PZ.about(c))} aria-label="${esc(PZ.about(c))}">${PZ.tile(c)}${pts}</button>`;
   // in the cell of a Chapter: its points for now (no list of the icons around it: Matthieu, since each Chapter counts a single element)
   const recap = (h, p) => (h.sl.some((q) => q.c) ? `<span class="rcp">${E.blockScore(h, p)}${resourceIcon("vp", "VP")}</span>` : "");
   function block(p, h, i) {
     const pos = h.v ? PZ.spaces(h.v) : ["bottom"];
     const cells = h.sl.map((s, j) => { const k = p.id !== ME ? "" : s.c ? `w:${j}` : `s:${i}:${j}`, v = s.c && h.v ? E.tileScore(s.c, h, p) : 0, on = !h.v && s.c && ask && ask.sel === `r${j}`; return `<div class="b-${pos[j]}">${s.c ? `<button type="button" class="tl ${h.v ? "" : `held ${can(k)} ${on ? "sel" : ""}`}"${h.v ? "" : live(k)}${pv(PZ.tile(s.c), PZ.about(s.c))} aria-label="${esc(PZ.about(s.c))}">${PZ.mini(s.c)}${h.v && s.c.t === "A" ? `<span class="pts">${v}</span>` : ""}</button>` : `<button type="button" class="hole ${can(k)}"${live(k)}>${h.v ? PZ.need(s.t) + PZ.draws(s.d) : PZ.waits()}</button>`}</div>`; }).join("");
-    return `<div class="block">${cells}<div class="b-mid ${h.v ? "k-ch" : ""} ${h.v ? E.goalState(h) : ""}"${h.v ? pv(PZ.chapter(h.v, COLORS[p.id]), PZ.chapterText(h.v) + PZ.drawText(h.v)) : pv(PZ.writer(p.pre, E.flipped(p)), "")}>${h.v ? PZ.chapter(h.v, COLORS[p.id], recap(h, p)) : PZ.writer(p.pre, E.flipped(p))}</div></div>`;
+    return `<div class="block">${cells}<div class="b-mid ${h.v ? "k-ch" : ""} ${h.v ? E.goalState(h) : ""}"${h.v ? pvC(h.v, COLORS[p.id]) : pvW(p.pre, E.flipped(p))}>${h.v ? PZ.chapter(h.v, COLORS[p.id], recap(h, p)) : PZ.writer(p.pre, E.flipped(p))}</div></div>`;
   }
   // under the name of the player whose book is shown: how many of each tag, side and type of tile in the whole book (Matthieu); a waiting tile does not count
   function totals(p) {
@@ -217,7 +220,7 @@
     });
   }
   // my Chapters in hand, always there to be read (Matthieu, 28/12)
-  function barBody() { barMain(); const h = me().hand.slice().sort((a, b) => a - b); if (!over && !tuto && !(ask && ask.hand) && h.length) $("bar").insertAdjacentHTML("beforeend", `<div class="b-mine"><small>${T("mine")}</small><div>${h.map((v) => `<button type="button" class="hc"${pv(PZ.chapter(v, COLORS[ME]), PZ.chapterText(v) + PZ.drawText(v))}>${PZ.chapter(v, COLORS[ME])}</button>`).join("")}</div></div>`); }
+  function barBody() { barMain(); const h = me().hand.slice().sort((a, b) => a - b); if (!over && !tuto && !(ask && ask.hand) && h.length) $("bar").insertAdjacentHTML("beforeend", `<div class="b-mine"><small>${T("mine")}</small><div>${h.map((v) => `<button type="button" class="hc"${pvC(v, COLORS[ME])}>${PZ.chapter(v, COLORS[ME])}</button>`).join("")}</div></div>`); }
   function barMain() {
     const el = $("bar"); el.hidden = false;
     if (over) { el.innerHTML = `<div class="b-txt"><p>${winText()}</p></div><div class="b-btns"><button type="button" data-act="score">${T("final")}</button><button type="button" class="main" data-act="new">${T("again")}</button></div>`; return; }
@@ -225,7 +228,7 @@
       const id = NET && NET.host ? actor() : -1, away = id >= 0 && id !== ME && !isBot(id);
       el.innerHTML = `<div class="b-txt"><p>${esc(busy || "…")}</p>${log[0] ? logHtml(log[0]) : ""}</div>${away ? `<div class="b-btns"><button type="button" data-act="away">${T("away", { n: esc(who(id)) })}</button></div>` : ""}`; return;
     }
-    const hand = me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${can(`hand:${v}`)} ${ask.hand && !can(`hand:${v}`) ? "off" : ""}"${live(`hand:${v}`)}>${PZ.chapter(v, COLORS[ME])}</button>`).join("");
+    const hand = me().hand.slice().sort((a, b) => a - b).map((v) => `<button type="button" class="hc ${can(`hand:${v}`)} ${ask.hand && !can(`hand:${v}`) ? "off" : ""}"${live(`hand:${v}`)}${pvC(v, COLORS[ME])}>${PZ.chapter(v, COLORS[ME])}</button>`).join("");
     el.innerHTML = `${ask.tray.length ? `<div class="b-tray">${ask.tray.map((c, i) => tl(c, `tray:${i}`, "", ask.sel === i ? "sel" : "wait")).join("")}</div>` : ""}<div class="b-txt"><p>${esc(ask.prompt)}</p>${ask.hint ? `<small>${esc(ask.hint)}</small>` : ""}</div>${ask.hand ? `<div class="b-hand">${hand}</div>` : ""}<div class="b-btns">${ask.btns.map(([, l, plain], i) => `<button type="button" class="${plain ? "" : "main"}" data-btn="${i}">${l}</button>`).join("")}${ask.undo ? `<button type="button" data-act="undo">↶ ${T("undo")}</button>` : ""}</div>`;
   }
   const rank = () => over.slice().sort((a, b) => b.total - a.total || a.sum - b.sum);
@@ -263,14 +266,15 @@
     const l = PZ.list(), n = l.reduce((a, c) => a + c.k, 0);
     return `<div class="pz-home"><h1>${T("title")}${V2 ? ` <span class="v2-badge">${T("ver")}</span>` : ""}</h1>
       <h2>${T("types")}</h2>${types()}<h2 id="rules">${T("h")}</h2>${how()}<p><a href="${PDF.replace("print-and-play-fr", `rules-${TXT[I18N.lang] ? I18N.lang : "en"}`)}" target="_blank" rel="noopener" style="color:#ffe7a8">${T("rpdf")}</a> · <a href="${PDF}" target="_blank" rel="noopener" style="color:#ffe7a8">${T("pdf")}</a></p>
-      <h2>${T("tags5")}</h2><p>${T("tags5T")}</p>${PZ.tagKey()}<h2 id="tiles">${T("chs")}</h2><div class="pz-list">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((v) => PZ.chapter(v)).join("")}</div><h2>${T("wrs")}</h2><p>${T("wrsT")}</p><div class="pz-list">${Object.keys(OUATENGINE.WR).map((w) => PZ.writer(w) + (V2 ? PZ.writer(w, true) : "")).join("")}</div>
+      <h2>${T("tags5")}</h2><p>${T("tags5T")}</p>${PZ.tagKey()}<h2 id="tiles">${T("chs")}</h2><div class="pz-list">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((v) => `<div tabindex="0"${pvC(v)}>${PZ.chapter(v)}</div>`).join("")}</div><h2>${T("wrs")}</h2><p>${T("wrsT")}</p><div class="pz-list">${Object.keys(OUATENGINE.WR).map((w) => (V2 ? [false, true] : [false]).map((f) => `<div tabindex="0"${pvW(w, f)}>${PZ.writer(w, f)}</div>`).join("")).join("")}</div>
       <h2>${T("list", { n })}</h2>${["C", "L", "O", "A"].map((t, i) => { const q = l.filter((c) => c.t === t); return `<section class="pz-kind k-${t}"><h3>${T("kinds")[i]} <small>${q.reduce((a, c) => a + c.k, 0)}</small></h3><div class="pz-list">${q.map((c) => `<div tabindex="0"${pv(PZ.tile(c), PZ.about(c))} aria-label="${esc(PZ.about(c))}">${PZ.tile(c)}${c.k > 1 ? `<span class="cp">×${c.k}</span>` : ""}</div>`).join("")}</div></section>`; }).join("")}</div>`;
   }
   function show(html) { $("dlg").innerHTML = html; if (!$("dlg").open) $("dlg").showModal(); }
   const hide = () => { $("pzPrev").hidden = true; };
   function peek(el) { const b = $("pzPrev"); if (!el || !prev[el.dataset.prev]) return hide(); b.innerHTML = prev[el.dataset.prev]; b.hidden = false; const r = el.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight; b.style.left = `${Math.max(8, r.right + 12 + w < innerWidth ? r.right + 12 : r.left - w - 12)}px`; b.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, r.top + r.height / 2 - h / 2))}px`; }
   document.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") peek(e.target.closest ? e.target.closest("[data-prev]") : null); });
-  let hold = 0; document.addEventListener("pointerdown", (e) => { const el = e.target.closest("[data-prev]"); if (e.pointerType !== "mouse" && el) hold = setTimeout(() => peek(el), 380); }); ["pointerup", "pointercancel"].forEach((k) => document.addEventListener(k, () => { clearTimeout(hold); if (hold) setTimeout(hide, 900); hold = 0; }));
+  let hold = 0, held = false; document.addEventListener("click", (e) => { if (held) { held = false; e.stopPropagation(); e.preventDefault(); } }, true); // a long press only reads: it does not play the Chapter or the tile
+  document.addEventListener("pointerdown", (e) => { const el = e.target.closest("[data-prev]"); held = false; if (e.pointerType !== "mouse" && el) hold = setTimeout(() => { held = true; peek(el); }, 380); }); ["pointerup", "pointercancel"].forEach((k) => document.addEventListener(k, () => { clearTimeout(hold); if (hold) setTimeout(hide, 900); hold = 0; }));
   document.addEventListener("click", (e) => {
     const k = e.target.closest("[data-key]"), b = e.target.closest("button, a");
     if (k && ask) { answer(ask.opts[k.dataset.key]); return; }
