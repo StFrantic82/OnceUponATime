@@ -16,4 +16,4 @@
 .pad .p-l { display: flex; align-items: center; gap: 1.4mm; } .pad .p-qu { box-sizing: border-box; width: 7.5mm; height: 7.5mm; padding: 1mm; border-radius: 1mm; background: #5a4632; fill: #f3dfae; stroke: none; } .pad .wr { height: 10mm; } .pad .wr th, .pad .wr td { background: #f3ead6; } .pad .tot { height: 13mm; } .pad .tot th { font: 800 5.4mm "Alegreya", serif; color: #a8323a; } .pad .tot th, .pad .tot td { border-top: .8mm solid #a8323a; background: #fff6df; }
 .sheet .v3-back > div { padding-bottom: 0; gap: 0; } .c .v3-back > div > svg:not(.co) { width: 33mm; height: 33mm; } .bkt .v3-back > div > svg:not(.co) { width: 22mm; height: 22mm; }
 .cut .p1 { display: block; width: 40mm; height: 40mm; margin: 11.5mm auto; }
-.p-tks { display: grid; grid-template-columns: repeat(3, 18mm); gap: 1.5mm; justify-content: center; padding-top: 2.5mm; } .p-tks .tk { --z: 18mm; }
+.p-tks { display: grid; grid-template-columns: repeat(4, 14.4mm); gap: 1.2mm; justify-content: center; padding-top: 8mm; } .p-tks .tk { --z: 14.4mm; }
