@@ -39,6 +39,8 @@ const ADV=V2?[
   ["PaysImaginaire",["ty",""],2],["Terrier",["tags",""],2],["Sentier",["full",""],4],["TridentRoi",["gb",""],4],["MemeTag",["same",""],2],["Tuiles",["all",""],1]]:[["Q_C",["g","C",4,6],[4,9]],["Q_F",["g","F",4,6],[4,9]],["Q_R",["g","R",4,6],[4,9]],["Q_M",["g","M",4,6],[4,9]],
   ["MaisonSept",["s","G",6,9],[4,9]],["Ordre",["s","B",3,5],[3,6]],["Briques",["t","C",6,8],[3,7]],["Pacte",["t","L",3,5],[4,9]],["DernierVoeu",["t","O",2,3],[3,6]],["Neverland",["t","A",3,5],[3,6]],
   ["PaysImaginaire",["each","",2,3],[4,8]],["Terrier",["tags","",2,3],[3,9]],["Sentier",["full","",3,5],[2,6]],["TridentRoi",["gb","",3,5],[3,8]],["MemeTag",["same","",5,7],[4,7]],["Tuiles",["all","",14,17],[2,6]]];
+// version 3 (balance, 30/12): fewer tiles in a book than in version 1 (14 to 15, not 17), and the Legendaries were the best Adventure
+if(VER===3)for(const a of ADV){if(a[0]==="Tuiles"){a[1]=["all","",13,16];a[2]=[3,7]}if(a[0]==="Pacte")a[2]=[3,8]}
 // ---- Chapters (Matthieu, 24/12): [spaces, element, VP for each one]. A tile must fit its space: C, L, O, A: that type; G, B: that icon; *: any tile.
 // The element is counted around this Chapter only, complete or not: g tag, s side (icons), t type. Each Chapter counts another one of the ten elements
 // 5th value "V" (Matthieu, 26/12: on a single Chapter): the symbol draws 1 Chapter instead, added to the hand; still one Chapter played per round. A player sees 9 of the 10 Chapters in 6 rounds: this one is the 10th
@@ -47,7 +49,7 @@ const ADV=V2?[
 // Matthieu, 29/12: the number of spaces is free (not 4 on the small ones and 2 on the big ones), and the higher the number, the less it scores (about 8 to 3 VP): it chooses first. Smaller VP the same day: the total was too long to add up (84 -> 63). The 3 tile draws go to 8, 9 and 10, too often kept for the last round before
 // version 2: the 6th value is the bonus of the Chapter, received at once when its last space is taken: t draws 1 tile, 2 draws 2 tiles, T draws 3 tiles and keeps 1, V draws 1 Chapter (a single one, Matthieu), W flips the Writer (a single one, Matthieu); none on 1 and 5. Version 3 (Matthieu, 30/12, too many tiles were drawn: 81 of 80 with 4 players): P scores 3 VP, B takes 1 of the 8 tokens and puts it on one of the player's Chapters, K turns all the spaces of the player into spaces for any tile, for the rest of the game; T, t, V and W as in version 2. At most 4 tiles drawn by each player, so that the bag never runs out; none on 10. (Moving a tile was tried: never worth it)
 // 1 VP for each element, everywhere: the most frequent elements on the low numbers, so that the higher the number, the less it scores
-const FULL=B2?0:2,CH=VER===3?{1:["CL**","gM",3,,,"T"],2:["G**","gC",3,,,"B"],3:["BC**","sB",2,,,"V"],4:["CC**","gF",2,,,"P"],5:["CA*","tC",2,,,"t"],6:["GC","sG",2,,,"K"],7:["CO**","gR",2,,,"W"],8:["L*","tL",1,,,"P"],9:["A**","tA",1,,,"B"],10:["O**","tO",1]}:V2?{1:["GC","sG",1],2:["CA*","tC",1,,,"V"],3:["BC**","sB",1,,,"T"],4:["CC**","gF",1,,,"2"],5:["L*","tL",1],6:["CL**","gM",1,,,"t"],7:["G**","gC",1,,,"t"],8:["CO**","gR",1,,,"W"],9:["A**","tA",1,,,"t"],10:["O**","tO",1,,,"T"]}:{1:["CL**","gM",3],2:["G**","gC",3],3:["BC**","sB",2,1,"V"],4:["CC**","gF",2],5:["CA*","tC",2],6:["GC","sG",2],7:["CO**","gR",2],8:["L*","tL",1,0],9:["A**","tA",1,0],10:["O**","tO",1,0]};// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
+const FULL=B2?0:2,CH=VER===3?{1:["CL**","gM",3,,,"T"],2:["G**","gC",3,,,"B"],3:["BC**","sB",3,,,"V"],4:["CC**","gF",2,,,"P"],5:["CA*","tC",2,,,"t"],6:["GC","sG",2,,,"K"],7:["CO**","gR",2,,,"W"],8:["L*","tL",1,,,"P"],9:["A**","tA",1,,,"B"],10:["O**","tO",1]}:V2?{1:["GC","sG",1],2:["CA*","tC",1,,,"V"],3:["BC**","sB",1,,,"T"],4:["CC**","gF",1,,,"2"],5:["L*","tL",1],6:["CL**","gM",1,,,"t"],7:["G**","gC",1,,,"t"],8:["CO**","gR",1,,,"W"],9:["A**","tA",1,,,"t"],10:["O**","tO",1,,,"T"]}:{1:["CL**","gM",3],2:["G**","gC",3],3:["BC**","sB",2,1,"V"],4:["CC**","gF",2],5:["CA*","tC",2],6:["GC","sG",2],7:["CO**","gR",2],8:["L*","tL",1,0],9:["A**","tA",1,0],10:["O**","tO",1,0]};// FULL: VP for each complete Chapter, one general rule instead of a number on each card (Matthieu)
 const sum=(cs,k,x)=>cs.reduce((a,c)=>a+[...c[k]].filter(q=>q==x).length,0);
 // the type of a tile, or of the token of a type
 const typ=c=>c.k||c.t,elem=(k,cs)=>k[0]=="t"?cs.filter(c=>typ(c)==k[1]).length:sum(cs,k[0],k[1]);
@@ -59,7 +61,7 @@ const WR=B2?{Perrault:["O",2,5],Grimm:["gb",2,5],Andersen:["C",1,3],Collodi:["fu
 // version 3: the 10 tokens (Matthieu, 30/12), face up in a common supply: a tag, Good or Bad, or a type (k), counted around the Chapter where it lies and in the whole book. A token is not a tile, takes no space and scores nothing by itself
 const TOKENS=VER===3?[...["C","F","R","M"].map(k=>({t:"K",n:"tk"+k,g:k,s:"",k:""})),...["G","B"].map(k=>({t:"K",n:"tk"+k,g:"",s:k,k:""})),...["C","L","O","A"].map(k=>({t:"K",n:"tkt"+k,g:"",s:"",k}))]:[],BVP=3;
 // version 3 (Matthieu, 30/12): the three weakest Writers have a 4th value, 2 waiting spaces from the start on both sides (worth 2 to 3 VP; only on the golden side, it was worth 0.3), and a little less VP
-if(VER===3)Object.assign(WR,{Lang:["ty3",2,4,2],Beaumont:["L",1,3,2],Carroll:["tags4",3,10,2]});
+if(VER===3)Object.assign(WR,{Lang:["ty3",2,4,2],Beaumont:["L",1,3,2],Carroll:["tags4",5,8,2],Barrie:["com2",2,5],Basile:["low",2,3],Collodi:["full",2,4],Grimm:["gb",3,5]});
 function makeEngine(N,OPT={},seed=1){
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -115,7 +117,13 @@ function toFlip(p,rl){if(flipped(p))return 0;const h=p.ch.find(h=>h.v&&ch[h.v][5
 // what a waiting tile may still bring
 const HOLD=c=>c.t=="L"?.8*legVP(c)+.6*c.g.length:c.t=="A"?3.2:c.t=="O"?2.6:.7+.8*(COMVP-icons(c));
 function held(h,rl){let s=0;for(const q of h.sl)s+=q.c?HOLD(q.c)*(rl>1?.85:rl?.6:0):.3*Math.min(rl,2);return s}
-function E(p,rl){if(V2)return E2(p,rl);const bk=book(p);let s=0;for(const c of all(p))s+=c.t=="A"?advE(c,bk,rl):0;s+=goal(p)+(B2?toFlip(p,rl):0);for(const h of p.ch)s+=h.v?est(h,rl):held(h,rl);return s}
+// version 3: what the goal of the Writer may still bring on the Chapters that have free spaces: a bot aims at it, as a player does (before, it only counted a goal once reached, and the Writers with a threshold looked weaker than they are)
+const POT=OPT.pot??1,NEAR={tags4:[.6,.3,.12,.04],bad2:[.5,.2],gb:[.6,.28],com2:[.65,.3],ty3:[.5,.2,.06],adv1:[.22]};
+function mayBring(p,rl){const k=wr[p.pre][0],q=wr[p.pre],pot=p.pot??POT;if(!pot||rl<1||!(NEAR[k]||k==="full"))return 0;const h7=p.ch.find(h=>h.v&&ch[h.v][5]==="W"),fl=flipped(p)?1:h7?chance(h7.sl.filter(s=>!s.c).map(s=>s.t),rl):.25,x=q[1]+fl*(q[2]-q[1]);let s=0;
+  for(const h of p.ch){if(!h.v)continue;const op=h.sl.filter(z=>!z.c);if(!op.length)continue;if(k==="full"){s+=x*chance(op.map(z=>z.t),rl);continue}
+    const cs=els(h),n=count(cs,h.sl.length),m=k==="tags4"?4-n.kt:k==="bad2"?2-n.s.B:k==="gb"?(n.s.G?0:1)+(n.s.B?0:1):k==="com2"?2-n.t.C:k==="ty3"?3-n.ty:n.t.A?0:1;if(m<1)continue;
+    s+=x*(NEAR[k][m-1]||0)*Math.min(1,.45+.55*op.length/2)*Math.min(1,.4+.2*rl)}return s*pot}
+function E(p,rl){if(V2)return E2(p,rl);const bk=book(p);let s=0;for(const c of all(p))s+=c.t=="A"?advE(c,bk,rl):0;s+=goal(p)+(B2?toFlip(p,rl):0)+(VER===3?mayBring(p,rl):0);for(const h of p.ch)s+=h.v?est(h,rl):held(h,rl);return s}
 // a new Chapter in the book; after the bonus K, its spaces take any tile
 const open=(p,v)=>{const h=newCh(v);if(p.any)for(const s of h.sl)s.t="*";return h},anyTile=p=>{p.any=1;for(const h of p.ch)for(const s of h.sl)s.t="*"};
 // tokens (Matthieu, 30/12): 3 are visible (g.tk), replaced at once, the others in a face-down pile (g.tkd). j: one of the 3, or -1 for the top of the pile. A Chapter takes a single token
