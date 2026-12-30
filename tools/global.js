@@ -1,8 +1,8 @@
 // The measures of the "The game" tab of the statistics: node tools/global.js [games for each number of players, 8000]
 // Bots play as many games with 2, 3 and 4 players; the counts go to global-data.js. To run again after each change of the rules (the page says when it is out of date).
 const fs = require("fs"), path = require("path"), vm = require("vm"), { spawn } = require("child_process"), dir = path.join(__dirname, "..");
-const OUT = "global-data.js";
-const ctx = {}; ctx.window = ctx; vm.createContext(ctx); for (const f of ["engine.js", "tally.js"]) vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), ctx);
+const V2 = process.env.OUATV === "2", OUT = V2 ? "global-data-2.js" : "global-data.js"; // version 2: OUATV=2 node tools/global.js
+const ctx = { process }; ctx.window = ctx; vm.createContext(ctx); for (const f of ["engine.js", "tally.js"]) vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), ctx);
 const X = ctx.OUATENGINE, G = +process.argv[2] || 8000, N = +process.argv[3];
 function measure() {
   const E = X.makeEngine(N, {}, N * 1009), tl = ctx.OUATTALLY(E), RN = E.RN, zero = (n) => Array(n).fill(0);
@@ -26,8 +26,8 @@ function measure() {
       const b = Math.floor(T[j] / 10) * 10; o.bins[b] = (o.bins[b] || 0) + 1; if (j === W) o.wbins[b] = (o.wbins[b] || 0) + 1;
       if (E.cont(p.ch[0]).length) o.waitEnd++; o.full[p.ch.filter((h) => h.v && E.goalState(h) === "ok").length]++;
       const bk = E.book(p);
-      for (const h of p.ch) if (h.v) { const c = o.ch[h.v]; if (E.goalState(h) === "ok") c.full++; c.vp += E.chapterScore(h); c.tiles += E.cont(h).length; const k = `${p.pre}:${h.v}`, q = (o.pair[k] ??= [0, 0]); q[0]++; q[1] += T[j] - m; }
-      for (const c of E.all(p)) if (c.t === "A") { const q = (o.adv[c.n] ??= [0, 0, 0, 0]), v = E.advV(c, bk), [a, z] = E.adv[c.n].v; q[0]++; q[1] += v; if (v >= a) q[2]++; if (v >= z) q[3]++; }
+      for (const h of p.ch) if (h.v) { const c = o.ch[h.v]; if (E.goalState(h) === "ok") c.full++; c.vp += E.chapterScore(h, p); c.tiles += E.cont(h).length; const k = `${p.pre}:${h.v}`, q = (o.pair[k] ??= [0, 0]); q[0]++; q[1] += T[j] - m; }
+      if (V2) { for (const h of p.ch) if (h.v) for (const c of E.cont(h)) if (c.t === "A") { const q = (o.adv[c.n] ??= [0, 0, 0, 0]), v = E.advScore(c, h, p); q[0]++; q[1] += v; if (v > 0) q[2]++; if (v >= 5) q[3]++; } } else for (const c of E.all(p)) if (c.t === "A") { const q = (o.adv[c.n] ??= [0, 0, 0, 0]), v = E.advV(c, bk), [a, z] = E.adv[c.n].v; q[0]++; q[1] += v; if (v >= a) q[2]++; if (v >= z) q[3]++; }
     });
   }
   o.draws = E.ST.pioche || 0; o.t = tl.t; o.rows = tl.rows; process.stdout.write(JSON.stringify(o));
@@ -37,6 +37,6 @@ else {
   const run = (n) => new Promise((ok) => { let s = ""; const p = spawn(process.execPath, [__filename, G, n]); p.stdout.on("data", (d) => (s += d)); p.stderr.pipe(process.stderr); p.on("close", () => ok(JSON.parse(s))); });
   Promise.all([run(4), run(3).then(async (a) => [a, await run(2)])]).then(([d4, [d3, d2]]) => {
     const L = [d2, d3, d4], round = (x) => (typeof x === "number" ? Math.round(x * 100) / 100 : Array.isArray(x) ? x.map(round) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, round(v)])) : x);
-    fs.writeFileSync(path.join(dir, OUT), `// Made by tools/global.js: do not edit\nwindow.OUATGLOBAL = ${JSON.stringify(round({ at: new Date().toISOString().slice(0, 10), sig: ctx.OUATSIG(X), n: L }))};\n`); console.log(OUT, L.map((d) => `${d.n}: ${(d.t.score / d.t.seats).toFixed(1)}`).join("  "));
+    fs.writeFileSync(path.join(dir, OUT), `// Made by tools/global.js: do not edit\nwindow.OUATGLOBAL${V2 ? 2 : ""} = ${JSON.stringify(round({ at: new Date().toISOString().slice(0, 10), sig: ctx.OUATSIG(X), n: L }))};\n`); console.log(OUT, L.map((d) => `${d.n}: ${(d.t.score / d.t.seats).toFixed(1)}`).join("  "));
   });
 }

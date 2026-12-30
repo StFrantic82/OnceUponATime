@@ -29,3 +29,7 @@
 .ru-sl { flex-wrap: nowrap; gap: 0 1mm; } .ru-sl span:not(.v3-slot) { font-size: 3.4mm; gap: .8mm; white-space: nowrap; } .ru-sl .v3-slot { width: 5.4mm; height: 5.4mm; flex: none; }
 
 .ru-goal ~ h2 { margin-top: 4.2mm; }
+
+/* version 2: the bonuses of the Chapters */
+.ru-bo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 5mm; margin: 1.5mm 0 0; font-size: 3.7mm; } .ru-bo span { display: flex; align-items: center; gap: 2mm; } .ru-bo i { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .6mm; min-width: 15mm; font: 800 5mm/1 "Alegreya", serif; font-style: normal; } .ru-bo i svg { width: 5.4mm; height: 5.4mm; } .ru-bo i i { min-width: 0; } .wv { color: #a8323a; } .hr { display: inline-block; vertical-align: -.2em; line-height: 0; } .ru-p p .hr svg { width: 1.15em; height: 1.15em; }
+.ru-z.z1 { zoom: .96; } .ru-z.z3 { zoom: .89; } .ru-z > h2:first-child { margin-top: 0; }

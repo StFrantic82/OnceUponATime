@@ -7,6 +7,18 @@ Jeu de **Simone Luciani & Matthieu Verdier**. Matthieu écrit en français : **t
 - **Un seul jeu depuis le 2026-12-23 au soir** (Matthieu) : l'ancienne V3 avec pièces, XP et tuiles à pouvoirs a été retirée, et ce qui s'appelait « version Puzzle » puis « version simple » est maintenant le jeu, sans nom de version. L'ancienne est complète (code, CLAUDE.md, simulations, PDF) sur la branche **`archive-v3-normale`** ; V1 et V2 sur `archive-v1-v2`. Son Google Sheet « Once Upon a Time V3 - cards » (`12oiUNdbJ464hLX3pxnzwtRnNN6FCDXth8YG52xgre94`) décrit l'ancienne version : ne plus y toucher.
 - **Drive de Matthieu, dossier « v3 »** : tableau « Once Upon a Time - tiles » (`1vEUDaDmZJkUvTwEqmkrO2VwSRGcweR241O-9IEoLucM` : Commons, Legendaries, Items, Adventures, Chapters, Writers, Balance avec formules) et document « Once Upon a Time - Règles et liste des tuiles » (id avec search_files). À chaque changement de tuile ou de règle : lire d'abord le tableau (Matthieu peut le modifier), puis mettre les deux à jour **sur place**, sans copie. `tools/drive/data.py` donne le contenu à jour en json ; les PV des Légendaires y sont des formules (6 − icônes). Couleurs : Charm #6AA84F, Strength #FF0000, Cunning #F1C232, Intelligence #3C78D8, Magic #9900FF ; Good #3D85C6, Bad #990000 ; Calibri 10, centré.
 
+## Deux versions côte à côte (Matthieu, 30/12)
+
+Après le 2e retour de Simone (« pas assez de points croisés », « trop basique ») : l’accueil propose **Version 1** (l’ancienne, gardée pour le moment, choisie par défaut) et **Version 2**. Tout ce qui suit dans ces notes décrit la version 1, sauf mention contraire.
+
+- **Un seul code** : `V2` dans engine.js (adresse `?ver=2`, sinon dernier choix gardé dans `ouat-version` ; dans Node, `OUATV=2`). Chaque fichier a ses textes de la version 2 (`TX2`). Une salle en ligne porte sa version : qui rejoint avec l’autre version est basculé.
+- **Règles de la version 2** : un Chapitre rapporte 1 PV par élément dans **tout le livre** ; une Aventure compte seulement **autour de son Chapitre**, elle comprise ; plus de PV par Chapitre complet ni de symbole de pioche sur les places : le Chapitre complet donne **aussitôt un bonus** (piocher 1, 2 tuiles, 3 tuiles et en garder 1, piocher 1 Chapitre, retourner l’Écrivain). **Un seul Chapitre retourne l’Écrivain, un seul fait piocher un Chapitre** (Matthieu) ; le 1 et le 5 n’ont pas de bonus.
+- L’Écrivain a deux faces : claire (faible) puis dorée (forte).
+- Communs, Légendaires et Objets sont **les mêmes** dans les deux versions (mesurés tous à moins de 1 PV de la moyenne dans la 2). Seuls changent les Chapitres, les Écrivains et les 16 Aventures.
+- « Déplacer 1 tuile » a été essayé comme bonus : jamais utile, remplacé par « piocher 2 tuiles ».
+- Fichiers propres à la 2 : `tutorial2.js`, `global-data-2.js` (`OUATV=2 node tools/global.js`), PDF `pnp/once-upon-a-time-v2-*` (`python3 tools/make_rules.py 2; python3 tools/make_pdf.py 2`). Vérifications : `tools/checks/tutorial.py 2`, `tools/checks/undo.py 2`. **Le Drive ne contient que la version 1.**
+- Point ouvert (Simone) : à 2 joueurs, les deux lots se valent parfois ; aucune solution trouvée (lots de 4, lot en plus : pas mieux).
+
 ## Consignes permanentes de Matthieu
 
 - **Les règles expliquent le thème** (Matthieu, 26/12) : un lot = une idée d’histoire, un Légendaire vole la vedette et ferme le lot ; les tags = les façons de s’en sortir dans un conte, une phrase chacun.

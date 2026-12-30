@@ -49,7 +49,7 @@
     const at = (sub) => `rooms/${PREFIX + code}/${sub}`;
     const stop = () => { gone = true; subs.forEach((u) => u()); subs = []; };
     const fail = (k, e) => { if (e) console.warn("online:", e.message || e); if (gone) return; stop(); mem.set(ROOM, null); on.error(k); };
-    const link = () => `${location.origin === "null" || location.protocol === "file:" ? location.href.split(/[?#]/)[0] : location.origin + location.pathname}?room=${code}${LOCAL ? "&local" : ""}`;
+    const link = () => `${location.origin === "null" || location.protocol === "file:" ? location.href.split(/[?#]/)[0] : location.origin + location.pathname}?ver=${OUATENGINE.V2 ? 2 : 1}&room=${code}${LOCAL ? "&local" : ""}`;
     const list = () => Object.entries(members).sort((a, b) => a[1].joined - b[1].joined).slice(0, 4);
     const api = {
       host: false,
@@ -57,7 +57,7 @@
       async create(name, n) {
         if (!(await api.open())) return;
         code = newCode(); api.host = true;
-        try { await DB.set(at("meta"), { host: pid, created: Date.now(), settings: { players: n }, started: false }); await DB.set(at(`members/${pid}`), { name, joined: Date.now() }); } catch (e) { fail("errNet", e); return; }
+        try { await DB.set(at("meta"), { host: pid, created: Date.now(), settings: { players: n, ver: OUATENGINE.V2 ? 2 : 1 }, started: false }); await DB.set(at(`members/${pid}`), { name, joined: Date.now() }); } catch (e) { fail("errNet", e); return; }
         enter();
       },
       async join(c, name) {
@@ -65,6 +65,7 @@
         if (!(await api.open())) return;
         try {
           const m = await DB.get(at("meta")); if (!m) { fail("errNoRoom"); return; }
+          const ver = m.settings.ver || 1; if (ver !== (OUATENGINE.V2 ? 2 : 1)) { stop(); mem.set("ouat-go", JSON.stringify({ online: { code, name } })); location.href = `play.html?ver=${ver}${LOCAL ? "&local" : ""}`; return; } // the room is played with the other version: the page opens again with it
           const all = (await DB.get(at("members"))) || {}; api.host = m.host === pid;
           if (!all[pid]) {
             if (m.started) { fail("errStarted"); return; }

@@ -32,7 +32,7 @@ window.OUATTUTO = {
       item2: ["Une place Objet", "Seul un Objet va sur une place Objet (le coffre). Mettez les Bottes ici : elles rapportent {e10} PV, et vous piochez 1 tuile."],
       adv: ["Une Aventure", "Elle compte les Cœurs de tout votre livre : ici, {adv1} PV si vous en avez 4, ou {adv} PV si vous en avez 6. Vous en avez déjà 5. Placez-la sur une place sans icône du Chapitre 10."],
       snow: ["Un autre Légendaire", "Blanche-Neige n’a pas de tag, mais 3 icônes Gentil. Mettez-la sur la dernière place du Chapitre 10 : il est complet."],
-      fifth: ["Le 6e Cœur", "Vous avez pioché l’Homme en fer-blanc, qui a 1 Cœur : il rapporte {e5} PV ici, et votre Aventure passe à {adv} PV ! Mettez-le sur la dernière place du Chapitre 2."],
+      fifth: ["Le 6e Cœur", "Vous avez pioché le Bûcheron de fer-blanc, qui a 1 Cœur : il rapporte {e5} PV ici, et votre Aventure passe à {adv} PV ! Mettez-le sur la dernière place du Chapitre 2."],
       end3: ["Dernier clic", "Finissez votre tour. On va compter les points."],
       final: ["Vous savez jouer !", "On compte les Chapitres un par un, avec tout ce qui est autour, puis les Chapitres complets et l’Écrivain. Une vraie partie dure 6 manches. Le Chapitre 3 a un autre symbole : il fait piocher 1 Chapitre de plus. Et c’est vous qui choisissez tout."],
     },
