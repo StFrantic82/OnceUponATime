@@ -93,6 +93,7 @@
 @media (max-width: 640px) { .mini .rb .skill-tag, .mini .rb .al { width: 12px !important; height: 12px !important; } .mini .tv { font-size: 13px; } .mini .tv .vp .game-icon { height: 12px !important; } .mini .tn { font-size: 8px; } .mini .tn.long { font-size: 7px; } }
 
 /* Writer: the same parchment, and one notch at its bottom, with a clock, for the tile that waits (Matthieu, 27/12) */
+.pw > .at-right { top: 50%; right: 0; margin-top: calc(var(--w) / -2 - var(--l)); width: var(--d); height: var(--w); flex-direction: column; border-right: 0; border-radius: .4em 0 0 .4em; } .pw:has(.at-right) { padding-right: 1.55em; } .pw:has(.at-right) strong { font-size: .78em; }
 .pw { --w: 6.984em; --d: 1.27em; --l: .07em; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .34em; box-sizing: border-box; width: var(--s); height: var(--s); padding: .35em .4em 1.6em; overflow: hidden; border-radius: .7em; font-size: calc(var(--s) / 10); background: #faf2de url("assets/parchment.jpg") center / cover; box-shadow: 0 0 0 .05em #c9ab78; color: #3a2412; text-align: center; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .pw .portrait { flex: none; width: 3.2em; height: 3.2em; } .pw strong { font: 800 .84em/1.08 "Alegreya", serif; } .pw .ru { font-size: 1.14em; }
 .pz .block .pw { gap: .28em; } .pz .block .pw .portrait { width: 2.8em; height: 2.8em; } .pz .block .pw .ru { font-size: 1.5em; } .pz .block .pw > i > * { display: none; }

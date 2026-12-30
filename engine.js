@@ -55,6 +55,8 @@ const fits=(t,c)=>t=="*"||(t=="G"||t=="B"?c.s.includes(t):c.t==t);
 // a waiting tile counts for nothing: no points, no tags, no goal
 // version 2: [kind, VP on the first side, VP once flipped]
 const WR=B2?{Perrault:["O",2,5],Grimm:["gb",2,5],Andersen:["C",1,3],Collodi:["full",2,3],Carroll:["tags4",4,12],Barrie:["com2",2,6],Baum:["adv1",2,4],Beaumont:["L",1,3],Galland:["M",1,3],Pyle:["F",1,3],LaFontaine:["R",1,3],Aulnoy:["tC",1,2],Hoffmann:["bad2",3,8],Lang:["ty3",2,5],Basile:["low",2,4],Segur:["high",2,4]}:{Perrault:["O",3],Grimm:["gb",3],Andersen:["C",2],Collodi:["full",2],Carroll:["tags4",7],Barrie:["com2",4],Baum:["adv1",2],Beaumont:["L",2],Galland:["M",2],Pyle:["F",2],LaFontaine:["R",2],Aulnoy:["tC",1],Hoffmann:["bad2",5],Lang:["ty3",4],Basile:["low",2],Segur:["high",2]};
+// version 3 (Matthieu, 30/12): the three weakest Writers have a 4th value, 2 waiting spaces from the start on both sides (worth 2 to 3 VP; only on the golden side, it was worth 0.3), and a little less VP
+if(VER===3)Object.assign(WR,{Lang:["ty3",2,4,2],Beaumont:["L",1,2,2],Carroll:["tags4",3,10,2]});
 function makeEngine(N,OPT={},seed=1){
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -131,7 +133,7 @@ function bestLot(p,lot,rl,w=14){const c0=lot.slice().sort((a,b)=>(a.t=="C")-(b.t
 function newGame(){const g={N,round:0,first:R()*N|0,P:[],bag:[],dis:[],lots:[],played:[]};
   for(const[k,n,t,s,q]of CHARS)for(let i=0;i<k;i++)g.bag.push(mk(t,n,q,s));for(const i of ITEMS)for(let k=0;k<i[0];k++)g.bag.push(mk("O",i[1],i[2],i[3]));for(const a of ADV)g.bag.push(mk("A",a[0],""));shuf(g.bag);
   const W=shuf(Object.keys(wr));for(let i=0;i<N;i++){const h=shuf([1,2,3,4,5,6,7,8,9,10]);g.P.push({id:i,hand:h.slice(0,HAND),deck:h.slice(HAND),ch:[]});setWriter(g.P[i],W[i])/* one Writer each, at random: nothing yet to choose by (Matthieu) */}return g}
-function setWriter(p,n){p.pre=n;p.ch=[{v:0,sl:Array.from({length:WAIT},()=>({t:"*",c:null}))}]}
+function setWriter(p,n){p.pre=n;p.ch=[{v:0,sl:Array.from({length:wr[n][3]||WAIT},()=>({t:"*",c:null}))}]}
 // a group: draw tiles until a Legendary comes out, or 3 tiles
 const SIZE=OPT.size||3,LOTS=N+(OPT.more||0);
 function group(g){const o=[];while(o.length<SIZE&&!o.some(c=>c.t=="L")){const c=draw1(g);if(!c)break;o.push(c)}return o}
