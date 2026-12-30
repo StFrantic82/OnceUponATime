@@ -1,6 +1,6 @@
 // Once Upon a Time — statistics of the game itself ("The game" tab of stats.html): exact odds from the content of the bag, and measures over many games between bots (global-data.js, made by tools/global.js).
 window.OUATGAMESTATS = function (H) {
-  const { num, pct, sign, tile, sortable, pic, nameOf, compare, kind } = H, D = OUATENGINE.V2 ? window.OUATGLOBAL2 : window.OUATGLOBAL, X = OUATENGINE;
+  const { num, pct, sign, tile, sortable, pic, nameOf, compare, kind } = H, D = window[`OUATGLOBAL${OUATENGINE.B2 ? OUATENGINE.VER : ""}`], X = OUATENGINE;
   const TXT = {
     fr: { lead: "{g} parties entre bots, autant à 2, 3 et 4 joueurs, avec les règles du {d}. Les bots jouent simplement : ce sont des tendances. Les tableaux se trient en cliquant sur les titres.", old: "Les règles ont changé depuis ces mesures : elles sont à refaire.", key: "Le jeu en chiffres", kScore: "Score moyen", kWin: "Score moyen du gagnant", kGap: "Écart entre le 1er et le 2e", kTiles: "Tuiles posées par joueur", kFull: "Chapitres complets sur 6", kDraw: "Tuiles piochées avec le +",
       lots: "Les lots", lotSize: "Taille des lots", one: "1 tuile : Légendaire seul", two: "2 tuiles, dont un Légendaire", threeL: "3 tuiles, avec un Légendaire", three: "3 tuiles, sans Légendaire", lotAvg: "Un lot compte {a} tuiles en moyenne, et {b} des lots contiennent un Légendaire. Calcul exact à partir du sac.", lotAll: "Composition des lots", lotI: "Part : calcul exact. Pris : quand un joueur a le choix entre plusieurs lots. Par rapport au hasard : au-dessus de 0, le lot est recherché.", lot: "Lot", share: "Part des lots", taken: "Pris", chance: "Par rapport au hasard",
@@ -77,7 +77,7 @@ window.OUATGAMESTATS = function (H) {
   }
   function sources() {
     const v = (k) => mean((d) => d.t.prof.a[k] / d.t.prof.na), tot = v("vp"), S = (k) => V3.slotIcon(k);
-    return sec("src", T("srcI"), bars([[T("chap"), (v("vV") - v("vF")) / tot, `<span class="st-n3">1</span>`], ...(X.V2 ? [] : [[T("full"), v("vF") / tot, V3.whenIcon.full()]]), [H.T("A"), v("vA") / tot, S("A")], [H.T("L"), v("vL") / tot, S("L")], [H.T("goal"), v("vP") / tot, S("P")], [H.T("C"), v("vC") / tot, S("C")]]));
+    return sec("src", T("srcI"), bars([[T("chap"), (v("vV") - v("vF")) / tot, `<span class="st-n3">1</span>`], ...(X.B2 ? [] : [[T("full"), v("vF") / tot, V3.whenIcon.full()]]), [H.T("A"), v("vA") / tot, S("A")], [H.T("L"), v("vL") / tot, S("L")], [H.T("goal"), v("vP") / tot, S("P")], [H.T("C"), v("vC") / tot, S("C")]]));
   }
   function dist() {
     const ks = [...new Set(D.n.flatMap((d) => Object.keys(d.bins)))].map(Number).sort((a, b) => a - b), at = (k) => mean((d) => (d.bins[k] || 0) / (d.games * d.n)), wn = (k) => mean((d) => (d.wbins[k] || 0) / d.games), rows = ks.filter((k) => at(k) > 0.0005 || wn(k) > 0.0005), top = Math.max(...rows.map((k) => Math.max(at(k), wn(k))));
@@ -93,7 +93,7 @@ window.OUATGAMESTATS = function (H) {
   const gaps = () => sec("gap", T("gapI", { t: p1(mean((d) => d.tie / d.games)) }), bars([0, 1, 2, 3].map((i) => [T(`g${i}`), mean((d) => d.gapB[i] / d.games)])));
   function players() {
     const lost = (d) => sum(Object.values(d.disc).map((x) => x[1])) / d.t.seats, line = (k, f) => [T(k), ...D.n.map(f)], s = (d) => d.t.seats;
-    return sec("byN", "", plain(["", ...D.n.map((d) => T("nP", { n: d.n }))], [line("kScore", (d) => num(d.t.score / s(d))), line("kWin", (d) => num(d.t.prof.w.vp / d.t.prof.nw)), line("kGap", (d) => num(d.t.gap / d.games)), line("kTiles", (d) => num(d.t.prof.a.tiles / d.t.prof.na)), line("kFull", (d) => num(d.t.done / s(d))), ...(X.V2 ? [] : [line("kDraw", (d) => num(d.draws / s(d)))]), line("disc", (d) => num(lost(d))), line("start", (d) => `${pct(d.start / d.games)} <small>(${T("startI")} ${pct(1 / d.n)})</small>`)]));
+    return sec("byN", "", plain(["", ...D.n.map((d) => T("nP", { n: d.n }))], [line("kScore", (d) => num(d.t.score / s(d))), line("kWin", (d) => num(d.t.prof.w.vp / d.t.prof.nw)), line("kGap", (d) => num(d.t.gap / d.games)), line("kTiles", (d) => num(d.t.prof.a.tiles / d.t.prof.na)), line("kFull", (d) => num(d.t.done / s(d))), ...(X.B2 ? [] : [line("kDraw", (d) => num(d.draws / s(d)))]), line("disc", (d) => num(lost(d))), line("start", (d) => `${pct(d.start / d.games)} <small>(${T("startI")} ${pct(1 / d.n)})</small>`)]));
   }
   function order() {
     return sec("order", T("orderI"), D.n.map((d) => { const top = Math.max(...d.pos.map((q) => q[1] / q[0])); return `<h3>${T("nP", { n: d.n })}</h3>${plain([T("place"), T("gain"), T("nT"), T("num")], d.pos.map((q, k) => [k ? T("oN", { n: k + 1 }) : T("o1"), bar(q[1] / q[0], top, num(q[1] / q[0])), num(q[2] / q[0]), num(q[3] / q[0])]))}`; }).join(""));
@@ -126,7 +126,7 @@ window.OUATGAMESTATS = function (H) {
   if (OUATENGINE.V2) Object.values(TXT).forEach((t) => { [t.a1, t.a2] = { "1er palier ou plus": ["1 PV ou plus", "5 PV ou plus"], "1st step or more": ["1 VP or more", "5 VP or more"], "1ª soglia o più": ["1 PV o più", "5 PV o più"] }[t.a1] || [t.a1, t.a2]; });
   return `<p class="st-lead">${T("lead", { g: games.toLocaleString(I18N.lang), d: date })}</p>${D.sig !== OUATSIG(X) ? `<p class="st-read"><b>${T("old")}</b></p>` : ""}
     <nav class="sg-nav">${["lots", "bag", "src", "dist", "rnd", "byN", "order", "chs", "adv", "str", "pair"].map((k) => `<a href="#g-${k}">${T(k)}</a>`).join("")}</nav>
-    <h2>${T("key")}</h2><div class="st-tiles">${tile(T("kScore"), num(mean((d) => d.t.score / d.t.seats)))}${tile(T("kWin"), num(mean((d) => d.t.prof.w.vp / d.t.prof.nw)))}${tile(T("kGap"), num(mean((d) => d.t.gap / d.games)))}${tile(T("kTiles"), num(mean((d) => d.t.prof.a.tiles / d.t.prof.na)))}${tile(T("kFull"), num(mean((d) => d.t.done / d.t.seats)))}${X.V2 ? "" : tile(T("kDraw"), num(mean((d) => d.draws / d.t.seats)))}</div>
+    <h2>${T("key")}</h2><div class="st-tiles">${tile(T("kScore"), num(mean((d) => d.t.score / d.t.seats)))}${tile(T("kWin"), num(mean((d) => d.t.prof.w.vp / d.t.prof.nw)))}${tile(T("kGap"), num(mean((d) => d.t.gap / d.games)))}${tile(T("kTiles"), num(mean((d) => d.t.prof.a.tiles / d.t.prof.na)))}${tile(T("kFull"), num(mean((d) => d.t.done / d.t.seats)))}${X.B2 ? "" : tile(T("kDraw"), num(mean((d) => d.draws / d.t.seats)))}</div>
     ${lots()}<div class="st-cols two">${bag()}${sources()}</div>${compare(prof)}<div class="st-cols two">${dist()}${rounds()}</div><div class="st-cols two">${gaps()}${waste()}</div>${players()}${order()}${chapters().replace('</section><section id="g-fullN">', '</section><div class="st-cols two"><section id="g-fullN">')}</div>${adventures()}
     <h2 id="g-str">${T("str")}</h2><p class="st-lead">${T("strI")}</p><div class="st-cols two">${["V", "P", "L", "O", "A", "C"].map((k) => kind(k, R, seats, "g")).join("")}</div>${pairs(R)}`;
 };

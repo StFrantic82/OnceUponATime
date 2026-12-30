@@ -1,7 +1,7 @@
 // Once Upon a Time — statistics. OUATSTATS keeps the finished games of this browser (called by play.js); on stats.html this file
 // also draws the page (stats.html): my games, and simulations of bots against bots.
 (function () {
-  const KEY = `ouat-simple-stats-4tags${OUATENGINE.V2 ? "-v2" : ""}`, read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }, KEEP = 3000;
+  const KEY = `ouat-simple-stats-4tags${OUATENGINE.B2 ? `-v${OUATENGINE.VER}` : ""}`, read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }, KEEP = 3000;
   // The browser may run out of room before KEEP games: then the oldest ones go.
   const write = (l) => { for (let k = l.slice(-KEEP); ; k = k.slice(Math.ceil(k.length / 10))) { try { localStorage.setItem(KEY, JSON.stringify(k)); return; } catch (e) { if (k.length < 2) return; } } };
   window.OUATSTATS = {

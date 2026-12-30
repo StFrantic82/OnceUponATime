@@ -1,7 +1,7 @@
 // The measures of the "The game" tab of the statistics: node tools/global.js [games for each number of players, 8000]
 // Bots play as many games with 2, 3 and 4 players; the counts go to global-data.js. To run again after each change of the rules (the page says when it is out of date).
 const fs = require("fs"), path = require("path"), vm = require("vm"), { spawn } = require("child_process"), dir = path.join(__dirname, "..");
-const V2 = process.env.OUATV === "2", OUT = V2 ? "global-data-2.js" : "global-data.js"; // version 2: OUATV=2 node tools/global.js
+const VER = +(process.env.OUATV || 1), V2 = VER === 2, OUT = VER > 1 ? `global-data-${VER}.js` : "global-data.js"; // version 2 or 3: OUATV=2 node tools/global.js
 const ctx = { process }; ctx.window = ctx; vm.createContext(ctx); for (const f of ["engine.js", "tally.js"]) vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), ctx);
 const X = ctx.OUATENGINE, G = +process.argv[2] || 8000, N = +process.argv[3];
 function measure() {
@@ -37,6 +37,6 @@ else {
   const run = (n) => new Promise((ok) => { let s = ""; const p = spawn(process.execPath, [__filename, G, n]); p.stdout.on("data", (d) => (s += d)); p.stderr.pipe(process.stderr); p.on("close", () => ok(JSON.parse(s))); });
   Promise.all([run(4), run(3).then(async (a) => [a, await run(2)])]).then(([d4, [d3, d2]]) => {
     const L = [d2, d3, d4], round = (x) => (typeof x === "number" ? Math.round(x * 100) / 100 : Array.isArray(x) ? x.map(round) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, round(v)])) : x);
-    fs.writeFileSync(path.join(dir, OUT), `// Made by tools/global.js: do not edit\nwindow.OUATGLOBAL${V2 ? 2 : ""} = ${JSON.stringify(round({ at: new Date().toISOString().slice(0, 10), sig: ctx.OUATSIG(X), n: L }))};\n`); console.log(OUT, L.map((d) => `${d.n}: ${(d.t.score / d.t.seats).toFixed(1)}`).join("  "));
+    fs.writeFileSync(path.join(dir, OUT), `// Made by tools/global.js: do not edit\nwindow.OUATGLOBAL${VER > 1 ? VER : ""} = ${JSON.stringify(round({ at: new Date().toISOString().slice(0, 10), sig: ctx.OUATSIG(X), n: L }))};\n`); console.log(OUT, L.map((d) => `${d.n}: ${(d.t.score / d.t.seats).toFixed(1)}`).join("  "));
   });
 }

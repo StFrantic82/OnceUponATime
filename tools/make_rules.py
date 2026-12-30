@@ -1,7 +1,7 @@
 # Illustrated rules (FR, EN, IT) -> pnp/once-upon-a-time-{P2}rules-xx.pdf ; compressed with qpdf
 import os, subprocess, sys
 from playwright.sync_api import sync_playwright
-R = "/home/claude/OnceUponATime"; VER = sys.argv[1] if len(sys.argv) > 1 else "1"; P2 = "v2-" if VER == "2" else ""  # the version: 1 (default) or 2
+R = "/home/claude/OnceUponATime"; VER = sys.argv[1] if len(sys.argv) > 1 else "1"; P2 = "" if VER == "1" else f"v{VER}-"  # the version: 1 (default), 2 or 3
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 900, "height": 1200}); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
