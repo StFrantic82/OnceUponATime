@@ -1,12 +1,16 @@
 // The measures of the "The game" tab of the statistics: node tools/global.js [games for each number of players, 8000]
 // Bots play as many games with 2, 3 and 4 players; the counts go to global-data.js. To run again after each change of the rules (the page says when it is out of date).
+// The combinations of 6 Chapters (210 of them, each one rare) need many more games: node tools/global.js sets [games for each number of players, 8000] adds them to the file, with nothing else measured again.
 const fs = require("fs"), path = require("path"), vm = require("vm"), { spawn } = require("child_process"), dir = path.join(__dirname, "..");
 const VER = +(process.env.OUATV || 1), V2 = VER === 2, OUT = VER > 1 ? `global-data-${VER}.js` : "global-data.js"; // version 2 or 3: OUATV=2 node tools/global.js
 const ctx = { process }; ctx.window = ctx; vm.createContext(ctx); for (const f of ["engine.js", "tally.js"]) vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), ctx);
-const X = ctx.OUATENGINE, G = +process.argv[2] || 8000, N = +process.argv[3];
+const X = ctx.OUATENGINE, SETS = process.argv[2] === "sets", G = +process.argv[SETS ? 3 : 2] || 8000, N = +process.argv[SETS ? 4 : 3];
+// the 6 Chapters of each book: how many times, and the wins (a tie is shared)
+const addSet = (S, g, R, best) => { const t = R.filter((x) => x === best).length; g.P.forEach((p, j) => { const q = (S[p.ch.filter((h) => h.v).map((h) => h.v).sort((a, b) => a - b).join("-")] ??= [0, 0]); q[0]++; if (R[j] === best) q[1] += 1 / t; }); };
+function measureSets() { const E = X.makeEngine(N, {}, N * 7919 + (+process.argv[5] || 0)), S = {}; for (let i = 0; i < G; i++) { const g = E.autoGame(), R = g.P.map((p) => E.score(p).total * 1000 - E.sumCh(p)); addSet(S, g, R, Math.max(...R)); } process.stdout.write(JSON.stringify(S)); }
 function measure() {
   const E = X.makeEngine(N, {}, N * 1009), tl = ctx.OUATTALLY(E), RN = E.RN, zero = (n) => Array(n).fill(0);
-  const o = { n: N, games: G, bins: {}, wbins: {}, rnd: { w: zero(RN), a: zero(RN), l: zero(RN) }, lead: zero(RN), pos: Array.from({ length: N }, () => [0, 0, 0, 0]), ch: {}, adv: {}, disc: {}, full: zero(RN + 1), fullAt: zero(RN), wait: 0, waitEnd: 0, tie: 0, tie2: 0, start: 0, pair: {}, gapB: zero(4) };
+  const o = { n: N, games: G, bins: {}, wbins: {}, rnd: { w: zero(RN), a: zero(RN), l: zero(RN) }, lead: zero(RN), pos: Array.from({ length: N }, () => [0, 0, 0, 0]), ch: {}, adv: {}, disc: {}, full: zero(RN + 1), fullAt: zero(RN), wait: 0, waitEnd: 0, tie: 0, tie2: 0, start: 0, pair: {}, sets: {}, gapB: zero(4) };
   for (let i = 0; i < G; i++) {
     const g = E.newGame(), S = [], first = g.first; let done = 0;
     for (let r = 0; r < RN; r++) {
@@ -21,6 +25,7 @@ function measure() {
     }
     tl.add(g); const T = S[RN - 1], R = g.P.map((p, j) => T[j] * 1000 - E.sumCh(p)), best = Math.max(...R), W = R.indexOf(best), lo = R.indexOf(Math.min(...R)), srt = T.slice().sort((a, b) => b - a), m = T.reduce((a, b) => a + b) / N;
     if (srt[0] === srt[1]) o.tie++; if (R.filter((x) => x === best).length > 1) o.tie2++; if (W === first) o.start++; { const d = srt[0] - srt[1]; o.gapB[d < 3 ? 0 : d < 8 ? 1 : d < 15 ? 2 : 3]++; }
+    addSet(o.sets, g, R, best);
     S.forEach((s, r) => { o.rnd.w[r] += s[W]; o.rnd.l[r] += s[lo]; o.rnd.a[r] += s.reduce((a, b) => a + b) / N; const mx = Math.max(...s); if (s[W] === mx) o.lead[r] += 1 / s.filter((x) => x === mx).length; });
     g.P.forEach((p, j) => {
       const b = Math.floor(T[j] / 10) * 10; o.bins[b] = (o.bins[b] || 0) + 1; if (j === W) o.wbins[b] = (o.wbins[b] || 0) + 1;
@@ -32,8 +37,16 @@ function measure() {
   }
   o.draws = E.ST.pioche || 0; o.t = tl.t; o.rows = tl.rows; process.stdout.write(JSON.stringify(o));
 }
-if (N) measure();
-else {
+if (N) (SETS ? measureSets : measure)();
+else if (SETS) {
+  const file = path.join(dir, OUT), src = fs.readFileSync(file, "utf8"), i = src.indexOf("= ") + 2, D = JSON.parse(src.slice(i).trim().replace(/;$/, "")), seed = Date.now() % 1e6;
+  if (D.sig !== ctx.OUATSIG(X)) throw new Error("the rules have changed: run node tools/global.js first");
+  const run = (n) => new Promise((ok) => { let s = ""; const p = spawn(process.execPath, [__filename, "sets", G, n, seed]); p.stdout.on("data", (d) => (s += d)); p.stderr.pipe(process.stderr); p.on("close", () => ok(JSON.parse(s))); });
+  Promise.all([run(4), run(3).then(async (a) => [a, await run(2)])]).then(([d4, [d3, d2]]) => {
+    [d2, d3, d4].forEach((S, k) => { const o = (D.n[k].sets ??= {}); for (const q in S) { const r = (o[q] ??= [0, 0]); r[0] += S[q][0]; r[1] = Math.round((r[1] + S[q][1]) * 100) / 100; } });
+    fs.writeFileSync(file, src.slice(0, i) + JSON.stringify(D) + ";\n"); console.log(OUT, D.n.map((d) => `${d.n}: ${Object.values(d.sets).reduce((a, x) => a + x[0], 0) / d.n} games`).join("  "));
+  });
+} else {
   const run = (n) => new Promise((ok) => { let s = ""; const p = spawn(process.execPath, [__filename, G, n]); p.stdout.on("data", (d) => (s += d)); p.stderr.pipe(process.stderr); p.on("close", () => ok(JSON.parse(s))); });
   Promise.all([run(4), run(3).then(async (a) => [a, await run(2)])]).then(([d4, [d3, d2]]) => {
     const L = [d2, d3, d4], round = (x) => (typeof x === "number" ? Math.round(x * 100) / 100 : Array.isArray(x) ? x.map(round) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, round(v)])) : x);

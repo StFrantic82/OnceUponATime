@@ -16,7 +16,7 @@ window.OUATGAMESTATS = function (H) {
       adv: "Les Aventures en détail", advI: "Quand l’Aventure est posée dans un livre.", a1: "1er palier ou plus", a2: "2e palier", a0: "Ratée",
       waste: "Tuiles défaussées, par type", wasteI: "Part des tuiles reçues qui finissent défaussées. {w} des joueurs finissent avec une tuile encore en attente.", type: "Type",
       str: "Force de chaque élément", strI: "Score final des joueurs qui ont eu l’élément, comparé à la moyenne de leur table. Près de 0 : équilibré.",
-      pair: "Meilleurs duos Écrivain et Chapitre", pairI: "Ce que le duo rapporte en plus de la force de chacun.", duo: "Duo", plus: "Bonus (PV)" },
+      pair: "Meilleurs duos Écrivain et Chapitre", pairI: "Ce que le duo rapporte en plus de la force de chacun.", duo: "Duo", plus: "Bonus (PV)", sets: "Meilleures combinaisons de 6 Chapitres", setsI: "Les 10 combinaisons qui gagnent le plus souvent, sur {g} parties. Les plus rares (moins de {m} fois) ne sont pas classées. Par rapport au hasard : ce qu’elles gagnent en plus d’une chance égale pour chacun.", set: "Combinaison", sPl: "Jouée", sWin: "Victoires", sDif: "Par rapport au hasard" },
     en: { lead: "{g} games between bots, as many with 2, 3 and 4 players, with the rules of {d}. The bots play simply: these are trends. Click a heading to sort a table.", old: "The rules have changed since these measures: they must be done again.", key: "The game in figures", kScore: "Average score", kWin: "Average score of the winner", kGap: "Gap between 1st and 2nd", kTiles: "Tiles placed per player", kFull: "Complete Chapters out of 6", kDraw: "Tiles drawn with the +",
       lots: "The groups", lotSize: "Size of the groups", one: "1 tile: a Legendary alone", two: "2 tiles, one of them Legendary", threeL: "3 tiles, with a Legendary", three: "3 tiles, without a Legendary", lotAvg: "A group has {a} tiles on average, and {b} of the groups have a Legendary. Exact odds from the bag.", lotAll: "Composition of the groups", lotI: "Share: exact odds. Taken: when a player chooses between several groups. Compared with chance: above 0, the group is wanted.", lot: "Group", share: "Share of the groups", taken: "Taken", chance: "Compared with chance",
       bag: "In the bag", bagI: "Number of icons on the tiles. Adventures have none.", icon: "Icon", total: "Total", tiles: "Tiles",
@@ -31,7 +31,7 @@ window.OUATGAMESTATS = function (H) {
       adv: "The Adventures in detail", advI: "When the Adventure is placed in a book.", a1: "1st step or more", a2: "2nd step", a0: "Missed",
       waste: "Discarded tiles, by type", wasteI: "Share of the tiles received that end up discarded. {w} of the players finish with a tile still waiting.", type: "Type",
       str: "Strength of each element", strI: "Final score of the players who had the element, compared with the average of their table. Near 0: balanced.",
-      pair: "Best pairs of Writer and Chapter", pairI: "What the pair brings on top of the strength of each one.", duo: "Pair", plus: "Bonus (VP)" },
+      pair: "Best pairs of Writer and Chapter", pairI: "What the pair brings on top of the strength of each one.", duo: "Pair", plus: "Bonus (VP)", sets: "Best combinations of 6 Chapters", setsI: "The 10 combinations that win most often, over {g} games. The rarest ones (less than {m} times) are not ranked. Compared with chance: wins above an equal chance for everybody.", set: "Combination", sPl: "Played", sWin: "Wins", sDif: "Compared with chance" },
     it: { lead: "{g} partite tra bot, tante a 2, 3 e 4 giocatori, con le regole del {d}. I bot giocano in modo semplice: sono tendenze. Clicca un titolo per ordinare una tabella.", old: "Le regole sono cambiate dopo queste misure: vanno rifatte.", key: "Il gioco in cifre", kScore: "Punteggio medio", kWin: "Punteggio medio del vincitore", kGap: "Scarto tra 1º e 2º", kTiles: "Tessere piazzate per giocatore", kFull: "Capitoli completi su 6", kDraw: "Tessere pescate con il +",
       lots: "I gruppi", lotSize: "Dimensione dei gruppi", one: "1 tessera: Leggendario da solo", two: "2 tessere, di cui un Leggendario", threeL: "3 tessere, con un Leggendario", three: "3 tessere, senza Leggendario", lotAvg: "Un gruppo ha in media {a} tessere, e {b} dei gruppi contengono un Leggendario. Calcolo esatto dal sacchetto.", lotAll: "Composizione dei gruppi", lotI: "Quota: calcolo esatto. Preso: quando un giocatore sceglie tra più gruppi. Rispetto al caso: sopra 0, il gruppo è ricercato.", lot: "Gruppo", share: "Quota dei gruppi", taken: "Preso", chance: "Rispetto al caso",
       bag: "Nel sacchetto", bagI: "Numero di icone sulle tessere. Le Avventure non ne hanno.", icon: "Icona", total: "Totale", tiles: "Tessere",
@@ -46,7 +46,7 @@ window.OUATGAMESTATS = function (H) {
       adv: "Le Avventure in dettaglio", advI: "Quando l’Avventura è piazzata in un libro.", a1: "1ª soglia o più", a2: "2ª soglia", a0: "Mancata",
       waste: "Tessere scartate, per tipo", wasteI: "Quota delle tessere ricevute che finiscono scartate. {w} dei giocatori finiscono con una tessera ancora in attesa.", type: "Tipo",
       str: "Forza di ogni elemento", strI: "Punteggio finale dei giocatori che hanno avuto l’elemento, rispetto alla media del loro tavolo. Vicino a 0: equilibrato.",
-      pair: "Migliori coppie Scrittore e Capitolo", pairI: "Ciò che la coppia porta oltre alla forza di ciascuno.", duo: "Coppia", plus: "Bonus (PV)" },
+      pair: "Migliori coppie Scrittore e Capitolo", pairI: "Ciò che la coppia porta oltre alla forza di ciascuno.", duo: "Coppia", plus: "Bonus (PV)", sets: "Migliori combinazioni di 6 Capitoli", setsI: "Le 10 combinazioni che vincono più spesso, su {g} partite. Le più rare (meno di {m} volte) non sono classificate. Rispetto al caso: vittorie in più di una probabilità uguale per tutti.", set: "Combinazione", sPl: "Giocata", sWin: "Vittorie", sDif: "Rispetto al caso" },
   };
   const T = (k, v = {}) => (TXT[I18N.lang] || TXT.en)[k].replace(/\{(\w+)\}/g, (_, n) => v[n]), VPW = I18N.lang === "en" ? "VP" : "PV";
   const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (f) => sum(D.n.map(f)) / D.n.length, p1 = (x) => `${num(100 * x, 1)} %`;
@@ -119,14 +119,23 @@ window.OUATGAMESTATS = function (H) {
     const l = Object.entries(P).map(([k, [n, s]]) => { const [w, v] = k.split(":"); return [w, v, s / n - base("P", w) - base("V", v)]; }).sort((a, b) => b[2] - a[2]).slice(0, 10), top = l[0][2];
     return sec("pair", T("pairI"), plain([T("duo"), T("plus")], l.map(([w, v, x]) => [`<span class="sg-duo">${pic("P", w)}${pic("V", v)}<span>${esc(nameOf("P", w))}, ${esc(nameOf("V", v))}</span></span>`, bar(x, top, sign(x))])));
   }
+  // the combinations of 6 Chapters that win most often (Matthieu, 31/12). A combination is rare: its gap with chance is drawn towards 0 as much as its number of books leaves it uncertain, so that luck alone does not reach the top
+  function sets() {
+    if (!D.n.every((d) => d.sets)) return "";
+    const S = {}; D.n.forEach((d) => Object.entries(d.sets).forEach(([k, [n, w]]) => { const q = (S[k] ??= [0, 0, 0, 0]), e = 1 / d.n; q[0] += n; q[1] += w; q[2] += n * e; q[3] += n * e * (1 - e); }));
+    const books = sum(Object.values(S).map((q) => q[0])), g = sum(D.n.map((d) => sum(Object.values(d.sets).map((x) => x[0])) / d.n)), MIN = 200, l = Object.entries(S).filter(([, q]) => q[0] >= MIN).map(([k, [n, w, e, v]]) => ({ k, n, e: e / n, d: (w - e) / n, u: v / n / n }));
+    if (l.length < 20) return "";
+    const tau = Math.max(0.0004, sum(l.map((x) => x.d * x.d - x.u)) / l.length); l.forEach((x) => { x.s = (x.d * tau) / (tau + x.u); }); l.sort((a, b) => b.s - a.s);
+    return sec("sets", T("setsI", { g: Math.round(g).toLocaleString(I18N.lang), m: MIN }), plain([T("set"), T("sPl"), T("sWin"), T("sDif")], l.slice(0, 10).map((x) => [`<span class="st-chs sg-set">${x.k.split("-").map((v) => pic("V", v)).join("")}</span><b class="sg-nums" aria-hidden="true">${x.k.split("-").join(" ")}</b>`, p1(x.n / books), pct(x.e + x.s), bar(x.s, l[0].s, `+${num(100 * x.s, 0)}`)])));
+  }
   if (!D) return "";
   const seats = sum(D.n.map((d) => d.t.seats)), games = sum(D.n.map((d) => d.games)), R = rows(), prof = OUATPROF();
   D.n.forEach((d) => { for (const k of ["w", "a", "l"]) { for (const q in d.t.prof[k]) prof[k][q] = (prof[k][q] || 0) + d.t.prof[k][q] / d.t.prof[`n${k}`]; prof[`n${k}`] += 1; } });
   const date = new Date(D.at).toLocaleDateString(I18N.lang, { day: "numeric", month: "long", year: "numeric" });
   if (OUATENGINE.V2) Object.values(TXT).forEach((t) => { [t.a1, t.a2] = { "1er palier ou plus": ["1 PV ou plus", "5 PV ou plus"], "1st step or more": ["1 VP or more", "5 VP or more"], "1ª soglia o più": ["1 PV o più", "5 PV o più"] }[t.a1] || [t.a1, t.a2]; });
   return `<p class="st-lead">${T("lead", { g: games.toLocaleString(I18N.lang), d: date })}</p>${D.sig !== OUATSIG(X) ? `<p class="st-read"><b>${T("old")}</b></p>` : ""}
-    <nav class="sg-nav">${["lots", "bag", "src", "dist", "rnd", "byN", "order", "chs", "adv", "str", "pair"].map((k) => `<a href="#g-${k}">${T(k)}</a>`).join("")}</nav>
+    <nav class="sg-nav">${["lots", "bag", "src", "dist", "rnd", "byN", "order", "chs", "adv", "str", ...(D.n.every((d) => d.sets) ? ["sets"] : []), "pair"].map((k) => `<a href="#g-${k}">${T(k)}</a>`).join("")}</nav>
     <h2>${T("key")}</h2><div class="st-tiles">${tile(T("kScore"), num(mean((d) => d.t.score / d.t.seats)))}${tile(T("kWin"), num(mean((d) => d.t.prof.w.vp / d.t.prof.nw)))}${tile(T("kGap"), num(mean((d) => d.t.gap / d.games)))}${tile(T("kTiles"), num(mean((d) => d.t.prof.a.tiles / d.t.prof.na)))}${tile(T("kFull"), num(mean((d) => d.t.done / d.t.seats)))}${X.B2 ? "" : tile(T("kDraw"), num(mean((d) => d.draws / d.t.seats)))}</div>
     ${lots()}<div class="st-cols two">${bag()}${sources()}</div>${compare(prof)}<div class="st-cols two">${dist()}${rounds()}</div><div class="st-cols two">${gaps()}${waste()}</div>${players()}${order()}${chapters().replace('</section><section id="g-fullN">', '</section><div class="st-cols two"><section id="g-fullN">')}</div>${adventures()}
-    <h2 id="g-str">${T("str")}</h2><p class="st-lead">${T("strI")}</p><div class="st-cols two">${["V", "P", "L", "O", "A", "C"].map((k) => kind(k, R, seats, "g")).join("")}</div>${pairs(R)}`;
+    <h2 id="g-str">${T("str")}</h2><p class="st-lead">${T("strI")}</p><div class="st-cols two">${["V", "P", "L", "O", "A", "C"].map((k) => kind(k, R, seats, "g")).join("")}</div>${sets()}${pairs(R)}`;
 };
