@@ -65,7 +65,7 @@
         if (!(await api.open())) return;
         try {
           const m = await DB.get(at("meta")); if (!m) { fail("errNoRoom"); return; }
-          const ver = m.settings.ver || 1; if (ver !== OUATENGINE.VER) { stop(); mem.set("ouat-go", JSON.stringify({ online: { code, name } })); location.href = `play.html?ver=${ver}${LOCAL ? "&local" : ""}`; return; } // the room is played with the other version: the page opens again with it
+          const ver = m.settings.ver || 3; if (ver !== OUATENGINE.VER) { stop(); mem.set("ouat-go", JSON.stringify({ online: { code, name } })); location.href = `play.html?ver=${ver}${LOCAL ? "&local" : ""}`; return; } // the room is played with the other version: the page opens again with it
           const all = (await DB.get(at("members"))) || {}; api.host = m.host === pid;
           if (!all[pid]) {
             if (m.started) { fail("errStarted"); return; }

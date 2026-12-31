@@ -1,7 +1,7 @@
 # Solo game with random undos: the score must stay right, undo must always be there after the first move, the hand always shown. python3 tools/checks/undo.py [version, 1 or 2]
 from playwright.sync_api import sync_playwright
 import random, sys
-VER=sys.argv[1] if len(sys.argv)>1 else '1'
+VER=sys.argv[1] if len(sys.argv)>1 else '3'
 random.seed(3)
 with sync_playwright() as p:
     b=p.chromium.launch()

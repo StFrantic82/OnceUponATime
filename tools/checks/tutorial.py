@@ -1,7 +1,7 @@
 # Plays the tutorial: a single thing to click at each step, always on the screen. Pictures in /tmp/s
 from playwright.sync_api import sync_playwright
 import sys
-VER=sys.argv[1] if len(sys.argv)>1 else "1"
+VER=sys.argv[1] if len(sys.argv)>1 else "3"
 with sync_playwright() as p:
     b=p.chromium.launch()
     for w,h,l in((1366,768,"fr"),(390,844,"it"),(1366,768,"en")):

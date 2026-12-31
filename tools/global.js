@@ -2,7 +2,7 @@
 // Bots play as many games with 2, 3 and 4 players; the counts go to global-data.js. To run again after each change of the rules (the page says when it is out of date).
 // The combinations of 6 Chapters (210 of them, each one rare) need many more games: node tools/global.js sets [games for each number of players, 8000] adds them to the file, with nothing else measured again.
 const fs = require("fs"), path = require("path"), vm = require("vm"), { spawn } = require("child_process"), dir = path.join(__dirname, "..");
-const VER = +(process.env.OUATV || 1), V2 = VER === 2, OUT = VER > 1 ? `global-data-${VER}.js` : "global-data.js"; // version 2 or 3: OUATV=2 node tools/global.js
+const VER = +(process.env.OUATV || 3), V2 = VER === 2, OUT = VER > 1 ? `global-data-${VER}.js` : "global-data.js"; // version 1 or 2 (hidden): OUATV=2 node tools/global.js
 const ctx = { process }; ctx.window = ctx; vm.createContext(ctx); for (const f of ["engine.js", "tally.js"]) vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), ctx);
 const X = ctx.OUATENGINE, SETS = process.argv[2] === "sets", G = +process.argv[SETS ? 3 : 2] || 8000, N = +process.argv[SETS ? 4 : 3];
 // the 6 Chapters of each book: how many times, and the wins (a tie is shared)

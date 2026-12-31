@@ -11,9 +11,9 @@
 //   2: a Chapter scores in the WHOLE book, Adventures around THEIR Chapter only, a complete Chapter gives a bonus at once; the Writer starts on a weak side and may be flipped
 //   3 (Matthieu, 30/12): the scores of version 1 (Chapters around themselves, Adventures in the whole book), with the bonuses of complete Chapters and the two sides of the Writers of version 2; no VP for a complete Chapter, no draw symbol on the spaces
 // V2: only version 2 (the scores); B2: versions 2 and 3 (bonuses, Writers with two sides)
-// The version: ?ver=2 or 3 in the address, else the last one chosen on the home page; in Node, the variable OUATV
+// The version 3 is the official one (Matthieu, 31/12). 1 and 2 are hidden: ?ver=1 or ?ver=2 in the address, kept for this tab only (Node: OUATV=1)
 (function (root) {
-const VER=(()=>{const ok=v=>/^[123]$/.test(v)?+v:1;if(typeof process!=="undefined"&&process.env&&process.env.OUATV)return ok(process.env.OUATV);try{const q=(root.location.search.match(/[?&]ver=([123])/)||[])[1];if(q)root.localStorage.setItem("ouat-version",q);return ok(q||root.localStorage.getItem("ouat-version"))}catch(e){return ok(((root.location&&root.location.search||"").match(/[?&]ver=([123])/)||[])[1]||root.OUATV)}})(),V2=VER===2,B2=VER>1;
+const VER=(()=>{const ok=v=>/^[123]$/.test(v)?+v:3;if(typeof process!=="undefined"&&process.env&&process.env.OUATV)return ok(process.env.OUATV);const q=((root.location&&root.location.search||"").match(/[?&]ver=([123])/)||[])[1];try{if(q)root.sessionStorage.setItem("ouat-ver",q);return ok(q||root.sessionStorage.getItem("ouat-ver"))}catch(e){return ok(q||root.OUATV)}})(),V2=VER===2,B2=VER>1;
 const TAGS="CFRM",T="CFR";// four equal tags: C Heart, F Courage, R Cunning, M Magic (Matthieu, 26/12: Intelligence was too close to Cunning; the 5 tags game with 94 tiles is on the branch archive-5-tags)
 const RN=6,HAND=4;
 // ---- characters: [copies, name, type, side, tags]
